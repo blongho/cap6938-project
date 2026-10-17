@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+
+# Secrets: environment files, backups and key material never enter version control.
+.env
+.env.*
+.env-*
+!.env.example
+*.bak
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Runtime state (the committed offline fixtures live in data/fixtures/)
+data/cache/
+eval/traces/
+eval/runs/
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+.nox/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

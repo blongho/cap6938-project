@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# Licensing for files that cannot carry an SPDX header (REUSE 3.x). When several annotations
+# match a path, the last one wins, so specific rules follow general ones. Files with their own
+# header are not listed. See ADR-006 and ADR-012.
+version = 1
+SPDX-PackageName = "nutricart"
+SPDX-PackageSupplier = "Longho Bernard"
+SPDX-PackageDownloadLocation = "NOASSERTION"
+
+# Prose and project data: CC BY 4.0.
+[[annotations]]
+path = ["docs/**", "proposal/**", "data/**", "*.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Longho Bernard"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Code-adjacent files, tooling metadata and contracts generated from code: MIT.
+[[annotations]]
+path = [
+    "NOTICE",
+    "uv.lock",
+    ".python-version",
+    ".gitignore",
+    ".gitattributes",
+    ".dockerignore",
+    ".devcontainer/**",
+    ".github/**",
+    "docs/api/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Longho Bernard"
+SPDX-License-Identifier = "MIT"

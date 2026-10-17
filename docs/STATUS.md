@@ -1,0 +1,38 @@
+# Implementation status
+
+> **Status document. This is the only document that says what is built.** Plans describe
+> intent. ADRs record decisions. Update this page in the same change as the code.
+
+Status words:
+
+- **Done** means the build-order acceptance criterion was met and the evidence below was run.
+- **Partial** means the code exists but part of the criterion is unverified or missing. The
+  row says which part.
+- **Not started** means no code exists yet.
+
+Last updated: 2026-10-17.
+
+| # | Build-order task (plan §10) | Status | Evidence / what is missing |
+|---|---|---|---|
+| 1 | Repo skeleton | Partial | Lint, types and tests pass on macOS (`uv run nox -s lint types tests`, 256 tests). The secret scan, REUSE, pip-audit and pip-licenses pass locally (`uv run nox -s security`). `docker compose up` serves `/v1/health`. **Missing:** a green CI run on Ubuntu and Windows, which needs the first push. |
+| 2 | Recipe source and 150+ normalized recipes | Not started | The `Recipe` model requires `source` and `license` (`domain/models.py`). |
+| 3 | KG v1 and reasoner | Not started | Allergen and diet vocabularies exist (`data/kg/*.yaml`, ADR-009). There are no ingredients yet. The `Checker` port is defined. |
+| 4 | Parser, MockLLM, Groq adapter, cache | Not started | The `LLMProvider` port, the cache middleware and `SqliteCacheStore` exist. |
+| 5 | Retrieval, KG filter, selector, portions | Not started | `Retriever`, `Reranker` and `Step` ports are defined. |
+| 6 | FDC adapter, naive linker, verifier | Not started | The `NutrientSource` port is defined. |
+| 7 | List builder, MockInstacart, Streamlit v1 | Not started | The `CommercePort` port is defined. |
+| 8–15 | Benchmark onward | Not started | |
+
+## Built in step 1
+
+| Area | Where | Tests |
+|---|---|---|
+| Layered config, env overrides, fail-fast secrets (ADR-011) | `src/nutricart/config.py`, `config/` | `tests/unit/test_config.py`, `tests/unit/test_env_example.py` |
+| Domain models with the fail-closed `PlanResult` invariant | `src/nutricart/domain/models.py` | `tests/unit/test_models.py`, including the Hypothesis property |
+| Typed errors with stable codes | `src/nutricart/domain/errors.py`, `docs/api/error-codes.md` | `tests/unit/test_errors.py` |
+| KG vocabulary codegen (ADR-009) | `src/nutricart/codegen.py`, `src/nutricart/domain/vocabulary.py` | `tests/unit/test_codegen.py` |
+| Ports | `src/nutricart/ports/` | Type-checked by mypy |
+| Middleware: tracing, cache, rate limit, retry, faults (ADR-010) | `src/nutricart/middleware/` | `tests/unit/test_middleware_*.py` |
+| JSON logs, JSONL traces, redaction | `src/nutricart/observability/` | `tests/unit/test_observability.py` |
+| API: envelope, request ids, security headers, body and rate limits, probes | `src/nutricart/interfaces/api/`, `docs/api/openapi.json` | `tests/integration/test_api.py` |
+| Container, Dev Container, CI | `Dockerfile`, `compose.yaml`, `.devcontainer/`, `.github/` | Docker verified locally. The Dev Container and CI are not yet run. |

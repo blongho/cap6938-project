@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Response cache: sits before rate limiting and retry, so a hit costs nothing.
+
+In ``read_only`` (offline) mode a miss raises :class:`CacheMiss` instead of reaching the
+network, which is what makes the offline guarantee enforceable rather than hoped for.
+"""
+
+import logging
+import sqlite3
+from collections.abc import Callable
+from contextlib import closing
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Final, Protocol
+
+from opentelemetry import trace
+from pydantic import BaseModel, ValidationError
+
+from nutricart.domain.errors import CacheMiss
+from nutricart.domain.models import CachePolicy
+from nutricart.middleware.base import Call
+from nutricart.observability import semconv
+
+_log = logging.getLogger(__name__)
+
+_SCHEMA: Final = """
+CREATE TABLE IF NOT EXISTS responses (
+    namespace  TEXT NOT NULL CHECK (length(namespace) > 0),
+    key        TEXT NOT NULL CHECK (length(key) > 0),
+    value      TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (namespace, key)
+)
+"""
+
+
+class CacheStore(Protocol):
+    """Where cached responses live: SQLite locally, committed fixtures later."""
+
+    def get(self, namespace: str, key: str) -> str | None:
+        """Return the stored JSON, or ``None`` on a miss."""
+        ...
+
+    def put(self, namespace: str, key: str, value: str) -> None:
+        """Store JSON, replacing any previous value for the key."""
+        ...
+
+
+class SqliteCacheStore:
+    """A SQLite-backed store; one short-lived connection per operation, so it is thread-safe."""
+
+    def __init__(self, path: Path, *, busy_timeout_s: float) -> None:
+        """Create the store. The file is only created by the first write.
+
+        Args:
+            path: The database file.
+            busy_timeout_s: How long a writer waits for a concurrent writer.
+        """
+        self._path = path
+        self._busy_timeout_s = busy_timeout_s
+
+    def _connect(self) -> sqlite3.Connection:
+        connection = sqlite3.connect(self._path, timeout=self._busy_timeout_s)
+        connection.execute(_SCHEMA)
+        return connection
+
+    def get(self, namespace: str, key: str) -> str | None:
+        """Return the stored JSON, or ``None`` when absent (including no database yet)."""
+        if not self._path.is_file():
+            return None
+        with closing(self._connect()) as connection:
+            row = connection.execute(
+                "SELECT value FROM responses WHERE namespace = ? AND key = ?", (namespace, key)
+            ).fetchone()
+        return None if row is None else str(row[0])
+
+    def put(self, namespace: str, key: str, value: str) -> None:
+        """Insert or replace one entry atomically."""
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        with closing(self._connect()) as connection, connection:
+            connection.execute(
+                "INSERT OR REPLACE INTO responses (namespace, key, value, created_at) "
+                "VALUES (?, ?, ?, ?)",
+                (namespace, key, value, datetime.now(UTC).isoformat()),
+            )
+
+
+class Cache:
+    """Serves hits, stores misses (``read_write``) or refuses misses (``read_only``)."""
+
+    def __init__(self, store: CacheStore, policy: CachePolicy) -> None:
+        """Create the layer."""
+        self._store = store
+        self._policy = policy
+
+    def __call__[ResultT: BaseModel](
+        self, call: Call[ResultT], proceed: Callable[[], ResultT], /
+    ) -> ResultT:
+        """Answer from the cache when the policy and the call allow it."""
+        if self._policy == "off" or call.cache_key is None:
+            return proceed()
+        span = trace.get_current_span()
+        namespace = f"{call.service}.{call.operation}"
+        stored = self._store.get(namespace, call.cache_key)
+        if stored is not None:
+            try:
+                result = call.result_type.model_validate_json(stored)
+            except ValidationError:
+                _log.warning("cache.entry_invalid", extra={"fields": {"namespace": namespace}})
+            else:
+                span.set_attribute(semconv.CACHE_HIT, True)
+                return result
+        span.set_attribute(semconv.CACHE_HIT, False)
+        if self._policy == "read_only":
+            raise CacheMiss(call.service)
+        result = proceed()
+        self._store.put(namespace, call.cache_key, result.model_dump_json())
+        return result

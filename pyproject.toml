@@ -1,0 +1,122 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+
+[project]
+name = "nutricart"
+version = "0.1.0"
+description = "Research prototype: an AI agent that turns a dietitian's intake note into a safety-checked, nutrition-verified weekly meal plan and shopping list."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Longho Bernard" }]
+requires-python = "==3.12.*"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "fastapi>=0.143.3",
+    "opentelemetry-api>=1.45.1",
+    "opentelemetry-sdk>=1.45.1",
+    "pydantic>=2.14.1",
+    "pydantic-settings>=2.16.0",
+    "pyyaml>=6.0.3",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+nutricart-api = "nutricart.interfaces.api.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.11.2,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "hypothesis>=6.170.1",
+    "mypy>=2.4.0",
+    "nox>=2026.8.17",
+    "pip-audit>=2.10.1",
+    "pip-licenses>=5.5.5",
+    "pre-commit>=4.7.0",
+    "pytest>=9.1.1",
+    "reuse>=6.2.0",
+    "ruff>=0.17.1",
+    "types-pyyaml>=6.0.12.20260906",
+]
+
+[tool.uv]
+required-version = ">=0.11.2"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "A",    # builtins shadowing
+    "ANN",  # annotations
+    "B",    # bugbear
+    "C4",   # comprehensions
+    "D",    # docstrings (Google style)
+    "DTZ",  # timezone-aware datetimes only
+    "E",
+    "ERA",  # commented-out code
+    "F",
+    "I",    # import order
+    "N",    # naming
+    "PT",   # pytest style
+    "PTH",  # pathlib over os.path
+    "RET",
+    "RUF",
+    "S",    # bandit security rules
+    "SIM",
+    "T20",  # no print in library code
+    "UP",
+    "W",
+]
+ignore = [
+    "D105",  # magic methods document themselves
+    "D107",  # __init__ is documented on the class
+    "N818",  # exception names follow implementation plan §6 (ConstraintConflict, InfeasiblePlan)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "S101", "ANN401", "PLR2004"]
+"noxfile.py" = ["D"]
+"src/nutricart/codegen.py" = ["T201"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests", "noxfile.py"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+filterwarnings = [
+    "error",
+    # Starlette 1.8 prefers httpx2 for its TestClient but still supports httpx; adding httpx2
+    # is pending the author's review of that new dependency.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated:starlette.exceptions.StarletteDeprecationWarning",
+]

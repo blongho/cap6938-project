@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Allergen classes: the nine major food allergens defined by U.S. law.
+# This file is the single source of truth for the AllergenClass vocabulary (ADR-009).
+# After editing it, run `uv run nox -s codegen`; the pre-commit hook does this for you.
+# Ingredient-to-allergen edges belong in ingredients.yaml (build-order step 3).
+allergens:
+  - id: milk
+    label: Milk
+    reference: FALCPA 2004 (Pub. L. 108-282), 21 U.S.C. 321(qq)
+  - id: egg
+    label: Egg
+    reference: FALCPA 2004 (Pub. L. 108-282), 21 U.S.C. 321(qq)
+  - id: fish
+    label: Fish
+    reference: FALCPA 2004 (Pub. L. 108-282), 21 U.S.C. 321(qq)
+  - id: shellfish
+    label: Crustacean shellfish
+    reference: FALCPA 2004 (Pub. L. 108-282), 21 U.S.C. 321(qq)
+  - id: tree_nut
+    label: Tree nuts
+    reference: FALCPA 2004 (Pub. L. 108-282), 21 U.S.C. 321(qq)
+  - id: peanut
+    label: Peanut
+    reference: FALCPA 2004 (Pub. L. 108-282), 21 U.S.C. 321(qq)
+  - id: wheat
+    label: Wheat
+    reference: FALCPA 2004 (Pub. L. 108-282), 21 U.S.C. 321(qq)
+  - id: soy
+    label: Soybean
+    reference: FALCPA 2004 (Pub. L. 108-282), 21 U.S.C. 321(qq)
+  - id: sesame
+    label: Sesame
+    reference: FASTER Act of 2021 (Pub. L. 117-11), 21 U.S.C. 321(qq)

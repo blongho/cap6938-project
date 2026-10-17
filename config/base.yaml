@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# Every default lives here (implementation plan §13.2). Profiles and ablation files hold
+# overrides only. Any value can be overridden with NUTRICART_<SECTION>__<FIELD>; see
+# .env.example, which documents each variable with its default and production value.
+
+mode: offline
+seed: 20261017
+required_secrets: []
+
+paths:
+  data_dir: data
+  kg_dir: data/kg
+  cache_db: data/cache/responses.sqlite3
+  traces_dir: eval/traces
+
+cache:
+  policy: read_only
+  busy_timeout_s: 5.0
+
+retry:
+  max_attempts: 3
+  base_delay_s: 0.5
+  max_delay_s: 8.0
+
+rate_limits:
+  llm:
+    rate_per_s: 0.5
+    burst: 5
+    max_wait_s: 30.0
+  nutrients:
+    rate_per_s: 0.25
+    burst: 10
+    max_wait_s: 30.0
+  commerce:
+    rate_per_s: 1.0
+    burst: 3
+    max_wait_s: 10.0
+
+faults:
+  enabled: false
+  services: [llm, nutrients, commerce]
+  p_timeout: 0.0
+  p_rate_limit: 0.0
+  p_server_error: 0.0
+  p_malformed: 0.0
+  retry_after_s: 1.0
+
+tracing:
+  enabled: true
+
+logging:
+  level: INFO
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  cors_origins: ["http://localhost:8501", "http://127.0.0.1:8501"]
+  rate_limit_per_minute: 60
+  rate_limit_burst: 20
+  rate_limit_max_clients: 10000
+  max_body_bytes: 16384
+  docs_enabled: true
+  healthcheck_timeout_s: 3.0

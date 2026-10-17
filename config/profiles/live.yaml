@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# live: every call goes to the live service; nothing is read from or written to the cache.
+cache:
+  policy: "off"
+required_secrets: [GROQ_API_KEY, FDC_API_KEY]

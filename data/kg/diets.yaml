@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Diets the planner supports. Single source of truth for the Diet vocabulary (ADR-009).
+# After editing it, run `uv run nox -s codegen`; the pre-commit hook does this for you.
+# Ingredient-to-diet `violatesDiet` edges belong in ingredients.yaml (build-order step 3).
+diets:
+  - id: omnivore
+    label: Omnivore
+    description: No diet-based ingredient restrictions. Allergens and exclusions still apply.
+  - id: vegetarian
+    label: Vegetarian
+    description: >-
+      Excludes meat, poultry, fish, shellfish and slaughter by-products such as gelatin.
+      Allows milk and eggs.
+  - id: vegan
+    label: Vegan
+    description: Excludes every animal-derived ingredient, including milk, eggs and honey.
+  - id: pescatarian
+    label: Pescatarian
+    description: Excludes meat and poultry. Allows fish, shellfish, milk and eggs.
+  - id: gluten_free
+    label: Gluten-free
+    description: Excludes wheat, barley, rye and ingredients derived from them.
+    reference: 21 CFR 101.91 (FDA gluten-free labeling)
+  - id: low_carb
+    label: Low-carbohydrate
+    description: Keeps carbohydrate below 26% of daily energy.
+    reference: Feinman et al. 2015, Nutrition 31(1):1-13

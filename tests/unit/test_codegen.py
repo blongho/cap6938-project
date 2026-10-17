@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Generated artifacts must match their sources, and regenerating must pick up KG edits."""
+
+import shutil
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from nutricart import codegen
+from nutricart.domain.kg_schema import AllergenCatalog
+
+
+@pytest.mark.parametrize("relative", list(codegen.targets(Path())), ids=str)
+def test_committed_artifact_matches_its_source(project_root: Path, relative: Path) -> None:
+    render = codegen.targets(project_root)[relative]
+    committed = (project_root / relative).read_text(encoding="utf-8")
+    assert committed == render(), f"{relative} is stale: run `uv run nox -s codegen`"
+
+
+def test_check_mode_passes_on_the_committed_tree(project_root: Path) -> None:
+    assert codegen.main(["--check", "--root", str(project_root)]) == 0
+
+
+def test_adding_an_allergen_regenerates_the_vocabulary(config_root: Path) -> None:
+    for relative in codegen.targets(config_root):
+        (config_root / relative).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(Path(__file__).resolve().parents[2] / relative, config_root / relative)
+    allergens = config_root / "data" / "kg" / "allergens.yaml"
+    allergens.write_text(
+        allergens.read_text(encoding="utf-8")
+        + "  - id: mustard\n    label: Mustard\n    reference: EU Regulation 1169/2011\n",
+        encoding="utf-8",
+    )
+
+    assert codegen.main(["--check", "--root", str(config_root)]) == 1
+    assert codegen.main(["--root", str(config_root)]) == 0
+    assert '"mustard"' in (config_root / codegen.VOCABULARY_PATH).read_text(encoding="utf-8")
+    assert codegen.main(["--check", "--root", str(config_root)]) == 0
+
+
+def test_duplicate_kg_ids_are_rejected() -> None:
+    entry = {"id": "milk", "label": "Milk", "reference": "FALCPA"}
+    with pytest.raises(ValidationError, match="duplicate allergen ids: milk"):
+        AllergenCatalog.model_validate({"allergens": [entry, entry]})

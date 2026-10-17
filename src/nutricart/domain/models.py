@@ -1,0 +1,400 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Every data shape that crosses a boundary, in one module (implementation plan §13.2).
+
+The LLM structured-output schema, the OpenAPI document, CLI JSON output and fixture
+validation are all derived from these models, so a field is added here or nowhere.
+
+Conventions:
+    * Every model forbids unknown fields and is frozen, so untrusted input cannot smuggle
+      data in and a validated value cannot drift after its invariants were checked.
+    * Quantities and nutrients are ``Decimal`` (ADR-005); scores and probabilities are not
+      nutrient arithmetic and may be ``float``.
+"""
+
+from decimal import Decimal
+from typing import Annotated, Literal, Self
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    JsonValue,
+    StringConstraints,
+    UrlConstraints,
+    model_validator,
+)
+
+from nutricart.domain.errors import ErrorCode
+from nutricart.domain.kg_schema import KgId
+from nutricart.domain.vocabulary import AllergenClass, Diet
+
+
+class FrozenModel(BaseModel):
+    """Base for every shape: rejects unknown fields and is immutable once validated."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+# --- Closed vocabularies that are not derived from the knowledge graph ------------------
+
+Mode = Literal["offline", "cached", "live"]
+ServiceName = Literal["llm", "nutrients", "commerce"]
+MealType = Literal["breakfast", "lunch", "dinner", "snack"]
+Nutrient = Literal["kcal", "protein_g", "fat_g", "carb_g"]
+PlanStatus = Literal["ok", "needs_clarification", "infeasible", "error"]
+ViolationRule = Literal["allergen", "diet", "exclusion", "unknown_ingredient"]
+ForbiddenRule = Literal["allergen", "diet", "exclusion"]
+CachePolicy = Literal["read_only", "read_write", "off"]
+FdcDataType = Literal["Foundation", "SR Legacy", "Survey (FNDDS)", "Branded"]
+
+# --- Constrained scalars ----------------------------------------------------------------
+
+RecipeId = Annotated[
+    str, StringConstraints(pattern=r"^[a-z0-9]+(?:[-_][a-z0-9]+)*$", max_length=64)
+]
+IngredientName = Annotated[
+    str, StringConstraints(strip_whitespace=True, to_lower=True, min_length=1, max_length=80)
+]
+Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+SpdxExpression = Annotated[
+    str, StringConstraints(pattern=r"^[A-Za-z0-9.+\- ()]+$", min_length=1, max_length=128)
+]
+TraceId = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{32}$")]
+HttpsUrl = Annotated[HttpUrl, UrlConstraints(allowed_schemes=["https"])]
+Quantity = Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
+Amount = Annotated[Decimal, Field(ge=0, allow_inf_nan=False)]
+Percent = Annotated[int, Field(ge=0, le=100)]
+
+
+# --- Client profile ---------------------------------------------------------------------
+
+
+class MacroTargets(FrozenModel):
+    """Share of daily energy per macronutrient, in whole percent."""
+
+    protein_pct: Percent
+    fat_pct: Percent
+    carb_pct: Percent
+
+    @model_validator(mode="after")
+    def _sums_to_100(self) -> Self:
+        if self.protein_pct + self.fat_pct + self.carb_pct != 100:
+            raise ValueError("macro percentages must sum to 100")
+        return self
+
+
+class ClientProfile(FrozenModel):
+    """What the parser extracts from an intake note; the planner's only input."""
+
+    servings: Annotated[int, Field(ge=1, le=8)]
+    kcal_per_day: Annotated[int, Field(ge=1000, le=4000)]
+    diet: Diet
+    allergens: frozenset[AllergenClass] = frozenset()
+    exclusions: frozenset[IngredientName] = frozenset()
+    meal_slots: dict[MealType, Annotated[int, Field(ge=0, le=7)]]
+    macro_targets: MacroTargets | None = None
+    ambiguities: tuple[Label, ...] = ()
+
+    @model_validator(mode="after")
+    def _plans_at_least_one_meal(self) -> Self:
+        if sum(self.meal_slots.values()) < 1:
+            raise ValueError("meal_slots must request at least one meal")
+        return self
+
+
+# --- Recipes and safety -----------------------------------------------------------------
+
+
+class IngredientLine(FrozenModel):
+    """One ingredient of a recipe, as written and as normalized."""
+
+    raw: Label
+    name: IngredientName
+    quantity: Quantity
+    unit: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=32)]
+    kg_id: KgId | None = None
+    fdc_id: Annotated[int, Field(gt=0)] | None = None
+
+
+class Recipe(FrozenModel):
+    """A recipe in the local library. ``source`` and ``license`` are mandatory (ADR-006)."""
+
+    id: RecipeId
+    title: Label
+    meal_types: frozenset[MealType] = Field(min_length=1)
+    servings: Annotated[int, Field(ge=1)]
+    ingredients: tuple[IngredientLine, ...] = Field(min_length=1)
+    tags: frozenset[Annotated[str, StringConstraints(min_length=1, max_length=40)]] = frozenset()
+    steps_url: HttpsUrl | None = None
+    source: Label
+    license: SpdxExpression
+
+
+class Violation(FrozenModel):
+    """Why a recipe is unsafe for a profile, with the KG path the checker followed."""
+
+    recipe_id: RecipeId
+    ingredient: IngredientName
+    rule: ViolationRule
+    kg_path: tuple[Label, ...] = Field(min_length=1)
+
+
+class ForbiddenEntry(FrozenModel):
+    """One forbidden KG node and the path that made it forbidden."""
+
+    kg_id: KgId
+    rule: ForbiddenRule
+    kg_path: tuple[Label, ...] = Field(min_length=1)
+
+
+class ForbiddenSet(FrozenModel):
+    """The compiled constraints for a profile: forbidden KG node id to its reason."""
+
+    entries: dict[KgId, ForbiddenEntry] = Field(default_factory=dict)
+
+
+# --- Retrieval --------------------------------------------------------------------------
+
+
+class RetrievalQuery(FrozenModel):
+    """One dense-retrieval query for one meal slot."""
+
+    slot: MealType
+    text: Label
+    k: Annotated[int, Field(ge=1, le=500)]
+
+
+class ScoredRecipe(FrozenModel):
+    """A candidate recipe with the score of the stage that produced it."""
+
+    recipe_id: RecipeId
+    score: float
+
+
+# --- Plans ------------------------------------------------------------------------------
+
+
+class NutrientTotals(FrozenModel):
+    """Energy and macronutrients, all ``Decimal``."""
+
+    kcal: Amount
+    protein_g: Amount
+    fat_g: Amount
+    carb_g: Amount
+
+
+class PlannedMeal(FrozenModel):
+    """One recipe placed in one slot of one day, scaled to that slot's energy target."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    slot: MealType
+    recipe_id: RecipeId
+    scale: Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
+
+
+class Deviation(FrozenModel):
+    """How far one nutrient total is from its target, for one scope (a slot or the week)."""
+
+    scope: Label
+    nutrient: Nutrient
+    target: Amount
+    actual: Amount
+
+
+class MealPlan(FrozenModel):
+    """The selected week, its verified totals and how many repair rounds it took."""
+
+    slots: tuple[PlannedMeal, ...] = Field(min_length=1)
+    totals: NutrientTotals
+    deviations: tuple[Deviation, ...] = ()
+    repair_rounds: Annotated[int, Field(ge=0)] = 0
+
+
+class ShoppingItem(FrozenModel):
+    """One merged, purchasable line of the shopping list."""
+
+    name: IngredientName
+    quantity: Quantity
+    unit: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=32)]
+    kg_id: KgId | None = None
+
+
+class ShoppingList(FrozenModel):
+    """The shopping list for the whole plan."""
+
+    items: tuple[ShoppingItem, ...] = Field(min_length=1)
+
+
+class PlanResult(FrozenModel):
+    """The outcome of one planning run.
+
+    The validator is the last fail-closed gate (ADR-003): whatever the pipeline did, a
+    result cannot claim ``ok`` while the final safety re-check found violations, and an
+    unverified result never carries a shopping link.
+    """
+
+    status: PlanStatus
+    trace_id: TraceId
+    profile: ClientProfile | None = None
+    plan: MealPlan | None = None
+    shopping_list: ShoppingList | None = None
+    instacart_url: HttpsUrl | None = None
+    explanation: str | None = None
+    rejected: tuple[Violation, ...] = ()
+    violations: tuple[Violation, ...] = ()
+    clarification: Label | None = None
+    warnings: tuple[Label, ...] = ()
+    error_code: ErrorCode | None = None
+
+    @model_validator(mode="after")
+    def _fail_closed(self) -> Self:
+        if self.status == "ok":
+            missing = [
+                name
+                for name, value in (
+                    ("profile", self.profile),
+                    ("plan", self.plan),
+                    ("shopping_list", self.shopping_list),
+                )
+                if value is None
+            ]
+            if missing:
+                raise ValueError(f"status 'ok' requires {', '.join(missing)}")
+            if self.violations:
+                raise ValueError("status 'ok' is not allowed while the plan has violations")
+            if self.error_code is not None:
+                raise ValueError("status 'ok' cannot carry an error code")
+        elif self.instacart_url is not None:
+            raise ValueError("only an 'ok' plan may carry a shopping link")
+        if self.status == "needs_clarification" and self.clarification is None:
+            raise ValueError("status 'needs_clarification' requires a clarification question")
+        if self.status == "error" and self.error_code is None:
+            raise ValueError("status 'error' requires an error_code")
+        return self
+
+
+# --- External-service shapes (ports) ----------------------------------------------------
+
+
+class LLMMessage(FrozenModel):
+    """One chat message. The intake note only ever travels as delimited ``user`` data."""
+
+    role: Literal["system", "user"]
+    content: str = Field(min_length=1)
+
+
+class LLMRequest(FrozenModel):
+    """A provider-neutral completion request."""
+
+    model: Label
+    messages: tuple[LLMMessage, ...] = Field(min_length=1)
+    temperature: Annotated[float, Field(ge=0, le=2)] = 0.0
+    max_tokens: Annotated[int, Field(ge=1)]
+    json_schema: dict[str, JsonValue] | None = None
+    prompt_hash: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+
+
+class Usage(FrozenModel):
+    """Tokens and cost of one call; the tracing middleware copies it onto the span."""
+
+    tokens_in: Annotated[int, Field(ge=0)]
+    tokens_out: Annotated[int, Field(ge=0)]
+    cost_usd: Amount
+
+
+class LLMResponse(FrozenModel):
+    """A provider-neutral completion. ``text`` is untrusted until schema-validated."""
+
+    text: str
+    model: Label
+    usage: Usage
+
+
+class FoodCandidate(FrozenModel):
+    """One FoodData Central search hit."""
+
+    fdc_id: Annotated[int, Field(gt=0)]
+    description: Label
+    data_type: FdcDataType
+
+
+class FoodSearchResult(FrozenModel):
+    """FoodData Central search hits for one query, in provider order."""
+
+    query: Label
+    candidates: tuple[FoodCandidate, ...] = ()
+
+
+class FoodPortion(FrozenModel):
+    """A household measure and its gram weight, used for unit-to-gram conversion."""
+
+    amount: Quantity
+    unit: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=32)]
+    gram_weight: Quantity
+
+
+class FoodNutrients(FrozenModel):
+    """Nutrients per 100 g of one FoodData Central item, with its portions."""
+
+    fdc_id: Annotated[int, Field(gt=0)]
+    per_100g: NutrientTotals
+    portions: tuple[FoodPortion, ...] = ()
+
+
+class CommerceLink(FrozenModel):
+    """A shoppable link, plus the payload that produced it so the demo can display it."""
+
+    url: HttpsUrl
+    provider: Label
+    idempotency_key: Annotated[str, StringConstraints(min_length=16, max_length=128)]
+    request_payload: dict[str, JsonValue]
+
+
+# --- API envelopes and probes -----------------------------------------------------------
+
+
+class SuccessEnvelope[DataT](FrozenModel):
+    """The response shape of every successful API call."""
+
+    success: Literal[True] = True
+    message: str
+    data: DataT
+    meta: dict[str, JsonValue] = Field(default_factory=dict)
+    request_id: str
+
+
+class ErrorEnvelope(FrozenModel):
+    """The response shape of every failed API call; clients branch on ``code``."""
+
+    success: Literal[False] = False
+    message: str
+    code: ErrorCode
+    errors: dict[str, list[str]] = Field(default_factory=dict)
+    request_id: str
+
+
+class HealthData(FrozenModel):
+    """Liveness: the process is up and serving."""
+
+    status: Literal["alive"] = "alive"
+    version: str
+
+
+class ReadinessCheck(FrozenModel):
+    """One readiness check. Deliberately carries no detail that could leak paths or hosts."""
+
+    name: Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]*$")]
+    ok: bool
+
+
+class Readiness(FrozenModel):
+    """Readiness: every dependency the service needs before it may take traffic."""
+
+    checks: tuple[ReadinessCheck, ...]
+
+    @property
+    def ready(self) -> bool:
+        """Whether every check passed."""
+        return all(check.ok for check in self.checks)

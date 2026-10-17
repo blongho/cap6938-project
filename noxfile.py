@@ -1,0 +1,120 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Task runner. Run sessions through uv so they use the locked environment.
+
+    uv run nox -s lint types tests     # the gate for every change
+    uv run nox -s security             # secret scan, vulnerabilities, licenses, REUSE
+    uv run nox -s codegen              # regenerate derived artifacts (ADR-009)
+    uv run nox -s api                  # serve the API on the configured host and port
+
+Sessions run in the uv-managed project environment rather than building their own, so the
+tools and versions are exactly those pinned in ``uv.lock``.
+"""
+
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+import nox
+
+nox.options.default_venv_backend = "none"
+nox.options.sessions = ["lint", "types", "tests"]
+nox.options.error_on_external_run = False
+
+ROOT = Path(__file__).parent
+# Runtime licenses that may ship with the package; copyleft and unknown licenses fail the build.
+ALLOWED_RUNTIME_LICENSES = ";".join(
+    [
+        "MIT",
+        "BSD",
+        "Apache",
+        "ISC",
+        "PSF",
+        "Python Software Foundation",
+        "Unlicense",
+        "0BSD",
+    ]
+)
+
+
+@nox.session
+def lint(session: nox.Session) -> None:
+    """Formatting and lint rules."""
+    session.run("ruff", "format", "--check", ".")
+    session.run("ruff", "check", ".")
+
+
+@nox.session
+def types(session: nox.Session) -> None:
+    """Strict static typing for source, tests and this file."""
+    session.run("mypy")
+
+
+@nox.session
+def tests(session: nox.Session) -> None:
+    """Unit, integration and end-to-end tests. Extra arguments go to pytest."""
+    session.run("pytest", *session.posargs)
+
+
+@nox.session
+def codegen(session: nox.Session) -> None:
+    """Regenerate the vocabulary module, OpenAPI document and error-code table."""
+    session.run("python", "-m", "nutricart.codegen", *session.posargs)
+
+
+@nox.session
+def api(session: nox.Session) -> None:
+    """Serve the HTTP API (offline mode unless NUTRICART_MODE says otherwise)."""
+    session.run("nutricart-api")
+
+
+@nox.session
+def security(session: nox.Session) -> None:
+    """Secret scan, known vulnerabilities, runtime license allowlist and REUSE compliance."""
+    gitleaks = shutil.which("gitleaks")
+    if gitleaks is None:
+        session.error(
+            "gitleaks is not on PATH. Install it from https://github.com/gitleaks/gitleaks "
+            "(for example `brew install gitleaks`) and run this session again."
+        )
+    session.run(gitleaks, "dir", "--no-banner", "--redact", ".", external=True)
+    if (ROOT / ".git").exists() and _has_commits(session):
+        session.run(gitleaks, "git", "--no-banner", "--redact", ".", external=True)
+
+    with tempfile.TemporaryDirectory() as scratch:
+        requirements = Path(scratch) / "requirements.txt"
+        session.run(
+            "uv", "export", "--frozen", "--all-groups", "--no-emit-project",
+            "--output-file", str(requirements), "--quiet", external=True,
+        )  # fmt: skip
+        session.run(
+            "pip-audit", "--strict", "--disable-pip", "--require-hashes",
+            "--progress-spinner", "off", "--requirement", str(requirements),
+        )  # fmt: skip
+
+        runtime_env = Path(scratch) / "runtime"
+        session.run(
+            "uv", "sync", "--frozen", "--no-dev", "--no-install-project", "--quiet",
+            env={"UV_PROJECT_ENVIRONMENT": str(runtime_env)}, external=True,
+        )  # fmt: skip
+        python = runtime_env / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+        session.run(
+            "pip-licenses", "--python", str(python), "--from", "mixed", "--partial-match",
+            "--allow-only", ALLOWED_RUNTIME_LICENSES,
+        )  # fmt: skip
+
+    session.run("reuse", "lint")
+
+
+def _has_commits(session: nox.Session) -> bool:
+    output = session.run(
+        "git",
+        "rev-list",
+        "--max-count=1",
+        "--all",
+        silent=True,
+        external=True,
+        success_codes=[0, 128],
+    )
+    return bool(isinstance(output, str) and output.strip())

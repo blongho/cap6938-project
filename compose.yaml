@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# `docker compose up --build` serves the API on http://127.0.0.1:8000 in offline mode with no
+# keys. The published port is bound to localhost only. The Streamlit UI service (:8501) is
+# added in build step 7.
+name: nutricart
+
+services:
+  api:
+    build: .
+    image: nutricart:dev
+    environment:
+      NUTRICART_MODE: ${NUTRICART_MODE:-offline}
+      # Inside the container the server must listen on every interface. Only the
+      # localhost-bound published port below makes it reachable.
+      NUTRICART_API__HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700
+      - /app/eval/traces:uid=65532,gid=65532,mode=0700
+      - /app/data/cache:uid=65532,gid=65532,mode=0700
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

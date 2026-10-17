@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# LF everywhere, so formatting, generated-file drift checks and checksums agree on Windows.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.sqlite3 binary

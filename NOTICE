@@ -1,0 +1,23 @@
+NutriCart
+Copyright 2026 Longho Bernard
+
+Code and configuration are licensed under the MIT License. Documentation, the knowledge-graph
+data, the benchmark and project-written recipes are licensed under CC BY 4.0. Per-file
+licensing follows the REUSE specification: see LICENSES/ and REUSE.toml.
+
+NutriCart is a research prototype that works on synthetic data. It is not a medical device and
+does not provide medical advice.
+
+Third-party material in this repository
+---------------------------------------
+* The allergen and diet definitions in data/kg/ cite U.S. federal law and regulation (FALCPA
+  2004, the FASTER Act of 2021, 21 CFR 101.91). These are works of the U.S. government and are
+  in the public domain. The definitions themselves were written for this project.
+
+No third-party data, models or recipes are bundled yet. An entry is added here in the same
+change that adds such material, including USDA FoodData Central responses (U.S. public domain),
+the licenses of downloaded embedding and reranker models, every recipe source, and the Llama
+Community License acknowledgement for cached LLM outputs.
+
+Runtime dependencies are installed from PyPI and are not redistributed here. CI restricts them
+to permissive licenses (nox -s security).

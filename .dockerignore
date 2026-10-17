@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# Keep secrets, local state and anything not needed at runtime out of the build context.
+.env
+.env.*
+.env-*
+*.bak
+*.pem
+*.key
+secrets/
+.git/
+.github/
+.devcontainer/
+.venv/
+.nox/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+**/__pycache__/
+data/cache/
+eval/traces/
+eval/runs/
+docs/
+proposal/
+tests/
+**/.DS_Store

@@ -1,0 +1,28 @@
+{
+  "name": "NutriCart",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-trixie@sha256:823163b2c6e886e21374e8e7da4611808349fcb8106c1a97e68ee0c18e83ca8e",
+  "containerEnv": {
+    "UV_LINK_MODE": "copy",
+    "UV_PROJECT_ENVIRONMENT": "/home/vscode/.venvs/nutricart"
+  },
+  "postCreateCommand": "pipx install uv==0.11.2 && uv sync --frozen && uv run pre-commit install",
+  "forwardPorts": [8000, 8501],
+  "portsAttributes": {
+    "8000": { "label": "API" },
+    "8501": { "label": "Demo UI" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.mypy-type-checker",
+        "charliermarsh.ruff",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/.venvs/nutricart/bin/python",
+        "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" }
+      }
+    }
+  }
+}

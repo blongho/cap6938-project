@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# cached: answer from the local cache when possible, otherwise call the live service and
+# store the response.
+cache:
+  policy: read_write
+required_secrets: [GROQ_API_KEY, FDC_API_KEY]
