@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Diets the planner supports. Single source of truth for the Diet vocabulary (ADR-009).
+# Diets the planner supports. Single source of truth for the Diet vocabulary.
 # After editing it, run `uv run nox -s codegen`; the pre-commit hook does this for you.
-# Ingredient-to-diet `violatesDiet` edges belong in ingredients.yaml (build-order step 3).
+# Ingredient-to-diet `violatesDiet` edges belong in ingredients.yaml.
 diets:
   - id: omnivore
     label: Omnivore

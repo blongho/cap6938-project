@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""The one place seeds are derived (implementation plan §13.1).
+"""The one place seeds are derived.
 
 Each consumer gets its own stream derived from the configured seed and a purpose string,
 so adding a random draw in one component never shifts the draws of another and runs stay

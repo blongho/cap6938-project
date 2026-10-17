@@ -4,7 +4,7 @@
 
     uv run nox -s lint types tests     # the gate for every change
     uv run nox -s security             # secret scan, vulnerabilities, licenses, REUSE
-    uv run nox -s codegen              # regenerate derived artifacts (ADR-009)
+    uv run nox -s codegen              # regenerate derived artifacts
     uv run nox -s api                  # serve the API on the configured host and port
 
 Sessions run in the uv-managed project environment rather than building their own, so the

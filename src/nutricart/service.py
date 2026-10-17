@@ -14,7 +14,7 @@ from nutricart.domain.models import Readiness, ReadinessCheck
 
 
 class NutriCartService:
-    """Use cases of the system. The planning use case lands with the pipeline (step 5)."""
+    """Use cases of the system."""
 
     def __init__(self, settings: Settings) -> None:
         """Create the service from validated settings."""

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""Layered, validated settings (ADR-011).
+"""Layered, validated settings.
 
 Precedence, lowest to highest::
 
@@ -121,7 +121,7 @@ class RateLimits(Section):
 
 
 class FaultPolicy(Section):
-    """Fault injection for evaluation and the demo's fault toggle (scenario 4)."""
+    """Fault injection for evaluation and the demo's fault toggle."""
 
     enabled: bool
     services: frozenset[ServiceName]

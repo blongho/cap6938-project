@@ -2,10 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Typed error hierarchy with stable, machine-readable codes.
 
-Clients branch on ``code``, never on message text, so codes are UPPER_SNAKE, documented in
-``docs/api/error-codes.md`` (generated from this module) and never renamed. Messages are safe
-to show a user: internal detail belongs on the chained ``__cause__``, which is logged but never
-returned.
+Clients branch on ``code``, never on message text, so codes are UPPER_SNAKE and never
+renamed. Messages are safe to show a user: internal detail belongs on the chained
+``__cause__``, which is logged but never returned.
 """
 
 from collections.abc import Mapping, Sequence

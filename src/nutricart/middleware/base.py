@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""The interceptor contract every middleware implements (ADR-010).
+"""The interceptor contract every middleware implements.
 
 A middleware receives a description of the call and a ``proceed`` callable for the rest of
 the chain. Typing the result as a Pydantic model lets the cache serialize any port's

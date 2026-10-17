@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Allergen classes: the nine major food allergens defined by U.S. law.
-# This file is the single source of truth for the AllergenClass vocabulary (ADR-009).
+# This file is the single source of truth for the AllergenClass vocabulary.
 # After editing it, run `uv run nox -s codegen`; the pre-commit hook does this for you.
-# Ingredient-to-allergen edges belong in ingredients.yaml (build-order step 3).
+# Ingredient-to-allergen edges belong in ingredients.yaml.
 allergens:
   - id: milk
     label: Milk

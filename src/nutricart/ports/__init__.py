@@ -3,7 +3,7 @@
 """Ports: the typed ``Protocol`` boundaries between the core and everything it depends on.
 
 Protocols are structural, so a third-party adapter type-checks without inheriting from a
-project class (implementation plan §13.3).
+project class.
 """
 
 from nutricart.ports.checker import Checker

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""A pipeline step, listed by name in ``config.pipeline.steps`` (system design §12).
+"""A pipeline step, listed by name in ``config.pipeline.steps``.
 
 Generic over the pipeline state so the orchestrator's state shape can evolve without
 changing this contract.

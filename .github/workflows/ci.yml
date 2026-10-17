@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 #
 # The quality gate on every push and pull request. Actions are pinned to commit SHAs and
-# permissions are read-only (implementation plan §13.4).
+# permissions are read-only.
 name: CI
 
 on:
@@ -58,6 +58,8 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
       - name: Install gitleaks (checksum verified)
+        # Outside the checkout, so the archive never lands in the scanned or linted tree.
+        working-directory: ${{ runner.temp }}
         run: |
           archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           curl -fsSLo "$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"

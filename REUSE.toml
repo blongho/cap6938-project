@@ -3,7 +3,7 @@
 #
 # Licensing for files that cannot carry an SPDX header (REUSE 3.x). When several annotations
 # match a path, the last one wins, so specific rules follow general ones. Files with their own
-# header are not listed. See ADR-006 and ADR-012.
+# header are not listed.
 version = 1
 SPDX-PackageName = "nutricart"
 SPDX-PackageSupplier = "Longho Bernard"

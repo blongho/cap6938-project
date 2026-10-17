@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""Seeded fault injection: timeouts, 429s, 5xx and malformed responses (system design §6).
+"""Seeded fault injection: timeouts, 429s, 5xx and malformed responses.
 
 Placed innermost, directly around the adapter, so every injected fault exercises the same
 retry path a real one would.

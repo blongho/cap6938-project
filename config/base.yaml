@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
 #
-# Every default lives here (implementation plan §13.2). Profiles and ablation files hold
-# overrides only. Any value can be overridden with NUTRICART_<SECTION>__<FIELD>; see
-# .env.example, which documents each variable with its default and production value.
+# Every default lives here. Profiles and ablation files hold overrides only. Any value can
+# be overridden with NUTRICART_<SECTION>__<FIELD>; see .env.example, which documents each
+# variable with its default and production value.
 
 mode: offline
 seed: 20261017

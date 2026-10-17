@@ -9,7 +9,7 @@ from nutricart.domain.models import CommerceLink, ShoppingItem
 
 
 class CommercePort(Protocol):
-    """A grocery integration (mock Instacart by default, ADR-004)."""
+    """A grocery integration (mock Instacart by default)."""
 
     def create_list_link(
         self, items: Sequence[ShoppingItem], *, title: str, idempotency_key: str

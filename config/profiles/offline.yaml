@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
 #
-# offline: committed fixtures and mocks only. No keys, no network, no GPU (ADR-004, ADR-008).
+# offline: committed fixtures and mocks only. No keys, no network, no GPU.
 cache:
   policy: read_only
 required_secrets: []

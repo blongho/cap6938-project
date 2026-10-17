@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""Every data shape that crosses a boundary, in one module (implementation plan §13.2).
+"""Every data shape that crosses a boundary, in one module.
 
 The LLM structured-output schema, the OpenAPI document, CLI JSON output and fixture
 validation are all derived from these models, so a field is added here or nowhere.
@@ -8,7 +8,7 @@ validation are all derived from these models, so a field is added here or nowher
 Conventions:
     * Every model forbids unknown fields and is frozen, so untrusted input cannot smuggle
       data in and a validated value cannot drift after its invariants were checked.
-    * Quantities and nutrients are ``Decimal`` (ADR-005); scores and probabilities are not
+    * Quantities and nutrients are ``Decimal``; scores and probabilities are not
       nutrient arithmetic and may be ``float``.
 """
 
@@ -119,7 +119,7 @@ class IngredientLine(FrozenModel):
 
 
 class Recipe(FrozenModel):
-    """A recipe in the local library. ``source`` and ``license`` are mandatory (ADR-006)."""
+    """A recipe in the local library. ``source`` and ``license`` are mandatory."""
 
     id: RecipeId
     title: Label
@@ -230,7 +230,7 @@ class ShoppingList(FrozenModel):
 class PlanResult(FrozenModel):
     """The outcome of one planning run.
 
-    The validator is the last fail-closed gate (ADR-003): whatever the pipeline did, a
+    The validator is the last fail-closed gate: whatever the pipeline did, a
     result cannot claim ``ok`` while the final safety re-check found violations, and an
     unverified result never carries a shopping link.
     """

@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: MIT
 #
 # Multi-stage image for amd64 and arm64. The runtime stage is distroless: no shell and no
-# package manager, it runs as a non-root user, and it works on a read-only root filesystem
-# (implementation plan §13.4). Base images are pinned by digest. Dependabot proposes updates.
+# package manager, it runs as a non-root user, and it works on a read-only root filesystem.
+# Base images are pinned by digest. Dependabot proposes updates.
 
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.11.2-debian-slim@sha256:1efa77c494ca09248522aa8160a2907f5c481eda4287ffdaf32578a0fa1d2c96
 ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian13:nonroot@sha256:e792ab3d241a468a4fd7519ddbbebe66b49b5f365771716ea688ad40b6c6f1c2

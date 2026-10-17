@@ -27,7 +27,7 @@ repos:
   - repo: local
     hooks:
       - id: codegen
-        name: regenerate vocabulary, OpenAPI and error codes (ADR-009)
+        name: regenerate vocabulary, OpenAPI and error codes
         entry: uv run --frozen python -m nutricart.codegen
         language: system
         pass_filenames: false

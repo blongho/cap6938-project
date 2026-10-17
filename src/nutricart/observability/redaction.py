@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""One redactor for logs and traces (implementation plan §13.4).
+"""One redactor for logs and traces.
 
 Known secret values are replaced exactly; credential-shaped strings are caught by pattern
 as defence in depth for values that never passed through settings, such as a header echoed

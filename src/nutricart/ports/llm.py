@@ -3,7 +3,7 @@
 """Language capability: parse notes, phrase questions, write grounded explanations.
 
 The port deliberately offers no tools and no actions. Its output is untrusted text that the
-caller validates, and it never selects recipes or decides safety (ADR-001).
+caller validates, and it never selects recipes or decides safety.
 """
 
 from typing import Protocol

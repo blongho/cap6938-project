@@ -4,7 +4,7 @@
 
 These live apart from ``models.py`` on purpose: codegen reads them to produce
 ``vocabulary.py``, which ``models.py`` imports, so they must load before the generated
-module exists (ADR-009). They import nothing from the rest of the package.
+module exists. They import nothing from the rest of the package.
 """
 
 from typing import Annotated, Self

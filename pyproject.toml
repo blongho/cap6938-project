@@ -82,7 +82,7 @@ select = [
 ignore = [
     "D105",  # magic methods document themselves
     "D107",  # __init__ is documented on the class
-    "N818",  # exception names follow implementation plan §6 (ConstraintConflict, InfeasiblePlan)
+    "N818",  # domain names such as ConstraintConflict and InfeasiblePlan carry no "Error" suffix
 ]
 
 [tool.ruff.lint.per-file-ignores]

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""OpenTelemetry tracer setup and the JSONL exporter (implementation plan §6).
+"""OpenTelemetry tracer setup and the JSONL exporter.
 
 Each span becomes one JSON line with the fields the evaluation reports on: run id, step,
 UTC start time, duration, tokens, cost, status, error code and attempt count. The provider

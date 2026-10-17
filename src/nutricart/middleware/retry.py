@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 """Bounded retry with exponential backoff and full jitter, for idempotent calls only.
 
-Faults are injected inside this layer, so evaluation measures real recovery (system design
-§6). A provider's ``Retry-After`` is honoured up to the configured ceiling.
+Faults are injected inside this layer, so evaluation measures real recovery. A provider's
+``Retry-After`` is honoured up to the configured ceiling.
 """
 
 import random

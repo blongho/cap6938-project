@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""The symbolic safety gate. It, not the LLM, decides what is safe (ADR-001, ADR-003)."""
+"""The symbolic safety gate. It, not the LLM, decides what is safe."""
 
 from typing import Protocol
 

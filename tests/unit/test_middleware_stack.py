@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""The composed stack: order from system design §6, and one call traced end to end."""
+"""The composed stack: layer order, and one call traced end to end."""
 
 import json
 from decimal import Decimal

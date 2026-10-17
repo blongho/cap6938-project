@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""Builds the middleware chain for one port in the order fixed by system design §6.
+"""Builds the middleware chain for one port, always in the same order.
 
 ``tracing → cache → rate limit → retry → faults → adapter``: tracing sees everything, a
 cache hit costs nothing, and injected faults go through the real retry path.
