@@ -33,7 +33,7 @@ journey
       Read grounded explanation: 4: Dana, NutriCart
     section Deliver
       Review shopping list: 4: Dana, NutriCart
-      Open Instacart link and share with client: 5: Dana, Client
+      Share store-matched list with client: 5: Dana, Client
 ```
 
 ### Stage by stage
@@ -47,7 +47,7 @@ journey
 | **5. Check safety** | Be sure nothing unsafe got in | Opens **Recipes → Rejected** | Rejections with KG path ("whey → milk → milk allergen") | The KG checker fails closed; every rejection carries its reason | **This is the trust moment** | Explainable rejections, never silent | Hidden-allergen recall; violation rate = 0 |
 | **6. Check nutrition** | Confirm targets are met | Reads the bars against the targets; notes any repair rounds | **Nutrition** tab | Totals from USDA FDC; ±10% check; repair loop | Distrusts numbers she can't trace | Each ingredient links to its FDC ID; deviations shown | Tolerance rate; linker accuracy |
 | **7. Understand** | Explain the plan to the client | Reads the short rationale | **Explanation** tab with citations | RAG over plan facts; citation check drops unsupported claims | Wary of AI "making things up" | Every claim cites a plan item | Groundedness |
-| **8. Deliver** | Hand the client something usable | Checks the list, opens the link, shares it | **Shopping list** tab + link | Units merged and scaled; Instacart link (or mock payload) | Duplicates or odd quantities would embarrass her | Merge by KG ID; round up to purchasable sizes | Item F1; quantity accuracy |
+| **8. Deliver** | Hand the client something usable | Checks the list, downloads it, shares it | **Shopping list** tab | Units merged and scaled; each item matched to a product at a nearby Kroger; CSV/printable export; optional add-to-cart | Duplicates or odd quantities would embarrass her | Merge by KG ID; round up to purchasable sizes | Item F1; quantity accuracy |
 
 ### Moments that matter
 
@@ -62,7 +62,7 @@ journey
 | **A. Conflicting constraints** | Vegan, 2,800 kcal, no legumes, nuts, or soy | "These constraints leave too few protein sources to reach 2,800 kcal. Relax one of: legumes, soy, nuts, or the calorie target?" | Saying "this can't be done safely" is better than a plan that is wrong |
 | **B. Infeasible after repairs** | Targets can't be met with the safe recipes available | `infeasible` + which slot failed and by how much | Fail closed; no near-miss plans marked "ok" |
 | **C. LLM slow or erroring** | Groq 429 / timeout | Brief "retrying…" on the parse step, then the result. After retries run out: an error with a request ID, and her note is kept | Bounded retries; never lose her input |
-| **D. Instacart down** | Commerce adapter fails | The full plan and list, with "Link unavailable — list ready to copy" | Non-safety step degrades gracefully |
+| **D. Grocery API down** | Commerce adapter fails | The full plan and list, with "Store matching unavailable — list ready to download" | Non-safety step degrades gracefully |
 | **E. Unknown ingredient** | A recipe has an ingredient that isn't in the KG | That recipe is rejected with reason `unknown_ingredient` | Fail closed; the gap is logged to grow the KG |
 | **F. Misparsed note** | Parser drops an exclusion | Dana spots it in the side-by-side view and edits the note | The human-review checkpoint is part of the design |
 
@@ -73,9 +73,9 @@ flowchart LR
     P -- yes --> PL["Plan"] --> V{"Within ±10%?"}
     V -- "no, repairs left" --> R["Repair"] --> V
     V -- "no, out of repairs" --> I["Infeasible + reason"]
-    V -- yes --> L["List"] --> C{"Instacart OK?"}
-    C -- yes --> OK["Plan + list + link"]
-    C -- no --> DG["Plan + list, link unavailable"]
+    V -- yes --> L["List"] --> C{"Store API OK?"}
+    C -- yes --> OK["Plan + store-matched list"]
+    C -- no --> DG["Plan + list, CSV export"]
 ```
 
 ## 4. Instructor / grader journey: the demo and the evaluation
@@ -83,7 +83,7 @@ flowchart LR
 | Step | Action | What they see | What it proves |
 |---|---|---|---|
 | 1 | `docker compose up` (or `uv sync --frozen && uv run nox -s demo`) | The UI opens; no keys asked for | Reproducible, demoable |
-| 2 | **Scenario 1:** typical note | Plan, list, and link in seconds; the trace panel shows each step | Works end to end; measured per step |
+| 2 | **Scenario 1:** typical note | Plan and store-matched list in seconds; the trace panel shows each step | Works end to end; measured per step |
 | 3 | **Scenario 2:** hidden allergen, with the *LLM-only baseline* toggle on | The baseline plan contains whey; NutriCart rejects it, citing the KG path | More than prompting (answers the instructor's feedback) |
 | 4 | **Scenario 3:** conflicting constraints | A clarifying question, not a bad plan | Neuro-symbolic safety; failure handling |
 | 5 | **Scenario 4:** fault toggle (429 / malformed output) | Retries and recovery in the trace | Reliability |
@@ -124,7 +124,7 @@ flowchart TB
         T1["Profile<br/>note ↔ parsed fields"]
         T2["Recipes<br/>kept · rejected + KG path"]
         T3["Nutrition<br/>bars vs targets · repair rounds"]
-        T4["Shopping list<br/>items · link / mock payload"]
+        T4["Shopping list<br/>store matches · CSV / print"]
         T5["Explanation<br/>cited claims"]
         T6["Trace<br/>step timeline · tokens · cost"]
     end

@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from nutricart.domain.errors import ErrorCode
 from nutricart.domain.models import (
     ClientProfile,
+    CommerceResult,
     ErrorEnvelope,
     HealthData,
     IngredientLine,
@@ -19,6 +20,7 @@ from nutricart.domain.models import (
     NutrientTotals,
     PlannedMeal,
     PlanResult,
+    ProductMatch,
     Readiness,
     ReadinessCheck,
     Recipe,
@@ -55,6 +57,80 @@ def plan() -> MealPlan:
 
 def shopping_list() -> ShoppingList:
     return ShoppingList(items=(ShoppingItem(name="lentils", quantity=Decimal(400), unit="g"),))
+
+
+LENTILS = ShoppingItem(name="lentils", quantity=Decimal(400), unit="g")
+IDEMPOTENCY_KEY = "a" * 32
+
+
+def matched(item: ShoppingItem = LENTILS) -> ProductMatch:
+    return ProductMatch(
+        item=item, matched=True, product_id="0001111041700", description="Lentils", confidence=0.9
+    )
+
+
+def unmatched(item: ShoppingItem = LENTILS) -> ProductMatch:
+    return ProductMatch(item=item, matched=False)
+
+
+def commerce(**overrides: Any) -> CommerceResult:
+    fields: dict[str, Any] = {
+        "provider": "kroger",
+        "matches": [matched()],
+        "idempotency_key": IDEMPOTENCY_KEY,
+    }
+    return CommerceResult.model_validate(fields | overrides)
+
+
+class TestProductMatch:
+    def test_matched_and_unmatched(self) -> None:
+        assert matched().product_id is not None
+        assert unmatched().product_id is None
+
+    def test_matched_requires_a_product_and_unmatched_forbids_one(self) -> None:
+        with pytest.raises(ValidationError, match="product_id"):
+            ProductMatch(item=LENTILS, matched=True)
+        with pytest.raises(ValidationError, match="product_id"):
+            ProductMatch(item=LENTILS, matched=False, product_id="0001111041700")
+
+    @pytest.mark.parametrize("confidence", [-0.1, 1.1, float("nan")])
+    def test_confidence_is_a_probability(self, confidence: float) -> None:
+        with pytest.raises(ValidationError):
+            ProductMatch(item=LENTILS, matched=False, confidence=confidence)
+
+    @pytest.mark.parametrize("product_id", ["", "has space", "x" * 65, "../etc"])
+    def test_rejects_malformed_product_ids(self, product_id: str) -> None:
+        with pytest.raises(ValidationError):
+            ProductMatch(item=LENTILS, matched=True, product_id=product_id)
+
+
+class TestCommerceResult:
+    def test_unmatched_items_stay_on_the_list(self) -> None:
+        result = commerce(matches=[matched(), unmatched()])
+        assert [m.matched for m in result.matches] == [True, False]
+
+    def test_needs_at_least_one_item(self) -> None:
+        with pytest.raises(ValidationError):
+            commerce(matches=[])
+
+    def test_cart_cannot_hold_more_than_the_matched_items(self) -> None:
+        assert commerce(cart_items_added=1).cart_items_added == 1
+        with pytest.raises(ValidationError, match="cart_items_added"):
+            commerce(matches=[matched(), unmatched()], cart_items_added=2)
+
+    def test_cart_url_only_with_a_filled_cart(self) -> None:
+        url = "https://www.kroger.com/cart"
+        assert str(commerce(cart_items_added=1, cart_url=url).cart_url) == url
+        with pytest.raises(ValidationError, match="cart_url"):
+            commerce(cart_url=url)
+
+    def test_cart_url_must_be_https(self) -> None:
+        with pytest.raises(ValidationError):
+            commerce(cart_items_added=1, cart_url="http://www.kroger.com/cart")
+
+    def test_short_idempotency_key_is_rejected(self) -> None:
+        with pytest.raises(ValidationError):
+            commerce(idempotency_key="short")
 
 
 def ok_result(**overrides: Any) -> PlanResult:
@@ -161,16 +237,17 @@ class TestPlanResultFailsClosed:
         with pytest.raises(ValidationError, match=missing):
             ok_result(**{missing: None})
 
-    def test_ok_degrades_without_a_link(self) -> None:
-        assert ok_result(instacart_url=None, warnings=["Link unavailable"]).instacart_url is None
+    def test_ok_carries_store_matches(self) -> None:
+        assert ok_result(commerce=commerce()).commerce == commerce()
 
-    def test_only_ok_may_carry_a_link(self) -> None:
-        with pytest.raises(ValidationError, match="shopping link"):
-            PlanResult(
-                status="infeasible",
-                trace_id=TRACE_ID,
-                instacart_url="https://example.invalid/list/1",  # type: ignore[arg-type]
-            )
+    def test_ok_degrades_without_store_matches(self) -> None:
+        result = ok_result(commerce=None, warnings=["Store matching unavailable"])
+        assert result.status == "ok"
+        assert result.commerce is None
+
+    def test_only_ok_may_carry_store_matches(self) -> None:
+        with pytest.raises(ValidationError, match="store product matches"):
+            PlanResult(status="infeasible", trace_id=TRACE_ID, commerce=commerce())
 
     def test_clarification_and_error_need_their_payloads(self) -> None:
         with pytest.raises(ValidationError, match="clarification"):

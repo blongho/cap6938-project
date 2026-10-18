@@ -10,17 +10,17 @@ Status words:
   row says which part.
 - **Not started** means no code exists yet.
 
-Last updated: 2026-10-17.
+Last updated: 2026-10-18.
 
 | # | Build-order task (plan §10) | Status | Evidence / what is missing |
 |---|---|---|---|
-| 1 | Repo skeleton | Partial | Lint, types and tests pass on macOS (`uv run nox -s lint types tests`, 256 tests). The secret scan, REUSE, pip-audit and pip-licenses pass locally (`uv run nox -s security`). `docker compose up` serves `/v1/health`. **Missing:** a green CI run on Ubuntu and Windows, which needs the first push. |
+| 1 | Repo skeleton | Partial | Lint, types and tests pass on macOS (`uv run nox -s lint types tests`, 256 tests). After ADR-014 the same checks (ruff format and check, mypy, pytest) pass on Linux with 274 tests; rerun `nox` on macOS to confirm. The secret scan, REUSE, pip-audit and pip-licenses pass locally (`uv run nox -s security`). `docker compose up` serves `/v1/health`. **Missing:** a green CI run on Ubuntu and Windows, which needs the first push. |
 | 2 | Recipe source and 150+ normalized recipes | Not started | The `Recipe` model requires `source` and `license` (`domain/models.py`). |
 | 3 | KG v1 and reasoner | Not started | Allergen and diet vocabularies exist (`data/kg/*.yaml`, ADR-009). There are no ingredients yet. The `Checker` port is defined. |
 | 4 | Parser, MockLLM, Groq adapter, cache | Not started | The `LLMProvider` port, the cache middleware and `SqliteCacheStore` exist. |
 | 5 | Retrieval, KG filter, selector, portions | Not started | `Retriever`, `Reranker` and `Step` ports are defined. |
 | 6 | FDC adapter, naive linker, verifier | Not started | The `NutrientSource` port is defined. |
-| 7 | List builder, MockInstacart, Streamlit v1 | Not started | The `CommercePort` port is defined. |
+| 7 | List builder, Kroger adapter on hand-written fixtures, CSV export, Streamlit v1 | Not started | The store-neutral `CommercePort` and the `ProductMatch` and `CommerceResult` models are defined (ADR-014). |
 | 8–15 | Benchmark onward | Not started | |
 
 ## Built in step 1

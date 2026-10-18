@@ -1,22 +1,35 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""Turns a verified shopping list into a shoppable link. Never purchases anything."""
+"""Matches a verified shopping list to store products. Never purchases anything.
+
+The port is store-neutral so the pipeline does not change when the store does. Kroger is the
+only implementation (ADR-014). Offline runs replay hand-written fixtures in the store's
+response shape through the cache middleware, so no separate mock adapter exists.
+"""
 
 from collections.abc import Sequence
 from typing import Protocol
 
-from nutricart.domain.models import CommerceLink, ShoppingItem
+from nutricart.domain.models import CommerceResult, ProductMatch, ShoppingItem, StoreLocationId
 
 
 class CommercePort(Protocol):
-    """A grocery integration (mock Instacart by default)."""
+    """A grocery store integration."""
 
-    def create_list_link(
-        self, items: Sequence[ShoppingItem], *, title: str, idempotency_key: str
-    ) -> CommerceLink:
-        """Create a shopping-list link.
+    def match_products(
+        self, items: Sequence[ShoppingItem], *, location_id: StoreLocationId | None
+    ) -> tuple[ProductMatch, ...]:
+        """Return one match per item, in the same order, near ``location_id`` when given.
 
-        ``idempotency_key`` is derived from the plan, so a retried call can never create a
-        second list.
+        An item without a suitable product comes back with ``matched=False``; it is never
+        dropped, so the list the dietitian receives stays complete.
+        """
+        ...
+
+    def checkout(self, matches: Sequence[ProductMatch], *, idempotency_key: str) -> CommerceResult:
+        """Package the matches and, when the cart step is enabled, add them to a cart.
+
+        ``idempotency_key`` is derived from the plan, so a retried call can never add the
+        same items twice. No order is ever placed.
         """
         ...

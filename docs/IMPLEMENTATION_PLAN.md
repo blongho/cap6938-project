@@ -6,7 +6,7 @@ Companion to `PROJECT_PLAN.md`. This document defines the repository layout, the
 
 - **The LLM handles language; code enforces safety.** No LLM output reaches the client without passing the KG checker and the nutrition verifier.
 - **Every component is a pure, typed function** with Pydantic inputs and outputs. All components share one `RunContext` that carries the tracer, config, and run ID.
-- **External services sit behind adapters** (LLM, FDC, Instacart). Each adapter has a cache, a mock, and a fault-injection wrapper.
+- **External services sit behind adapters** (LLM, FDC, commerce). Each adapter has a cache, a mock, and a fault-injection wrapper.
 - **Demo-first:** a crude end-to-end path runs early, and each component is improved behind it.
 - **Deterministic evaluation:** fixed seeds, pinned model IDs, temperature 0, and cached responses for reruns.
 - **Runs anywhere:** three commands on Linux, macOS (Intel or Apple Silicon), or Windows, with no API keys and no GPU. See §13.
@@ -52,7 +52,7 @@ nutricart/
 ├── .python-version · pyproject.toml · uv.lock
 ├── noxfile.py                   # sessions: lint, types, tests, security, index, demo, eval, docs
 ├── .pre-commit-config.yaml
-├── .env.example                 # GROQ_API_KEY, FDC_API_KEY, INSTACART_API_KEY (no values)
+├── .env.example                 # GROQ_API_KEY, FDC_API_KEY, KROGER_CLIENT_ID, KROGER_CLIENT_SECRET (no values)
 ├── config/
 │   ├── base.yaml                # all defaults, in one place
 │   ├── profiles/{offline,cached,live}.yaml
@@ -65,7 +65,7 @@ nutricart/
 │   │                            # gold_fdc.jsonl, hidden_allergens.jsonl, relevance.jsonl
 │   │                            # + DATA_CARD.md (CC BY 4.0)
 │   ├── fixtures/                # committed: FDC + LLM response cache for offline demo/eval;
-│   │                            # hand-written Instacart mock responses (no real Instacart data)
+│   │                            # hand-written Kroger-shaped fixtures (no real Kroger data)
 │   └── cache/                   # local live-mode cache (gitignored)
 ├── src/nutricart/
 │   ├── config.py                # Settings: layered YAML + env; validated; fails fast in live mode
@@ -76,7 +76,7 @@ nutricart/
 │   ├── adapters/
 │   │   ├── llm/{groq,ollama,replay}.py
 │   │   ├── nutrients/fdc.py
-│   │   └── commerce/{instacart_mock,instacart_live}.py
+│   │   └── commerce/kroger.py
 │   ├── middleware/              # written once, wrapped around any adapter:
 │   │   └── {retry,cache,faults,tracing,ratelimit}.py
 │   ├── registry.py              # name → implementation, via Python entry points
@@ -87,7 +87,7 @@ nutricart/
 │   ├── retrieval/{index,retriever,reranker}.py
 │   ├── planner/{selector,portions}.py
 │   ├── nutrition/{linker,verifier}.py
-│   ├── shopping/{units,builder}.py
+│   ├── shopping/{units,builder,export}.py
 │   ├── explain/rag.py
 │   ├── baselines/single_prompt.py
 │   ├── pipeline.py              # orchestrator: runs the step list from config + repair loop
@@ -123,7 +123,7 @@ class MealPlan(BaseModel): slots: list[PlannedMeal]; totals; deviations; repair_
 class ShoppingList(BaseModel): items: list[ShoppingItem]                  # name, qty, unit
 class PlanResult(BaseModel):
     status: Literal["ok","needs_clarification","infeasible","error"]
-    profile, plan, shopping_list, instacart_url, explanation, rejected: list[Violation],
+    profile, plan, shopping_list, commerce: CommerceResult | None, explanation, rejected: list[Violation],
     trace_id: str
 ```
 
@@ -181,17 +181,50 @@ Quantities use `Decimal`, never `float`. All models reject unknown fields.
 - Converts to shoppable units (e.g. 340 g → 12 oz) and rounds up to purchasable amounts.
 - **Metric:** item F1 and quantity accuracy within 5% on `gold_lists.jsonl`.
 
-### 5.7 Instacart adapter (`adapters/commerce/`)
+### 5.7 Commerce adapters (`adapters/commerce/`)
+
+The commerce step sits behind a store-neutral port, so the store can be swapped later without touching the pipeline. Kroger is the only store implemented:
 
 ```python
-class InstacartPort(Protocol):
-    def create_list_link(
-        self, items: list[ShoppingItem], title: str, idempotency_key: str
-    ) -> InstacartResult: ...
+class CommercePort(Protocol):  # ports/commerce.py
+    def match_products(
+        self, items: Sequence[ShoppingItem], *, location_id: StoreLocationId | None
+    ) -> tuple[ProductMatch, ...]: ...
+    def checkout(
+        self, matches: Sequence[ProductMatch], *, idempotency_key: str
+    ) -> CommerceResult: ...  # optional cart; never buys
+
+
+class ProductMatch(FrozenModel):  # domain/models.py
+    item: ShoppingItem
+    matched: bool  # matched ⇔ product_id is set
+    product_id: ProductId | None
+    description: Label | None
+    size: Label | None
+    confidence: float  # a score in [0, 1], not nutrient arithmetic
+
+
+class CommerceResult(FrozenModel):
+    provider: Label
+    matches: tuple[ProductMatch, ...]  # every list item, matched or not
+    cart_items_added: int
+    cart_url: HttpsUrl | None
+    idempotency_key: IdempotencyKey
 ```
 
-- **`MockInstacart`:** validates the payload against the documented request schema, returns a deterministic fake URL, and stores the payload so it can be displayed in the demo.
-- **`LiveInstacart`:** calls the products-link endpoint with a timeout and retries on 429/5xx with backoff and jitter. The idempotency key is a hash of the plan, so retries never create duplicate lists. No purchase is made.
+`PlanResult.commerce` holds the `CommerceResult`. Only an `ok` plan may carry one, and an `ok` plan without one is the degraded case (store unavailable).
+
+| Adapter | Mode | What it does |
+|---|---|---|
+| `kroger` | offline (replay) / cached / live | **Product matching:** search the Kroger Products API with a client-credentials token (scope `product.compact`) near a chosen store location, then pick the best product with the same scoring as the FDC linker (lexical + embedding + size fit). **Cart (optional):** add the matched items to the user's own Kroger cart through an OAuth authorization-code login on `localhost` with minimal cart scope. No purchase is ever made. |
+
+- **CSV/printable export is not a store adapter.** It lives in `shopping/export.py`, is produced for every `ok` plan, and is the fallback when the store fails.
+- **Product matching reuses the linker's scoring code** (DRY). Matching quality is the product-match rate, from a manual audit of 30 plans.
+- **Kroger credentials** come from environment variables. OAuth refresh tokens are kept in the OS keychain (`keyring`), never in files or the repo.
+- **Retries:** the idempotency key is a hash of the plan, so a retried cart call never adds items twice. Requests time out at 10 s and back off on 429/5xx.
+- **Offline mode needs no separate mock.** The shared replay/cache middleware (§6) serves hand-written fixtures in Kroger's response format, so offline and live runs go through the same adapter code (DRY).
+- **Before committing any real Kroger response,** check that the developer terms allow redistributing it. Until then, the fixtures are hand-written.
+- **Kroger has no shareable list link** (unlike Instacart), so the hand-off is the store-matched list as CSV/printable, plus an optional cart in the user's own account.
 
 ### 5.8 Grounded explanation (`explain/rag.py`) — RAG
 
@@ -211,7 +244,7 @@ One LLM call takes the note and returns a plan plus a shopping list. Its output 
   - `InfeasiblePlan` returns `infeasible`.
   - `ExternalServiceError`, after bounded retries, returns `error` with a stable code.
   - Stack traces and keys are never surfaced to the user.
-- **Retries:** at most 3 attempts with exponential backoff and jitter, and per-call timeouts (LLM 20 s, FDC 10 s, Instacart 10 s). Only idempotent calls are retried.
+- **Retries:** at most 3 attempts with exponential backoff and jitter, and per-call timeouts (LLM 20 s, FDC 10 s, commerce 10 s). Only idempotent calls are retried.
 - **Fault injection:** `FaultInjector(adapter, p_timeout, p_429, p_5xx, p_malformed, seed)` is configured per run and has a toggle in the UI.
 - **Trace span fields:** `run_id, step, started_at (UTC), duration_ms, tokens_in, tokens_out, cost_usd, status, error_code, attempt`. Spans are written to `eval/traces/*.jsonl`.
 - **What is logged:** the raw intake note is not logged at INFO level (only its hash). Keys come from the environment only.
@@ -225,7 +258,7 @@ One LLM call takes the note and returns a plan plus a shopping list. Its output 
 ## 7. Demo app (`ui/streamlit_app.py`)
 
 - **Left panel:** a note input box with a dropdown of 4 scripted scenarios, a mode selector, a fault toggle, and an "LLM-only baseline" comparison toggle.
-- **Right panel tabs:** Profile · Recipes (kept / rejected with KG path) · Nutrition (bars vs. target, repair rounds) · Shopping list + link/payload · Explanation (with citations) · Trace (step timeline, tokens, cost).
+- **Right panel tabs:** Profile · Recipes (kept / rejected with KG path) · Nutrition (bars vs. target, repair rounds) · Shopping list (store matches + export) · Explanation (with citations) · Trace (step timeline, tokens, cost).
 - **Target:** under 15 s end to end in `offline` mode, measured in CI by an e2e test.
 
 ## 8. Testing
@@ -234,7 +267,7 @@ One LLM call takes the note and returns a plan plus a shopping list. Its output 
 |---|---|
 | Unit | Schema validation and edge cases; KG closure (whey → milk); checker explanations; unit conversion; portion maths; MMR; linker scoring; retry/backoff; idempotency key stability |
 | Integration | Each adapter against recorded responses; parser with MockLLM (valid, malformed-then-fixed, malformed-twice); repair loop convergence and termination |
-| End-to-end | The 4 demo scenarios in offline mode: status, zero violations, link present, latency budget |
+| End-to-end | The 4 demo scenarios in offline mode: status, zero violations, shopping list complete, latency budget |
 | Property-based | Hypothesis: no plan containing a forbidden ingredient ever reaches `status="ok"` |
 | Regression | Every failure in the taxonomy becomes a test case |
 
@@ -263,13 +296,13 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 | 4 | Parser + MockLLM + Groq adapter + cache | M2′ | 10 dev notes parse |
 | 5 | Dense retrieval + KG filter + greedy selector + portions | M2′ | A plan is produced for scenario 1 |
 | 6 | FDC adapter + naive linker + verifier | M2′ | Totals are computed |
-| 7 | List builder + MockInstacart + Streamlit v1 | M2′ (Nov 1) | **Scenario 1 demo runs end to end** |
+| 7 | List builder + Kroger adapter on hand-written fixtures + CSV export + Streamlit v1 | M2′ (Nov 1) | **Scenario 1 demo runs end to end** |
 | 8 | Benchmark notes (120) + gold annotations | M2′ → M3′ | Files are complete and validated |
 | 9 | Reranker, MMR, repair loop, conflict detection | M3′ | Scenarios 2–3 work |
 | 10 | Linker v2 (hybrid), KG v2 (≈400 ingredients), RAG explanation | M3′ | Dev metrics reported |
 | 11 | Fault injector, A0 baseline, eval harness | M3′ → M4′ | Scenario 4 works; A0/A1 run on dev |
 | 12 | Full test runs A0–A5, k = 5, fault runs, taxonomy | M4′ | Report tables are generated |
-| 13 | Live Instacart (if approved) | M4′ | Product-match audit (n = 30) |
+| 13 | Kroger adapter: register app, product matching (cart via OAuth optional) | M3′ → M4′ | Product-match audit (n = 30) |
 | 14 | Demo polish, backup video, report, slides | M5′ | Dress rehearsal under the time limit |
 | 15 | Release prep: README, data card, NOTICE audit, CITATION, history secret scan | M5′ | Fresh-clone CI job green; repository can be made public |
 
@@ -278,20 +311,22 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-001:** The LLM does not select recipes. Selection is done by retrieval, KG filtering, and reranking, in response to the instructor's feedback.
 - **ADR-002:** The KG is hand-curated YAML, not a learned KGE, for correctness and explainability within the timeline.
 - **ADR-003:** Unknown ingredients fail closed.
-- **ADR-004:** The mock Instacart adapter is the default, and the demo runs offline.
+- **ADR-004:** The mock Instacart adapter is the default, and the demo runs offline. *Superseded by [ADR-014](adr/014-kroger-replaces-instacart.md).*
 - **ADR-005:** Nutrient arithmetic uses `Decimal`.
-- **ADR-006:** The project is open source. Code is MIT and data is CC BY 4.0. Only redistributable data is committed. Instacart material is never committed, and the demo and evaluation are reproducible without keys.
+- **ADR-006:** The project is open source. Code is MIT and data is CC BY 4.0. Only redistributable data is committed. Instacart material is never committed, and the demo and evaluation are reproducible without keys. *ADR-014 applies the same rule to Kroger keys, tokens and responses.*
 - **ADR-007:** Hexagonal architecture (ports and adapters). Cross-cutting concerns (retry, cache, faults, tracing, rate limiting) are middleware composed around adapters, never duplicated inside them.
 - **ADR-008:** `uv` + lockfile + `nox` + Docker for reproducibility. The `replay` and `ollama` providers mean no external key is ever required to run.
 - **ADR-009 to ADR-013** (added during build step 1) are recorded as files in `docs/adr/`: vocabulary codegen, middleware interceptors, layered configuration, documentation licensing and the step-1 dependency set.
+- **ADR-014** replaces Instacart with Kroger behind the store-neutral commerce port (`docs/adr/014-kroger-replaces-instacart.md`).
 
 ## 12. Open items
 
 - Confirm the recipe source allows redistribution by Oct 20.
 - Confirm the course policy on publishing before grading.
-- Read Instacart's Developer Guidelines (separate from the Developer Terms) for attribution and display rules.
+- Register a Kroger developer app and read its terms (redistribution of responses, attribution, display rules) before building the adapter.
 - Confirm the pinned Groq model IDs and current pricing for cost reporting.
 - Check whether the course's fixed checkpoint dates require realigning the M2′–M5′ dates.
+- Public hosting is deferred until after grading. For the course, the demo runs locally (native or `docker compose up`). Options to revisit afterwards: a Docker app host (Hugging Face Spaces or Fly.io), plus a project page on the author's shared hosting, plus an optional lite API via Passenger and ONNX if the hosting's resource limits allow.
 
 ## 13. Engineering standards
 
@@ -350,7 +385,7 @@ docker compose up            # UI on http://localhost:8501, API on :8000
 | To add… | You do… | Orchestrator change |
 |---|---|---|
 | An LLM provider (e.g. OpenAI, vLLM) | Implement `LLMProvider` and register an entry point | None |
-| A store (e.g. Kroger, Walmart) | Implement `CommercePort` and register it | None |
+| A store (e.g. Walmart, a regional grocer) | Implement `CommercePort` and register it | None |
 | An allergen, diet, or ingredient | Edit KG YAML; tests regenerate | None |
 | A recipe source | Write a loader to the `Recipe` schema, with `source` and `license` fields | None |
 | A pipeline step (e.g. budget filter) | Implement `Step` and list it in `config.pipeline.steps` | None |
@@ -372,7 +407,7 @@ Built to **OWASP ASVS 5.0 Level 1** for the API and the **OWASP Top 10 for LLM A
   - request IDs
   - security headers
   - errors use the stable envelope (`success`, `message`, `code`, `errors`, `request_id`) and never include stack traces
-- **No SSRF surface:** the only outbound hosts are an allowlist from config (Groq, FDC, Instacart). No user-supplied URLs are fetched.
+- **No SSRF surface:** the only outbound hosts are an allowlist from config (Groq, FDC, Kroger). No user-supplied URLs are fetched.
 - **Secrets:** environment variables only, read through `SecretStr`, and validated at startup in `live` mode. A redaction filter covers logs and traces. gitleaks runs in pre-commit and CI, plus a full history scan before release.
 - **Privacy:** the data is synthetic only. Logs store a hash of the note, not its text.
 - **Container:** slim base pinned by digest, non-root user, read-only root filesystem, no shell tools in the runtime stage, health check.

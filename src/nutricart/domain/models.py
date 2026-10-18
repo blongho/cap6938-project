@@ -62,6 +62,9 @@ SpdxExpression = Annotated[
     str, StringConstraints(pattern=r"^[A-Za-z0-9.+\- ()]+$", min_length=1, max_length=128)
 ]
 TraceId = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{32}$")]
+ProductId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,64}$")]
+StoreLocationId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9-]{1,32}$")]
+IdempotencyKey = Annotated[str, StringConstraints(min_length=16, max_length=128)]
 HttpsUrl = Annotated[HttpUrl, UrlConstraints(allowed_schemes=["https"])]
 Quantity = Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
 Amount = Annotated[Decimal, Field(ge=0, allow_inf_nan=False)]
@@ -227,12 +230,54 @@ class ShoppingList(FrozenModel):
     items: tuple[ShoppingItem, ...] = Field(min_length=1)
 
 
+class ProductMatch(FrozenModel):
+    """One shopping-list item and the store product chosen for it, if any.
+
+    An item the store cannot match stays on the list as unmatched rather than being dropped,
+    so the dietitian always receives the complete list.
+    """
+
+    item: ShoppingItem
+    matched: bool
+    product_id: ProductId | None = None
+    description: Label | None = None
+    size: Label | None = None
+    confidence: Annotated[float, Field(ge=0.0, le=1.0, allow_inf_nan=False)] = 0.0
+
+    @model_validator(mode="after")
+    def _matched_has_a_product(self) -> Self:
+        if self.matched != (self.product_id is not None):
+            raise ValueError("matched must be true exactly when product_id is set")
+        return self
+
+
+class CommerceResult(FrozenModel):
+    """Store product matches for the whole list, plus the cart outcome when a cart was filled.
+
+    Nothing is ever purchased. ``cart_items_added`` stays 0 unless the optional cart step ran.
+    """
+
+    provider: Label
+    matches: tuple[ProductMatch, ...] = Field(min_length=1)
+    cart_items_added: Annotated[int, Field(ge=0)] = 0
+    cart_url: HttpsUrl | None = None
+    idempotency_key: IdempotencyKey
+
+    @model_validator(mode="after")
+    def _cart_holds_only_matched_items(self) -> Self:
+        if self.cart_items_added > sum(match.matched for match in self.matches):
+            raise ValueError("cart_items_added cannot exceed the number of matched items")
+        if self.cart_url is not None and self.cart_items_added == 0:
+            raise ValueError("cart_url is only set when items were added to a cart")
+        return self
+
+
 class PlanResult(FrozenModel):
     """The outcome of one planning run.
 
     The validator is the last fail-closed gate: whatever the pipeline did, a
     result cannot claim ``ok`` while the final safety re-check found violations, and an
-    unverified result never carries a shopping link.
+    unverified result never carries store product matches.
     """
 
     status: PlanStatus
@@ -240,7 +285,7 @@ class PlanResult(FrozenModel):
     profile: ClientProfile | None = None
     plan: MealPlan | None = None
     shopping_list: ShoppingList | None = None
-    instacart_url: HttpsUrl | None = None
+    commerce: CommerceResult | None = None
     explanation: str | None = None
     rejected: tuple[Violation, ...] = ()
     violations: tuple[Violation, ...] = ()
@@ -266,8 +311,8 @@ class PlanResult(FrozenModel):
                 raise ValueError("status 'ok' is not allowed while the plan has violations")
             if self.error_code is not None:
                 raise ValueError("status 'ok' cannot carry an error code")
-        elif self.instacart_url is not None:
-            raise ValueError("only an 'ok' plan may carry a shopping link")
+        elif self.commerce is not None:
+            raise ValueError("only an 'ok' plan may carry store product matches")
         if self.status == "needs_clarification" and self.clarification is None:
             raise ValueError("status 'needs_clarification' requires a clarification question")
         if self.status == "error" and self.error_code is None:
@@ -341,15 +386,6 @@ class FoodNutrients(FrozenModel):
     fdc_id: Annotated[int, Field(gt=0)]
     per_100g: NutrientTotals
     portions: tuple[FoodPortion, ...] = ()
-
-
-class CommerceLink(FrozenModel):
-    """A shoppable link, plus the payload that produced it so the demo can display it."""
-
-    url: HttpsUrl
-    provider: Label
-    idempotency_key: Annotated[str, StringConstraints(min_length=16, max_length=128)]
-    request_payload: dict[str, JsonValue]
 
 
 # --- API envelopes and probes -----------------------------------------------------------

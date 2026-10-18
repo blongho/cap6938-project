@@ -41,11 +41,12 @@ from nutricart.domain.models import CachePolicy, Mode, ServiceName
 ENV_PREFIX: Final = "NUTRICART_"
 ENV_NESTED_DELIMITER: Final = "__"
 ROOT_ENV_VAR: Final = "NUTRICART_ROOT"
-SecretName = Literal["GROQ_API_KEY", "FDC_API_KEY", "INSTACART_API_KEY"]
+SecretName = Literal["GROQ_API_KEY", "FDC_API_KEY", "KROGER_CLIENT_ID", "KROGER_CLIENT_SECRET"]
 _SECRET_FIELDS: Final[Mapping[SecretName, str]] = {
     "GROQ_API_KEY": "groq_api_key",
     "FDC_API_KEY": "fdc_api_key",
-    "INSTACART_API_KEY": "instacart_api_key",
+    "KROGER_CLIENT_ID": "kroger_client_id",
+    "KROGER_CLIENT_SECRET": "kroger_client_secret",
 }
 # Values people paste from examples; treating them as missing stops a boot with a fake key.
 _INVALID: Final = "The configuration is invalid. Each entry in errors names a field or file."
@@ -189,7 +190,10 @@ class Settings(BaseSettings):
     api: ApiSettings
     groq_api_key: SecretStr | None = Field(default=None, validation_alias="GROQ_API_KEY")
     fdc_api_key: SecretStr | None = Field(default=None, validation_alias="FDC_API_KEY")
-    instacart_api_key: SecretStr | None = Field(default=None, validation_alias="INSTACART_API_KEY")
+    kroger_client_id: SecretStr | None = Field(default=None, validation_alias="KROGER_CLIENT_ID")
+    kroger_client_secret: SecretStr | None = Field(
+        default=None, validation_alias="KROGER_CLIENT_SECRET"
+    )
 
     _root: Path = PrivateAttr(default_factory=Path.cwd)
 

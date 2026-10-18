@@ -30,7 +30,7 @@ class TestSqliteCacheStore:
         store.put("nutrients.search", "k", '{"v": 3}')
         assert store.get("llm.complete", "k") == '{"v": 2}'
         assert store.get("nutrients.search", "k") == '{"v": 3}'
-        assert store.get("commerce.create_list_link", "k") is None
+        assert store.get("commerce.match_products", "k") is None
 
     def test_concurrent_writers(self, tmp_path: Path) -> None:
         store = SqliteCacheStore(tmp_path / "responses.sqlite3", busy_timeout_s=5.0)

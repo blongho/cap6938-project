@@ -9,9 +9,10 @@ each have a file here.
 
 | ADR | Title | Status | Date |
 |---|---|---|---|
-| 001–008 | See implementation plan §11 | Accepted | 2026-10-17 |
+| 001–008 | See implementation plan §11 (ADR-004 superseded by 014) | Accepted | 2026-10-17 |
 | [009](009-vocabulary-codegen.md) | Generate the allergen and diet vocabularies from the KG YAML at build time | Accepted | 2026-10-17 |
 | [010](010-middleware-interceptors.md) | Middleware as call interceptors composed in a fixed order | Accepted | 2026-10-17 |
 | [011](011-layered-configuration.md) | Layered YAML configuration with environment overrides and env-only secrets | Accepted | 2026-10-17 |
 | [012](012-documentation-license.md) | License documentation under CC BY 4.0 and generated contracts under MIT | Proposed | 2026-10-17 |
 | [013](013-step-1-dependencies.md) | Dependency set for the repository skeleton | Accepted | 2026-10-17 |
+| [014](014-kroger-replaces-instacart.md) | Kroger replaces Instacart behind a store-neutral commerce port (supersedes ADR-004) | Accepted | 2026-10-18 |

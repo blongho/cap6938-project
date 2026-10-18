@@ -11,7 +11,7 @@ Companion to `PROJECT_PLAN.md` and `IMPLEMENTATION_PLAN.md`. The diagrams use Me
 | Demoable and reproducible on any device | Offline replay mode, no keys or GPU, Docker + `uv` lockfile, run manifests |
 | Measurable at every step | Every step emits an OpenTelemetry span and has its own metric |
 | Extendible | Ports and adapters, config-driven step list, entry-point registry |
-| Open source | Only redistributable data committed; no Instacart material; REUSE/SPDX |
+| Open source | Only redistributable data committed; no Kroger keys or responses; REUSE/SPDX |
 
 ## 2. System context (C4 level 1)
 
@@ -27,7 +27,7 @@ flowchart LR
 
     LLM["LLM provider<br/>Groq · Ollama (local) · Replay"]
     FDC["USDA FoodData Central API"]
-    IC["Instacart Developer Platform<br/>(mock by default)"]
+    IC["Kroger API<br/>(replayed offline)"]
     HF["Hugging Face Hub<br/>(model download at build time only)"]
 
     D -->|"intake note → plan + list"| S
@@ -35,7 +35,7 @@ flowchart LR
     Dev -->|"adds providers, KG data, steps"| S
     S -->|"parse, clarify, explain"| LLM
     S -->|"food search, nutrients"| FDC
-    S -->|"create shopping-list link"| IC
+    S -->|"match products, optional cart"| IC
     S -.->|"pinned model revisions"| HF
 ```
 
@@ -56,7 +56,7 @@ flowchart TB
     subgraph DATA["Local data (versioned, checksummed)"]
         KG[("KG YAML<br/>ingredients · allergens · diets")]
         REC[("Recipe library<br/>recipes.jsonl + embeddings")]
-        FIX[("Fixtures<br/>FDC + LLM replay · Instacart mocks")]
+        FIX[("Fixtures<br/>FDC + LLM replay · commerce mocks")]
         BENCH[("Benchmark<br/>notes + gold labels")]
     end
 
@@ -99,7 +99,7 @@ flowchart TD
     RP --> PS
     V -->|"fail, round = 2"| INF["status = infeasible<br/>+ reason"]
     V -->|"pass"| SL["9 · Shopping-list builder<br/>[units · scale · merge]"]
-    SL --> IC["10 · Commerce adapter<br/>[mock / live Instacart]"]
+    SL --> IC["10 · Commerce adapter<br/>[Kroger · CSV export]"]
     IC --> EX["11 · Grounded explanation<br/>[RAG + citation check]"]
     EX --> OK["status = ok<br/>PlanResult"]
 ```
@@ -115,7 +115,7 @@ flowchart TD
 | 7 | Entity linker | `NutrientSource` | Yes with cache | Accuracy@1/@5 |
 | 8 | Verifier and repair | — | Yes | Tolerance rate, repair success |
 | 9 | List builder | — | Yes | Item F1, quantity accuracy |
-| 10 | Commerce | `CommercePort` | Mock: yes | API success, product match |
+| 10 | Commerce | `CommercePort` | Mock: yes | API success, product-match rate |
 | 11 | Explanation | `LLMProvider` | At temperature 0 with replay | Claim groundedness |
 
 ## 5. Main sequence (happy path, with repair)
@@ -156,8 +156,10 @@ sequenceDiagram
             end
         end
         S->>S: build shopping list
-        S->>IC: create_list_link(items, idempotency_key)
-        IC-->>S: URL (or mock payload)
+        S->>IC: match_products(items, location)
+        IC-->>S: product matches
+        S->>IC: checkout(matches, idempotency_key)
+        IC-->>S: cart result / export
         S->>LLM: explain(context = plan, totals, rejections)
         LLM-->>S: text with citations → citation check
         S-->>UI: PlanResult(ok) + trace_id
@@ -174,7 +176,7 @@ flowchart LR
     Ca --> RL["Rate limit<br/>token bucket"]
     RL --> Re["Retry<br/>≤3, exp. backoff + jitter,<br/>idempotent only"]
     Re --> F["Fault injector<br/>timeout · 429 · 5xx · malformed"]
-    F --> A["Adapter<br/>Groq · Ollama · FDC · Instacart"]
+    F --> A["Adapter<br/>Groq · Ollama · FDC · Kroger"]
 ```
 
 The order matters:
@@ -195,8 +197,8 @@ stateDiagram-v2
     Repairing --> Verifying
     Verifying --> Infeasible: still failing after 2 repairs, or no safe candidates
     Verifying --> Finalizing: within tolerance
-    Finalizing --> OK: list + link + explanation
-    Finalizing --> OK: commerce failed → list returned, link omitted (degraded)
+    Finalizing --> OK: store-matched list + explanation
+    Finalizing --> OK: store API failed → list + CSV export, no matches (degraded)
     Parsing --> Error: external service error after retries
     Finalizing --> Error: unexpected failure
     NeedsClarification --> [*]
@@ -205,7 +207,7 @@ stateDiagram-v2
     Error --> [*]
 ```
 
-If Instacart fails after its retries, the system **degrades gracefully**. The verified plan and shopping list are still returned, with `instacart_url = null` and a warning. Safety-critical steps never degrade.
+If the commerce adapter fails after its retries, the system **degrades gracefully**. The verified plan and shopping list are still returned with a CSV/printable export and a warning, and `commerce.url` is null. Safety-critical steps never degrade.
 
 ## 8. Data model
 
@@ -262,7 +264,7 @@ classDiagram
     }
     class PlanResult {
         status: ok|needs_clarification|infeasible|error
-        instacart_url: str
+        commerce: CommerceResult
         explanation: str
         trace_id: str
     }
@@ -313,7 +315,7 @@ flowchart LR
     LLMOUT --> V2 --> CORE
     EXT --> V3 --> CORE
     CORE --> V4 --> OUT["UI / API response"]
-    CORE -. "allowlisted hosts only" .-> NET["Groq · FDC · Instacart"]
+    CORE -. "allowlisted hosts only" .-> NET["Groq · FDC · Kroger"]
 ```
 
 - **The LLM has no tools and cannot trigger actions.** Its output is data that must pass validation.

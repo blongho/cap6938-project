@@ -6,14 +6,20 @@ one's default and production value, and agree with `config/base.yaml`."""
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 import pytest
 import yaml
 
-from nutricart.config import ENV_NESTED_DELIMITER, ENV_PREFIX, ROOT_ENV_VAR, env_var_names
+from nutricart.config import (
+    ENV_NESTED_DELIMITER,
+    ENV_PREFIX,
+    ROOT_ENV_VAR,
+    SecretName,
+    env_var_names,
+)
 
-SECRETS = frozenset({"GROQ_API_KEY", "FDC_API_KEY", "INSTACART_API_KEY"})
+SECRETS = frozenset(get_args(SecretName))
 _VARIABLE = re.compile(r"^#?\s*([A-Z][A-Z0-9_]*)=(.*)$")
 
 

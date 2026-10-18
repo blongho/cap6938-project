@@ -5,15 +5,16 @@
 import os
 import shutil
 from pathlib import Path
+from typing import get_args
 
 import pytest
 from hypothesis import settings as hypothesis_settings
 
-from nutricart.config import ENV_PREFIX, Settings, load_settings
+from nutricart.config import ENV_PREFIX, SecretName, Settings, load_settings
 from tests.support import FakeClock, MemoryCacheStore
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SECRET_VARS = frozenset({"GROQ_API_KEY", "FDC_API_KEY", "INSTACART_API_KEY"})
+SECRET_VARS = frozenset(get_args(SecretName))
 
 # Derandomized so a property test fails the same way on every machine and in CI.
 hypothesis_settings.register_profile("nutricart", derandomize=True, deadline=None)

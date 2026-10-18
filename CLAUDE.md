@@ -1,6 +1,6 @@
 # CLAUDE.md — NutriCart
 
-NutriCart is an AI agent for dietitians. It takes a free-text client intake note and returns a weekly meal plan that has been checked for safety and verified for nutrition, plus a shoppable Instacart list. It is the individual term project for **CAP 6938: AI Knowledge Systems (UCF)**, it will be released as **open source**, and it **must be demoable**.
+NutriCart is an AI agent for dietitians. It takes a free-text client intake note and returns a weekly meal plan that has been checked for safety and verified for nutrition, plus a shopping list matched to grocery products through the Kroger API. It is the individual term project for **CAP 6938: AI Knowledge Systems (UCF)**, it will be released as **open source**, and it **must be demoable**.
 
 ## Read first
 
@@ -15,7 +15,7 @@ These documents are the source of truth. If a request conflicts with them, say s
 
 1. **The LLM never selects recipes and never makes safety decisions.** It parses notes, phrases clarifying questions, and writes grounded explanations. Recipe selection is retrieval → KG filter → rerank → portions. Safety is decided by the KG checker and the nutrition verifier. (ADR-001)
 2. **Fail closed.** An unknown ingredient, a failed validation, or an exhausted repair loop must never produce `status="ok"`.
-3. **Runs without keys.** `offline` mode (replay fixtures plus mock Instacart) must work from a fresh clone with no API keys, no network, and no GPU, on Linux, macOS, and Windows.
+3. **Runs without keys.** `offline` mode (replay of hand-written LLM, FDC, and Kroger-shaped fixtures) must work from a fresh clone with no API keys, no network, and no GPU, on Linux, macOS, and Windows.
 4. **DRY.** Keep one source of truth per fact (implementation plan §13.2):
    - Data shapes live in `domain/models.py`.
    - Allergens and diets live in `data/kg/*.yaml`.
@@ -23,7 +23,7 @@ These documents are the source of truth. If a request conflicts with them, say s
    - Retry, cache, faults, tracing, and rate limiting live in `middleware/` and are never re-implemented inside adapters.
 5. **Ports and adapters.** External services are reached only through Protocols in `ports/`. The interfaces (`cli`, `api`, `ui`) call `service.py` and contain no business logic.
 6. **Never commit or push.** Write changes to disk only. The author stages and commits everything.
-7. **Licensing.** Never add data to the repo unless its license allows redistribution. Never commit Instacart keys, Instacart responses, or Instacart marks. Every recipe row carries `source` and `license` fields. Every new file needs SPDX/REUSE information.
+7. **Licensing.** Never add data to the repo unless its license allows redistribution. Never commit Kroger keys, OAuth tokens, real API responses, or logos. Commerce fixtures are hand-written. Every recipe row carries `source` and `license` fields. Every new file needs SPDX/REUSE information.
 
 ## Commands
 
