@@ -59,7 +59,9 @@ Every step writes a trace span: latency, tokens, cost, status, and error code.
 
 ## 5. Data and benchmark
 
-- **Recipe library:** 300–500 recipes with structured ingredients and quantities. Because the repository will be public, **only sources that allow redistribution are eligible**: public-domain USDA recipes (checked per recipe, since some are partner-contributed) and recipes written for this project. Datasets restricted to research use (for example Food.com or RecipeNLG) may be used only through a download script, never committed to the repository.
+- **Recipe libraries:** recipes with structured ingredients and quantities. Because the repository will be public, **only sources that allow redistribution are eligible**. Datasets restricted to research use (for example Food.com or RecipeNLG) are not committed. There are two libraries:
+  - **Project library:** recipes written for this project, used for the demo, the tests and tuning (ADR-021).
+  - **Archive library:** recipes imported by a fixed rule from open-recipe-archive at a pinned commit (Unlicense, public-domain cookbooks). It is used only for evaluation, so results also hold on recipes the project did not write (ADR-023).
 - **Knowledge graph:** about 400 ingredient nodes, 9 allergen classes (the 8 majors + sesame), and 6 diets, with `isA`, `derivedFrom`, `containsAllergen`, and `violatesDiet` relations.
 - **Intake benchmark:** 120 synthetic notes (6 diets, 8 major allergens, 1–4 servings, 1,400–2,800 kcal/day), including 20 adversarial notes. They are split into a 40-note dev set and an 80-note test set.
 - **Gold annotations:**
@@ -81,6 +83,8 @@ All data is synthetic. No real client information is used.
 - Verifier: share of plans within ±10% of energy and macro targets; repair success rate
 - List builder: item F1; quantity accuracy within 5%
 - Commerce (Kroger): API success rate; product-match rate (manual audit, n = 30)
+
+Every metric is reported on both recipe libraries (§5).
 
 **End-to-end metrics**
 
@@ -149,7 +153,7 @@ The project will be released as open source. This affects data choices, reposito
 | Code | MIT | Simple and permissive. Apache-2.0 is the alternative if an explicit patent grant is wanted. |
 | Benchmark, KG, and project-written recipes | CC BY 4.0 | All synthetic; no personal data |
 | USDA FoodData Central data and cached responses | U.S. public domain | Can be committed. Citing USDA in `NOTICE` is good practice. |
-| Third-party recipes | The source's own license | Committed only if redistribution is allowed; otherwise fetched by script |
+| Third-party recipes | The source's own license | Committed only if redistribution is allowed. The archive library (open-recipe-archive, Unlicense over public-domain books) is committed with per-recipe provenance (ADR-023). |
 | Kroger API credentials, responses, and marks | Kroger developer terms | Never committed: the terms forbid permanent copies and redistribution of responses, and embedding credentials in open-source projects (ADR-022). Credentials and OAuth tokens stay on the user's machine. Offline fixtures are written by hand. No Kroger logos, and no claim of endorsement. |
 | LLM (gpt-oss via Groq) | Apache License 2.0 (open weights) | Weights are not redistributed. Recorded replies are committed as replay fixtures and listed in `NOTICE`. Groq retired the Llama models first planned here (ADR-018). |
 | Embedding and reranker models | Their own model-card licenses | Downloaded at runtime, not committed. Each license is listed in `NOTICE`. |

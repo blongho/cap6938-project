@@ -14,6 +14,7 @@
 | Designing the UI or a failure path | [`USER_JOURNEY.md`](USER_JOURNEY.md) |
 | Calling the API | [`api/openapi.json`](api/openapi.json) and [`api/error-codes.md`](api/error-codes.md) |
 | Configuring a deployment | [`../.env.example`](../.env.example) |
+| Writing the final report | [`REPORT_NOTES.md`](REPORT_NOTES.md) |
 
 ## Authority rules
 
@@ -36,6 +37,7 @@
 | [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) | Plan (architecture) | Contributors, graders |
 | [USER_JOURNEY.md](USER_JOURNEY.md) | Plan (UX) | Contributors, graders |
 | [STATUS.md](STATUS.md) | Status | Everyone |
+| [REPORT_NOTES.md](REPORT_NOTES.md) | Notes (dated findings with evidence) | Author |
 | [adr/](adr/README.md) | Decision records | Contributors |
 | [api/openapi.json](api/openapi.json) | Contract (generated) | API clients |
 | [api/error-codes.md](api/error-codes.md) | Contract (generated) | API clients |

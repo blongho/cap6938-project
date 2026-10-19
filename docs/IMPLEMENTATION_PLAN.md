@@ -26,7 +26,7 @@ Companion to `PROJECT_PLAN.md`. This document defines the repository layout, the
 | LLM providers | `groq` (default for evaluation), `ollama` (fully local, no key), `replay` (committed fixtures, offline). Model IDs are pinned in config. |
 | Embeddings | `sentence-transformers` (e.g. `BAAI/bge-small-en-v1.5`), CPU, with the model revision pinned to a commit hash |
 | Reranker | Cross-encoder (e.g. `cross-encoder/ms-marco-MiniLM-L-6-v2`), revision pinned, plus feature scores |
-| Vector index | NumPy (fits in memory at under 1k recipes); FAISS optional |
+| Vector index | NumPy (fits in memory at a few thousand recipes); FAISS optional |
 | Knowledge graph | YAML source files → NetworkX `MultiDiGraph`; Turtle export for inspection |
 | Cache | SQLite (FDC responses, LLM responses, embeddings) |
 | Interfaces | Typer CLI, FastAPI (OpenAPI 3.1), Streamlit demo; all three call the same application service |
@@ -284,7 +284,8 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 
 - `python -m eval.run --config eval/ablations/A1.yaml --split test --k 5` writes per-note results, a metrics JSON, and traces.
 - `python -m eval.report` builds the component table, the ablation table, cost and latency (p50/p95), pass^k, and fault-recovery figures, and samples 30 failures for manual labelling into the taxonomy.
-- The dev split is used for tuning only. Test results are reported once per configuration.
+- The dev split is used for tuning only, on the project library. Test results are reported once per configuration.
+- Every run names its recipe library: `project` (ADR-021) or `archive` (ADR-023). The report shows both side by side. Notes the archive cannot support are counted separately, not as failures.
 
 ## 10. Build order
 
@@ -299,9 +300,9 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 | 7 | List builder + Kroger adapter on hand-written fixtures + CSV export + Streamlit v1 | M2′ (Nov 1) | **Scenario 1 demo runs end to end** |
 | 8 | Benchmark notes (120) + gold annotations | M2′ → M3′ | Files are complete and validated |
 | 9 | Reranker, MMR, repair loop, conflict detection | M3′ | Scenarios 2–3 work |
-| 10 | Linker v2 (hybrid), KG v2 (≈400 ingredients), RAG explanation | M3′ | Dev metrics reported |
+| 10 | Linker v2 (hybrid), KG v2 (≈400 ingredients), RAG explanation; archive evaluation library imported at its pinned commit (ADR-023) | M3′ | Dev metrics reported on both libraries; import drop counts recorded |
 | 11 | Fault injector, A0 baseline, eval harness | M3′ → M4′ | Scenario 4 works; A0/A1 run on dev |
-| 12 | Full test runs A0–A5, k = 5, fault runs, taxonomy | M4′ | Report tables are generated |
+| 12 | Full test runs A0–A5, k = 5, fault runs, taxonomy | M4′ | Report tables are generated for both libraries |
 | 13 | Kroger adapter: register app, product matching (cart via OAuth optional) | M3′ → M4′ | Product-match audit (n = 30) |
 | 14 | Demo polish, backup video, report, slides | M5′ | Dress rehearsal under the time limit |
 | 15 | Release prep: README, data card, NOTICE audit, CITATION, history secret scan | M5′ | Fresh-clone CI job green; repository can be made public |
@@ -326,6 +327,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-020** sets how intake parsing works: the model extracts the note's words, the knowledge graph maps them, and replies are committed as one fixture per request (`docs/adr/020-intake-parsing.md`).
 - **ADR-021** makes the recipe library project-written (CC BY 4.0), authored as YAML and normalized by codegen, with every ingredient resolved through the knowledge graph (`docs/adr/021-project-written-recipes.md`).
 - **ADR-022** turns Kroger's developer terms into design rules: no committed or cached Kroger content, no fixture fallback for commerce, label checks on matched products, no endorsement claims (`docs/adr/022-kroger-terms.md`).
+- **ADR-023** adds a second recipe library for evaluation only: a rule-selected, pinned import from open-recipe-archive (Unlicense, public-domain cookbooks). RecipeNLG is rejected because of its license and the state of its distribution (`docs/adr/023-archive-evaluation-library.md`).
 
 ## 12. Open items
 
