@@ -23,6 +23,9 @@ nox.options.sessions = ["lint", "types", "tests"]
 nox.options.error_on_external_run = False
 
 ROOT = Path(__file__).parent
+# The working-tree scan skips the gitignored .env, which holds real local keys by design. The
+# history scan below uses gitleaks' default rules, so a committed .env still fails the build.
+WORKTREE_GITLEAKS_CONFIG = ROOT / ".gitleaks-worktree.toml"
 # Runtime licenses that may ship with the package; copyleft and unknown licenses fail the build.
 ALLOWED_RUNTIME_LICENSES = ";".join(
     [
@@ -78,7 +81,10 @@ def security(session: nox.Session) -> None:
             "gitleaks is not on PATH. Install it from https://github.com/gitleaks/gitleaks "
             "(for example `brew install gitleaks`) and run this session again."
         )
-    session.run(gitleaks, "dir", "--no-banner", "--redact", ".", external=True)
+    session.run(
+        gitleaks, "dir", "--no-banner", "--redact", "--config", str(WORKTREE_GITLEAKS_CONFIG), ".",
+        external=True,
+    )  # fmt: skip
     if (ROOT / ".git").exists() and _has_commits(session):
         session.run(gitleaks, "git", "--no-banner", "--redact", ".", external=True)
 
