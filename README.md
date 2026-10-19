@@ -8,8 +8,9 @@ CAP 6938: AI Knowledge Systems (UCF).
 > **Research prototype, not a medical device.** NutriCart drafts plans for a registered
 > dietitian to review. It works on synthetic data only and does not give medical advice.
 
-**Status:** build steps 1 to 7. The thin end-to-end demo works: from an intake note to a
+**Status:** build steps 1 to 8. The thin end-to-end demo works: from an intake note to a
 checked week, a shopping list matched to store products and a CSV export, offline or live.
+The benchmark and its gold annotations are complete ([data card](data/benchmark/DATA_CARD.md)).
 See [docs/STATUS.md](docs/STATUS.md) for what is built and [docs/README.md](docs/README.md)
 for the documentation map.
 

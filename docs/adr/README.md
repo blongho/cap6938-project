@@ -25,10 +25,11 @@ each have a file here.
 | [021](021-project-written-recipes.md) | Project-written recipes, authored as YAML and checked against the knowledge graph | Accepted | 2026-10-19 |
 | [022](022-kroger-terms.md) | What Kroger's API terms require of the commerce step | Accepted | 2026-10-19 |
 | [023](023-archive-evaluation-library.md) | A second, external recipe library from open-recipe-archive, used only for evaluation | Accepted | 2026-10-19 |
-| [024](024-conversational-revision-agent.md) | A conversational revision agent that edits the plan through typed actions | Accepted | 2026-10-19 |
+| [024](024-conversational-revision-agent.md) | A conversational revision agent that edits the plan through typed actions | Accepted (action set fixed by 031) | 2026-10-19 |
 | [025](025-committed-nutrient-table.md) | Nutrition from a committed ingredient table, built from recorded FoodData Central data | Accepted | 2026-10-19 |
 | [026](026-fastembed-precomputed-queries.md) | fastembed (ONNX) instead of PyTorch, and every planning query embedded ahead of time | Accepted | 2026-10-19 |
 | [027](027-store-search-port-and-shared-matcher.md) | Stores only search; one matcher picks products; offline mode replays invented products | Accepted | 2026-10-19 |
 | [028](028-shopping-list-units.md) | Shopping-list units from a small project table, rounded up by how people buy | Accepted | 2026-10-19 |
 | [029](029-streamlit-demo-packaging.md) | The Streamlit demo in its own dependency group and image, with nothing phoning home | Accepted | 2026-10-19 |
 | [030](030-plan-outcomes-before-repair.md) | Day-level portion balancing, and no week outside tolerance is ever `ok` | Accepted | 2026-10-19 |
+| [031](031-revision-action-set.md) | The revision agent's action set, fixed by the scripted conversations | Accepted | 2026-10-19 |

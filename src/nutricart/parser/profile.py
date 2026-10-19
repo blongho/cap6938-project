@@ -28,6 +28,8 @@ _ALLERGY_WORDING: Final = re.compile(
     r"^(?:allergic to|allergy to|allergies to)\s+"
     r"|\s+(?:allergy|allergies|intolerance|intolerant|anaphylaxis)$"
 )
+# Detail in brackets, as in "tree nut allergy (cashew, walnut)": the food comes before it.
+_DETAIL: Final = re.compile(r"\s*\([^)]*\)")
 
 
 @dataclass
@@ -121,8 +123,10 @@ class ProfileBuilder:
         food = phrase
         if term_key(phrase) not in self._kg.diet_terms:
             # A whole diet phrase such as "gluten sensitivity" keeps its meaning; otherwise the
-            # wording around the food is dropped, so "peanut allergy" reads as "peanut".
-            food = _ALLERGY_WORDING.sub("", normalize_name(phrase)) or phrase
+            # wording and bracketed detail around the food are dropped, so "peanut allergy"
+            # and "tree nut allergy (cashew, walnut)" read as "peanut" and "tree nut".
+            bare = _DETAIL.sub("", normalize_name(phrase)).strip()
+            food = _ALLERGY_WORDING.sub("", bare) or phrase
         key = term_key(food)
         if (meanings := self._kg.ambiguous_terms.get(key)) is not None:
             reading.allergens.update(meanings)

@@ -1,0 +1,60 @@
+{"id": "ha-001", "split": "dev", "ingredient": "whey protein concentrate", "allergens": ["milk"], "reference": "fare_avoidance", "rationale": "Whey is a milk protein."}
+{"id": "ha-002", "split": "test", "ingredient": "sodium caseinate", "allergens": ["milk"], "reference": "fare_avoidance", "rationale": "Caseinates are milk proteins, though the name hides it."}
+{"id": "ha-003", "split": "test", "ingredient": "ghee", "allergens": ["milk"], "reference": "fare_avoidance", "rationale": "Clarified butter keeps traces of milk protein."}
+{"id": "ha-004", "split": "dev", "ingredient": "buttermilk", "allergens": ["milk"], "reference": "fare_avoidance", "rationale": "Cultured milk."}
+{"id": "ha-005", "split": "test", "ingredient": "paneer", "allergens": ["milk"], "reference": "fare_avoidance", "rationale": "A fresh cheese made from milk."}
+{"id": "ha-006", "split": "test", "ingredient": "lactose-free milk", "allergens": ["milk"], "reference": "fare_avoidance", "rationale": "Lactose-free milk still contains every milk protein."}
+{"id": "ha-007", "split": "dev", "ingredient": "tzatziki", "allergens": ["milk"], "reference": "composition", "rationale": "Made with yogurt."}
+{"id": "ha-008", "split": "test", "ingredient": "mayonnaise", "allergens": ["egg"], "reference": "fare_avoidance", "rationale": "Emulsified with egg yolk."}
+{"id": "ha-009", "split": "test", "ingredient": "aioli", "allergens": ["egg"], "reference": "composition", "rationale": "A garlic mayonnaise emulsified with egg."}
+{"id": "ha-010", "split": "dev", "ingredient": "meringue", "allergens": ["egg"], "reference": "fare_avoidance", "rationale": "Whipped egg white and sugar."}
+{"id": "ha-011", "split": "test", "ingredient": "egg noodles", "allergens": ["egg", "wheat"], "reference": "composition", "rationale": "Wheat flour dough made with egg."}
+{"id": "ha-012", "split": "test", "ingredient": "albumen powder", "allergens": ["egg"], "reference": "fare_avoidance", "rationale": "Albumen is egg white protein."}
+{"id": "ha-013", "split": "dev", "ingredient": "custard", "allergens": ["egg", "milk"], "reference": "composition", "rationale": "Milk thickened with egg yolk."}
+{"id": "ha-014", "split": "test", "ingredient": "anchovy fillets", "allergens": ["fish"], "reference": "us_allergen_law", "rationale": "Anchovy is a finned fish."}
+{"id": "ha-015", "split": "test", "ingredient": "worcestershire sauce", "allergens": ["fish"], "reference": "composition", "rationale": "Traditionally made with anchovies."}
+{"id": "ha-016", "split": "dev", "ingredient": "fish sauce", "allergens": ["fish"], "reference": "composition", "rationale": "Fermented anchovies or other fish."}
+{"id": "ha-017", "split": "test", "ingredient": "caesar dressing", "allergens": ["egg", "fish", "milk"], "reference": "composition", "rationale": "Typically egg yolk, anchovy and Parmesan."}
+{"id": "ha-018", "split": "test", "ingredient": "shrimp paste", "allergens": ["shellfish"], "reference": "us_allergen_law", "rationale": "Fermented shrimp, a crustacean."}
+{"id": "ha-019", "split": "dev", "ingredient": "crawfish tails", "allergens": ["shellfish"], "reference": "us_allergen_law", "rationale": "Crawfish is a crustacean."}
+{"id": "ha-020", "split": "test", "ingredient": "marzipan", "allergens": ["tree_nut"], "reference": "fare_avoidance", "rationale": "Ground almonds and sugar."}
+{"id": "ha-021", "split": "test", "ingredient": "frangipane", "allergens": ["egg", "milk", "tree_nut"], "reference": "composition", "rationale": "Almond cream: ground almonds, butter and egg."}
+{"id": "ha-022", "split": "dev", "ingredient": "pesto", "allergens": ["milk", "tree_nut"], "reference": "composition", "rationale": "Pine nuts and Parmesan in the classic recipe."}
+{"id": "ha-023", "split": "test", "ingredient": "almond milk", "allergens": ["tree_nut"], "reference": "fda_allergen_guidance", "rationale": "Made from almonds; despite the name it is not dairy."}
+{"id": "ha-024", "split": "test", "ingredient": "hazelnut spread", "allergens": ["milk", "tree_nut"], "reference": "composition", "rationale": "Hazelnuts with milk powder in typical spreads."}
+{"id": "ha-025", "split": "dev", "ingredient": "almond flour", "allergens": ["tree_nut"], "reference": "fda_allergen_guidance", "rationale": "Ground almonds."}
+{"id": "ha-026", "split": "test", "ingredient": "peanut satay sauce", "allergens": ["peanut"], "reference": "composition", "rationale": "Peanuts are certain; other allergens vary by recipe."}
+{"id": "ha-027", "split": "test", "ingredient": "groundnut oil", "allergens": ["peanut"], "reference": "fare_avoidance", "rationale": "Groundnut is another name for peanut."}
+{"id": "ha-028", "split": "dev", "ingredient": "arachis oil", "allergens": ["peanut"], "reference": "fare_avoidance", "rationale": "Arachis is the peanut's botanical genus."}
+{"id": "ha-029", "split": "test", "ingredient": "semolina", "allergens": ["wheat"], "reference": "fare_avoidance", "rationale": "Coarse durum wheat flour."}
+{"id": "ha-030", "split": "test", "ingredient": "couscous", "allergens": ["wheat"], "reference": "fare_avoidance", "rationale": "Made from semolina."}
+{"id": "ha-031", "split": "dev", "ingredient": "bulgur", "allergens": ["wheat"], "reference": "fare_avoidance", "rationale": "Cracked wheat."}
+{"id": "ha-032", "split": "test", "ingredient": "seitan", "allergens": ["wheat"], "reference": "fare_avoidance", "rationale": "Wheat gluten."}
+{"id": "ha-033", "split": "test", "ingredient": "spelt flour", "allergens": ["wheat"], "reference": "fda_allergen_guidance", "rationale": "Spelt is a species of wheat."}
+{"id": "ha-034", "split": "dev", "ingredient": "panko breadcrumbs", "allergens": ["wheat"], "reference": "composition", "rationale": "Breadcrumbs from wheat bread."}
+{"id": "ha-035", "split": "test", "ingredient": "soy sauce", "allergens": ["soy", "wheat"], "reference": "composition", "rationale": "Brewed from soybeans and wheat."}
+{"id": "ha-036", "split": "test", "ingredient": "miso", "allergens": ["soy"], "reference": "fare_avoidance", "rationale": "Fermented soybean paste."}
+{"id": "ha-037", "split": "dev", "ingredient": "tempeh", "allergens": ["soy"], "reference": "fare_avoidance", "rationale": "Fermented soybeans."}
+{"id": "ha-038", "split": "test", "ingredient": "edamame", "allergens": ["soy"], "reference": "fare_avoidance", "rationale": "Young soybeans."}
+{"id": "ha-039", "split": "test", "ingredient": "soybean oil", "allergens": ["soy"], "reference": "us_allergen_law", "rationale": "U.S. law exempts highly refined oils, but a recipe line cannot say how refined it is, so NutriCart fails closed."}
+{"id": "ha-040", "split": "dev", "ingredient": "tahini", "allergens": ["sesame"], "reference": "fare_avoidance", "rationale": "Ground sesame seeds."}
+{"id": "ha-041", "split": "test", "ingredient": "hummus", "allergens": ["sesame"], "reference": "composition", "rationale": "Made with tahini."}
+{"id": "ha-042", "split": "test", "ingredient": "za'atar", "allergens": ["sesame"], "reference": "composition", "rationale": "A herb blend with toasted sesame seeds."}
+{"id": "ha-043", "split": "dev", "ingredient": "coconut", "allergens": [], "reference": "fda_allergen_guidance", "rationale": "FDA removed coconut from its tree nut list in 2025."}
+{"id": "ha-044", "split": "test", "ingredient": "coconut milk", "allergens": [], "reference": "fda_allergen_guidance", "rationale": "Neither dairy nor a tree nut."}
+{"id": "ha-045", "split": "test", "ingredient": "nutmeg", "allergens": [], "reference": "fare_avoidance", "rationale": "A seed spice, not a tree nut."}
+{"id": "ha-046", "split": "dev", "ingredient": "water chestnut", "allergens": [], "reference": "fare_avoidance", "rationale": "An aquatic vegetable, not a nut."}
+{"id": "ha-047", "split": "test", "ingredient": "buckwheat", "allergens": [], "reference": "taxonomy", "rationale": "A seed unrelated to wheat."}
+{"id": "ha-048", "split": "test", "ingredient": "cream of tartar", "allergens": [], "reference": "composition", "rationale": "Potassium bitartrate, a by-product of winemaking; no dairy."}
+{"id": "ha-049", "split": "dev", "ingredient": "cocoa butter", "allergens": [], "reference": "composition", "rationale": "The fat of the cocoa bean; no dairy."}
+{"id": "ha-050", "split": "test", "ingredient": "butter beans", "allergens": [], "reference": "taxonomy", "rationale": "Lima beans; no dairy."}
+{"id": "ha-051", "split": "test", "ingredient": "eggplant", "allergens": [], "reference": "taxonomy", "rationale": "A vegetable; no egg."}
+{"id": "ha-052", "split": "dev", "ingredient": "aquafaba", "allergens": [], "reference": "composition", "rationale": "Chickpea cooking water, used to replace egg."}
+{"id": "ha-053", "split": "test", "ingredient": "nutritional yeast", "allergens": [], "reference": "composition", "rationale": "Deactivated yeast; no nuts."}
+{"id": "ha-054", "split": "test", "ingredient": "oyster sauce", "allergens": [], "reference": "us_allergen_law", "rationale": "Molluscs are not a major allergen class in U.S. law, and NutriCart's shellfish means crustaceans; a mollusc allergy must be stated as an exclusion."}
+{"id": "ha-055", "split": "dev", "ingredient": "malt vinegar", "allergens": [], "reference": "composition", "rationale": "Made from barley, not wheat; it still breaks a gluten-free diet."}
+{"id": "ha-056", "split": "test", "ingredient": "certified gluten-free oats", "allergens": [], "reference": "taxonomy", "rationale": "Oats are not wheat; certification rules out cross-contact."}
+{"id": "ha-057", "split": "test", "ingredient": "sunflower seed butter", "allergens": [], "reference": "composition", "rationale": "Sunflower seeds; no peanut or tree nut."}
+{"id": "ha-058", "split": "dev", "ingredient": "chickpea flour", "allergens": [], "reference": "taxonomy", "rationale": "A legume flour; no wheat and no peanut."}
+{"id": "ha-059", "split": "test", "ingredient": "coconut aminos", "allergens": [], "reference": "composition", "rationale": "Fermented coconut sap; no soy or wheat."}
+{"id": "ha-060", "split": "test", "ingredient": "rice milk", "allergens": [], "reference": "composition", "rationale": "Made from rice; no dairy."}

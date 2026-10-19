@@ -80,9 +80,28 @@ All notable changes to this project are documented here. The format follows
     `docker compose up` (ADR-029).
   - An end-to-end test that runs scenario 1 through the demo page offline, within the
     15-second budget.
+- The benchmark (build step 8), described in `data/benchmark/DATA_CARD.md`:
+  - 120 synthetic intake notes (40 dev, 80 test, 20 adversarial), with a gold profile for
+    every note.
+  - 60 hidden-allergen cases, including 18 tricky negatives.
+  - 200 gold FoodData Central links, covering every library ingredient.
+  - 30 gold shopping lists over fixed weeks.
+  - Complete 0–3 relevance judgments for 30 notes.
+  - 30 scripted revision conversations with hidden dislikes and gold final states.
+  - Schemas and loaders for every file, and cross-file validation tests, including a drift
+    check that recomputes every gold list from the recipes.
+- Recorded model replies for all 40 dev notes, so offline mode and the demo parse every dev
+  note. Test notes stay unrecorded until the evaluation runs.
 
 ### Changed
 
+- The revision agent's action set is fixed at ten actions, adding `skip_meal` and a
+  tighten-only `set_diet` (ADR-031).
+- A gold profile may be empty when no valid profile can come from a note, in which case it
+  must need clarification.
+- dev-009, the prompt-injection note, is tagged `adversarial`.
+- An allergy phrase with bracketed detail, such as "tree nut allergy (cashew, walnut)", now
+  maps to its allergen class. Before, it was excluded only by name and questioned.
 - Portions are balanced within each day. A day that a capped meal leaves outside its energy
   tolerance moves its other meals in quarter steps toward the target, so scenario 1's day 5
   now meets its target. Any deviation that remains makes the plan `infeasible` (ADR-030).

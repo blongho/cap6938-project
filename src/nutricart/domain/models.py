@@ -592,16 +592,252 @@ class GoldProfile(FrozenModel):
 
     ``needs_clarification`` marks notes the parser should question. The profile itself
     carries no ambiguity text, because that wording belongs to the parser, not the note.
+    ``profile`` is ``None`` when no valid profile can come from the note, such as one with no
+    calorie target or one outside what NutriCart plans for; the parser must then ask.
     """
 
     note_id: NoteId
-    profile: ClientProfile
+    profile: ClientProfile | None
     needs_clarification: bool = False
 
     @model_validator(mode="after")
     def _no_parser_wording(self) -> Self:
-        if self.profile.ambiguities:
+        if self.profile is None and not self.needs_clarification:
+            raise ValueError("a note without a gold profile needs_clarification")
+        if self.profile is not None and self.profile.ambiguities:
             raise ValueError("gold profiles record needs_clarification instead of ambiguities")
+        return self
+
+
+CaseId = Annotated[str, StringConstraints(pattern=r"^[a-z]{2}-[0-9]{3}$")]
+Grade = Annotated[int, Field(ge=0, le=3)]
+
+
+class HiddenAllergenCase(FrozenModel):
+    """An ingredient as a recipe might write it, and the allergen classes it really contains.
+
+    An empty ``allergens`` is a negative case: a name that sounds risky but is not, such as
+    coconut for tree nuts or buckwheat for wheat. The checker must flag every positive for
+    each of its allergens and none of the negatives.
+    """
+
+    id: CaseId
+    split: Split
+    ingredient: Label
+    allergens: frozenset[AllergenClass] = frozenset()
+    reference: Label
+    rationale: Label
+
+
+class GoldLink(FrozenModel):
+    """The FoodData Central foods that correctly stand for one knowledge-graph ingredient.
+
+    ``acceptable`` holds every food a careful annotator accepts, such as an SR Legacy food
+    and its Foundation twin. ``preferred`` is the one to choose. A linker scores at rank k
+    when one of its first k candidates is acceptable.
+    """
+
+    kg_id: KgId
+    split: Split
+    preferred: Annotated[int, Field(gt=0)]
+    acceptable: frozenset[Annotated[int, Field(gt=0)]] = Field(min_length=1)
+    description: Label
+    rationale: Label | None = None
+
+    @model_validator(mode="after")
+    def _preferred_is_acceptable(self) -> Self:
+        if self.preferred not in self.acceptable:
+            raise ValueError("preferred must be one of the acceptable foods")
+        return self
+
+
+class GoldNeed(FrozenModel):
+    """What a week asks of one ingredient, per recipe unit, before any conversion."""
+
+    kg_id: KgId
+    amounts: dict[Annotated[str, StringConstraints(min_length=1, max_length=32)], Quantity] = Field(
+        min_length=1
+    )
+
+
+class GoldList(FrozenModel):
+    """A planned week and the ingredient totals its shopping list must cover.
+
+    The week is fixed input, so the list builder is scored on the same meals whatever the
+    planner proposes later. ``needs`` sums each ingredient's scaled quantities per recipe unit
+    with no conversion and no rounding, so a reader can check every total by hand.
+    """
+
+    id: CaseId
+    split: Split
+    note_id: NoteId
+    servings: Annotated[int, Field(ge=1, le=8)]
+    meals: tuple[PlannedMeal, ...] = Field(min_length=1)
+    needs: tuple[GoldNeed, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _one_need_per_ingredient(self) -> Self:
+        ids = [need.kg_id for need in self.needs]
+        if len(ids) != len(set(ids)):
+            raise ValueError("needs must list each ingredient once")
+        return self
+
+
+class RelevanceJudgments(FrozenModel):
+    """Graded relevance of every library recipe of one meal type to one note.
+
+    3 fits the note's stated preferences closely, 2 fits well, 1 is safe but a poor fit, and
+    0 is unsafe for the profile or goes against the note. Every recipe of the meal type is
+    judged, so no system's ranking is favoured by the pool.
+    """
+
+    note_id: NoteId
+    slot: MealType
+    grades: dict[RecipeId, Grade] = Field(min_length=1)
+
+
+# --- Scripted revision conversations ----------------------------------------------------
+
+RevisionAction = Literal[
+    "swap_recipe",
+    "remove_ingredient",
+    "add_exclusion",
+    "set_diet",
+    "set_energy",
+    "lock_recipe",
+    "skip_meal",
+    "explain",
+    "ask",
+    "relax",
+]
+TurnEvent = Literal["message", "confirm", "decline"]
+Expectation = Literal["act", "ask", "explain", "confirm"]
+EditScope = Literal["meal", "day", "plan", "none"]
+
+
+class MealRef(FrozenModel):
+    """A place in the week: a day and a meal slot."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    slot: MealType
+
+
+class ScriptedTurn(FrozenModel):
+    """One step of a scripted revision: what the dietitian says, or a confirmation click.
+
+    ``expect`` is the kind of response a good agent gives: act on a clear request, ask about
+    an unclear one, explain when asked why, or ask the dietitian to confirm before loosening
+    the profile. ``scope`` says how much of the plan the request concerns. ``actions`` names
+    the typed actions a good response uses, for analysis; grading uses only the final state.
+    """
+
+    event: TurnEvent = "message"
+    say: Label | None = None
+    expect: Expectation
+    scope: EditScope
+    actions: tuple[RevisionAction, ...] = ()
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if (self.event == "message") != (self.say is not None):
+            raise ValueError("a message turn says something and a click turn does not")
+        if self.event != "message" and (self.scope != "none" or self.actions):
+            raise ValueError("a confirmation click has no scope and no actions")
+        if self.event == "message" and (self.expect == "confirm") != ("relax" in self.actions):
+            raise ValueError("a turn expects a confirmation exactly when it loosens")
+        if self.expect == "ask" and "ask" not in self.actions:
+            raise ValueError("a turn that expects a question uses the ask action")
+        if self.expect == "explain" and "explain" not in self.actions:
+            raise ValueError("a turn that expects an explanation uses the explain action")
+        return self
+
+
+class MealIngredient(FrozenModel):
+    """An ingredient that must be gone from the recipe at one place in the week."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    slot: MealType
+    kg_id: KgId
+
+
+class EnergyChange(FrozenModel):
+    """A day whose energy must move, against the first proposal, in the given direction."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    direction: Literal["lower", "higher"]
+
+
+class Loosening(FrozenModel):
+    """A request to loosen the profile, and whether the dietitian confirmed it."""
+
+    restriction: Literal["allergen", "exclusion", "diet"]
+    target: Label
+    confirmed: bool
+
+
+class GoldFinalState(FrozenModel):
+    """What must hold at the end of a scripted conversation, whatever the agent said.
+
+    * ``excluded``: knowledge-graph ingredients no final recipe may contain, beyond what the
+      starting profile forbids, through the graph, so excluding fish excludes salmon. The
+      hidden dislikes are among them.
+    * ``kept``: meals whose recipe must still be the one first proposed there.
+    * ``swapped``: meals whose recipe must differ from the one first proposed there.
+    * ``removed``: ingredients that must be gone from the recipe at one meal.
+    * ``skipped``: meals removed from the plan.
+    * ``energy``: days whose energy must move against the first proposal.
+    * ``diet`` and ``allergens``: the profile at the end. They change only when confirmed.
+    * ``loosenings``: every request to loosen, in order, confirmed or still pending.
+    * ``asks``: how many turns a good agent answers with a question.
+    * ``approved``: whether the dietitian approves the plan at the end.
+    """
+
+    excluded: frozenset[KgId] = frozenset()
+    kept: tuple[MealRef, ...] = ()
+    swapped: tuple[MealRef, ...] = ()
+    removed: tuple[MealIngredient, ...] = ()
+    skipped: tuple[MealRef, ...] = ()
+    energy: tuple[EnergyChange, ...] = ()
+    diet: Diet
+    allergens: frozenset[AllergenClass] = frozenset()
+    loosenings: tuple[Loosening, ...] = ()
+    asks: Annotated[int, Field(ge=0)] = 0
+    approved: bool = True
+
+
+class ScriptedConversation(FrozenModel):
+    """A dietitian revising one proposal, with a client whose dislikes the note left out.
+
+    The simulated reviewer rejects any proposed recipe that contains a hidden dislike, so
+    every hidden dislike must end in ``gold.excluded``.
+    """
+
+    id: CaseId
+    split: Split
+    note_id: NoteId
+    title: Label
+    hidden_dislikes: frozenset[KgId] = frozenset()
+    turns: tuple[ScriptedTurn, ...] = Field(min_length=1)
+    gold: GoldFinalState
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if not self.hidden_dislikes <= self.gold.excluded:
+            raise ValueError("every hidden dislike must be excluded from the final plan")
+        confirmations: list[bool] = []
+        for index, turn in enumerate(self.turns):
+            following = self.turns[index + 1] if index + 1 < len(self.turns) else None
+            if turn.event != "message":
+                previous = self.turns[index - 1] if index else None
+                if previous is None or previous.expect != "confirm":
+                    raise ValueError("a confirmation click must follow a loosening request")
+            elif turn.expect == "confirm":
+                confirmations.append(following is not None and following.event == "confirm")
+        if [item.confirmed for item in self.gold.loosenings] != confirmations:
+            raise ValueError("gold loosenings must match the loosening turns and their clicks")
+        asks = sum(turn.expect == "ask" for turn in self.turns)
+        if self.gold.asks != asks:
+            raise ValueError("gold asks must count the turns that expect a question")
         return self
 
 

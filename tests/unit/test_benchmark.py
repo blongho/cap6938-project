@@ -8,7 +8,7 @@ import pytest
 
 from nutricart.benchmark import BENCHMARK_DIR, NOTES_FILE, load_gold_profiles, load_notes
 from nutricart.domain.errors import ConfigError
-from nutricart.domain.models import GoldProfile
+from nutricart.domain.models import GoldLink, GoldProfile, ScriptedConversation, ScriptedTurn
 from tests.conftest import PROJECT_ROOT
 
 DATA = PROJECT_ROOT / "data"
@@ -55,3 +55,103 @@ def test_gold_profiles_carry_no_parser_wording() -> None:
     }
     with pytest.raises(ValueError, match="needs_clarification"):
         GoldProfile.model_validate({"note_id": "dev-001", "profile": profile})
+
+
+def test_a_note_without_a_profile_must_need_clarification() -> None:
+    assert (
+        GoldProfile.model_validate(
+            {"note_id": "dev-033", "profile": None, "needs_clarification": True}
+        ).profile
+        is None
+    )
+    with pytest.raises(ValueError, match="needs_clarification"):
+        GoldProfile.model_validate({"note_id": "dev-033", "profile": None})
+
+
+def conversation(**changes: object) -> dict[str, object]:
+    values: dict[str, object] = {
+        "id": "cv-001",
+        "split": "dev",
+        "note_id": "dev-038",
+        "title": "Test",
+        "hidden_dislikes": ["mushroom"],
+        "turns": [
+            {
+                "say": "She hates salmon.",
+                "expect": "act",
+                "scope": "plan",
+                "actions": ["add_exclusion"],
+            },
+            {
+                "say": "She can have peanuts now.",
+                "expect": "confirm",
+                "scope": "plan",
+                "actions": ["relax"],
+            },
+            {"event": "confirm", "expect": "act", "scope": "none"},
+        ],
+        "gold": {
+            "excluded": ["mushroom", "salmon"],
+            "diet": "omnivore",
+            "loosenings": [{"restriction": "allergen", "target": "peanut", "confirmed": True}],
+        },
+    }
+    return values | changes
+
+
+def test_a_consistent_conversation_validates() -> None:
+    parsed = ScriptedConversation.model_validate(conversation())
+    assert parsed.gold.loosenings[0].confirmed
+
+
+def test_a_hidden_dislike_must_end_excluded() -> None:
+    with pytest.raises(ValueError, match="hidden dislike"):
+        ScriptedConversation.model_validate(conversation(hidden_dislikes=["tofu"]))
+
+
+def test_a_click_must_follow_a_loosening_request() -> None:
+    turns = [{"event": "confirm", "expect": "act", "scope": "none"}]
+    with pytest.raises(ValueError, match="must follow a loosening"):
+        ScriptedConversation.model_validate(
+            conversation(turns=turns, gold={"excluded": ["mushroom"], "diet": "omnivore"})
+        )
+
+
+def test_gold_loosenings_must_match_the_clicks() -> None:
+    gold = {
+        "excluded": ["mushroom", "salmon"],
+        "diet": "omnivore",
+        "loosenings": [{"restriction": "allergen", "target": "peanut", "confirmed": False}],
+    }
+    with pytest.raises(ValueError, match="loosenings"):
+        ScriptedConversation.model_validate(conversation(gold=gold))
+
+
+@pytest.mark.parametrize(
+    ("turn", "message"),
+    [
+        ({"expect": "act", "scope": "plan"}, "says something"),
+        (
+            {"say": "Loosen it.", "expect": "act", "scope": "plan", "actions": ["relax"]},
+            "confirmation",
+        ),
+        ({"say": "Healthier?", "expect": "ask", "scope": "plan"}, "ask action"),
+        ({"event": "confirm", "expect": "act", "scope": "plan"}, "no scope"),
+    ],
+)
+def test_turns_are_internally_consistent(turn: dict[str, object], message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        ScriptedTurn.model_validate(turn)
+
+
+def test_a_gold_link_prefers_one_of_its_acceptable_foods() -> None:
+    with pytest.raises(ValueError, match="preferred"):
+        GoldLink.model_validate(
+            {
+                "kg_id": "almond",
+                "split": "dev",
+                "preferred": 1,
+                "acceptable": [2],
+                "description": "x",
+            }
+        )

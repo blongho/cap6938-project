@@ -63,6 +63,8 @@ def build(builder: ProfileBuilder, **changes: Any) -> ClientProfile:
         ("allergic to sesame", "sesame"),
         ("egg intolerance", "egg"),
         ("shellfish allergies", "shellfish"),
+        ("tree nut allergy (cashew, walnut)", "tree_nut"),
+        ("milk (confirmed by skin-prick test)", "milk"),
     ],
 )
 def test_allergy_words_map_to_allergen_classes(

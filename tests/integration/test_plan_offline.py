@@ -55,10 +55,12 @@ def test_scenario_1_produces_a_safe_week(offline: Settings) -> None:
     assert SCENARIO_1 not in json.dumps(recorded)
 
 
-def test_a_note_with_open_questions_is_not_planned(offline: Settings) -> None:
-    [note] = [item for item in NOTES.values() if "ambiguous" in item.tags]
+@pytest.mark.parametrize(
+    "note_id", sorted(note.id for note in NOTES.values() if "ambiguous" in note.tags)
+)
+def test_a_note_with_open_questions_is_not_planned(offline: Settings, note_id: str) -> None:
     with pytest.raises(errors.ConstraintConflict):
-        NutriCartService(offline).propose(note.note)
+        NutriCartService(offline).propose(NOTES[note_id].note)
 
 
 def test_the_cli_prints_the_week(

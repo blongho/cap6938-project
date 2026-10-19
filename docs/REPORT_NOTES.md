@@ -168,3 +168,44 @@ success rate). It also shows the system refusing instead of shipping near misses
 default, and at startup it asks `checkip.amazonaws.com` for the machine's public address. Both
 are switched off in the launcher (ADR-029). This is worth a sentence in the
 reproducibility and privacy discussion: "offline" had to be checked, not assumed.
+
+## The benchmark: what annotating it showed, and what must be disclosed
+
+Findings from build step 8 (2026-10-19). The files are described in
+`data/benchmark/DATA_CARD.md`.
+
+**Disclose AI assistance.** The notes and every gold annotation were drafted with an AI
+coding assistant under the author's direction, and the author's review is pending. The report
+must say so, and state how many items the author checked: for example, "a sample of n notes,
+links and conversations was checked by the author; m corrections were made". No dietitian
+annotated the data, so there is no inter-annotator agreement to report.
+
+**Half the clear notes cannot be planned yet.** Of the 109 notes with a clear profile, only
+52 end `ok` when their gold profile is planned. Most of the others are infeasible because of
+a single-meal day: with dinners only, the 2-serving cap on a light recipe cannot reach the
+day's energy target, and there is no other meal that day to make up the difference (ADR-030).
+This is the baseline that the step 9 repair loop, which swaps in denser recipes, is measured
+against.
+
+**The naive linker's errors are real but few.** Against the gold links, the committed table
+is right for 171 of 174 library ingredients. The naive linker chose 115 of them, and 112 of
+those are right. All three errors are about the form of the food, the case the hybrid linker
+must handle:
+
+- fresh coconut meat for dried shredded coconut, which has about twice the energy;
+- buckwheat groats for buckwheat flour;
+- whole-seed sesame butter for tahini.
+
+The table still holds the three wrong foods. Each needs a reviewed override, and the coconut
+one changes recipe energy.
+
+**Preferences are judged, but the pipeline ignores them.** Thirty notes state a cuisine or
+style preference, and relevance is graded on it. NutriCart's profile has no preference field
+yet, and retrieval queries depend only on diet and meal slot. Recall@20 and nDCG@10 will
+therefore show how much ranking ignores what the note asks for. This is a measured motivation
+for carrying preferences into the reranker in step 9.
+
+**The scripts settled the agent's action set.** Writing 30 conversations exposed two
+requests the starting set could not express: skipping a meal, and moving to a stricter diet.
+ADR-031 adds `skip_meal` and a tighten-only `set_diet`. A looser diet still goes through
+`relax` and the dietitian's confirmation.

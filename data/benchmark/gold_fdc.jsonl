@@ -1,0 +1,200 @@
+{"kg_id": "almond", "split": "dev", "preferred": 170567, "acceptable": [170567, 170568, 2346393], "description": "Nuts, almonds", "rationale": null}
+{"kg_id": "almond_butter", "split": "test", "preferred": 168588, "acceptable": [168588, 168603, 2262074], "description": "Nuts, almond butter, plain, without salt added", "rationale": "Plain almond butter; salted and unsalted are both acceptable."}
+{"kg_id": "almond_milk", "split": "test", "preferred": 174832, "acceptable": [174832, 1999631, 2257045], "description": "Beverages, almond milk, unsweetened, shelf stable", "rationale": "Unsweetened plain almond milk."}
+{"kg_id": "anchovy", "split": "dev", "preferred": 174183, "acceptable": [174182, 174183, 2747652], "description": "Fish, anchovy, european, canned in oil, drained solids", "rationale": "Anchovies as recipes use them, canned in oil and drained."}
+{"kg_id": "apple", "split": "test", "preferred": 171688, "acceptable": [171688, 1750340, 1750341, 1750343], "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)", "rationale": "Any raw apple with skin."}
+{"kg_id": "apple_cider_vinegar", "split": "test", "preferred": 173469, "acceptable": [173469], "description": "Vinegar, cider", "rationale": null}
+{"kg_id": "arugula", "split": "dev", "preferred": 169387, "acceptable": [169387, 2710822], "description": "Arugula, raw", "rationale": null}
+{"kg_id": "asparagus", "split": "test", "preferred": 168389, "acceptable": [168389, 2710823], "description": "Asparagus, raw", "rationale": null}
+{"kg_id": "avocado", "split": "test", "preferred": 171705, "acceptable": [171705, 171706, 2710824], "description": "Avocados, raw, all commercial varieties", "rationale": "Raw avocado; Hass and California entries describe the same fruit."}
+{"kg_id": "bacon", "split": "dev", "preferred": 168277, "acceptable": [168277], "description": "Pork, cured, bacon, unprepared", "rationale": "Uncooked cured pork bacon, as the recipes weigh it before cooking."}
+{"kg_id": "baking_powder", "split": "test", "preferred": 172803, "acceptable": [172803, 172804], "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate", "rationale": "Double-acting baking powder."}
+{"kg_id": "balsamic_vinegar", "split": "test", "preferred": 172241, "acceptable": [172241], "description": "Vinegar, balsamic", "rationale": null}
+{"kg_id": "banana", "split": "dev", "preferred": 173944, "acceptable": [173944], "description": "Bananas, raw", "rationale": null}
+{"kg_id": "barley", "split": "test", "preferred": 170284, "acceptable": [170284], "description": "Barley, pearled, raw", "rationale": "The recipes use pearl barley; hulled barley is a different grain product."}
+{"kg_id": "basil", "split": "test", "preferred": 172232, "acceptable": [172232], "description": "Basil, fresh", "rationale": "Fresh basil, as the recipes tear it."}
+{"kg_id": "beef", "split": "dev", "preferred": 171206, "acceptable": [171206], "description": "Beef, chuck for stew, separable lean and fat, all grades, raw", "rationale": "Raw beef with lean and fat; only the stewing cut was reviewed, though the recipes also use sirloin."}
+{"kg_id": "beef_broth", "split": "test", "preferred": 171538, "acceptable": [171538, 172883, 172889, 172922, 172923, 174557], "description": "Soup, beef broth or bouillon canned, ready-to-serve", "rationale": "Ready-to-serve or reconstituted beef broth or stock."}
+{"kg_id": "beet", "split": "test", "preferred": 169145, "acceptable": [169145, 2685576], "description": "Beets, raw", "rationale": "Raw beets."}
+{"kg_id": "bell_pepper", "split": "dev", "preferred": 170108, "acceptable": [170108, 2258588, 2258589, 2258590, 2258591], "description": "Peppers, sweet, red, raw", "rationale": "Any raw sweet bell pepper."}
+{"kg_id": "black_beans", "split": "test", "preferred": 175188, "acceptable": [175188, 175238, 2644285], "description": "Beans, black turtle, mature seeds, canned", "rationale": "The recipes use canned black beans."}
+{"kg_id": "black_pepper", "split": "test", "preferred": 170931, "acceptable": [170931], "description": "Spices, pepper, black", "rationale": null}
+{"kg_id": "blueberry", "split": "dev", "preferred": 171711, "acceptable": [171711, 2346411], "description": "Blueberries, raw", "rationale": null}
+{"kg_id": "brazil_nut", "split": "test", "preferred": 170569, "acceptable": [170569], "description": "Nuts, brazilnuts, dried, unblanched", "rationale": null}
+{"kg_id": "bread", "split": "test", "preferred": 172688, "acceptable": [172686, 172688], "description": "Bread, whole-wheat, commercially prepared", "rationale": "Commercial wheat bread."}
+{"kg_id": "breadcrumbs", "split": "dev", "preferred": 174928, "acceptable": [174928], "description": "Bread, crumbs, dry, grated, plain", "rationale": null}
+{"kg_id": "broccoli", "split": "test", "preferred": 170379, "acceptable": [169330, 170379, 747447], "description": "Broccoli, raw", "rationale": "Raw broccoli or its florets."}
+{"kg_id": "brown_rice", "split": "test", "preferred": 169703, "acceptable": [169703], "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)", "rationale": "Raw long-grain brown rice."}
+{"kg_id": "brown_sugar", "split": "dev", "preferred": 168833, "acceptable": [168833], "description": "Sugars, brown", "rationale": null}
+{"kg_id": "brussels_sprouts", "split": "test", "preferred": 170383, "acceptable": [170383, 2685575], "description": "Brussels sprouts, raw", "rationale": null}
+{"kg_id": "buckwheat", "split": "test", "preferred": 170687, "acceptable": [170687, 2512374], "description": "Buckwheat flour, whole-groat", "rationale": "The recipe uses buckwheat flour, not whole groats."}
+{"kg_id": "bulgur", "split": "dev", "preferred": 170688, "acceptable": [170688, 2710820], "description": "Bulgur, dry", "rationale": "Dry bulgur."}
+{"kg_id": "butter", "split": "test", "preferred": 173410, "acceptable": [173410, 173430, 789828, 790508], "description": "Butter, salted", "rationale": "Butter, salted or unsalted."}
+{"kg_id": "buttermilk", "split": "test", "preferred": 170874, "acceptable": [167697, 170874, 172225, 2259792], "description": "Milk, buttermilk, fluid, cultured, lowfat", "rationale": "Cultured buttermilk."}
+{"kg_id": "butternut_squash", "split": "dev", "preferred": 169295, "acceptable": [169295, 2685570], "description": "Squash, winter, butternut, raw", "rationale": null}
+{"kg_id": "cabbage", "split": "test", "preferred": 169975, "acceptable": [169975, 2346407], "description": "Cabbage, raw", "rationale": "Raw green cabbage."}
+{"kg_id": "caesar_dressing", "split": "test", "preferred": 169055, "acceptable": [169055], "description": "Salad dressing, caesar dressing, regular", "rationale": null}
+{"kg_id": "canned_tomatoes", "split": "dev", "preferred": 170051, "acceptable": [170051, 170501, 2685581], "description": "Tomatoes, red, ripe, canned, packed in tomato juice", "rationale": "Canned tomatoes, whole, diced or crushed."}
+{"kg_id": "cardamom", "split": "test", "preferred": 170919, "acceptable": [170919], "description": "Spices, cardamom", "rationale": null}
+{"kg_id": "carrot", "split": "test", "preferred": 170393, "acceptable": [170393, 2258586], "description": "Carrots, raw", "rationale": null}
+{"kg_id": "cashew", "split": "dev", "preferred": 170162, "acceptable": [170162, 2515374], "description": "Nuts, cashew nuts, raw", "rationale": "Raw cashews."}
+{"kg_id": "cauliflower", "split": "test", "preferred": 169986, "acceptable": [169986, 2685573], "description": "Cauliflower, raw", "rationale": null}
+{"kg_id": "cayenne", "split": "test", "preferred": 170932, "acceptable": [170932], "description": "Spices, pepper, red or cayenne", "rationale": null}
+{"kg_id": "celery", "split": "dev", "preferred": 169988, "acceptable": [169988, 2346405], "description": "Celery, raw", "rationale": null}
+{"kg_id": "cheddar", "split": "test", "preferred": 173414, "acceptable": [170899, 173414, 328637], "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)", "rationale": "Cheddar cheese; the sharp sliced entry is the same cheese."}
+{"kg_id": "chia_seeds", "split": "test", "preferred": 170554, "acceptable": [170554, 2707590, 2710819], "description": "Seeds, chia seeds, dried", "rationale": "Dried chia seeds."}
+{"kg_id": "chicken", "split": "dev", "preferred": 171077, "acceptable": [171077], "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw", "rationale": "Raw skinless chicken breast."}
+{"kg_id": "chicken_broth", "split": "test", "preferred": 174536, "acceptable": [171609, 172924, 174536, 174551, 174566], "description": "Soup, chicken broth, ready-to-serve", "rationale": "Ready-to-serve or reconstituted chicken broth."}
+{"kg_id": "chickpea", "split": "test", "preferred": 173800, "acceptable": [173800, 173801, 2644288], "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids", "rationale": "The recipes use canned chickpeas, drained."}
+{"kg_id": "chili_powder", "split": "dev", "preferred": 171319, "acceptable": [171319], "description": "Spices, chili powder", "rationale": null}
+{"kg_id": "cilantro", "split": "test", "preferred": 169997, "acceptable": [169997], "description": "Coriander (cilantro) leaves, raw", "rationale": "Fresh cilantro leaves."}
+{"kg_id": "cinnamon", "split": "test", "preferred": 171320, "acceptable": [171320], "description": "Spices, cinnamon, ground", "rationale": null}
+{"kg_id": "clam", "split": "dev", "preferred": 174214, "acceptable": [171976, 174214], "description": "Mollusks, clam, mixed species, raw", "rationale": "Raw or canned clams."}
+{"kg_id": "cocoa_powder", "split": "test", "preferred": 169593, "acceptable": [169593, 169594], "description": "Cocoa, dry powder, unsweetened", "rationale": "Unsweetened cocoa powder, natural or Dutch-processed."}
+{"kg_id": "coconut", "split": "test", "preferred": 170170, "acceptable": [170170, 170579], "description": "Nuts, coconut meat, dried (desiccated), not sweetened", "rationale": "The recipes use shredded and toasted dried coconut, not fresh coconut meat."}
+{"kg_id": "coconut_milk", "split": "dev", "preferred": 170173, "acceptable": [169409, 170172, 170173], "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)", "rationale": "Coconut milk as sold in cans; fresh and frozen are the same liquid."}
+{"kg_id": "coconut_oil", "split": "test", "preferred": 171412, "acceptable": [171412, 330458], "description": "Oil, coconut", "rationale": null}
+{"kg_id": "cod", "split": "test", "preferred": 171955, "acceptable": [171955, 174191, 2684444], "description": "Fish, cod, Atlantic, raw", "rationale": "Raw cod fillets."}
+{"kg_id": "coriander_seed", "split": "dev", "preferred": 170922, "acceptable": [170922], "description": "Spices, coriander seed", "rationale": null}
+{"kg_id": "corn", "split": "test", "preferred": 169998, "acceptable": [168538, 169998], "description": "Corn, sweet, yellow, raw", "rationale": "Raw sweet corn kernels."}
+{"kg_id": "corn_tortilla", "split": "test", "preferred": 175036, "acceptable": [173241, 175036, 2758997], "description": "Tortillas, ready-to-bake or -fry, corn", "rationale": null}
+{"kg_id": "cornmeal", "split": "dev", "preferred": 169697, "acceptable": [168867, 168922, 168929, 169697, 169750, 172015], "description": "Cornmeal, whole-grain, yellow", "rationale": "Plain cornmeal, whole-grain or degermed."}
+{"kg_id": "cornstarch", "split": "test", "preferred": 169698, "acceptable": [169698], "description": "Cornstarch", "rationale": null}
+{"kg_id": "cottage_cheese", "split": "test", "preferred": 172179, "acceptable": [172179, 172182, 173417, 328841, 2346384], "description": "Cheese, cottage, creamed, large or small curd", "rationale": "Plain cottage cheese of any fat level."}
+{"kg_id": "couscous", "split": "dev", "preferred": 169699, "acceptable": [169699], "description": "Couscous, dry", "rationale": "Dry couscous."}
+{"kg_id": "crab", "split": "test", "preferred": 171966, "acceptable": [171966, 174204, 174205], "description": "Crustaceans, crab, blue, canned", "rationale": "Lump crab meat is sold cooked and pasteurized; raw blue crab is close."}
+{"kg_id": "cream", "split": "test", "preferred": 170859, "acceptable": [170857, 170859, 2346386], "description": "Cream, fluid, heavy whipping", "rationale": "Fluid cream; the KG's cream covers heavy and light cream."}
+{"kg_id": "cream_cheese", "split": "dev", "preferred": 173418, "acceptable": [173418, 2346385], "description": "Cheese, cream", "rationale": null}
+{"kg_id": "cucumber", "split": "test", "preferred": 168409, "acceptable": [168409, 169225, 2346406], "description": "Cucumber, with peel, raw", "rationale": "Raw cucumber, with or without peel."}
+{"kg_id": "cumin", "split": "test", "preferred": 170923, "acceptable": [170923], "description": "Spices, cumin seed", "rationale": "FoodData Central's cumin seed entry stands for ground cumin too."}
+{"kg_id": "curry_powder", "split": "dev", "preferred": 170924, "acceptable": [170924], "description": "Spices, curry powder", "rationale": null}
+{"kg_id": "dill", "split": "test", "preferred": 172233, "acceptable": [172233], "description": "Dill weed, fresh", "rationale": "Fresh dill weed."}
+{"kg_id": "edamame", "split": "test", "preferred": 168410, "acceptable": [168410], "description": "Edamame, frozen, unprepared", "rationale": "Frozen shelled edamame, unprepared."}
+{"kg_id": "egg", "split": "dev", "preferred": 171287, "acceptable": [171287, 748967], "description": "Egg, whole, raw, fresh", "rationale": "Whole raw egg."}
+{"kg_id": "egg_noodles", "split": "test", "preferred": 169731, "acceptable": [169731, 169755], "description": "Noodles, egg, dry, enriched", "rationale": "Dry egg noodles."}
+{"kg_id": "egg_white", "split": "test", "preferred": 172183, "acceptable": [172183, 747997], "description": "Egg, white, raw, fresh", "rationale": "Raw egg white."}
+{"kg_id": "egg_yolk", "split": "dev", "preferred": 172184, "acceptable": [172184, 748236], "description": "Egg, yolk, raw, fresh", "rationale": "Raw egg yolk."}
+{"kg_id": "eggplant", "split": "test", "preferred": 169228, "acceptable": [169228, 2685577], "description": "Eggplant, raw", "rationale": null}
+{"kg_id": "evaporated_milk", "split": "test", "preferred": 172194, "acceptable": [171276, 172194], "description": "Milk, canned, evaporated, with added vitamin A", "rationale": null}
+{"kg_id": "farro", "split": "dev", "preferred": 2710828, "acceptable": [2710828], "description": "Farro, pearled, dry, raw", "rationale": null}
+{"kg_id": "feta", "split": "test", "preferred": 173420, "acceptable": [173420, 2259796], "description": "Cheese, feta", "rationale": null}
+{"kg_id": "fish_sauce", "split": "test", "preferred": 174531, "acceptable": [174531], "description": "Sauce, fish, ready-to-serve", "rationale": null}
+{"kg_id": "fish_stock", "split": "dev", "preferred": 172885, "acceptable": [171606, 172885], "description": "Soup, stock, fish, home-prepared", "rationale": null}
+{"kg_id": "flax_seeds", "split": "test", "preferred": 169414, "acceptable": [169414], "description": "Seeds, flaxseed", "rationale": null}
+{"kg_id": "flour_tortilla", "split": "test", "preferred": 175037, "acceptable": [167535, 173242, 175037, 2758996], "description": "Tortillas, ready-to-bake or -fry, flour, refrigerated", "rationale": null}
+{"kg_id": "garam_masala", "split": "dev", "preferred": 170924, "acceptable": [170924], "description": "Spices, curry powder", "rationale": "FoodData Central has no garam masala; curry powder, a similar spice blend, stands in."}
+{"kg_id": "garlic", "split": "test", "preferred": 169230, "acceptable": [169230, 1104647], "description": "Garlic, raw", "rationale": null}
+{"kg_id": "ghee", "split": "test", "preferred": 171314, "acceptable": [171314], "description": "Butter, Clarified butter (ghee)", "rationale": null}
+{"kg_id": "ginger", "split": "dev", "preferred": 169231, "acceptable": [169231], "description": "Ginger root, raw", "rationale": "Fresh ginger root."}
+{"kg_id": "gluten_free_oats", "split": "test", "preferred": 173904, "acceptable": [173904], "description": "Cereals, oats, regular and quick, not fortified, dry", "rationale": "FoodData Central does not separate certified gluten-free oats from plain oats."}
+{"kg_id": "greek_yogurt", "split": "test", "preferred": 171304, "acceptable": [170903, 171304, 330137], "description": "Yogurt, Greek, plain, whole milk", "rationale": "Plain Greek yogurt of any fat level."}
+{"kg_id": "green_beans", "split": "dev", "preferred": 169961, "acceptable": [169961, 2346400], "description": "Beans, snap, green, raw", "rationale": null}
+{"kg_id": "green_lentils", "split": "test", "preferred": 172420, "acceptable": [172420, 2644283], "description": "Lentils, raw", "rationale": "Dry lentils."}
+{"kg_id": "ground_beef", "split": "test", "preferred": 174036, "acceptable": [174030, 174036, 174037, 2514743, 2514744], "description": "Beef, ground, 80% lean meat / 20% fat, raw", "rationale": "Raw ground beef, 75 to 90 percent lean."}
+{"kg_id": "halibut", "split": "dev", "preferred": 174200, "acceptable": [174200, 2747656], "description": "Fish, halibut, Atlantic and Pacific, raw", "rationale": "Raw halibut."}
+{"kg_id": "ham", "split": "test", "preferred": 173864, "acceptable": [173864], "description": "Ham, sliced, regular (approximately 11% fat)", "rationale": "Sliced ham."}
+{"kg_id": "hazelnut", "split": "test", "preferred": 170581, "acceptable": [170581, 2515375], "description": "Nuts, hazelnuts or filberts", "rationale": null}
+{"kg_id": "honey", "split": "dev", "preferred": 169640, "acceptable": [169640], "description": "Honey", "rationale": null}
+{"kg_id": "hummus", "split": "test", "preferred": 174289, "acceptable": [172454, 174289, 321358], "description": "Hummus, commercial", "rationale": null}
+{"kg_id": "jalapeno", "split": "test", "preferred": 168576, "acceptable": [168576], "description": "Peppers, jalapeno, raw", "rationale": null}
+{"kg_id": "kale", "split": "dev", "preferred": 168421, "acceptable": [168421, 323505], "description": "Kale, raw", "rationale": null}
+{"kg_id": "kefir", "split": "test", "preferred": 170904, "acceptable": [170904], "description": "Kefir, lowfat, plain, LIFEWAY", "rationale": "Plain kefir."}
+{"kg_id": "ketchup", "split": "test", "preferred": 168556, "acceptable": [168556, 747693], "description": "Catsup", "rationale": null}
+{"kg_id": "kidney_beans", "split": "dev", "preferred": 174285, "acceptable": [174285], "description": "Beans, kidney, red, mature seeds, canned, drained solids", "rationale": "The recipes use canned kidney beans, drained."}
+{"kg_id": "lamb", "split": "test", "preferred": 174370, "acceptable": [172617, 174370, 2727570], "description": "Lamb, ground, raw", "rationale": "Raw lamb; ground lamb was reviewed, though one recipe uses shoulder."}
+{"kg_id": "lard", "split": "test", "preferred": 171401, "acceptable": [171401], "description": "Lard", "rationale": null}
+{"kg_id": "leek", "split": "dev", "preferred": 169246, "acceptable": [169246, 2727584], "description": "Leeks, (bulb and lower leaf-portion), raw", "rationale": null}
+{"kg_id": "lemon", "split": "test", "preferred": 167746, "acceptable": [167746, 167747], "description": "Lemons, raw, without peel", "rationale": "A raw lemon, often juiced."}
+{"kg_id": "lettuce", "split": "test", "preferred": 169247, "acceptable": [169247, 169248, 169249, 746769, 2346388, 2346389, 2346391], "description": "Lettuce, cos or romaine, raw", "rationale": "Any raw lettuce."}
+{"kg_id": "lime", "split": "dev", "preferred": 168155, "acceptable": [168155, 168156], "description": "Limes, raw", "rationale": "A raw lime, often juiced."}
+{"kg_id": "lobster", "split": "test", "preferred": 174208, "acceptable": [174208, 174211, 2747657], "description": "Crustaceans, lobster, northern, raw", "rationale": "Raw lobster."}
+{"kg_id": "macadamia", "split": "test", "preferred": 170178, "acceptable": [170178, 2515378], "description": "Nuts, macadamia nuts, raw", "rationale": null}
+{"kg_id": "mango", "split": "dev", "preferred": 169910, "acceptable": [169910, 2710833, 2710834], "description": "Mangos, raw", "rationale": null}
+{"kg_id": "maple_syrup", "split": "test", "preferred": 169661, "acceptable": [169661, 170276], "description": "Syrups, maple", "rationale": null}
+{"kg_id": "mayonnaise", "split": "test", "preferred": 171009, "acceptable": [171009, 2758986], "description": "Salad dressing, mayonnaise, regular", "rationale": "Regular mayonnaise."}
+{"kg_id": "milk", "split": "dev", "preferred": 171265, "acceptable": [171265], "description": "Milk, whole, 3.25% milkfat, with added vitamin D", "rationale": "Whole cow's milk."}
+{"kg_id": "millet", "split": "test", "preferred": 169702, "acceptable": [169702, 2512379], "description": "Millet, raw", "rationale": null}
+{"kg_id": "mint", "split": "test", "preferred": 173475, "acceptable": [173474, 173475], "description": "Spearmint, fresh", "rationale": "Fresh mint."}
+{"kg_id": "miso", "split": "dev", "preferred": 172442, "acceptable": [172442], "description": "Miso", "rationale": null}
+{"kg_id": "mozzarella", "split": "test", "preferred": 170845, "acceptable": [170845, 170847, 329370], "description": "Cheese, mozzarella, whole milk", "rationale": null}
+{"kg_id": "mushroom", "split": "test", "preferred": 169251, "acceptable": [169251, 2003598, 2003601], "description": "Mushrooms, white, raw", "rationale": "White, crimini or portobello mushrooms, raw."}
+{"kg_id": "mussel", "split": "dev", "preferred": 174216, "acceptable": [174216], "description": "Mollusks, mussel, blue, raw", "rationale": null}
+{"kg_id": "mustard", "split": "test", "preferred": 172234, "acceptable": [172234, 326698], "description": "Mustard, prepared, yellow", "rationale": "Prepared yellow mustard."}
+{"kg_id": "nutmeg", "split": "test", "preferred": 171326, "acceptable": [171326], "description": "Spices, nutmeg, ground", "rationale": null}
+{"kg_id": "nutritional_yeast", "split": "dev", "preferred": 175043, "acceptable": [175043], "description": "Leavening agents, yeast, baker's, active dry", "rationale": "FoodData Central's SR Legacy and Foundation data have no nutritional yeast; active dry yeast is the closest stand-in."}
+{"kg_id": "oats", "split": "test", "preferred": 173904, "acceptable": [173904], "description": "Cereals, oats, regular and quick, not fortified, dry", "rationale": "Dry rolled oats."}
+{"kg_id": "olive_oil", "split": "test", "preferred": 171413, "acceptable": [171413, 748608, 1750351], "description": "Oil, olive, salad or cooking", "rationale": null}
+{"kg_id": "onion", "split": "dev", "preferred": 170000, "acceptable": [170000, 790577, 790646, 1104962], "description": "Onions, raw", "rationale": "Any raw onion."}
+{"kg_id": "orange", "split": "test", "preferred": 169918, "acceptable": [169918, 746771], "description": "Oranges, raw, Florida", "rationale": "A raw orange."}
+{"kg_id": "oregano", "split": "test", "preferred": 171328, "acceptable": [171328], "description": "Spices, oregano, dried", "rationale": "Dried oregano, as the recipes use it."}
+{"kg_id": "paprika", "split": "dev", "preferred": 171329, "acceptable": [171329], "description": "Spices, paprika", "rationale": null}
+{"kg_id": "parmigiano_reggiano", "split": "test", "preferred": 171247, "acceptable": [171247], "description": "Cheese, parmesan, grated", "rationale": "Grated Parmesan."}
+{"kg_id": "parsley", "split": "test", "preferred": 170416, "acceptable": [170416], "description": "Parsley, fresh", "rationale": "Fresh parsley."}
+{"kg_id": "pasta", "split": "dev", "preferred": 169736, "acceptable": [168927, 169736, 2758998], "description": "Pasta, dry, enriched", "rationale": "Dry pasta."}
+{"kg_id": "peanut", "split": "test", "preferred": 2515376, "acceptable": [172432, 172434, 174263, 2515376], "description": "Peanuts, raw", "rationale": "Raw peanuts."}
+{"kg_id": "peanut_butter", "split": "test", "preferred": 2262072, "acceptable": [174265, 2262072, 2758989], "description": "Peanut butter, creamy", "rationale": "Peanut butter, smooth or chunky."}
+{"kg_id": "peas", "split": "dev", "preferred": 170419, "acceptable": [170419], "description": "Peas, green, raw", "rationale": "Raw green peas."}
+{"kg_id": "pecan", "split": "test", "preferred": 170182, "acceptable": [170182, 2346395], "description": "Nuts, pecans", "rationale": null}
+{"kg_id": "pesto", "split": "test", "preferred": 171579, "acceptable": [171579, 171580], "description": "Sauce, pesto, ready-to-serve, refrigerated", "rationale": "Ready-to-serve basil pesto."}
+{"kg_id": "pine_nut", "split": "dev", "preferred": 170591, "acceptable": [170591, 2346392], "description": "Nuts, pine nuts, dried", "rationale": null}
+{"kg_id": "pineapple", "split": "test", "preferred": 169124, "acceptable": [168193, 169124, 2346398], "description": "Pineapple, raw, all varieties", "rationale": null}
+{"kg_id": "pinto_beans", "split": "test", "preferred": 174286, "acceptable": [174286, 2644292], "description": "Beans, pinto, canned, drained solids", "rationale": "The recipes use canned pinto beans, drained."}
+{"kg_id": "pistachio", "split": "dev", "preferred": 170184, "acceptable": [170184, 2515379], "description": "Nuts, pistachio nuts, raw", "rationale": null}
+{"kg_id": "pita", "split": "test", "preferred": 174915, "acceptable": [172816, 174915, 174916], "description": "Bread, pita, white, enriched", "rationale": "Pita bread, white or whole-wheat."}
+{"kg_id": "pork", "split": "test", "preferred": 168249, "acceptable": [168249], "description": "Pork, fresh, loin, tenderloin, separable lean only, raw", "rationale": "Raw pork tenderloin."}
+{"kg_id": "potato", "split": "dev", "preferred": 170026, "acceptable": [170026], "description": "Potatoes, flesh and skin, raw", "rationale": null}
+{"kg_id": "pumpkin_seeds", "split": "test", "preferred": 170556, "acceptable": [170556, 2515380], "description": "Seeds, pumpkin and squash seed kernels, dried", "rationale": null}
+{"kg_id": "quinoa", "split": "test", "preferred": 168874, "acceptable": [168874], "description": "Quinoa, uncooked", "rationale": "Uncooked quinoa."}
+{"kg_id": "raisin", "split": "dev", "preferred": 168165, "acceptable": [168164, 168165, 2758979, 2758980], "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)", "rationale": "Seedless raisins."}
+{"kg_id": "raspberry", "split": "test", "preferred": 167755, "acceptable": [167755, 2346410], "description": "Raspberries, raw", "rationale": null}
+{"kg_id": "red_lentils", "split": "test", "preferred": 174284, "acceptable": [174284], "description": "Lentils, pink or red, raw", "rationale": "Raw red lentils."}
+{"kg_id": "red_pepper_flakes", "split": "dev", "preferred": 170932, "acceptable": [170932], "description": "Spices, pepper, red or cayenne", "rationale": "Crushed red pepper is ground dried chili, as cayenne is."}
+{"kg_id": "rice", "split": "test", "preferred": 168877, "acceptable": [168877], "description": "Rice, white, long-grain, regular, raw, enriched", "rationale": "Raw long-grain white rice."}
+{"kg_id": "rice_noodles", "split": "test", "preferred": 169742, "acceptable": [169742], "description": "Rice noodles, dry", "rationale": "Dry rice noodles."}
+{"kg_id": "rice_vinegar", "split": "dev", "preferred": 172237, "acceptable": [172237], "description": "Vinegar, distilled", "rationale": "FoodData Central has no rice vinegar; distilled vinegar is the closest stand-in."}
+{"kg_id": "ricotta", "split": "test", "preferred": 170851, "acceptable": [170851, 171248, 746766], "description": "Cheese, ricotta, whole milk", "rationale": null}
+{"kg_id": "rosemary", "split": "test", "preferred": 173473, "acceptable": [171333, 173473], "description": "Rosemary, fresh", "rationale": "Fresh or dried rosemary; the recipes use both."}
+{"kg_id": "rye_bread", "split": "dev", "preferred": 172684, "acceptable": [172684], "description": "Bread, rye", "rationale": null}
+{"kg_id": "salmon", "split": "test", "preferred": 175167, "acceptable": [173686, 173688, 173689, 173691, 173715, 175136, 175138, 175167], "description": "Fish, salmon, Atlantic, farmed, raw", "rationale": "Raw salmon of any species; one recipe uses smoked salmon."}
+{"kg_id": "salsa", "split": "test", "preferred": 174524, "acceptable": [174524, 746777], "description": "Sauce, salsa, ready-to-serve", "rationale": "Ready-to-serve tomato salsa."}
+{"kg_id": "salt", "split": "dev", "preferred": 173468, "acceptable": [173468, 746775], "description": "Salt, table", "rationale": null}
+{"kg_id": "sardine", "split": "test", "preferred": 175139, "acceptable": [175139], "description": "Fish, sardine, Atlantic, canned in oil, drained solids with bone", "rationale": "Sardines canned in oil, drained."}
+{"kg_id": "sausage", "split": "test", "preferred": 171631, "acceptable": [171631], "description": "Sausage, Italian, pork, mild, raw", "rationale": "Raw Italian pork sausage."}
+{"kg_id": "scallion", "split": "dev", "preferred": 170005, "acceptable": [170005, 2727585], "description": "Onions, spring or scallions (includes tops and bulb), raw", "rationale": null}
+{"kg_id": "scallop", "split": "test", "preferred": 174220, "acceptable": [174220, 2747666, 2747667], "description": "Mollusks, scallop, mixed species, raw", "rationale": "Raw scallops."}
+{"kg_id": "semolina", "split": "test", "preferred": 169715, "acceptable": [168933, 169715, 2003588, 2003589], "description": "Semolina, enriched", "rationale": null}
+{"kg_id": "sesame_oil", "split": "dev", "preferred": 171016, "acceptable": [171016], "description": "Oil, sesame, salad or cooking", "rationale": null}
+{"kg_id": "sesame_seed", "split": "test", "preferred": 170150, "acceptable": [169412, 170150, 170151], "description": "Seeds, sesame seeds, whole, dried", "rationale": null}
+{"kg_id": "shallot", "split": "test", "preferred": 170499, "acceptable": [170499, 2727586], "description": "Shallots, raw", "rationale": null}
+{"kg_id": "shrimp", "split": "dev", "preferred": 175179, "acceptable": [175179, 175180, 2684443], "description": "Crustaceans, shrimp, raw", "rationale": "Shrimp, raw or cooked as the recipes say."}
+{"kg_id": "sour_cream", "split": "test", "preferred": 171257, "acceptable": [171257, 2346387], "description": "Cream, sour, cultured", "rationale": null}
+{"kg_id": "soy_milk", "split": "test", "preferred": 175215, "acceptable": [175215, 1999630], "description": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D", "rationale": "Unsweetened soy milk."}
+{"kg_id": "soy_sauce", "split": "dev", "preferred": 174277, "acceptable": [172473, 174277, 174278], "description": "Soy sauce made from soy and wheat (shoyu)", "rationale": "Ordinary soy sauce is brewed from soy and wheat; tamari is acceptable."}
+{"kg_id": "spinach", "split": "test", "preferred": 168462, "acceptable": [168462, 1999632, 1999633], "description": "Spinach, raw", "rationale": null}
+{"kg_id": "squid", "split": "test", "preferred": 174223, "acceptable": [174223, 2747671], "description": "Mollusks, squid, mixed species, raw", "rationale": null}
+{"kg_id": "strawberry", "split": "dev", "preferred": 167762, "acceptable": [167762, 2346409], "description": "Strawberries, raw", "rationale": null}
+{"kg_id": "sugar", "split": "test", "preferred": 169655, "acceptable": [169655, 746784], "description": "Sugars, granulated", "rationale": "Granulated white sugar."}
+{"kg_id": "sunflower_seeds", "split": "test", "preferred": 170562, "acceptable": [170562, 2515381], "description": "Seeds, sunflower seed kernels, dried", "rationale": null}
+{"kg_id": "sweet_potato", "split": "dev", "preferred": 168482, "acceptable": [168482], "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)", "rationale": null}
+{"kg_id": "tahini", "split": "test", "preferred": 168604, "acceptable": [168604, 169406, 169410, 170189], "description": "Seeds, sesame butter, tahini, type of kernels unspecified", "rationale": "Tahini is made from hulled sesame; whole-seed sesame butter is a different product."}
+{"kg_id": "tempeh", "split": "test", "preferred": 174272, "acceptable": [174272], "description": "Tempeh", "rationale": null}
+{"kg_id": "thyme", "split": "dev", "preferred": 173470, "acceptable": [170938, 173470], "description": "Thyme, fresh", "rationale": "Fresh or dried thyme; the recipes use both."}
+{"kg_id": "tilapia", "split": "test", "preferred": 175176, "acceptable": [175176, 2684442], "description": "Fish, tilapia, raw", "rationale": null}
+{"kg_id": "tofu", "split": "test", "preferred": 172476, "acceptable": [172476], "description": "Tofu, raw, regular, prepared with calcium sulfate", "rationale": "Raw regular tofu."}
+{"kg_id": "tomato", "split": "dev", "preferred": 170457, "acceptable": [170457, 1999634], "description": "Tomatoes, red, ripe, raw, year round average", "rationale": "A raw red tomato."}
+{"kg_id": "tomato_paste", "split": "test", "preferred": 170459, "acceptable": [170459, 2685580], "description": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)", "rationale": null}
+{"kg_id": "tuna", "split": "test", "preferred": 171986, "acceptable": [171986, 175159, 334194, 2747673], "description": "Fish, tuna, light, canned in water, without salt, drained solids", "rationale": "Canned light tuna in water, or raw tuna steaks."}
+{"kg_id": "turkey", "split": "dev", "preferred": 171505, "acceptable": [171505], "description": "Turkey, Ground, raw", "rationale": "Raw ground turkey."}
+{"kg_id": "turmeric", "split": "test", "preferred": 172231, "acceptable": [172231], "description": "Spices, turmeric, ground", "rationale": null}
+{"kg_id": "vanilla_extract", "split": "test", "preferred": 173471, "acceptable": [173471], "description": "Vanilla extract", "rationale": null}
+{"kg_id": "vegetable_broth", "split": "dev", "preferred": 171583, "acceptable": [171583], "description": "Soup, vegetable broth, ready to serve", "rationale": null}
+{"kg_id": "vegetable_oil", "split": "test", "preferred": 172370, "acceptable": [172336, 172370, 748278], "description": "Oil, vegetable, soybean, refined", "rationale": "Generic vegetable oil: soybean or canola."}
+{"kg_id": "vinegar", "split": "test", "preferred": 172237, "acceptable": [172237, 172240, 173469], "description": "Vinegar, distilled", "rationale": "Distilled, red wine or cider vinegar."}
+{"kg_id": "walnut", "split": "dev", "preferred": 170187, "acceptable": [170187, 2346394], "description": "Nuts, walnuts, english", "rationale": null}
+{"kg_id": "water", "split": "test", "preferred": 174158, "acceptable": [173647, 174158, 175103], "description": "Water, bottled, generic", "rationale": null}
+{"kg_id": "wheat_flour", "split": "test", "preferred": 168894, "acceptable": [168894, 169761, 789890, 789951, 790018, 790085], "description": "Wheat flour, white, all-purpose, enriched, bleached", "rationale": "All-purpose or whole-wheat flour; the recipes use both."}
+{"kg_id": "whey", "split": "dev", "preferred": 173177, "acceptable": [173177, 173180], "description": "Beverages, Whey protein powder isolate", "rationale": "Whey protein powder."}
+{"kg_id": "white_beans", "split": "test", "preferred": 175204, "acceptable": [175204], "description": "Beans, white, mature seeds, canned", "rationale": "Canned white beans."}
+{"kg_id": "worcestershire_sauce", "split": "test", "preferred": 171610, "acceptable": [171610], "description": "Sauce, worcestershire", "rationale": null}
+{"kg_id": "yogurt", "split": "dev", "preferred": 171284, "acceptable": [171284, 2647437], "description": "Yogurt, plain, whole milk", "rationale": "Plain yogurt."}
+{"kg_id": "zucchini", "split": "test", "preferred": 169291, "acceptable": [169291, 2685568], "description": "Squash, summer, zucchini, includes skin, raw", "rationale": null}

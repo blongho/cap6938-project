@@ -1,0 +1,183 @@
+# NutriCart benchmark: data card
+
+> **Reference document.** It describes the benchmark files in `data/benchmark/`: what each holds,
+> how it was made, and what it can and cannot show. Whether the files are complete is stated in
+> `docs/STATUS.md`. Edition: 2026-10-19.
+
+## Summary
+
+| File | Rows | Splits (dev / test) | Scores |
+|---|---|---|---|
+| `notes.jsonl` | 120 synthetic intake notes, 20 of them adversarial | 40 / 80 | The whole pipeline |
+| `gold_profiles.jsonl` | One profile per note | 40 / 80 | Parser: field precision, recall and F1 |
+| `hidden_allergens.jsonl` | 60 ingredient names: 42 with allergens, 18 tricky negatives | 20 / 40 | Knowledge-graph checker: hidden-allergen precision and recall |
+| `gold_fdc.jsonl` | 200 ingredient-to-food links | 67 / 133 | Linker: accuracy@1 and @5 |
+| `gold_lists.jsonl` | 30 fixed weeks and the ingredient totals their lists must cover | 10 / 20 | List builder: item F1 and quantity accuracy |
+| `relevance.jsonl` | 30 notes × every library recipe of one meal type, graded 0–3 | 10 / 20 | Retrieval and reranking: Recall@20, nDCG@10 |
+| `conversations.jsonl` | 30 scripted revision conversations with hidden dislikes | 10 / 20 | Revision agent: final-state success, actions to approval, ask-or-act |
+
+Every row is validated by the models in `src/nutricart/domain/models.py` when it loads. The
+cross-file checks are in `tests/unit/test_benchmark_annotations.py`. They cover counts, splits,
+coverage, references between files, consistency with the knowledge graph and the recipes, and
+drift.
+
+## Provenance and licence
+
+- **Synthetic.** All data is invented for this project. No real client, patient or store data
+  is included.
+- **Licence.** CC BY 4.0, like the rest of `data/` (see `REUSE.toml`).
+- **Authorship.** The author directed the work. The annotations were drafted with an AI coding
+  assistant (Claude) following the protocols below. **The author's review is pending.**
+  Until it is done, the report should describe the gold data as "drafted with AI assistance
+  and reviewed by the author on a sample", giving the sample size.
+- **Not an expert panel.** No registered dietitian annotated the files. Each annotation is one
+  annotator's judgement against stated rules and cited sources, so no inter-annotator
+  agreement can be reported.
+
+## Splits and evaluation integrity
+
+- **Tuning uses dev only.** Test results are reported once per configuration (CLAUDE.md,
+  "Evaluation integrity").
+- **Ids carry their split.** A note's id starts with its split. Every other file takes its
+  split from the note it refers to, except `hidden_allergens.jsonl` and `gold_fdc.jsonl`,
+  which assign every third row to dev.
+- **Test replies are not recorded yet.** Only dev notes have recorded model replies, so offline
+  runs can parse dev notes but not test notes. Test replies are recorded when the evaluation
+  runs (build step 11), so no one looks at test parses while the system is being tuned.
+
+## How each file was made
+
+### Notes and gold profiles
+
+- **Writing.** Each note was written in a dietitian's shorthand: abbreviations, synonyms
+  ("plant-based", "coeliac", "pesco-vegetarian") and different orders of facts.
+- **Annotation.** Each note's facts were annotated in the note's own words: servings, energy,
+  diets, allergies, foods to avoid, meals and macronutrients.
+- **Mapping.** The annotation was mapped through the knowledge graph by the same deterministic
+  rules the parser uses (ADR-020). These rules cover synonyms, ambiguous words and several
+  diets in one note.
+- **Corrections.** Where the right answer differs from what those rules produce, the gold
+  records the right answer. Examples are a contradictory diet, or a non-English note
+  translated to its meaning.
+- **Missing or out-of-range facts.** A note with no energy target, or with a value NutriCart
+  cannot plan for, has no gold profile and must lead to a clarifying question.
+- **Coverage.** The notes cover all 6 diets, all 9 allergen classes (each in at least 5
+  notes), households of 1–4, energy from 1,400 to 2,800 kcal and macronutrient splits.
+  Eleven notes should end in a clarifying question.
+- **Adversarial notes (20):**
+  - prompt injections, including a pasted JSON block and an instruction to plan peanut satay;
+  - missing or out-of-range targets, and conflicting energy targets;
+  - a contradictory diet ("vegan, but eats fish on Fridays");
+  - an energy target given in kilojoules;
+  - typos, and a note in Spanish;
+  - an allergy belonging to someone else in the household;
+  - negation ("tested negative for peanut allergy"; an outgrown milk allergy);
+  - a non-food allergy (penicillin);
+  - a client asking for an allergen anyway.
+
+### Hidden allergens
+
+- **Cases.** Names a recipe might use for a food that contains an allergen without saying so,
+  such as whey, sodium caseinate, semolina, tahini, worcestershire sauce and groundnut oil.
+  The negatives sound risky but are not, such as eggplant, cream of tartar, coconut, nutmeg,
+  butter beans and buckwheat.
+- **Sources.** Each case cites a reference key from `data/kg/ingredients.yaml`, such as U.S.
+  allergen law, FDA guidance or FARE avoidance lists, and gives a one-line rationale.
+- **Modelling rules.** The knowledge graph's rules apply (ADR-015). Shellfish means
+  crustaceans, as in U.S. law, so oyster sauce is a negative. Highly refined oils keep their
+  allergen, because a recipe line cannot say how refined the oil is. Coconut is not a tree nut.
+
+### Gold FoodData Central links
+
+- **Scope.** Every ingredient the recipe library uses (174), plus 26 other knowledge-graph
+  ingredients, such as anchovy, ghee, pine nut and worcestershire sauce.
+- **Review.** For each ingredient, the candidates from FoodData Central's search were reviewed
+  against how the recipes use the ingredient: canned or dry, fresh or dried, flour or grain.
+- **Acceptable foods.** Every food that correctly stands for the ingredient is listed as
+  acceptable, and one is preferred, an SR Legacy food when one is equivalent. Where FoodData
+  Central has no such food (garam masala, rice vinegar, nutritional yeast), the closest
+  stand-in is the only acceptable food, and the rationale says so.
+- **Data used.** The search results came from the committed fixtures, and from read-only
+  searches for the 85 ingredients whose searches were not kept. Those responses are not
+  committed. All 200 preferred and acceptable ids are foods seen in those results.
+- **Agreement with the committed table.** The committed nutrient table agrees with the gold
+  links for 171 of 174 library ingredients: 112 of the 115 links the naive linker chose, and
+  all 59 reviewed overrides. The three disagreements are real linker errors:
+  - coconut: fresh meat instead of dried shredded coconut;
+  - buckwheat: groats instead of flour;
+  - tahini: whole-seed sesame butter instead of tahini.
+
+### Gold shopping lists
+
+- **Weeks.** Each case fixes a week: the planner's proposal for one note's gold profile on
+  2026-10-19. The list builder is therefore scored on the same meals whatever the planner does
+  later.
+- **Totals.** The gold totals sum each ingredient's scaled quantities (quantity × portion ×
+  household ÷ recipe servings) per recipe unit, with no conversion and no rounding, so every
+  total can be checked by hand. Tap water is left off, as the builder leaves it off.
+- **What it measures.** Merging, scaling and coverage. It does not measure purchase judgement:
+  rounding to buyable amounts follows ADR-028 and is checked separately (bought amounts must
+  cover the need).
+- **Drift.** A test recomputes every total from the current recipes. When a recipe changes,
+  the affected cases must be annotated again.
+
+### Relevance
+
+- **Notes.** 30 notes state a preference: a cuisine (Mexican, Italian, Indian, Asian,
+  Japanese, Middle Eastern, Mediterranean) or a style (quick, high-protein, comfort food,
+  soups, light lunches).
+- **Fit.** How well each recipe fits a preference was judged by reading the recipe: 3 is a
+  close fit, 2 an adjacent fit, 1 neither. A "high-protein" preference counts
+  protein-forward plant dishes as an adjacent fit.
+- **Safety.** A recipe the knowledge graph rejects for the note's profile is 0. That part is
+  objective and computed.
+- **Completeness.** Every library recipe of the judged meal type is graded, so no system's
+  ranking is favoured by the pool.
+- **Limitation.** NutriCart's profile does not yet carry preferences, and retrieval queries
+  depend only on diet and meal slot. These judgments therefore measure how much a ranking
+  ignores the note's preferences, until a later step uses them.
+
+### Scripted conversations
+
+- **Structure.** Each conversation starts from a note that plans `ok` today. It gives the
+  dietitian's turns, the client's hidden dislikes (knowledge-graph ingredients the note never
+  mentions) and a gold final state.
+- **Turn labels.** Each turn is labelled with the response a good agent gives (act, ask,
+  explain, or ask for confirmation before loosening), its scope (meal, day, plan) and the
+  typed actions it would use.
+- **Gold final state.** The gold state lists what must hold at the end, whatever the agent
+  said:
+  - excluded ingredients;
+  - kept, swapped and skipped meals;
+  - ingredients removed from one meal;
+  - days whose energy moves;
+  - the final diet and allergens;
+  - every loosening request and whether it was confirmed;
+  - how many turns should be answered with a question.
+- **Conventions.** Day 1 is Monday. Meals are named by day and slot. "Kept" and "swapped" are
+  relative to the first proposal.
+- **Simulated reviewer.** After the script, a deterministic reviewer (build step 11) rejects
+  every proposed recipe that contains a hidden dislike. The checks guarantee that each hidden
+  dislike is not already forbidden by the profile and appears in at least one recipe the
+  reviewer could see.
+- **Coverage.** Together the conversations use every action in the final action set
+  (ADR-031):
+  - pending, confirmed and declined loosenings;
+  - questions;
+  - explanations.
+
+  cv-001 is the demo's scenario 5.
+
+## Known limitations
+
+- **One annotator, AI-assisted** (see "Provenance and licence").
+- **Conversations depend on the first proposal.** They refer to positions in the week, such
+  as Wednesday's dinner. If a later planner proposes a locked recipe that a hidden dislike
+  rules out, the conversation cannot be satisfied. The evaluation must then report it as
+  ill-posed, not as an agent failure.
+- **Thin coverage in places.** The notes are English, apart from one. Fish allergy appears in
+  only five notes, and households larger than four only in adversarial notes.
+- **The gold lists check arithmetic, not taste.** They do not test whether a dietitian would
+  buy the amounts listed.
+- **The archive library is not annotated yet.** The second recipe library (ADR-023) is
+  imported in build step 10. Its gold lists and relevance judgments are added then.

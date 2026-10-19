@@ -244,7 +244,7 @@ One LLM call takes the note and returns a plan plus a shopping list. Its output 
 
 ### 5.10 Revision agent (`agent/`) — AI agent + recommendation (ADR-024)
 
-- **`actions.py`:** the closed action set as a discriminated union: `swap_recipe`, `remove_ingredient`, `add_exclusion`, `set_energy`, `lock_recipe`, `explain`, `ask` and `relax`. The model emits actions through strict structured output, as the parser does, never through provider-native tool calling.
+- **`actions.py`:** the closed action set as a discriminated union: `swap_recipe`, `remove_ingredient`, `add_exclusion`, `set_diet` (stricter only), `set_energy`, `lock_recipe`, `skip_meal`, `explain`, `ask` and `relax` (ADR-031). The model emits actions through strict structured output, as the parser does, never through provider-native tool calling.
 - **`loop.py`:** one turn is at most N actions, where N is a setting. After each action, the tool results go back to the model, which picks the next action or replies. Tightening actions apply at once. `relax` creates a pending confirmation that only the UI can resolve. Every plan version passes the fail-closed `PlanResult` gate.
 - **`session.py`:** in-memory plan versions with diffs (recipes, list items, nutrition), rejected recipes and pending confirmations. Nothing persists after the session. "Add to note" returns the intake note with the changes appended.
 - **`feedback.py`:** rejected recipes are never re-proposed. Rocchio feedback moves the slot's query vector away from rejected embeddings, with a configured weight. A configured number of rejections under one KG ancestor triggers an `ask` ("Exclude fish?").
@@ -363,6 +363,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-028** converts shopping-list units with a small project table and the nutrient table's gram weights instead of `pint`, and rounds up by how people buy (`docs/adr/028-shopping-list-units.md`).
 - **ADR-029** packages the Streamlit demo in its own dependency group and image target, with usage statistics and the public-address lookup off (`docs/adr/029-streamlit-demo-packaging.md`).
 - **ADR-030** balances portions within each day and makes any remaining deviation `infeasible` until the repair loop exists (`docs/adr/030-plan-outcomes-before-repair.md`).
+- **ADR-031** fixes the revision agent's ten actions from the scripted conversations, adding `skip_meal` and a tighten-only `set_diet` (`docs/adr/031-revision-action-set.md`).
 
 ## 12. Open items
 

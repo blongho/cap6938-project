@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T18:00:17+00:00",
+  "request_sha256": "cb19f9f455497a44a4ca4a1f3c0f9d57cab3f7855f372ab86bd20490324e7f81",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":3,\"kcal_per_day\":1800,\"diets\":[\"Pescatarian\"],\"allergies\":[\"peanuts\",\"tree nuts\"],\"avoid\":[\"peanuts\",\"tree nuts\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":6,\"snack\":null},\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000117375",
+      "tokens_in": 961,
+      "tokens_out": 151
+    }
+  }
+}
