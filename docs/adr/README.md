@@ -17,3 +17,6 @@ each have a file here.
 | [013](013-step-1-dependencies.md) | Dependency set for the repository skeleton | Accepted | 2026-10-17 |
 | [014](014-kroger-replaces-instacart.md) | Kroger replaces Instacart behind a store-neutral commerce port (supersedes ADR-004) | Accepted | 2026-10-18 |
 | [015](015-knowledge-graph-v1.md) | Knowledge-graph v1 structure and modelling rules | Proposed | 2026-10-18 |
+| [016](016-certifi-license-exception.md) | Allow certifi (MPL-2.0) as the one named runtime license exception | Accepted | 2026-10-18 |
+| [017](017-offline-embeddings.md) | Offline embeddings from committed recipe vectors and replayed query vectors | Accepted | 2026-10-18 |
+| [018](018-groq-models.md) | Groq models for parsing and explanation: gpt-oss-20b and gpt-oss-120b | Proposed | 2026-10-18 |
