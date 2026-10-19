@@ -321,7 +321,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-015** sets the KG v1 structure and modelling rules, including diet inclusion (vegan includes vegetarian includes pescatarian) (`docs/adr/015-knowledge-graph-v1.md`).
 - **ADR-016** allows certifi (MPL-2.0), and only certifi, as a named runtime license exception (`docs/adr/016-certifi-license-exception.md`).
 - **ADR-017** makes retrieval work offline: recipe vectors are committed, query vectors are replayed, and offline mode never downloads a model (`docs/adr/017-offline-embeddings.md`).
-- **ADR-018** (Proposed) pins `openai/gpt-oss-20b` and `openai/gpt-oss-120b` on Groq, because the project's key no longer lists Llama models (`docs/adr/018-groq-models.md`).
+- **ADR-018** pins `openai/gpt-oss-20b` (default) and `openai/gpt-oss-120b` (large, for ablation A5) on Groq, because Groq retired the Llama models (`docs/adr/018-groq-models.md`).
 - **ADR-019** makes the live services the default, with the offline demo as the fallback at startup and per call (`docs/adr/019-live-default-offline-fallback.md`).
 - **ADR-020** sets how intake parsing works: the model extracts the note's words, the knowledge graph maps them, and replies are committed as one fixture per request (`docs/adr/020-intake-parsing.md`).
 
@@ -330,7 +330,6 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - Confirm the recipe source allows redistribution by Oct 20.
 - Confirm the course policy on publishing before grading.
 - Register a Kroger developer app and read its terms (redistribution of responses, attribution, display rules) before building the adapter.
-- Confirm the Groq models proposed in ADR-018. The project's key no longer lists the Llama models; the prices are recorded in the ADR.
 - Check whether the course's fixed checkpoint dates require realigning the M2′–M5′ dates.
 - Public hosting is deferred until after grading. For the course, the demo runs locally (native or `docker compose up`). Options to revisit afterwards: a Docker app host (Hugging Face Spaces or Fly.io), plus a project page on the author's shared hosting, plus an optional lite API via Passenger and ONNX if the hosting's resource limits allow.
 

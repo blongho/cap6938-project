@@ -1,6 +1,6 @@
 # ADR-018: Groq models for parsing and explanation: gpt-oss-20b and gpt-oss-120b
 
-- Status: Proposed (needs the author's confirmation)
+- Status: Accepted (2026-10-19)
 - Date: 2026-10-18
 - Resolves: the Groq model item in implementation plan §12
 
@@ -66,8 +66,8 @@ Option 1.
   effort limits this, and the trace records tokens for every call.
 - Bad: a hosted model is not bit-for-bit deterministic, even at temperature 0. Reproducibility
   already relies on replayed fixtures (ADR-008), not on the provider.
-- On acceptance, two other documents change to match: the LLM row of the license table in
-  project plan §10, and the Llama acknowledgement planned in NOTICE.
+- On acceptance, the LLM row of the license table in project plan §10 and the planned Llama
+  acknowledgement in NOTICE were updated to match.
 
 Option 2 was rejected because A5 would compare two families as well as two sizes. Option 3 was
 rejected because build step 4 needs a live model now.

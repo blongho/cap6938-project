@@ -38,6 +38,8 @@ All notable changes to this project are documented here. The format follows
 - The default mode is `live`. Without the live keys, and unless a mode is set explicitly,
   NutriCart falls back to `offline`. Live and cached modes reject a read-only cache.
   Compose passes the keys through (ADR-019).
+- The language model is `openai/gpt-oss-20b` on Groq, with `openai/gpt-oss-120b` as the large
+  model for ablation A5. They replace the planned Llama models, which Groq retired (ADR-018).
 - `httpx` is now a runtime dependency, and `jinja2` is new. `certifi` (MPL-2.0) is allowed by
   name as the only license exception (ADR-016).
 

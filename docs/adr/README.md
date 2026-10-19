@@ -19,6 +19,6 @@ each have a file here.
 | [015](015-knowledge-graph-v1.md) | Knowledge-graph v1 structure and modelling rules | Proposed | 2026-10-18 |
 | [016](016-certifi-license-exception.md) | Allow certifi (MPL-2.0) as the one named runtime license exception | Accepted | 2026-10-18 |
 | [017](017-offline-embeddings.md) | Offline embeddings from committed recipe vectors and replayed query vectors | Accepted | 2026-10-18 |
-| [018](018-groq-models.md) | Groq models for parsing and explanation: gpt-oss-20b and gpt-oss-120b | Proposed | 2026-10-18 |
+| [018](018-groq-models.md) | Groq models for parsing and explanation: gpt-oss-20b and gpt-oss-120b | Accepted | 2026-10-18 |
 | [019](019-live-default-offline-fallback.md) | Live services by default, with the offline demo as the fallback | Accepted | 2026-10-19 |
 | [020](020-intake-parsing.md) | Intake parsing: the model reads the note's words, the knowledge graph decides | Accepted | 2026-10-19 |
