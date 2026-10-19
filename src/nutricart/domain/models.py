@@ -48,12 +48,16 @@ ViolationRule = Literal["allergen", "diet", "exclusion", "unknown_ingredient"]
 ForbiddenRule = Literal["allergen", "diet", "exclusion"]
 CachePolicy = Literal["read_only", "read_write", "off"]
 FdcDataType = Literal["Foundation", "SR Legacy", "Survey (FNDDS)", "Branded"]
+ReasoningEffort = Literal["low", "medium", "high"]
+Split = Literal["dev", "test"]
 
 # --- Constrained scalars ----------------------------------------------------------------
 
 RecipeId = Annotated[
     str, StringConstraints(pattern=r"^[a-z0-9]+(?:[-_][a-z0-9]+)*$", max_length=64)
 ]
+NoteId = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=64)]
+NotePhrase = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 IngredientName = Annotated[
     str, StringConstraints(strip_whitespace=True, to_lower=True, min_length=1, max_length=80)
 ]
@@ -105,6 +109,53 @@ class ClientProfile(FrozenModel):
         if sum(self.meal_slots.values()) < 1:
             raise ValueError("meal_slots must request at least one meal")
         return self
+
+
+class MealDays(FrozenModel):
+    """Days per week the note asks to plan each meal for; ``None`` where it does not say."""
+
+    breakfast: int | None = Field(description="Days per week for breakfast, or null.")
+    lunch: int | None = Field(description="Days per week for lunch, or null.")
+    dinner: int | None = Field(description="Days per week for dinner, or null.")
+    snack: int | None = Field(description="Days per week for a snack, or null.")
+
+
+class MacroSplit(FrozenModel):
+    """A macronutrient split the note states, in percent of daily energy."""
+
+    protein_pct: int
+    fat_pct: int
+    carb_pct: int
+
+
+class IntakeExtraction(FrozenModel):
+    """What the language model reads from an intake note, in the note's own words.
+
+    This is the model's structured-output schema. The parser maps the words onto the
+    knowledge graph to build a :class:`ClientProfile`, so the model never decides what counts
+    as an allergen or which diet applies. Every field is required in the schema; ``None`` and
+    empty lists mean the note does not say.
+    """
+
+    servings: int | None = Field(
+        description="How many people each meal must feed, or null if the note does not say."
+    )
+    kcal_per_day: int | None = Field(
+        description="Daily energy target per person in kcal, or null if the note gives none."
+    )
+    diets: tuple[NotePhrase, ...] = Field(
+        description="Each diet the note names, in the note's words. Empty if none."
+    )
+    allergies: tuple[NotePhrase, ...] = Field(
+        description="Each food allergy or intolerance, as the food the note names it."
+    )
+    avoid: tuple[NotePhrase, ...] = Field(
+        description="Foods to leave out for any other reason, one food per entry."
+    )
+    meals: MealDays
+    macros: MacroSplit | None = Field(
+        description="Only when the note states protein, fat and carbohydrate percentages."
+    )
 
 
 # --- Recipes and safety -----------------------------------------------------------------
@@ -337,12 +388,17 @@ class LLMMessage(FrozenModel):
 
 
 class LLMRequest(FrozenModel):
-    """A provider-neutral completion request."""
+    """A provider-neutral completion request.
+
+    Everything that shapes the reply is a field here, so a digest of the request is a safe
+    cache key and a recorded reply always answers exactly this request.
+    """
 
     model: Label
     messages: tuple[LLMMessage, ...] = Field(min_length=1)
     temperature: Annotated[float, Field(ge=0, le=2)] = 0.0
     max_tokens: Annotated[int, Field(ge=1)]
+    reasoning_effort: ReasoningEffort | None = None
     json_schema: dict[str, JsonValue] | None = None
     prompt_hash: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 
@@ -392,6 +448,36 @@ class FoodNutrients(FrozenModel):
     fdc_id: Annotated[int, Field(gt=0)]
     per_100g: NutrientTotals
     portions: tuple[FoodPortion, ...] = ()
+
+
+# --- Benchmark --------------------------------------------------------------------------
+
+
+class BenchmarkNote(FrozenModel):
+    """One synthetic intake note. ``dev`` notes are for tuning, ``test`` notes for reporting."""
+
+    id: NoteId
+    split: Split
+    note: str = Field(min_length=1, max_length=4096)
+    tags: frozenset[Annotated[str, StringConstraints(min_length=1, max_length=40)]] = frozenset()
+
+
+class GoldProfile(FrozenModel):
+    """The profile a careful reader takes from one note, used to score the parser.
+
+    ``needs_clarification`` marks notes the parser should question. The profile itself
+    carries no ambiguity text, because that wording belongs to the parser, not the note.
+    """
+
+    note_id: NoteId
+    profile: ClientProfile
+    needs_clarification: bool = False
+
+    @model_validator(mode="after")
+    def _no_parser_wording(self) -> Self:
+        if self.profile.ambiguities:
+            raise ValueError("gold profiles record needs_clarification instead of ambiguities")
+        return self
 
 
 # --- API envelopes and probes -----------------------------------------------------------

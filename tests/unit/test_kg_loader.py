@@ -19,10 +19,15 @@ REAL_KG = PROJECT_ROOT / "data" / "kg"
 HEADER = 'references:\n  ref: "A citation"\ningredients:\n'
 
 
-def write_kg(tmp_path: Path, ingredients: str, diets: str | None = None) -> Path:
+def write_kg(
+    tmp_path: Path, ingredients: str, diets: str | None = None, allergens: str | None = None
+) -> Path:
     kg_dir = tmp_path / "kg"
     kg_dir.mkdir()
-    shutil.copy(REAL_KG / "allergens.yaml", kg_dir / "allergens.yaml")
+    if allergens is None:
+        shutil.copy(REAL_KG / "allergens.yaml", kg_dir / "allergens.yaml")
+    else:
+        (kg_dir / "allergens.yaml").write_text(textwrap.dedent(allergens), encoding="utf-8")
     if diets is None:
         shutil.copy(REAL_KG / "diets.yaml", kg_dir / "diets.yaml")
     else:
@@ -203,3 +208,55 @@ def test_turtle_export_carries_nodes_aliases_and_edges() -> None:
     assert "nc:diet_vegan a nc:Diet ;" in turtle
     assert "nc:includes nc:diet_vegetarian" in turtle
     assert "nc:containsAllergen nc:allergen_sesame" in turtle
+
+
+ALLERGENS = """
+allergens:
+  - {id: tree_nut, label: Tree nuts, reference: law}
+  - {id: peanut, label: Peanut, reference: law}
+"""
+
+
+def test_an_ambiguous_term_cannot_also_be_an_ingredient(tmp_path: Path) -> None:
+    errors = errors_for(
+        write_kg(
+            tmp_path,
+            "- {id: nuts, label: Nuts}\n",
+            allergens=ALLERGENS + "ambiguous_terms:\n  - {term: nuts, means: [tree_nut, peanut]}\n",
+        )
+    )
+    assert any("also an ingredient name" in m for m in errors["allergens.yaml: nuts"])
+
+
+def test_an_ambiguous_term_must_name_known_allergens(tmp_path: Path) -> None:
+    errors = errors_for(
+        write_kg(
+            tmp_path,
+            "- {id: salt, label: Salt}\n",
+            allergens=ALLERGENS + "ambiguous_terms:\n  - {term: nuts, means: [tree_nut, acorn]}\n",
+        )
+    )
+    assert any("acorn" in m for messages in errors.values() for m in messages)
+
+
+def test_a_diet_word_must_name_one_diet(tmp_path: Path) -> None:
+    diets = """
+    diets:
+      - {id: omnivore, label: Omnivore, description: Anything., aliases: [regular]}
+      - {id: vegan, label: Vegan, description: No animal foods., aliases: [regular]}
+    """
+    errors = errors_for(write_kg(tmp_path, "- {id: salt, label: Salt}\n", diets=diets))
+    assert any("regular" in m for messages in errors.values() for m in messages)
+
+
+def test_diet_and_ambiguous_words_are_indexed() -> None:
+    kg = load_knowledge_graph(REAL_KG)
+    assert kg.diet_terms["plant based"] == "vegan"
+    assert kg.diet_terms["gluten free"] == "gluten_free"
+    assert kg.ambiguous_terms["nuts"] == ("tree_nut", "peanut")
+    assert kg.diets_in_force("vegan") == ("vegan", "vegetarian", "pescatarian")
+
+
+def test_turtle_export_carries_diet_aliases() -> None:
+    turtle = to_turtle(load_knowledge_graph(REAL_KG))
+    assert 'skos:altLabel "plant based"' in turtle

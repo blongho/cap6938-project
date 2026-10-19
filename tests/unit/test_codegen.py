@@ -28,11 +28,9 @@ def test_adding_an_allergen_regenerates_the_vocabulary(config_root: Path) -> Non
         (config_root / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(Path(__file__).resolve().parents[2] / relative, config_root / relative)
     allergens = config_root / "data" / "kg" / "allergens.yaml"
-    allergens.write_text(
-        allergens.read_text(encoding="utf-8")
-        + "  - id: mustard\n    label: Mustard\n    reference: EU Regulation 1169/2011\n",
-        encoding="utf-8",
-    )
+    mustard = "  - id: mustard\n    label: Mustard\n    reference: EU Regulation 1169/2011\n"
+    text = allergens.read_text(encoding="utf-8")
+    allergens.write_text(text.replace("allergens:\n", f"allergens:\n{mustard}"), encoding="utf-8")
 
     assert codegen.main(["--check", "--root", str(config_root)]) == 1
     assert codegen.main(["--root", str(config_root)]) == 0

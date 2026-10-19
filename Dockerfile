@@ -38,6 +38,8 @@ COPY --from=build /opt/venv /opt/venv
 WORKDIR /app
 COPY config ./config
 COPY data/kg ./data/kg
+# Recorded replies: offline mode replays them, and live mode falls back to them.
+COPY data/fixtures ./data/fixtures
 USER nonroot
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

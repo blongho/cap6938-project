@@ -8,7 +8,7 @@ the YAML, so the export is always the graph the reasoner actually uses.
 
 from typing import Final
 
-from nutricart.kg.loader import KnowledgeGraph, NodeKind, Relation
+from nutricart.kg.loader import KnowledgeGraph, NodeKind, Relation, term_key
 
 _PREFIXES: Final = (
     "@prefix nc: <urn:nutricart:kg:> .\n"
@@ -33,6 +33,16 @@ def _literal(text: str) -> str:
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def _alt_labels(kg: KnowledgeGraph, kind: str, kg_id: str) -> tuple[str, ...]:
+    if kind == NodeKind.INGREDIENT.value:
+        return kg.aliases[kg_id]
+    if kind == NodeKind.DIET.value:
+        label = kg.labels[f"{kind}:{kg_id}"]
+        own = {term_key(kg_id), term_key(label)}
+        return tuple(sorted(w for w, d in kg.diet_terms.items() if d == kg_id and w not in own))
+    return ()
+
+
 def to_turtle(kg: KnowledgeGraph) -> str:
     """Render every node, label, alias and typed edge, in a stable order."""
     blocks = [
@@ -48,9 +58,10 @@ def to_turtle(kg: KnowledgeGraph) -> str:
     for key in nodes:
         kind = kg.graph.nodes[key]["kind"]
         statements = [f"a {_CLASS[kind]}", f"rdfs:label {_literal(kg.labels[key])}"]
-        if kind == NodeKind.INGREDIENT.value:
-            kg_id = key.split(":", 1)[1]
-            statements.extend(f"skos:altLabel {_literal(alias)}" for alias in kg.aliases[kg_id])
+        kg_id = key.split(":", 1)[1]
+        statements.extend(
+            f"skos:altLabel {_literal(alias)}" for alias in _alt_labels(kg, kind, kg_id)
+        )
         edges = sorted(
             (relation, target) for _, target, relation in kg.graph.out_edges(key, keys=True)
         )

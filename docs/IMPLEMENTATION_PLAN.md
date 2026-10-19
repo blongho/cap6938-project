@@ -249,11 +249,11 @@ One LLM call takes the note and returns a plan plus a shopping list. Its output 
 - **Trace span fields:** `run_id, step, started_at (UTC), duration_ms, tokens_in, tokens_out, cost_usd, status, error_code, attempt`. Spans are written to `eval/traces/*.jsonl`.
 - **What is logged:** the raw intake note is not logged at INFO level (only its hash). Keys come from the environment only.
 - **Modes:**
-  - `offline`: cache only, with mocks on a cache miss
+  - `offline`: committed fixtures only; a miss is a `CACHE_MISS` error, never a network call
   - `cached`: use the cache when available, otherwise call the live service
-  - `live`
+  - `live`: call the live services, falling back to a committed reply for the same request when a call fails after its retries
 
-  The demo defaults to `offline`.
+  The default is `live`. Without its keys, and unless a mode is set explicitly, startup falls back to `offline` (ADR-019).
 
 ## 7. Demo app (`ui/streamlit_app.py`)
 
@@ -322,6 +322,8 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-016** allows certifi (MPL-2.0), and only certifi, as a named runtime license exception (`docs/adr/016-certifi-license-exception.md`).
 - **ADR-017** makes retrieval work offline: recipe vectors are committed, query vectors are replayed, and offline mode never downloads a model (`docs/adr/017-offline-embeddings.md`).
 - **ADR-018** (Proposed) pins `openai/gpt-oss-20b` and `openai/gpt-oss-120b` on Groq, because the project's key no longer lists Llama models (`docs/adr/018-groq-models.md`).
+- **ADR-019** makes the live services the default, with the offline demo as the fallback at startup and per call (`docs/adr/019-live-default-offline-fallback.md`).
+- **ADR-020** sets how intake parsing works: the model extracts the note's words, the knowledge graph maps them, and replies are committed as one fixture per request (`docs/adr/020-intake-parsing.md`).
 
 ## 12. Open items
 

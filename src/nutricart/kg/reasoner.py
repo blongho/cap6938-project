@@ -57,8 +57,7 @@ class KnowledgeGraphChecker:
 
     def diets_in_force(self, diet: str) -> tuple[str, ...]:
         """The diet itself, then every diet it includes, nearest first."""
-        reachable = nx.single_source_shortest_path_length(self._kg.diet_includes, diet)
-        return tuple(sorted(reachable, key=lambda item: (reachable[item], item)))
+        return self._kg.diets_in_force(diet)
 
     def compile_constraints(self, profile: ClientProfile) -> ForbiddenSet:
         """Close the profile's allergens, diet and exclusions over the knowledge graph."""

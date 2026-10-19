@@ -7,8 +7,8 @@ the chain. Typing the result as a Pydantic model lets the cache serialize any po
 response without knowing the port.
 """
 
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
 from typing import Protocol
 
 from pydantic import BaseModel
@@ -26,6 +26,8 @@ class Call[ResultT: BaseModel]:
         result_type: The model the call returns, used by the cache to decode a hit.
         idempotent: Only idempotent calls are retried.
         cache_key: A stable digest of the request, or ``None`` to bypass the cache.
+        attributes: Extra span attributes, such as the model and prompt hash. Never secrets
+            or untrusted text.
     """
 
     service: ServiceName
@@ -33,6 +35,12 @@ class Call[ResultT: BaseModel]:
     result_type: type[ResultT]
     idempotent: bool
     cache_key: str | None = None
+    attributes: Mapping[str, str | int | float | bool] = field(default_factory=dict)
+
+    @property
+    def namespace(self) -> str:
+        """Where this call's responses are stored, such as ``llm.complete``."""
+        return f"{self.service}.{self.operation}"
 
 
 class Middleware(Protocol):

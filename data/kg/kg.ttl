@@ -43,23 +43,48 @@ nc:allergen_wheat a nc:AllergenClass ;
     rdfs:label "Wheat" .
 
 nc:diet_gluten_free a nc:Diet ;
-    rdfs:label "Gluten-free" .
+    rdfs:label "Gluten-free" ;
+    skos:altLabel "celiac" ;
+    skos:altLabel "celiac disease" ;
+    skos:altLabel "coeliac" ;
+    skos:altLabel "coeliac disease" ;
+    skos:altLabel "gluten" ;
+    skos:altLabel "gluten intolerance" ;
+    skos:altLabel "gluten sensitivity" ;
+    skos:altLabel "no gluten" ;
+    skos:altLabel "non celiac gluten sensitivity" .
 
 nc:diet_low_carb a nc:Diet ;
-    rdfs:label "Low-carbohydrate" .
+    rdfs:label "Low-carbohydrate" ;
+    skos:altLabel "keto" ;
+    skos:altLabel "ketogenic" .
 
 nc:diet_omnivore a nc:Diet ;
-    rdfs:label "Omnivore" .
+    rdfs:label "Omnivore" ;
+    skos:altLabel "no diet" ;
+    skos:altLabel "no dietary restrictions" ;
+    skos:altLabel "no restrictions" ;
+    skos:altLabel "omnivorous" ;
+    skos:altLabel "regular" ;
+    skos:altLabel "standard" .
 
 nc:diet_pescatarian a nc:Diet ;
-    rdfs:label "Pescatarian" .
+    rdfs:label "Pescatarian" ;
+    skos:altLabel "pescetarian" ;
+    skos:altLabel "pesco vegetarian" .
 
 nc:diet_vegan a nc:Diet ;
     rdfs:label "Vegan" ;
+    skos:altLabel "fully plant based" ;
+    skos:altLabel "plant based" ;
+    skos:altLabel "strict vegetarian" ;
     nc:includes nc:diet_vegetarian .
 
 nc:diet_vegetarian a nc:Diet ;
     rdfs:label "Vegetarian" ;
+    skos:altLabel "lacto ovo vegetarian" ;
+    skos:altLabel "meatless" ;
+    skos:altLabel "ovo lacto vegetarian" ;
     nc:includes nc:diet_pescatarian .
 
 nc:ingredient_aioli a nc:Ingredient ;

@@ -33,3 +33,14 @@ allergens:
   - id: sesame
     label: Sesame
     reference: FASTER Act of 2021 (Pub. L. 117-11), 21 U.S.C. 321(qq)
+
+# Words a note may use for more than one allergen class. The parser excludes every class a word
+# means and asks the dietitian which one the note meant. A term must not also be an ingredient
+# name, so its meaning is never decided twice.
+ambiguous_terms:
+  - term: nuts
+    aliases: [nut]
+    means: [tree_nut, peanut]
+  - term: seafood
+    aliases: [sea food]
+    means: [fish, shellfish]

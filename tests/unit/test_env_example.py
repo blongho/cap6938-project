@@ -42,7 +42,7 @@ def _documented(project_root: Path) -> dict[str, tuple[str, str]]:
 def _as_env(value: Any) -> str:
     if isinstance(value, bool):
         return "true" if value else "false"
-    if isinstance(value, list):
+    if isinstance(value, (list, dict)):
         return json.dumps(value)
     return str(value)
 

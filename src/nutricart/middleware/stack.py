@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Builds the middleware chain for one port, always in the same order.
 
-``tracing → cache → rate limit → retry → faults → adapter``: tracing sees everything, a
-cache hit costs nothing, and injected faults go through the real retry path.
+``tracing → cache → fallback → rate limit → retry → faults → adapter``: tracing sees
+everything, a cache hit costs nothing, the fixture fallback acts only after retries have
+given up, and injected faults go through the real retry path.
 """
 
 import time
@@ -15,11 +16,40 @@ from nutricart.config import Settings
 from nutricart.determinism import derive_rng
 from nutricart.domain.models import ServiceName
 from nutricart.middleware.base import Invoker, Middleware
-from nutricart.middleware.cache import Cache, CacheStore
+from nutricart.middleware.cache import (
+    Cache,
+    CacheStore,
+    FixtureStore,
+    SqliteCacheStore,
+    TieredStore,
+)
+from nutricart.middleware.fallback import FixtureFallback
 from nutricart.middleware.faults import FaultInjector
 from nutricart.middleware.ratelimit import RateLimit, TokenBucket
 from nutricart.middleware.retry import Retry
 from nutricart.middleware.tracing import Tracing
+
+
+def build_fixture_store(settings: Settings) -> FixtureStore:
+    """The committed fixtures that offline mode replays and live mode falls back to."""
+    return FixtureStore(settings.resolve(settings.paths.fixtures_dir))
+
+
+def build_cache_store(settings: Settings) -> CacheStore:
+    """The store behind the cache layer for the current mode.
+
+    Offline mode reads only the committed fixtures. The other modes read the fixtures, then
+    the local cache, and write new responses to the local cache, or to the fixtures while
+    recording.
+    """
+    fixtures = build_fixture_store(settings)
+    if settings.mode == "offline":
+        return fixtures
+    local = SqliteCacheStore(
+        settings.resolve(settings.paths.cache_db), busy_timeout_s=settings.cache.busy_timeout_s
+    )
+    writer: CacheStore = fixtures if settings.cache.record_fixtures else local
+    return TieredStore(readers=(fixtures, local), writer=writer)
 
 
 def build_invoker(
@@ -28,6 +58,7 @@ def build_invoker(
     *,
     tracer: Tracer | None,
     cache_store: CacheStore | None,
+    fallback_store: CacheStore | None = None,
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], float] = time.monotonic,
 ) -> Invoker:
@@ -38,6 +69,8 @@ def build_invoker(
         service: The port the chain wraps.
         tracer: ``None`` when tracing is disabled.
         cache_store: ``None`` for ports whose responses must never be cached.
+        fallback_store: The committed fixtures to fall back to, or ``None`` for no fallback.
+            Ignored offline, where the cache already answers only from fixtures.
         sleep: Injected so tests do not wait.
         clock: Injected so tests control time.
 
@@ -49,6 +82,12 @@ def build_invoker(
         layers.append(Tracing(tracer))
     if cache_store is not None and settings.cache.policy != "off":
         layers.append(Cache(cache_store, settings.cache.policy))
+    if (
+        fallback_store is not None
+        and settings.cache.fixture_fallback
+        and settings.mode != "offline"
+    ):
+        layers.append(FixtureFallback(fallback_store))
     limit = settings.rate_limits.for_service(service)
     layers.append(
         RateLimit(

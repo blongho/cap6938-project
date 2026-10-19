@@ -4,8 +4,9 @@
 
 Validation happens here, at load, so a malformed graph stops startup instead of quietly
 weakening a safety check. Every relation must point at a node that exists. Each name must
-resolve to exactly one ingredient. The ``is_a``/``derived_from`` relations and diet
-inclusion must be acyclic, so their closures are well defined.
+resolve to exactly one ingredient, each diet word to one diet, and an ambiguous allergy word
+must not also name an ingredient. The ``is_a``/``derived_from`` relations and diet inclusion
+must be acyclic, so their closures are well defined.
 """
 
 from __future__ import annotations
@@ -59,6 +60,11 @@ def normalize_name(text: str) -> str:
     return _WHITESPACE.sub(" ", text.replace("_", " ")).strip().casefold()
 
 
+def term_key(text: str) -> str:
+    """Lookup form for diet and allergy words, where "plant-based" equals "plant based"."""
+    return normalize_name(text.replace("-", " "))
+
+
 def singular_forms(name: str) -> tuple[str, ...]:
     """Plural-to-singular guesses, tried only after an exact lookup fails."""
     forms: list[str] = []
@@ -87,6 +93,8 @@ class KnowledgeGraph:
         allergen_roots: Allergen id to the ingredient ids that contain it directly.
         diet_roots: Diet id to the ingredient ids that break it directly.
         references: Citation keys to citations.
+        diet_terms: Diet word (id, label or alias, as :func:`term_key`) to diet id.
+        ambiguous_terms: Ambiguous allergy word to every allergen id it can mean.
     """
 
     graph: nx.MultiDiGraph[str]
@@ -98,6 +106,8 @@ class KnowledgeGraph:
     allergen_roots: Mapping[str, tuple[str, ...]]
     diet_roots: Mapping[str, tuple[str, ...]]
     references: Mapping[str, str]
+    diet_terms: Mapping[str, str]
+    ambiguous_terms: Mapping[str, tuple[str, ...]]
 
     @property
     def ingredient_ids(self) -> frozenset[str]:
@@ -107,6 +117,11 @@ class KnowledgeGraph:
     def label(self, kind: NodeKind, kg_id: str) -> str:
         """Display label of a node."""
         return self.labels[node_key(kind, kg_id)]
+
+    def diets_in_force(self, diet: str) -> tuple[str, ...]:
+        """The diet itself, then every diet it includes, nearest first."""
+        reachable = nx.single_source_shortest_path_length(self.diet_includes, diet)
+        return tuple(sorted(reachable, key=lambda item: (reachable[item], item)))
 
     def resolve(self, name: str) -> str | None:
         """Map an ingredient name to its id.
@@ -145,7 +160,8 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
         ConfigError: A file is missing or malformed, a relation points nowhere, a name is
             ambiguous, or a relation forms a cycle. Errors name files and nodes only.
     """
-    allergens = _validated(AllergenCatalog, kg_dir / ALLERGENS_FILE).allergens
+    allergen_catalog = _validated(AllergenCatalog, kg_dir / ALLERGENS_FILE)
+    allergens = allergen_catalog.allergens
     diets = _validated(DietCatalog, kg_dir / DIETS_FILE).diets
     catalog = _validated(IngredientCatalog, kg_dir / INGREDIENTS_FILE)
 
@@ -234,6 +250,21 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
                     INGREDIENTS_FILE, ingredient.id, f"the name '{name}' is also used by {owner}"
                 )
 
+    diet_terms: dict[str, str] = {}
+    for diet in diets:
+        for word in {term_key(n) for n in (diet.id, diet.label, *diet.aliases)}:
+            owner = diet_terms.setdefault(word, diet.id)
+            if owner != diet.id:
+                problem(DIETS_FILE, diet.id, f"the word '{word}' is also used by {owner}")
+    ambiguous_terms: dict[str, tuple[str, ...]] = {}
+    for entry in allergen_catalog.ambiguous_terms:
+        for word in {term_key(n) for n in (entry.term, *entry.aliases)}:
+            if word in names:
+                problem(ALLERGENS_FILE, entry.term, f"'{word}' is also an ingredient name")
+            if word in ambiguous_terms:
+                problem(ALLERGENS_FILE, entry.term, f"'{word}' is listed twice")
+            ambiguous_terms[word] = entry.means
+
     ingredient_labels = {
         kg_id: labels[node_key(NodeKind.INGREDIENT, kg_id)] for kg_id in ingredient_ids
     }
@@ -258,4 +289,6 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
         allergen_roots={key: tuple(value) for key, value in allergen_roots.items()},
         diet_roots={key: tuple(value) for key, value in diet_roots.items()},
         references=dict(catalog.references),
+        diet_terms=diet_terms,
+        ambiguous_terms=ambiguous_terms,
     )

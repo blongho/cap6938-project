@@ -4,11 +4,16 @@
 
 In ``read_only`` (offline) mode a miss raises :class:`CacheMiss` instead of reaching the
 network, which is what makes the offline guarantee enforceable rather than hoped for.
+
+Two stores exist. The local SQLite cache is gitignored runtime state. The fixture store is
+committed: one JSON file per response, so a review shows exactly what offline mode replays.
 """
 
+import json
 import logging
+import re
 import sqlite3
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
@@ -86,6 +91,76 @@ class SqliteCacheStore:
             )
 
 
+_SAFE_NAMESPACE: Final = re.compile(r"^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$")
+_SAFE_KEY: Final = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+
+
+class FixtureStore:
+    """Committed responses under ``<root>/<namespace>/<key>.json``.
+
+    Namespaces and keys are checked against strict patterns before they become paths, so no
+    key can name a file outside the fixture directory.
+    """
+
+    def __init__(self, root: Path) -> None:
+        """Create the store. Directories are created by the first write."""
+        self._root = root
+
+    def _path(self, namespace: str, key: str) -> Path:
+        if not _SAFE_NAMESPACE.match(namespace) or not _SAFE_KEY.match(key):
+            raise ValueError("fixture namespace or key has an unsafe form")
+        return self._root / namespace / f"{key}.json"
+
+    def get(self, namespace: str, key: str) -> str | None:
+        """Return the stored response JSON, or ``None`` when there is no fixture."""
+        path = self._path(namespace, key)
+        if not path.is_file():
+            return None
+        entry = json.loads(path.read_text(encoding="utf-8"))
+        return json.dumps(entry["response"], ensure_ascii=False)
+
+    def put(self, namespace: str, key: str, value: str) -> None:
+        """Write one fixture as stable, reviewable JSON."""
+        path = self._path(namespace, key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        entry = {
+            "namespace": namespace,
+            "request_sha256": key,
+            "recorded_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "response": json.loads(value),
+        }
+        path.write_text(
+            json.dumps(entry, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+
+
+class TieredStore:
+    """Reads from several stores in order and writes to one."""
+
+    def __init__(self, readers: Sequence[CacheStore], writer: CacheStore) -> None:
+        """Create the store.
+
+        Args:
+            readers: Consulted in order; the first hit wins.
+            writer: Receives every new entry.
+        """
+        self._readers = tuple(readers)
+        self._writer = writer
+
+    def get(self, namespace: str, key: str) -> str | None:
+        """Return the first stored value."""
+        for reader in self._readers:
+            if (value := reader.get(namespace, key)) is not None:
+                return value
+        return None
+
+    def put(self, namespace: str, key: str, value: str) -> None:
+        """Store in the writer."""
+        self._writer.put(namespace, key, value)
+
+
 class Cache:
     """Serves hits, stores misses (``read_write``) or refuses misses (``read_only``)."""
 
@@ -101,7 +176,7 @@ class Cache:
         if self._policy == "off" or call.cache_key is None:
             return proceed()
         span = trace.get_current_span()
-        namespace = f"{call.service}.{call.operation}"
+        namespace = call.namespace
         stored = self._store.get(namespace, call.cache_key)
         if stored is not None:
             try:

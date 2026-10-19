@@ -6,28 +6,44 @@
 # Ingredient-to-diet `violates_diet` edges belong in ingredients.yaml.
 # `includes` lists diets whose rules this diet also follows: a vegan diet breaks on everything
 # a vegetarian one does, and a vegetarian diet on everything a pescatarian one does.
+# `aliases` are other words an intake note may use for a diet. Hyphens count as spaces.
 diets:
   - id: omnivore
     label: Omnivore
     description: No diet-based ingredient restrictions. Allergens and exclusions still apply.
+    aliases: [omnivorous, no diet, no restrictions, no dietary restrictions, regular, standard]
   - id: vegetarian
     label: Vegetarian
     description: >-
       Excludes meat, poultry, fish, shellfish and slaughter by-products such as gelatin.
       Allows milk and eggs.
     includes: [pescatarian]
+    aliases: [lacto ovo vegetarian, ovo lacto vegetarian, meatless]
   - id: vegan
     label: Vegan
     description: Excludes every animal-derived ingredient, including milk, eggs and honey.
     includes: [vegetarian]
+    aliases: [plant based, fully plant based, strict vegetarian]
   - id: pescatarian
     label: Pescatarian
     description: Excludes meat and poultry. Allows fish, shellfish, milk and eggs.
+    aliases: [pescetarian, pesco vegetarian]
   - id: gluten_free
     label: Gluten-free
     description: Excludes wheat, barley, rye and ingredients derived from them.
     reference: 21 CFR 101.91 (FDA gluten-free labeling)
+    aliases:
+      - gluten
+      - no gluten
+      - celiac
+      - coeliac
+      - celiac disease
+      - coeliac disease
+      - gluten intolerance
+      - gluten sensitivity
+      - non celiac gluten sensitivity
   - id: low_carb
     label: Low-carbohydrate
     description: Keeps carbohydrate below 26% of daily energy.
     reference: Feinman et al. 2015, Nutrition 31(1):1-13
+    aliases: [low carb, low carbohydrate, keto, ketogenic]

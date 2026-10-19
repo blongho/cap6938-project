@@ -34,11 +34,24 @@ class AllergenDefinition(_Source):
     reference: Text
 
 
+class AmbiguousTerm(_Source):
+    """A word that names several allergen classes at once, such as "nuts".
+
+    The parser excludes every class the word can mean and asks which one the note meant, so
+    the ambiguity can only make a plan stricter until the dietitian answers.
+    """
+
+    term: Alias
+    aliases: tuple[Alias, ...] = ()
+    means: tuple[KgId, ...] = Field(min_length=2)
+
+
 class DietDefinition(_Source):
     """One diet as declared in ``diets.yaml``.
 
     ``includes`` names diets whose rules this one also follows, so a vegan diet inherits
-    every vegetarian violation without repeating it.
+    every vegetarian violation without repeating it. ``aliases`` are other words a note may
+    use for the diet, such as "plant-based".
     """
 
     id: KgId
@@ -46,6 +59,7 @@ class DietDefinition(_Source):
     description: Text
     reference: Text | None = None
     includes: tuple[KgId, ...] = ()
+    aliases: tuple[Alias, ...] = ()
 
 
 class IngredientDefinition(_Source):
@@ -85,10 +99,21 @@ class AllergenCatalog(_Source):
     """The whole allergens file. Ids must be unique so the generated Literal is a set."""
 
     allergens: tuple[AllergenDefinition, ...] = Field(min_length=1)
+    ambiguous_terms: tuple[AmbiguousTerm, ...] = ()
 
     @model_validator(mode="after")
     def _unique(self) -> Self:
         _require_unique([item.id for item in self.allergens], "allergen")
+        _require_unique([item.term for item in self.ambiguous_terms], "ambiguous term")
+        known = {item.id for item in self.allergens}
+        unknown = sorted(
+            f"{item.term} means {target}"
+            for item in self.ambiguous_terms
+            for target in item.means
+            if target not in known
+        )
+        if unknown:
+            raise ValueError(f"ambiguous terms name unknown allergens: {'; '.join(unknown)}")
         return self
 
 

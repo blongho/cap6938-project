@@ -11,13 +11,69 @@ FAKE_GROQ = "gsk_test_value_not_a_real_key_0001"
 FAKE_FDC = "fdc-test-value-not-a-real-key-0001"
 
 
-def test_defaults_are_offline_and_key_free(config_root: Path) -> None:
+def test_without_keys_the_live_default_falls_back_to_offline(config_root: Path) -> None:
     settings = load_settings(root=config_root, use_env_file=False)
     assert settings.mode == "offline"
     assert settings.cache.policy == "read_only"
     assert settings.required_secrets == frozenset()
+    assert settings.fallback is not None
+    assert settings.fallback.requested == "live"
+    assert settings.fallback.missing == ("FDC_API_KEY", "GROQ_API_KEY")
     assert settings.retry.max_attempts == 3
     assert settings.api.host == "127.0.0.1"
+
+
+def test_with_keys_the_default_is_live(config_root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GROQ_API_KEY", FAKE_GROQ)
+    monkeypatch.setenv("FDC_API_KEY", FAKE_FDC)
+    settings = load_settings(root=config_root, use_env_file=False)
+    assert settings.mode == "live"
+    assert settings.cache.policy == "off"
+    assert settings.fallback is None
+
+
+@pytest.mark.parametrize("source", ["argument", "environment", "dotenv"])
+def test_an_explicit_mode_never_falls_back(
+    config_root: Path, monkeypatch: pytest.MonkeyPatch, source: str
+) -> None:
+    if source == "environment":
+        monkeypatch.setenv("NUTRICART_MODE", "live")
+    if source == "dotenv":
+        (config_root / ".env").write_text("NUTRICART_MODE=live\n", encoding="utf-8")
+    with pytest.raises(ConfigError) as caught:
+        load_settings(
+            root=config_root, mode="live" if source == "argument" else None, use_env_file=True
+        )
+    assert "GROQ_API_KEY" in str(caught.value.errors)
+
+
+def test_live_mode_cannot_use_a_read_only_cache(
+    config_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("GROQ_API_KEY", FAKE_GROQ)
+    monkeypatch.setenv("FDC_API_KEY", FAKE_FDC)
+    monkeypatch.setenv("NUTRICART_CACHE__POLICY", "read_only")
+    with pytest.raises(ConfigError) as caught:
+        load_settings(root=config_root, use_env_file=False)
+    assert "NUTRICART_CACHE__POLICY" in str(caught.value.errors)
+
+
+def test_recording_needs_a_writable_cache(
+    config_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_CACHE__RECORD_FIXTURES", "true")
+    with pytest.raises(ConfigError) as caught:
+        load_settings(root=config_root, use_env_file=False)
+    assert "record_fixtures" in str(caught.value.errors)
+
+
+def test_the_configured_model_must_have_a_price(
+    config_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_LLM__MODEL", "some/unpriced-model")
+    with pytest.raises(ConfigError) as caught:
+        load_settings(root=config_root, use_env_file=False)
+    assert "llm" in caught.value.errors
 
 
 def test_environment_overrides_nested_values(

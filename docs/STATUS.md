@@ -10,18 +10,30 @@ Status words:
   row says which part.
 - **Not started** means no code exists yet.
 
-Last updated: 2026-10-18.
+Last updated: 2026-10-19.
 
 | # | Build-order task (plan §10) | Status | Evidence / what is missing |
 |---|---|---|---|
 | 1 | Repo skeleton | Partial | Lint, types and tests pass on macOS (`uv run nox -s lint types tests`, 256 tests). After ADR-014 the same checks (ruff format and check, mypy, pytest) pass on Linux with 274 tests; rerun `nox` on macOS to confirm. The secret scan, REUSE, pip-audit and pip-licenses pass locally (`uv run nox -s security`). `docker compose up` serves `/v1/health`. **Missing:** a green CI run on Ubuntu and Windows, which needs the first push. |
 | 2 | Recipe source and 150+ normalized recipes | Not started | The `Recipe` model requires `source` and `license` (`domain/models.py`). |
 | 3 | KG v1 and reasoner | Done | 230 ingredients, 9 allergen classes and 6 diets (`data/kg/*.yaml`, ADR-015). There is a validating loader (`kg/loader.py`), a reasoner implementing `Checker` (`kg/reasoner.py`) and a Turtle export (`data/kg/kg.ttl`). The closure tests pass on macOS (`tests/unit/test_kg_reasoner.py`, `tests/unit/test_kg_loader.py`, 81 tests, including a property test against graph reachability). The reasoner is not yet called by a pipeline; that happens in step 5. |
-| 4 | Parser, MockLLM, Groq adapter, cache | Not started | The `LLMProvider` port, the cache middleware and `SqliteCacheStore` exist. |
+| 4 | Parser, MockLLM, Groq adapter, cache | Done | The 10 dev notes parse offline from committed fixtures, and each equals its gold profile (`tests/integration/test_intake_offline.py`, run on macOS). The fixtures were recorded live from Groq with `uv run nox -s record -- --split dev`. The live path was also checked from the container. The parser, profile mapping, Groq adapter, fixture stores and fallback have unit tests: 535 tests in total pass (`uv run nox -s lint types tests`). The scripted test double is `ScriptedLLM` (`tests/support.py`). The parser is not yet called by a pipeline; that happens in step 5. |
 | 5 | Retrieval, KG filter, selector, portions | Not started | `Retriever`, `Reranker` and `Step` ports are defined. |
 | 6 | FDC adapter, naive linker, verifier | Not started | The `NutrientSource` port is defined. |
 | 7 | List builder, Kroger adapter on hand-written fixtures, CSV export, Streamlit v1 | Not started | The store-neutral `CommercePort` and the `ProductMatch` and `CommerceResult` models are defined (ADR-014). |
 | 8–15 | Benchmark onward | Not started | |
+
+## Built in step 4
+
+| Area | Where | Tests |
+|---|---|---|
+| Live default with an offline fallback at startup and per call (ADR-019) | `src/nutricart/config.py`, `src/nutricart/middleware/fallback.py`, `compose.yaml` | `tests/unit/test_config.py`, `tests/unit/test_fixtures_and_fallback.py`, `tests/integration/test_intake_offline.py` |
+| Intake parser: note limits, delimiting, strict schema, bounded re-prompt (ADR-020) | `src/nutricart/parser/intake.py`, `src/nutricart/domain/llm_schema.py`, `src/nutricart/prompts/` | `tests/unit/test_intake_parser.py`, `tests/unit/test_prompts_and_schema.py` |
+| Profile mapping through the KG: synonyms, ambiguous words, unknown allergies, multiple diets | `src/nutricart/parser/profile.py`, `data/kg/diets.yaml`, `data/kg/allergens.yaml` | `tests/unit/test_profile_builder.py`, including a property test; `tests/unit/test_kg_loader.py` |
+| Groq adapter, allowlisted HTTP client, provider registry | `src/nutricart/adapters/`, `src/nutricart/registry.py` | `tests/unit/test_groq_adapter.py` |
+| Committed fixtures, tiered cache store, recorder | `src/nutricart/middleware/cache.py`, `src/nutricart/record.py`, `data/fixtures/` | `tests/unit/test_fixtures_and_fallback.py` |
+| Benchmark seed: 10 dev notes with gold profiles | `data/benchmark/`, `src/nutricart/benchmark.py` | `tests/unit/test_benchmark.py` |
+| The parse use case with step and call spans | `src/nutricart/service.py` | `tests/integration/test_intake_offline.py` |
 
 ## Built in step 1
 

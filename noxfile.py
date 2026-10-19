@@ -6,11 +6,14 @@
     uv run nox -s security             # secret scan, vulnerabilities, licenses, REUSE
     uv run nox -s codegen              # regenerate derived artifacts
     uv run nox -s api                  # serve the API on the configured host and port
+    uv run nox -s record -- --split dev  # record live replies for offline replay (needs keys)
 
 Sessions run in the uv-managed project environment rather than building their own, so the
 tools and versions are exactly those pinned in ``uv.lock``.
 """
 
+import json
+import os
 import shutil
 import sys
 import tempfile
@@ -39,6 +42,19 @@ ALLOWED_RUNTIME_LICENSES = ";".join(
         "0BSD",
     ]
 )
+# Named exceptions to the allowlist, each pinned to the one license it may have. A change of
+# license, or any other copyleft package, still fails the build. certifi is Mozilla's CA bundle:
+# MPL-2.0 is file-level copyleft and the package is used unmodified, so the MIT code is unaffected.
+RUNTIME_LICENSE_EXCEPTIONS = {"certifi": "Mozilla Public License 2.0 (MPL 2.0)"}
+# Recording pace for Groq's free plan (8,000 tokens a minute, about 1,300 per parse), and a
+# retry ceiling long enough to honour its Retry-After. Each can be overridden with the same
+# variable in the environment.
+RECORD_PACING = {
+    "NUTRICART_RATE_LIMITS__LLM__RATE_PER_S": "0.08",
+    "NUTRICART_RATE_LIMITS__LLM__BURST": "1",
+    "NUTRICART_RATE_LIMITS__LLM__MAX_WAIT_S": "120",
+    "NUTRICART_RETRY__MAX_DELAY_S": "30",
+}
 
 
 @nox.session
@@ -70,6 +86,23 @@ def codegen(session: nox.Session) -> None:
 def api(session: nox.Session) -> None:
     """Serve the HTTP API (offline mode unless NUTRICART_MODE says otherwise)."""
     session.run("nutricart-api")
+
+
+@nox.session
+def record(session: nox.Session) -> None:
+    """Record live replies into data/fixtures/ for offline replay. Needs the live keys.
+
+    Cached mode is forced, so an existing fixture is reused instead of re-recorded, and the
+    fallback is off, so every reply is a real one.
+    """
+    env = {
+        "NUTRICART_MODE": "cached",
+        "NUTRICART_CACHE__POLICY": "read_write",
+        "NUTRICART_CACHE__RECORD_FIXTURES": "true",
+        "NUTRICART_CACHE__FIXTURE_FALLBACK": "false",
+        **{name: os.environ.get(name, default) for name, default in RECORD_PACING.items()},
+    }
+    session.run("python", "-m", "nutricart.record", *session.posargs, env=env)
 
 
 @nox.session
@@ -108,9 +141,26 @@ def security(session: nox.Session) -> None:
         session.run(
             "pip-licenses", "--python", str(python), "--from", "mixed", "--partial-match",
             "--allow-only", ALLOWED_RUNTIME_LICENSES,
+            "--ignore-packages", *RUNTIME_LICENSE_EXCEPTIONS,
         )  # fmt: skip
+        _check_license_exceptions(session, python)
 
     session.run("reuse", "lint")
+
+
+def _check_license_exceptions(session: nox.Session, python: Path) -> None:
+    report = session.run(
+        "pip-licenses", "--python", str(python), "--from", "mixed", "--format", "json",
+        "--packages", *RUNTIME_LICENSE_EXCEPTIONS,
+        silent=True,
+    )  # fmt: skip
+    found = {row["Name"].lower(): row["License"] for row in json.loads(str(report))}
+    for name, expected in RUNTIME_LICENSE_EXCEPTIONS.items():
+        if name in found and found[name] != expected:
+            session.error(
+                f"{name} is now licensed {found[name]!r} instead of {expected!r}. "
+                "Review its exception before allowing it."
+            )
 
 
 def _has_commits(session: nox.Session) -> bool:

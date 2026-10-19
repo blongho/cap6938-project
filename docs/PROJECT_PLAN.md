@@ -113,7 +113,7 @@ The UI is a single page. It shows the input note, the parsed profile, retrieved 
 | 3. Conflicting constraints | The system detects infeasibility and asks a clarifying question instead of producing a bad plan |
 | 4. Fault toggle | Injected 429 / malformed output → visible retry and recovery |
 
-The demo runs offline: the recipe index and KG are local, and FDC and LLM responses are cached. A backup screen recording is made before the presentation.
+The demo uses the live services when their keys are set and falls back to the offline demo otherwise, or when a call fails after its retries (ADR-019). The recipe index and KG are local, and FDC and LLM responses for the scripted scenarios are committed. A backup screen recording is made before the presentation.
 
 ## 8. Milestones
 

@@ -18,6 +18,8 @@ classifiers = [
 ]
 dependencies = [
     "fastapi>=0.143.3",
+    "httpx>=0.28.1",
+    "jinja2>=3.1.6",
     "networkx>=3.7",
     "opentelemetry-api>=1.45.1",
     "opentelemetry-sdk>=1.45.1",
@@ -30,13 +32,15 @@ dependencies = [
 [project.scripts]
 nutricart-api = "nutricart.interfaces.api.__main__:main"
 
+[project.entry-points."nutricart.llm_providers"]
+groq = "nutricart.adapters.llm.groq:create"
+
 [build-system]
 requires = ["uv_build>=0.11.2,<0.12"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "httpx>=0.28.1",
     "hypothesis>=6.170.1",
     "mypy>=2.4.0",
     "nox>=2026.8.17",

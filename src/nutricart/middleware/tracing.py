@@ -32,6 +32,8 @@ class Tracing:
         ) as span:
             span.set_attribute(semconv.SERVICE, call.service)
             span.set_attribute(semconv.OPERATION, call.operation)
+            for name, value in call.attributes.items():
+                span.set_attribute(name, value)
             if (run_id := current_run_id()) is not None:
                 span.set_attribute(semconv.RUN_ID, run_id)
             try:

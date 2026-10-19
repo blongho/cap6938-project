@@ -1,8 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
 #
-# `docker compose up --build` serves the API on http://127.0.0.1:8000 in offline mode with no
-# keys. The published port is bound to localhost only.
+# `docker compose up --build` serves the API on http://127.0.0.1:8000. It uses the live services
+# when their keys are set in the shell or in .env, and falls back to the offline demo when they
+# are not. The published port is bound to localhost only.
 name: nutricart
 
 services:
@@ -10,7 +11,12 @@ services:
     build: .
     image: nutricart:dev
     environment:
-      NUTRICART_MODE: ${NUTRICART_MODE:-offline}
+      # Empty unless set, so the live default and its offline fallback apply.
+      NUTRICART_MODE: ${NUTRICART_MODE:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      FDC_API_KEY: ${FDC_API_KEY:-}
+      KROGER_CLIENT_ID: ${KROGER_CLIENT_ID:-}
+      KROGER_CLIENT_SECRET: ${KROGER_CLIENT_SECRET:-}
       # Inside the container the server must listen on every interface. Only the
       # localhost-bound published port below makes it reachable.
       NUTRICART_API__HOST: 0.0.0.0

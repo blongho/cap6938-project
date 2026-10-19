@@ -8,13 +8,16 @@ CAP 6938: AI Knowledge Systems (UCF).
 > **Research prototype, not a medical device.** NutriCart drafts plans for a registered
 > dietitian to review. It works on synthetic data only and does not give medical advice.
 
-**Status:** build step 1, the repository skeleton. See [docs/STATUS.md](docs/STATUS.md) for
-what is built and [docs/README.md](docs/README.md) for the documentation map.
+**Status:** build steps 1, 3 and 4: the skeleton, the knowledge graph and the intake parser.
+See [docs/STATUS.md](docs/STATUS.md) for what is built and [docs/README.md](docs/README.md) for
+the documentation map.
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/). No API keys, GPU or network access are needed after
-installation.
+You need [uv](https://docs.astral.sh/uv/). NutriCart uses the live services (Groq, USDA
+FoodData Central, Kroger) when their keys are set in `.env`, and falls back to the offline demo,
+which replays committed responses, when they are not. No GPU is needed, and without keys no
+network access is needed after installation.
 
 ```bash
 uv sync --frozen                    # install the locked environment (Python 3.12)
@@ -38,11 +41,13 @@ The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
 | `uv run nox -s lint types tests` | Formatting, lint, strict types, tests. Run before every change is declared done. |
 | `uv run nox -s security` | gitleaks, pip-audit, the runtime license allowlist, REUSE. Needs `gitleaks` on `PATH`. |
 | `uv run nox -s codegen` | Regenerates the vocabulary module and API contract docs from their sources. |
+| `uv run nox -s record -- --split dev` | Records live LLM replies for the benchmark notes into `data/fixtures/`, for offline replay. Needs the keys. |
 | `uv run pre-commit install` | Installs the hooks: ruff, mypy, gitleaks, REUSE and codegen. |
 
 Configuration lives in [`config/base.yaml`](config/base.yaml). Every value can be overridden
 with an environment variable, and each one is documented in [`.env.example`](.env.example).
-Secrets come only from the environment.
+Secrets come only from the environment. Put only the keys, and the values you mean to change,
+in `.env`: a value set there overrides the mode profiles too.
 
 ## Architecture
 

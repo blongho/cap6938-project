@@ -107,6 +107,12 @@ class NutriCartError(Exception):
         super().__init__(self.message)
 
 
+class InvalidInput(NutriCartError):
+    """Caller input failed validation, such as an empty or oversized intake note."""
+
+    code = ErrorCode.VALIDATION_FAILED
+
+
 class ConfigError(NutriCartError):
     """Configuration is missing or invalid; raised at startup so the process fails fast."""
 

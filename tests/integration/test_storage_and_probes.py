@@ -85,7 +85,7 @@ class FakeResponse:
 
 class TestHealthcheck:
     def test_probes_loopback_when_bound_to_all_interfaces(
-        self, monkeypatch: pytest.MonkeyPatch, project_root: Path
+        self, monkeypatch: pytest.MonkeyPatch, config_root: Path
     ) -> None:
         seen: list[str] = []
 
@@ -93,7 +93,7 @@ class TestHealthcheck:
             seen.append(url)
             return FakeResponse(200)
 
-        monkeypatch.chdir(project_root)
+        monkeypatch.chdir(config_root)
         monkeypatch.setenv("NUTRICART_API__HOST", "0.0.0.0")  # noqa: S104 - the case under test
         monkeypatch.setenv("NUTRICART_API__PORT", "8123")
         monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
@@ -101,11 +101,11 @@ class TestHealthcheck:
         assert seen == ["http://127.0.0.1:8123/v1/health"]
 
     def test_unreachable_server_is_unhealthy(
-        self, monkeypatch: pytest.MonkeyPatch, project_root: Path
+        self, monkeypatch: pytest.MonkeyPatch, config_root: Path
     ) -> None:
         def refuse(url: str, timeout: float) -> FakeResponse:
             raise urllib.error.URLError("connection refused")
 
-        monkeypatch.chdir(project_root)
+        monkeypatch.chdir(config_root)
         monkeypatch.setattr(urllib.request, "urlopen", refuse)
         assert healthcheck.main() == 1

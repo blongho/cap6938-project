@@ -17,10 +17,19 @@ Third-party material in this repository
   allergens, the FARE allergen avoidance guides and the Academy of Nutrition and Dietetics
   position paper on vegetarian diets. They cite these sources only and copy no text from them.
 
-No third-party data, models or recipes are bundled yet. An entry is added here in the same
+* data/fixtures/llm.complete/ holds replies recorded from the openai/gpt-oss-20b model, an
+  open-weights model released under the Apache License 2.0, served by Groq. They answer the
+  synthetic notes in data/benchmark/ and contain no credentials. NutriCart does not bundle the
+  model itself.
+
+No other third-party data, models or recipes are bundled yet. An entry is added here in the same
 change that adds such material, including USDA FoodData Central responses (U.S. public domain),
-the licenses of downloaded embedding and reranker models, every recipe source, and the Llama
-Community License acknowledgement for cached LLM outputs.
+the licenses of downloaded embedding and reranker models, and every recipe source.
 
 Runtime dependencies are installed from PyPI and are not redistributed here. CI restricts them
-to permissive licenses (nox -s security).
+to permissive licenses (nox -s security), with one named exception:
+
+* certifi, Mozilla's CA certificate bundle for Python, is licensed under the Mozilla Public
+  License 2.0. NutriCart uses it unmodified through httpx. Its source code is available at
+  https://github.com/certifi/python-certifi. CI allows it by name and fails if its license
+  changes.

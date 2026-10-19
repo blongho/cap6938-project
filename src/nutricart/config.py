@@ -10,11 +10,17 @@ Precedence, lowest to highest::
 ``base.yaml`` holds every default, so it is the one place a tunable is defined. Any value can
 be overridden with ``NUTRICART_<SECTION>__<FIELD>`` without a code change. Secrets are read
 only from the environment, as ``SecretStr``, and are rejected if they appear in a YAML file.
+
+The default mode calls live services. When their keys are missing and no mode was asked for
+explicitly, loading falls back to offline mode, so a fresh clone still runs with no keys. An
+explicitly requested mode never falls back: a missing key then stops startup.
 """
 
 import math
 import os
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Any, Final, Literal, Self, get_args
 
@@ -24,6 +30,7 @@ from pydantic import (
     Field,
     PrivateAttr,
     SecretStr,
+    TypeAdapter,
     ValidationError,
     model_validator,
 )
@@ -35,7 +42,8 @@ from pydantic_settings import (
 )
 
 from nutricart.domain.errors import ConfigError, validation_messages
-from nutricart.domain.models import CachePolicy, Mode, ServiceName
+from nutricart.domain.models import CachePolicy, HttpsUrl, MealType, Mode, ServiceName
+from nutricart.domain.vocabulary import Diet
 from nutricart.yamlio import read_mapping
 
 ENV_PREFIX: Final = "NUTRICART_"
@@ -53,11 +61,14 @@ _INVALID: Final = "The configuration is invalid. Each entry in errors names a fi
 _PLACEHOLDER_SECRETS: Final = frozenset(
     {"", "changeme", "change-me", "replace-me", "your-key-here", "xxx", "todo"}
 )
+_FALLBACK_MODE: Final[Mode] = "offline"
 
 Probability = Annotated[float, Field(ge=0.0, le=1.0)]
 PositiveFloat = Annotated[float, Field(gt=0.0, allow_inf_nan=False)]
 NonNegativeFloat = Annotated[float, Field(ge=0.0, allow_inf_nan=False)]
 PositiveInt = Annotated[int, Field(ge=1)]
+Price = Annotated[Decimal, Field(ge=0, allow_inf_nan=False)]
+ReasoningEffort = Literal["low", "medium", "high"]
 
 
 class Section(BaseModel):
@@ -71,15 +82,25 @@ class PathSettings(Section):
 
     data_dir: Path
     kg_dir: Path
+    fixtures_dir: Path
     cache_db: Path
     traces_dir: Path
 
 
 class CacheSettings(Section):
-    """Response cache behaviour; offline mode is read-only by definition."""
+    """Response cache behaviour; offline mode is read-only by definition.
+
+    Attributes:
+        record_fixtures: Store new responses in the committed fixtures instead of the local
+            cache. Used to record what offline mode replays.
+        fixture_fallback: When a live call still fails after its retries, answer from the
+            committed fixtures if they hold a response to the same request.
+    """
 
     policy: CachePolicy
     busy_timeout_s: PositiveFloat
+    record_fixtures: bool
+    fixture_fallback: bool
 
 
 class RetryPolicy(Section):
@@ -166,6 +187,66 @@ class ApiSettings(Section):
     healthcheck_timeout_s: PositiveFloat
 
 
+class HttpSettings(Section):
+    """Outbound HTTP. A host outside the allowlist is rejected at startup."""
+
+    allowed_hosts: frozenset[Annotated[str, Field(min_length=1)]]
+
+
+class TokenPrice(Section):
+    """US dollars per million tokens, used only to report cost."""
+
+    input: Price
+    output: Price
+
+
+class LlmSettings(Section):
+    """The language model that parses notes and writes explanations."""
+
+    provider: Annotated[str, Field(min_length=1)]
+    model: Annotated[str, Field(min_length=1)]
+    temperature: Annotated[float, Field(ge=0.0, le=2.0)]
+    max_tokens: PositiveInt
+    reasoning_effort: ReasoningEffort | None
+    timeout_s: PositiveFloat
+    prices_per_million_usd: dict[str, TokenPrice]
+
+    @model_validator(mode="after")
+    def _model_is_priced(self) -> Self:
+        if self.model not in self.prices_per_million_usd:
+            raise ValueError(f"prices_per_million_usd has no entry for {self.model}")
+        return self
+
+    @property
+    def price(self) -> TokenPrice:
+        """The price of the configured model."""
+        return self.prices_per_million_usd[self.model]
+
+
+class GroqSettings(Section):
+    """The Groq provider, an OpenAI-compatible chat-completions API."""
+
+    base_url: HttpsUrl
+
+
+class IntakeSettings(Section):
+    """Limits on intake notes, and the defaults used when a note leaves something out."""
+
+    max_note_bytes: PositiveInt
+    reprompts: Annotated[int, Field(ge=0, le=3)]
+    default_servings: Annotated[int, Field(ge=1, le=8)]
+    default_diet: Diet
+    default_meal_slots: dict[MealType, Annotated[int, Field(ge=0, le=7)]]
+
+
+@dataclass(frozen=True, slots=True)
+class ModeFallback:
+    """Why the process runs offline although another mode was the default."""
+
+    requested: Mode
+    missing: tuple[SecretName, ...]
+
+
 class Settings(BaseSettings):
     """The validated configuration of one process. Build it with :func:`load_settings`."""
 
@@ -188,6 +269,10 @@ class Settings(BaseSettings):
     tracing: TracingSettings
     logging: LoggingSettings
     api: ApiSettings
+    http: HttpSettings
+    llm: LlmSettings
+    groq: GroqSettings
+    intake: IntakeSettings
     groq_api_key: SecretStr | None = Field(default=None, validation_alias="GROQ_API_KEY")
     fdc_api_key: SecretStr | None = Field(default=None, validation_alias="FDC_API_KEY")
     kroger_client_id: SecretStr | None = Field(default=None, validation_alias="KROGER_CLIENT_ID")
@@ -196,6 +281,7 @@ class Settings(BaseSettings):
     )
 
     _root: Path = PrivateAttr(default_factory=Path.cwd)
+    _fallback: ModeFallback | None = PrivateAttr(default=None)
 
     @model_validator(mode="after")
     def _mode_rules(self) -> Self:
@@ -203,12 +289,28 @@ class Settings(BaseSettings):
             raise ValueError(
                 "offline mode reads only committed fixtures, so cache.policy must be read_only"
             )
+        if self.mode != "offline" and self.cache.policy == "read_only":
+            raise ValueError(
+                f"{self.mode} mode calls live services, so cache.policy cannot be read_only. "
+                "Remove NUTRICART_CACHE__POLICY to use the profile's policy"
+            )
         missing = sorted(name for name in self.required_secrets if self.secret(name) is None)
         if missing:
             raise ValueError(
                 f"{self.mode} mode needs these environment variables: {', '.join(missing)}"
             )
         return self
+
+    @model_validator(mode="after")
+    def _records_only_into_a_writable_cache(self) -> Self:
+        if self.cache.record_fixtures and self.cache.policy != "read_write":
+            raise ValueError("cache.record_fixtures needs cached mode (cache.policy read_write)")
+        return self
+
+    @property
+    def fallback(self) -> ModeFallback | None:
+        """Set when the default mode lacked its keys and the process fell back to offline."""
+        return self._fallback
 
     @property
     def root(self) -> Path:
@@ -222,7 +324,7 @@ class Settings(BaseSettings):
     def secret(self, name: SecretName) -> SecretStr | None:
         """Return a secret, treating empty and placeholder values as absent."""
         value: SecretStr | None = getattr(self, _SECRET_FIELDS[name])
-        if value is None or value.get_secret_value().strip().lower() in _PLACEHOLDER_SECRETS:
+        if value is None or _is_placeholder(value.get_secret_value()):
             return None
         return value
 
@@ -287,18 +389,26 @@ def load_settings(
         else {}
     )
 
-    selected = mode or env_layer.get("mode") or dotenv_layer.get("mode") or base.get("mode")
-    if selected not in get_args(Mode):
+    explicit = mode or env_layer.get("mode") or dotenv_layer.get("mode")
+    selected: Mode | None = explicit or base.get("mode")
+    if selected is None or selected not in get_args(Mode):
         raise ConfigError(
             _INVALID,
             errors={"mode": [f"Must be one of: {', '.join(get_args(Mode))}."]},
         )
-    profile = _read_yaml(config_dir / "profiles" / f"{selected}.yaml", project_root)
-    yaml_layers = [base, profile, *(_read_yaml(path, project_root) for path in overrides)]
-    for layer in yaml_layers:
-        _reject_secrets(layer)
 
-    merged = _deep_merge(*yaml_layers, dotenv_layer, env_layer, {"mode": selected})
+    def merged_for(chosen: str) -> dict[str, Any]:
+        profile = _read_yaml(config_dir / "profiles" / f"{chosen}.yaml", project_root)
+        yaml_layers = [base, profile, *(_read_yaml(path, project_root) for path in overrides)]
+        for layer in yaml_layers:
+            _reject_secrets(layer)
+        return _deep_merge(*yaml_layers, dotenv_layer, env_layer, {"mode": chosen})
+
+    merged = merged_for(selected)
+    fallback: ModeFallback | None = None
+    if not explicit and selected != _FALLBACK_MODE and (missing := _missing_secrets(merged)):
+        fallback = ModeFallback(requested=selected, missing=missing)
+        merged = merged_for(_FALLBACK_MODE)
     try:
         settings = Settings.model_validate(merged)
     except ValidationError as exc:
@@ -306,7 +416,32 @@ def load_settings(
         # include secrets, so it is deliberately not chained.
         raise ConfigError(_INVALID, errors=validation_messages(exc)) from None
     settings._root = project_root
+    settings._fallback = fallback
     return settings
+
+
+def _is_placeholder(value: str) -> bool:
+    return value.strip().lower() in _PLACEHOLDER_SECRETS
+
+
+def _missing_secrets(merged: Mapping[str, Any]) -> tuple[SecretName, ...]:
+    """Secrets the merged layers require but do not provide.
+
+    Only the secrets are inspected, so the decision to fall back never depends on another
+    setting. An invalid requirement list returns nothing here; full validation reports it.
+    """
+    try:
+        required = TypeAdapter(frozenset[SecretName]).validate_python(
+            merged.get("required_secrets", ())
+        )
+    except ValidationError:
+        return ()
+
+    def provided(name: str) -> bool:
+        value = merged.get(name, merged.get(name.lower()))
+        return isinstance(value, str) and not _is_placeholder(value)
+
+    return tuple(sorted(name for name in required if not provided(name)))
 
 
 def _read_yaml(path: Path, root: Path) -> dict[str, Any]:
