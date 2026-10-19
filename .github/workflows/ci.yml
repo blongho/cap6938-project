@@ -70,7 +70,7 @@ jobs:
       - run: uv run --frozen nox -s security
 
   container:
-    name: docker compose up starts the API
+    name: docker compose up starts the API and the demo
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -78,10 +78,11 @@ jobs:
         with:
           persist-credentials: false
       - run: docker compose up --detach --build --wait --wait-timeout 120
-      - name: Probes answer through the localhost-only port
+      - name: Probes answer through the localhost-only ports
         run: |
           curl -fsS http://127.0.0.1:8000/v1/health
           curl -fsS http://127.0.0.1:8000/v1/ready
+          curl -fsS http://127.0.0.1:8501/_stcore/health
       - name: Container logs
         if: always()
         run: docker compose logs

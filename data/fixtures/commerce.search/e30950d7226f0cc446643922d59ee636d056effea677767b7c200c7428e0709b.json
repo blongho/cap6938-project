@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "e30950d7226f0cc446643922d59ee636d056effea677767b7c200c7428e0709b",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Vegetable Broth",
+        "product_id": "demo-260245ad9ed4",
+        "size": "32 fl oz"
+      }
+    ],
+    "term": "vegetable broth"
+  }
+}

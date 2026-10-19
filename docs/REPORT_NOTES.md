@@ -140,3 +140,31 @@ gold set.
 
 **Caveat.** The 115 accepted links were reviewed by name only, not one by one against
 alternatives. The gold set in build step 8 should re-check a sample of them.
+
+## A store's terms shape the evaluation, and the safety rule shows up in the numbers
+
+Three findings from build step 7 (2026-10-19) belong in the report.
+
+**Kroger's terms forbid recording its responses (ADR-022), so offline mode matches against
+invented products.** `data/commerce/products.yaml` holds a "Demo Market" product for each of
+the 173 ingredients the library buys, plus wrong-form distractors such as garlic powder. The
+product-match rate offline therefore measures the matcher on invented descriptions, not
+Kroger's. The real rate comes only from the live audit (n = 30, build step 13), and its raw
+responses are deleted after the audit. The report should present the offline figure as a
+check of the matcher's logic, not of its accuracy.
+
+**Fail-closed status is visible in the results.** Before the repair loop exists, any week
+outside tolerance is `infeasible` (ADR-030). Of the 10 dev notes:
+
+- 6 end `ok`;
+- 2 end `needs_clarification`: an ambiguous "nuts", and the unrecognised allergy "kiwi";
+- 2 end `infeasible`: protein 32% short of the target in one, one day 20% under on energy in
+  the other.
+
+This baseline is what the step 9 repair loop and reranker are measured against (repair
+success rate). It also shows the system refusing instead of shipping near misses.
+
+**A demo framework can call third parties unasked.** Streamlit sends usage statistics by
+default, and at startup it asks `checkip.amazonaws.com` for the machine's public address. Both
+are switched off in the launcher (ADR-029). This is worth a sentence in the
+reproducibility and privacy discussion: "offline" had to be checked, not assumed.

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "13bdc1281a31a7c9c2ee1783f43e0cfdfe6925098033774d7e6cb6ffdaceead1",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Roma Tomatoes",
+        "product_id": "demo-d9b734db8fd0",
+        "size": "1 each"
+      }
+    ],
+    "term": "tomato"
+  }
+}

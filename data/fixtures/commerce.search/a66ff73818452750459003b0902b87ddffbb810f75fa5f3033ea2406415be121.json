@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "a66ff73818452750459003b0902b87ddffbb810f75fa5f3033ea2406415be121",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Certified Gluten-Free Rolled Oats",
+        "product_id": "demo-92cb27e00097",
+        "size": "32 oz"
+      }
+    ],
+    "term": "certified gluten-free oats"
+  }
+}

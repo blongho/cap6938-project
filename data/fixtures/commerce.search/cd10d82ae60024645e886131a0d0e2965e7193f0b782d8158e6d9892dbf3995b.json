@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "cd10d82ae60024645e886131a0d0e2965e7193f0b782d8158e6d9892dbf3995b",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market White Mushrooms",
+        "product_id": "demo-5c268fe5b2f2",
+        "size": "8 oz"
+      }
+    ],
+    "term": "mushroom"
+  }
+}

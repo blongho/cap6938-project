@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "2cbe09b4b42acfbbfbbc362e99afd5071203375f3c45d5aee9d42b887fd34c84",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Yellow Cornmeal",
+        "product_id": "demo-b00519d2689b",
+        "size": "24 oz"
+      }
+    ],
+    "term": "cornmeal"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "750f243b31939973f2690e4b3a549b7a9bae2249c37e11d0aa9f3960a757f36a",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Lean Ground Beef 93/7",
+        "product_id": "demo-39c8eb40cd2e",
+        "size": "1 lb"
+      }
+    ],
+    "term": "ground beef"
+  }
+}

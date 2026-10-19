@@ -13,6 +13,7 @@ import pytest
 
 from nutricart.config import Settings
 from nutricart.interfaces.api import healthcheck
+from nutricart.interfaces.ui import healthcheck as ui_healthcheck
 from nutricart.middleware.cache import SqliteCacheStore
 from nutricart.service import NutriCartService
 
@@ -109,3 +110,18 @@ class TestHealthcheck:
         monkeypatch.chdir(config_root)
         monkeypatch.setattr(urllib.request, "urlopen", refuse)
         assert healthcheck.main() == 1
+
+    def test_the_demo_is_probed_on_streamlits_health_path(
+        self, monkeypatch: pytest.MonkeyPatch, config_root: Path
+    ) -> None:
+        seen: list[str] = []
+
+        def fake_urlopen(url: str, timeout: float) -> FakeResponse:
+            seen.append(url)
+            return FakeResponse(200)
+
+        monkeypatch.chdir(config_root)
+        monkeypatch.setenv("NUTRICART_UI__HOST", "0.0.0.0")  # noqa: S104 - the case under test
+        monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+        assert ui_healthcheck.main() == 0
+        assert seen == ["http://127.0.0.1:8501/_stcore/health"]

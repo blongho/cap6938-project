@@ -32,12 +32,16 @@ dependencies = [
 
 [project.scripts]
 nutricart-api = "nutricart.interfaces.api.__main__:main"
+nutricart-demo = "nutricart.interfaces.ui.__main__:main"
 
 [project.entry-points."nutricart.llm_providers"]
 groq = "nutricart.adapters.llm.groq:create"
 
 [project.entry-points."nutricart.nutrient_sources"]
 fdc = "nutricart.adapters.nutrients.fdc:create"
+
+[project.entry-points."nutricart.commerce"]
+kroger = "nutricart.adapters.commerce.kroger:create"
 
 [build-system]
 requires = ["uv_build>=0.11.2,<0.12"]
@@ -60,12 +64,18 @@ dev = [
 index = [
     "fastembed>=0.9.0",
 ]
+# The Streamlit demo. It installs for development and into the demo image, never into the API
+# image, which stays free of the UI's dependencies.
+ui = [
+    "streamlit>=1.66.0",
+]
 
 [tool.uv]
 required-version = ">=0.11.2"
 # fastembed and its ONNX runtime only build the committed recipe index (`nox -s index`), so
-# they install for development and CI but never into the runtime environment or image.
-default-groups = ["dev", "index"]
+# they install for development and CI but never into the runtime environment or image. The ui
+# group installs for development and into the demo image only.
+default-groups = ["dev", "index", "ui"]
 # Platforms the lockfile must install on: Intel and Apple silicon Macs, the Linux CI runners and
 # Docker images, and Windows. uv then picks dependency versions with wheels for every one; the
 # newest onnxruntime, for example, has no Intel Mac wheel.

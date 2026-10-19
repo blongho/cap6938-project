@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "c5b2b877af7bed98df293be7da3c5e518178688110ad3c0d985405f1aebfa3cf",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Dill",
+        "product_id": "demo-b9985b44570f",
+        "size": "0.75 oz"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Dried Dill Weed",
+        "product_id": "demo-76547162cc09",
+        "size": "0.75 oz"
+      }
+    ],
+    "term": "dill"
+  }
+}

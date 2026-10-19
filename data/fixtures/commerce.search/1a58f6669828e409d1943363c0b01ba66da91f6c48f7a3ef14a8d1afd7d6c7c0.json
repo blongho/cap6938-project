@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "1a58f6669828e409d1943363c0b01ba66da91f6c48f7a3ef14a8d1afd7d6c7c0",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Couscous",
+        "product_id": "demo-f203a9cafda7",
+        "size": "10 oz"
+      }
+    ],
+    "term": "couscous"
+  }
+}

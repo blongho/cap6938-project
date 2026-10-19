@@ -57,9 +57,44 @@ All notable changes to this project are documented here. The format follows
   - Greedy MMR selection without repeats or back-to-back main proteins.
   - Portion scaling, and verification with a final safety re-check.
   - `NutriCartService.propose` and `python -m nutricart.planner`.
+- The thin end-to-end demo (build step 7):
+  - A shopping-list builder that merges the week's lines by ingredient and scales them to
+    the household. It rounds them up to buyable amounts in the unit a shopper buys them by
+    (ADR-028).
+  - A CSV export that carries the list and store product ids, never product descriptions,
+    and is safe against spreadsheet formulas.
+  - A Kroger adapter: client-credentials token and product search, registered under the
+    `nutricart.commerce` entry point.
+  - One product matcher for every store, reusing the linker's word score and adding
+    package-size fit (ADR-027).
+  - Invented "Demo Market" products for every ingredient the library buys
+    (`data/commerce/products.yaml`), rendered by codegen into offline fixtures. Codegen now
+    renders whole directories and removes files whose source is gone.
+  - `NutriCartService.plan`, which returns a `PlanResult` for every outcome: a plan, a
+    question, an infeasible week, or an error with its code. A store failure degrades to
+    the list alone, with a warning (ADR-030).
+  - Each run is one trace, with a root span, and recent runs are kept in memory for the
+    demo's trace panel.
+  - The Streamlit demo (`uv run nox -s demo`, `nutricart-demo`), with Profile, Recipes,
+    Nutrition, Shopping list and Trace tabs. It runs as its own container from
+    `docker compose up` (ADR-029).
+  - An end-to-end test that runs scenario 1 through the demo page offline, within the
+    15-second budget.
 
 ### Changed
 
+- Portions are balanced within each day. A day that a capped meal leaves outside its energy
+  tolerance moves its other meals in quarter steps toward the target, so scenario 1's day 5
+  now meets its target. Any deviation that remains makes the plan `infeasible` (ADR-030).
+- The `CommercePort` is now a store search only. Choosing products is NutriCart's matcher's
+  job (ADR-027).
+- The linker's word score takes the weight of where the name stands and how many extra
+  words halve specificity as parameters, so product matching can reuse it. The defaults are
+  unchanged.
+- Streamlit is in a `ui` dependency group. The Dockerfile builds an `api` target (the
+  default) and a `demo` target, and the security session checks the demo's licenses too.
+- The working-tree secret scan skips the gitignored `.venv/`, whose third-party JavaScript
+  trips a generic rule.
 - `numpy` is a runtime dependency. `fastembed` and ONNX Runtime are in a separate `index`
   dependency group, which never reaches the runtime environment or the image. The lockfile
   declares the supported platforms, so it resolves wheels for Intel Macs too (ADR-026).

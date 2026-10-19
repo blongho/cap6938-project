@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "23d6d1f910b981d04b5b7047155e51efba3ba3bc0e6cdae6ab26b16f6021c451",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Mozzarella",
+        "product_id": "demo-12a1f716e68d",
+        "size": "8 oz"
+      }
+    ],
+    "term": "mozzarella"
+  }
+}

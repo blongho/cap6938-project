@@ -25,7 +25,12 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-default-groups --no-editable
 
-FROM ${RUNTIME_IMAGE} AS runtime
+# The demo adds the ui dependency group; the API image never carries it.
+FROM build AS build-demo
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-default-groups --group ui --no-editable
+
+FROM ${RUNTIME_IMAGE} AS runtime-base
 LABEL org.opencontainers.image.title="NutriCart" \
       org.opencontainers.image.description="Research prototype: knowledge-grounded meal planning for dietitians. Not a medical device." \
       org.opencontainers.image.licenses="MIT"
@@ -34,17 +39,33 @@ ENV PATH=/opt/venv/bin:/usr/bin:/bin \
     PYTHONUNBUFFERED=1 \
     NUTRICART_ROOT=/app
 COPY --from=build /opt/python /opt/python
-COPY --from=build /opt/venv /opt/venv
 WORKDIR /app
 COPY config ./config
 COPY data/kg ./data/kg
-# Recorded replies: offline mode replays them, and live mode falls back to them.
+# Recorded replies and invented store products: offline mode replays them, and live mode falls
+# back to the recorded LLM and FoodData Central replies (never to the store's).
 COPY data/fixtures ./data/fixtures
-# What planning reads: the recipes, their committed vectors, and the nutrient table.
+# What planning reads: the recipes, their committed vectors, and the nutrient table. The
+# benchmark notes are the demo's example notes.
 COPY data/recipes/recipes.jsonl ./data/recipes/recipes.jsonl
 COPY data/index ./data/index
 COPY data/nutrition/ingredients.jsonl ./data/nutrition/ingredients.jsonl
+COPY data/benchmark/notes.jsonl ./data/benchmark/notes.jsonl
 USER nonroot
+
+# `docker build --target demo`: the Streamlit demo on port 8501.
+FROM runtime-base AS demo
+COPY --from=build-demo /opt/venv /opt/venv
+# Streamlit writes small state files under HOME; the root filesystem is read-only.
+ENV HOME=/tmp
+EXPOSE 8501
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD ["/opt/venv/bin/python", "-m", "nutricart.interfaces.ui.healthcheck"]
+ENTRYPOINT ["/opt/venv/bin/nutricart-demo"]
+
+# The default target, last so a plain `docker build` gives the API.
+FROM runtime-base AS api
+COPY --from=build /opt/venv /opt/venv
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD ["/opt/venv/bin/python", "-m", "nutricart.interfaces.api.healthcheck"]

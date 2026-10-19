@@ -123,17 +123,22 @@ class FixtureStore:
         """Write one fixture as stable, reviewable JSON."""
         path = self._path(namespace, key)
         path.parent.mkdir(parents=True, exist_ok=True)
-        entry = {
-            "namespace": namespace,
-            "request_sha256": key,
-            "recorded_at": datetime.now(UTC).isoformat(timespec="seconds"),
-            "response": json.loads(value),
-        }
         path.write_text(
-            json.dumps(entry, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            fixture_entry(namespace, key, value, recorded_at=datetime.now(UTC)),
             encoding="utf-8",
             newline="\n",
         )
+
+
+def fixture_entry(namespace: str, key: str, value: str, *, recorded_at: datetime) -> str:
+    """The text of one fixture file: the response with what it answers and when it was made."""
+    entry = {
+        "namespace": namespace,
+        "request_sha256": key,
+        "recorded_at": recorded_at.isoformat(timespec="seconds"),
+        "response": json.loads(value),
+    }
+    return json.dumps(entry, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
 class TieredStore:

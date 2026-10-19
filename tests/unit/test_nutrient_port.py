@@ -8,21 +8,21 @@ import pytest
 
 from nutricart.config import Settings
 from nutricart.domain import errors
-from nutricart.middleware.base import Invoker
+from nutricart.middleware.base import Invoker, request_key
 from nutricart.middleware.cache import Cache, FixtureStore
-from nutricart.middleware.nutrients import ManagedNutrients, nutrient_key
+from nutricart.middleware.nutrients import ManagedNutrients
 from tests.support import MemoryCacheStore, ScriptedNutrients, food, hits
 
 
 def test_keys_cover_the_source_operation_and_every_argument() -> None:
-    base = nutrient_key("fdc", "search", {"query": "oat", "limit": 5, "data_types": ["SR Legacy"]})
-    assert base == nutrient_key(
+    base = request_key("fdc", "search", {"query": "oat", "limit": 5, "data_types": ["SR Legacy"]})
+    assert base == request_key(
         "fdc", "search", {"data_types": ["SR Legacy"], "limit": 5, "query": "oat"}
     )
-    assert base != nutrient_key(
+    assert base != request_key(
         "fdc", "search", {"query": "oat", "limit": 5, "data_types": ["Foundation"]}
     )
-    assert base != nutrient_key(
+    assert base != request_key(
         "other", "search", {"query": "oat", "limit": 5, "data_types": ["SR Legacy"]}
     )
 

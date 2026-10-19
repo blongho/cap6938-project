@@ -103,6 +103,30 @@ planning:
   scale_max: 2.0
   scale_step: 0.25
 
+shopping:
+  ounce_step: 1.0
+  pound_step: 0.25
+  fluid_ounce_step: 1.0
+  teaspoon_step: 0.25
+  tablespoon_step: 0.5
+  spoon_limit_tbsp: 8.0
+  not_bought: [water]
+
+commerce:
+  enabled: true
+  provider: kroger
+  location_id: ""
+  search_limit: 10
+  min_name_score: 0.4
+  size_fit_weight: 0.3
+  unknown_size_fit: 0.5
+
+kroger:
+  base_url: https://api.kroger.com/v1
+  scope: product.compact
+  timeout_s: 10.0
+  token_refresh_margin_s: 60.0
+
 intake:
   max_note_bytes: 4096
   reprompts: 1
@@ -112,6 +136,7 @@ intake:
 
 tracing:
   enabled: true
+  recent_traces: 50
 
 logging:
   level: INFO
@@ -125,4 +150,10 @@ api:
   rate_limit_max_clients: 10000
   max_body_bytes: 16384
   docs_enabled: true
+  healthcheck_timeout_s: 3.0
+
+ui:
+  host: 127.0.0.1
+  port: 8501
+  public_address: localhost
   healthcheck_timeout_s: 3.0

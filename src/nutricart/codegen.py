@@ -12,6 +12,8 @@ Artifact                               Source
 ``data/recipes/recipes.jsonl``          ``data/recipes/*/*.yaml``, resolved through the KG
 ``data/nutrition/ingredients.jsonl``    recorded FoodData Central fixtures, the recipes and
                                        ``data/nutrition/overrides.yaml``
+``data/fixtures/commerce.search/``      ``data/commerce/products.yaml`` (a whole directory:
+                                       one fixture per search term)
 =====================================  ===============================================
 
 Run ``uv run nox -s codegen`` to write them, or ``python -m nutricart.codegen --check`` to
@@ -34,6 +36,8 @@ ERROR_CODES_PATH: Final = Path("docs/api/error-codes.md")
 KG_TURTLE_PATH: Final = Path("data/kg/kg.ttl")
 RECIPES_PATH: Final = Path("data/recipes/recipes.jsonl")
 NUTRITION_PATH: Final = Path("data/nutrition/ingredients.jsonl")
+COMMERCE_FIXTURES_PATH: Final = Path("data/fixtures/commerce.search")
+_FIXTURE_GLOB: Final = "*.json"
 
 
 def _load_yaml(path: Path) -> object:
@@ -170,6 +174,20 @@ def render_nutrition(root: Path) -> str:
     return render_nutrition_table(rows)
 
 
+def render_commerce_fixtures(root: Path) -> Mapping[str, str]:
+    """Render the offline product-search fixtures from the invented product catalogue."""
+    from nutricart.config import load_settings
+    from nutricart.shopping.catalogue import CATALOGUE_FILE, load_catalogue, render_fixtures
+
+    settings = load_settings(root=root, mode="offline", use_env_file=False)
+    return render_fixtures(
+        load_catalogue(root / "data" / CATALOGUE_FILE),
+        provider=settings.commerce.provider,
+        location_id=settings.commerce.location_id or None,
+        limit=settings.commerce.search_limit,
+    )
+
+
 def targets(root: Path) -> Mapping[Path, Callable[[], str]]:
     """Every generated artifact and how to render it."""
     return {
@@ -180,6 +198,18 @@ def targets(root: Path) -> Mapping[Path, Callable[[], str]]:
         RECIPES_PATH: lambda: render_recipe_library(root),
         NUTRITION_PATH: lambda: render_nutrition(root),
     }
+
+
+def directory_targets(root: Path) -> Mapping[Path, Callable[[], Mapping[str, str]]]:
+    """Every generated directory, rendered as file name to text; no other file may be in it."""
+    return {COMMERCE_FIXTURES_PATH: lambda: render_commerce_fixtures(root)}
+
+
+def read_directory(path: Path) -> dict[str, str]:
+    """The generated files a directory holds now, by name."""
+    if not path.is_dir():
+        return {}
+    return {file.name: file.read_text(encoding="utf-8") for file in path.glob(_FIXTURE_GLOB)}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -201,6 +231,18 @@ def main(argv: list[str] | None = None) -> int:
         if not args.check:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(rendered, encoding="utf-8", newline="\n")
+    for relative, render_files in directory_targets(root).items():
+        directory = root / relative
+        files = render_files()
+        if read_directory(directory) == files:
+            continue
+        stale.append(relative)
+        if not args.check:
+            directory.mkdir(parents=True, exist_ok=True)
+            for name in read_directory(directory).keys() - files.keys():
+                (directory / name).unlink()
+            for name, text in files.items():
+                (directory / name).write_text(text, encoding="utf-8", newline="\n")
     for relative in stale:
         print(f"{'stale' if args.check else 'wrote'}: {relative.as_posix()}")
     return 1 if args.check and stale else 0

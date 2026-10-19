@@ -21,14 +21,14 @@ from typing import Final
 
 from nutricart.domain.models import FoodNutrients, FoodPortion, UnitWeight
 
-_MILLILITRES: Final[dict[str, Decimal]] = {
+MILLILITRES: Final[dict[str, Decimal]] = {
     "ml": Decimal(1),
     "tsp": Decimal("4.92892"),
     "tbsp": Decimal("14.7868"),
     "cup": Decimal("236.588"),
     "fl oz": Decimal("29.5735"),
 }
-_MILLILITRES["pinch"] = _MILLILITRES["tsp"] / 16
+MILLILITRES["pinch"] = MILLILITRES["tsp"] / 16
 # Words a portion name may start with for each volume measure.
 _VOLUME_WORDS: Final[dict[str, tuple[str, ...]]] = {
     "tbsp": ("tbsp", "tablespoon"),
@@ -71,10 +71,10 @@ def unit_weight(unit: str, food: FoodNutrients, *, piece_words: Sequence[str]) -
     portions = food.portions
     if unit in _VOLUME_WORDS and (own := find_portion(portions, _VOLUME_WORDS[unit])) is not None:
         return _from_portion(food, own, Decimal(1))
-    if unit in _MILLILITRES:
+    if unit in MILLILITRES:
         for measure, measure_words in _VOLUME_WORDS.items():
             if (portion := find_portion(portions, measure_words)) is not None:
-                return _from_portion(food, portion, _MILLILITRES[unit] / _MILLILITRES[measure])
+                return _from_portion(food, portion, MILLILITRES[unit] / MILLILITRES[measure])
         return None
     words = _COUNT_WORDS.get(unit) or (tuple(piece_words) if unit == "piece" else ())
     if (portion := find_portion(portions, words)) is not None:

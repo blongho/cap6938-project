@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "fde9e054a69d293f3f7e819e7ec43f5ac67789a5b094e3d393c149f257cd2920",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Extra Virgin Olive Oil",
+        "product_id": "demo-d45648caa373",
+        "size": "16.9 fl oz"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Light Tasting Olive Oil",
+        "product_id": "demo-55d3d9200ed9",
+        "size": "16.9 fl oz"
+      }
+    ],
+    "term": "olive oil"
+  }
+}

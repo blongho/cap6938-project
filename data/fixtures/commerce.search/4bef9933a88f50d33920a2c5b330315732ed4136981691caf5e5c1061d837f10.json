@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "4bef9933a88f50d33920a2c5b330315732ed4136981691caf5e5c1061d837f10",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Sea Scallops",
+        "product_id": "demo-370498fd3e57",
+        "size": "1 lb"
+      }
+    ],
+    "term": "scallop"
+  }
+}

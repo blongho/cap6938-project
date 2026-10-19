@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "8c7d33ce1de9bdd050f6be15f64783518943d5acdea3199e12d097672f77a659",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Sour Cream",
+        "product_id": "demo-97688d5c0217",
+        "size": "16 oz"
+      }
+    ],
+    "term": "sour cream"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "c199323cfcef15ad9fbde8a0fe682c20e413f88c91d9791684f12f5b59986db3",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Skipjack Tuna in Water",
+        "product_id": "demo-1a5f7424a8da",
+        "size": "5 oz"
+      }
+    ],
+    "term": "tuna"
+  }
+}

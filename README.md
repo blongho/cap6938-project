@@ -8,9 +8,10 @@ CAP 6938: AI Knowledge Systems (UCF).
 > **Research prototype, not a medical device.** NutriCart drafts plans for a registered
 > dietitian to review. It works on synthetic data only and does not give medical advice.
 
-**Status:** build steps 1 to 6: the skeleton, the recipe library, the knowledge graph, the
-intake parser, weekly planning, and nutrient verification against USDA FoodData Central. See [docs/STATUS.md](docs/STATUS.md) for what is built and
-[docs/README.md](docs/README.md) for the documentation map.
+**Status:** build steps 1 to 7. The thin end-to-end demo works: from an intake note to a
+checked week, a shopping list matched to store products and a CSV export, offline or live.
+See [docs/STATUS.md](docs/STATUS.md) for what is built and [docs/README.md](docs/README.md)
+for the documentation map.
 
 ## Quick start
 
@@ -21,16 +22,28 @@ network access is needed after installation.
 
 ```bash
 uv sync --frozen                    # install the locked environment (Python 3.12)
+uv run nox -s demo                  # the demo on http://localhost:8501
 uv run nox -s lint types tests      # the quality gate: ruff, mypy --strict, pytest
 uv run nox -s api                   # serve the API on http://127.0.0.1:8000
 uv run python -m nutricart.planner --note-id dev-001   # print a proposed week for scenario 1
 ```
 
+In the demo, pick an example note (dev-001 is scenario 1) and choose **Generate plan**. The
+tabs show the parsed profile, the week and the recipes the safety check rejected, the
+nutrition against its targets, the shopping list with its store matches and CSV download, and
+the trace of every step.
+
 You can also run it with Docker:
 
 ```bash
-docker compose up --build           # API on http://127.0.0.1:8000 (localhost only)
+docker compose up --build           # demo on http://localhost:8501, API on http://127.0.0.1:8000
 ```
+
+Store matching uses the Kroger public API when `KROGER_CLIENT_ID` and `KROGER_CLIENT_SECRET`
+are set. NutriCart is not affiliated with or endorsed by Kroger. Offline, it matches against
+invented "Demo Market" products instead, because Kroger's terms forbid keeping its responses.
+Check each product's label for allergens: a store product's recipe can differ from the
+ingredient NutriCart checked.
 
 The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
 `/v1/openapi.json`, and interactive docs are at `/docs`.
@@ -41,7 +54,8 @@ The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
 |---|---|
 | `uv run nox -s lint types tests` | Formatting, lint, strict types, tests. Run before every change is declared done. |
 | `uv run nox -s security` | gitleaks, pip-audit, the runtime license allowlist, REUSE. Needs `gitleaks` on `PATH`. |
-| `uv run nox -s codegen` | Regenerates the vocabulary module and API contract docs from their sources. |
+| `uv run nox -s codegen` | Regenerates every derived artifact (vocabulary, API contract docs, KG export, recipes, nutrient table, offline store products) from its source. |
+| `uv run nox -s demo` | Serves the Streamlit demo. Streamlit's usage statistics and public-address lookup are off. |
 | `uv run nox -s record -- --split dev` | Records live LLM replies for the benchmark notes into `data/fixtures/`, for offline replay. Needs the keys. |
 | `uv run pre-commit install` | Installs the hooks: ruff, mypy, gitleaks, REUSE and codegen. |
 

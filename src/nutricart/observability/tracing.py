@@ -10,13 +10,14 @@ OpenTelemetry's process-wide singleton.
 
 import json
 import threading
+from collections import OrderedDict
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Final
 
 from opentelemetry.sdk.resources import Resource
-from opentelemetry.sdk.trace import ReadableSpan, TracerProvider
+from opentelemetry.sdk.trace import ReadableSpan, SpanProcessor, TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor, SpanExporter, SpanExportResult
 from opentelemetry.trace import format_span_id, format_trace_id
 from pydantic import JsonValue
@@ -113,6 +114,40 @@ class JsonlSpanExporter(SpanExporter):
     def force_flush(self, timeout_millis: int = 30_000) -> bool:
         """Spans are written synchronously, so there is never anything pending."""
         return True
+
+
+class RecentTraces(SpanProcessor):
+    """Keeps the span records of the latest runs in memory, for a trace panel to show.
+
+    Records are the redacted shape the JSONL exporter writes. Only the newest
+    ``max_traces`` traces are kept, so memory stays bounded however long the process runs.
+    """
+
+    def __init__(self, redactor: Redactor, *, max_traces: int) -> None:
+        """Create the processor."""
+        self._redactor = redactor
+        self._max_traces = max_traces
+        self._lock = threading.Lock()
+        self._traces: OrderedDict[str, list[dict[str, JsonValue]]] = OrderedDict()
+
+    def on_end(self, span: ReadableSpan) -> None:
+        """Keep the finished span's record under its trace."""
+        if self._max_traces == 0:
+            return
+        record = span_record(span, self._redactor)
+        trace_id = record["trace_id"]
+        if not isinstance(trace_id, str):
+            return
+        with self._lock:
+            self._traces.setdefault(trace_id, []).append(record)
+            self._traces.move_to_end(trace_id)
+            while len(self._traces) > self._max_traces:
+                self._traces.popitem(last=False)
+
+    def spans(self, trace_id: str) -> tuple[dict[str, JsonValue], ...]:
+        """The records of one trace in the order the spans ended, or none if it dropped out."""
+        with self._lock:
+            return tuple(self._traces.get(trace_id, ()))
 
 
 def create_tracer_provider(traces_dir: Path, redactor: Redactor) -> TracerProvider:

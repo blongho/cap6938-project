@@ -171,9 +171,16 @@ class FaultPolicy(Section):
 
 
 class TracingSettings(Section):
-    """OpenTelemetry spans exported as JSONL under ``paths.traces_dir``."""
+    """OpenTelemetry spans exported as JSONL under ``paths.traces_dir``.
+
+    Attributes:
+        enabled: Whether spans are recorded at all.
+        recent_traces: Runs whose spans are also kept in memory, newest first, so an
+            interface can show a run's steps without reading the trace files.
+    """
 
     enabled: bool
+    recent_traces: Annotated[int, Field(ge=0, le=1000)]
 
 
 class LoggingSettings(Section):
@@ -193,6 +200,24 @@ class ApiSettings(Section):
     rate_limit_max_clients: PositiveInt
     max_body_bytes: PositiveInt
     docs_enabled: bool
+    healthcheck_timeout_s: PositiveFloat
+
+
+class UiSettings(Section):
+    """The Streamlit demo. Binds to loopback unless explicitly overridden (e.g. in a container).
+
+    Attributes:
+        host: Interface the server binds to.
+        port: Port the server listens on.
+        public_address: The host name people browse to. Streamlit checks requests against it,
+            and setting it stops Streamlit from looking up the machine's public address with
+            a third-party service at startup.
+        healthcheck_timeout_s: How long the container health check waits.
+    """
+
+    host: Annotated[str, Field(min_length=1)]
+    port: Annotated[int, Field(ge=1, le=65535)]
+    public_address: Annotated[str, Field(min_length=1)]
     healthcheck_timeout_s: PositiveFloat
 
 
@@ -348,6 +373,72 @@ class PlanningSettings(Section):
         return self
 
 
+class ShoppingSettings(Section):
+    """Rounding the week's ingredient totals up to amounts a shopper can buy.
+
+    Attributes:
+        ounce_step: Weights under a pound round up to multiples of this many ounces.
+        pound_step: Weights of a pound or more round up to multiples of this many pounds.
+        fluid_ounce_step: Liquids round up to multiples of this many fluid ounces.
+        teaspoon_step: Spoon measures under a tablespoon round up to this many teaspoons.
+        tablespoon_step: Larger spoon measures round up to this many tablespoons.
+        spoon_limit_tbsp: Spoon measures above this many tablespoons are bought by the fluid
+            ounce instead, so a week's olive oil reads 25 fl oz rather than 49 tbsp.
+        not_bought: Knowledge-graph ingredients left off the list, such as tap water.
+    """
+
+    ounce_step: PositiveFloat
+    pound_step: PositiveFloat
+    fluid_ounce_step: PositiveFloat
+    teaspoon_step: PositiveFloat
+    tablespoon_step: PositiveFloat
+    spoon_limit_tbsp: PositiveFloat
+    not_bought: frozenset[Annotated[str, Field(min_length=1)]]
+
+
+class CommerceSettings(Section):
+    """Matching the shopping list to a store's products. Nothing is ever purchased.
+
+    Attributes:
+        enabled: Whether plans are matched to store products at all.
+        provider: Registered store name.
+        location_id: The store whose products are searched. Empty searches without a store,
+            so products carry no store-specific availability.
+        search_limit: Products fetched per shopping-list item.
+        min_name_score: Lowest score of a product's name against the item's for the product
+            to be a candidate. A form the item does not ask for, such as "powder", costs 0.45
+            of the score, which keeps garlic powder out for garlic.
+        size_fit_weight: Share of a match's confidence given to how well the package size
+            covers the quantity; the rest is how well the product's name matches.
+        unknown_size_fit: Size fit given to a product whose size cannot be compared with the
+            item's unit, such as a jar of cumin in ounces for a recipe's teaspoons.
+    """
+
+    enabled: bool
+    provider: Annotated[str, Field(min_length=1)]
+    location_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9-]{0,32}$")]
+    search_limit: Annotated[int, Field(ge=1, le=50)]
+    min_name_score: Probability
+    size_fit_weight: Probability
+    unknown_size_fit: Probability
+
+
+class KrogerSettings(Section):
+    """The Kroger public API: product search with a client-credentials token.
+
+    Attributes:
+        base_url: The API root.
+        scope: The OAuth scope requested for product search.
+        timeout_s: Connect, read, write and pool timeout per request.
+        token_refresh_margin_s: A token is renewed this long before it expires.
+    """
+
+    base_url: HttpsUrl
+    scope: Annotated[str, Field(min_length=1)]
+    timeout_s: PositiveFloat
+    token_refresh_margin_s: NonNegativeFloat
+
+
 @dataclass(frozen=True, slots=True)
 class ModeFallback:
     """Why the process runs offline although another mode was the default."""
@@ -378,6 +469,7 @@ class Settings(BaseSettings):
     tracing: TracingSettings
     logging: LoggingSettings
     api: ApiSettings
+    ui: UiSettings
     http: HttpSettings
     llm: LlmSettings
     groq: GroqSettings
@@ -386,6 +478,9 @@ class Settings(BaseSettings):
     nutrition: NutritionSettings
     embeddings: EmbeddingSettings
     planning: PlanningSettings
+    shopping: ShoppingSettings
+    commerce: CommerceSettings
+    kroger: KrogerSettings
     groq_api_key: SecretStr | None = Field(default=None, validation_alias="GROQ_API_KEY")
     fdc_api_key: SecretStr | None = Field(default=None, validation_alias="FDC_API_KEY")
     kroger_client_id: SecretStr | None = Field(default=None, validation_alias="KROGER_CLIENT_ID")

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "1c122a5369eae50caa582a49d1e380a879cc441eb5a79405104ac7dbac2d2851",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Basil Pesto",
+        "product_id": "demo-3043ec3ddd0c",
+        "size": "6.7 oz"
+      }
+    ],
+    "term": "pesto"
+  }
+}

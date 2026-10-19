@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Name to implementation, through Python entry points.
 
-A package adds a provider by declaring an entry point in the ``nutricart.llm_providers`` or
-``nutricart.nutrient_sources`` group whose value is a factory taking :class:`Settings`.
-Nothing in this package changes.
+A package adds a provider by declaring an entry point in the ``nutricart.llm_providers``,
+``nutricart.nutrient_sources`` or ``nutricart.commerce`` group whose value is a factory taking
+:class:`Settings`. Nothing in this package changes.
 """
 
 from collections.abc import Callable
@@ -13,11 +13,13 @@ from typing import Any, Final
 
 from nutricart.config import Settings
 from nutricart.domain.errors import ConfigError
+from nutricart.ports.commerce import CommercePort
 from nutricart.ports.llm import LLMProvider
 from nutricart.ports.nutrients import NutrientSource
 
 LLM_PROVIDERS: Final = "nutricart.llm_providers"
 NUTRIENT_SOURCES: Final = "nutricart.nutrient_sources"
+COMMERCE: Final = "nutricart.commerce"
 _INVALID = "The configuration is invalid. Each entry in errors names a field or file."
 
 
@@ -29,6 +31,11 @@ def llm_provider_names() -> tuple[str, ...]:
 def nutrient_source_names() -> tuple[str, ...]:
     """Every installed nutrient-source name."""
     return _names(NUTRIENT_SOURCES)
+
+
+def commerce_names() -> tuple[str, ...]:
+    """Every installed store name."""
+    return _names(COMMERCE)
 
 
 def create_llm_provider(settings: Settings) -> LLMProvider:
@@ -51,6 +58,18 @@ def create_nutrient_source(settings: Settings) -> NutrientSource:
     """
     factory: Callable[[Settings], NutrientSource] = _factory(
         NUTRIENT_SOURCES, settings.nutrition.source, "nutrition.source"
+    )
+    return factory(settings)
+
+
+def create_commerce(settings: Settings) -> CommercePort:
+    """Build the store ``settings.commerce.provider`` names.
+
+    Raises:
+        ConfigError: No installed store has that name.
+    """
+    factory: Callable[[Settings], CommercePort] = _factory(
+        COMMERCE, settings.commerce.provider, "commerce.provider"
     )
     return factory(settings)
 

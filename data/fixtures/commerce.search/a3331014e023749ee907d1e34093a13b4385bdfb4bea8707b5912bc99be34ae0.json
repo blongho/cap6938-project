@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "a3331014e023749ee907d1e34093a13b4385bdfb4bea8707b5912bc99be34ae0",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Unsweetened Almond Milk",
+        "product_id": "demo-26b186133da9",
+        "size": "64 fl oz"
+      }
+    ],
+    "term": "almond milk"
+  }
+}

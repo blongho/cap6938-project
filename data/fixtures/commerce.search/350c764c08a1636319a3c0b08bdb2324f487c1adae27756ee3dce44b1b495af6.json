@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "350c764c08a1636319a3c0b08bdb2324f487c1adae27756ee3dce44b1b495af6",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Black Pepper",
+        "product_id": "demo-b58dff141201",
+        "size": "3 oz"
+      }
+    ],
+    "term": "black pepper"
+  }
+}

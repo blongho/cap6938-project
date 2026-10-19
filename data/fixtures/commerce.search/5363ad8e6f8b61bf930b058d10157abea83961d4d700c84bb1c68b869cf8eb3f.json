@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "5363ad8e6f8b61bf930b058d10157abea83961d4d700c84bb1c68b869cf8eb3f",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Whole Coriander Seed",
+        "product_id": "demo-2627a4f446ca",
+        "size": "1.25 oz"
+      }
+    ],
+    "term": "coriander seed"
+  }
+}

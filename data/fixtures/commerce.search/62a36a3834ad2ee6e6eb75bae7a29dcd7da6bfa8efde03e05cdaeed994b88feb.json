@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "62a36a3834ad2ee6e6eb75bae7a29dcd7da6bfa8efde03e05cdaeed994b88feb",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Mango",
+        "product_id": "demo-2f85061d4d80",
+        "size": "1 each"
+      }
+    ],
+    "term": "mango"
+  }
+}

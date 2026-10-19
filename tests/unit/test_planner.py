@@ -175,9 +175,10 @@ def test_portions_hit_the_slot_share_in_quarter_steps_within_bounds(settings: Se
             kcal=Decimal(3000), protein_g=Decimal(0), fat_g=Decimal(0), carb_g=Decimal(0)
         ),
     }
+    # One dinner a day, so no other meal can make up a day the bounds leave short or over.
     meals = [
-        PlannedMeal(day=1, slot="dinner", recipe_id=recipe_id, scale=Decimal(1))
-        for recipe_id in ("light", "tiny", "huge")
+        PlannedMeal(day=day, slot="dinner", recipe_id=recipe_id, scale=Decimal(1))
+        for day, recipe_id in enumerate(("light", "tiny", "huge"), start=1)
     ]
     scaled = portion(meals, profile(), per_serving, settings.planning, settings.nutrition)
     # Dinner target: 2,000 x 0.35 = 700 kcal. 700/300 = 2.33 -> 2.0 (the cap).
@@ -190,6 +191,54 @@ def test_portions_hit_the_slot_share_in_quarter_steps_within_bounds(settings: Se
         settings.nutrition,
     )
     assert exact[0].scale == Decimal("1.25")
+
+
+def kcal(value: int) -> NutrientTotals:
+    return NutrientTotals(
+        kcal=Decimal(value), protein_g=Decimal(0), fat_g=Decimal(0), carb_g=Decimal(0)
+    )
+
+
+def test_a_day_short_of_its_target_moves_the_meals_that_can_still_grow(
+    settings: Settings,
+) -> None:
+    # Targets for 2,000 kcal: breakfast 500, lunch 600, dinner 700; the day is 1,800.
+    per_serving = {"porridge": kcal(400), "soup": kcal(150), "stew": kcal(200)}
+    meals = [
+        PlannedMeal(day=1, slot="breakfast", recipe_id="porridge", scale=Decimal(1)),
+        PlannedMeal(day=1, slot="lunch", recipe_id="soup", scale=Decimal(1)),
+        PlannedMeal(day=1, slot="dinner", recipe_id="stew", scale=Decimal(1)),
+    ]
+    scaled = portion(meals, profile(), per_serving, settings.planning, settings.nutrition)
+    # On their own, 1.25 + 2.0 (capped) + 2.0 (capped) gives 1,200 kcal: a third short. Only
+    # breakfast can still grow, and it grows to the cap.
+    assert [meal.scale for meal in scaled] == [Decimal("2.00"), Decimal("2.0"), Decimal("2.0")]
+
+
+def test_a_day_within_tolerance_keeps_each_meals_own_share(settings: Settings) -> None:
+    per_serving = {"eggs": kcal(500), "salad": kcal(600), "fish": kcal(700)}
+    meals = [
+        PlannedMeal(day=1, slot="breakfast", recipe_id="eggs", scale=Decimal(1)),
+        PlannedMeal(day=1, slot="lunch", recipe_id="salad", scale=Decimal(1)),
+        PlannedMeal(day=1, slot="dinner", recipe_id="fish", scale=Decimal(1)),
+    ]
+    scaled = portion(meals, profile(), per_serving, settings.planning, settings.nutrition)
+    assert [meal.scale for meal in scaled] == [Decimal("1.00")] * 3
+
+
+def test_balancing_brings_an_over_target_day_closer_in_quarter_steps(settings: Settings) -> None:
+    # Breakfast is held at the 0.5 floor at 1,000 kcal, so the day starts 25% over.
+    per_serving = {"feast": kcal(2000), "salad": kcal(600), "fish": kcal(700)}
+    meals = [
+        PlannedMeal(day=1, slot="breakfast", recipe_id="feast", scale=Decimal(1)),
+        PlannedMeal(day=1, slot="lunch", recipe_id="salad", scale=Decimal(1)),
+        PlannedMeal(day=1, slot="dinner", recipe_id="fish", scale=Decimal(1)),
+    ]
+    scaled = portion(meals, profile(), per_serving, settings.planning, settings.nutrition)
+    total = sum((meal.scale * per_serving[meal.recipe_id].kcal for meal in scaled), Decimal(0))
+    assert abs(total - 1800) <= Decimal(1800) * Decimal("0.1")
+    assert all(meal.scale % Decimal("0.25") == 0 for meal in scaled)
+    assert scaled[0].scale == Decimal("0.5")
 
 
 # --- The whole planner ------------------------------------------------------------------

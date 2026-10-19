@@ -132,7 +132,12 @@ class Planner:
             )
         return MealProposal(
             profile=profile,
-            plan=MealPlan(slots=meals, totals=check.average_day, deviations=check.deviations),
+            plan=MealPlan(
+                slots=meals,
+                totals=check.average_day,
+                days=check.days,
+                deviations=check.deviations,
+            ),
             rejected=tuple(rejected),
             violations=violations,
         )

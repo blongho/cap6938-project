@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "01305f3f197e1231c2ae17403a10ea42684995c0f33549d9cd7f747362972ce4",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Cardamom",
+        "product_id": "demo-fc26561b2ec1",
+        "size": "1.75 oz"
+      }
+    ],
+    "term": "cardamom"
+  }
+}

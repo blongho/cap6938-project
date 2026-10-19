@@ -6,6 +6,7 @@
     uv run nox -s security             # secret scan, vulnerabilities, licenses, REUSE
     uv run nox -s codegen              # regenerate derived artifacts
     uv run nox -s api                  # serve the API on the configured host and port
+    uv run nox -s demo                 # serve the Streamlit demo (offline without keys)
     uv run nox -s record -- --split dev  # record live replies for offline replay (needs keys)
     uv run nox -s record -- nutrients    # record FoodData Central foods for the nutrient table
     uv run nox -s index                  # embed recipes and planning queries (downloads the model)
@@ -91,6 +92,12 @@ def api(session: nox.Session) -> None:
 
 
 @nox.session
+def demo(session: nox.Session) -> None:
+    """Serve the Streamlit demo on the configured host and port."""
+    session.run("nutricart-demo")
+
+
+@nox.session
 def record(session: nox.Session) -> None:
     """Record live replies into data/fixtures/ for offline replay. Needs the live keys.
 
@@ -140,18 +147,22 @@ def security(session: nox.Session) -> None:
             "--progress-spinner", "off", "--requirement", str(requirements),
         )  # fmt: skip
 
-        runtime_env = Path(scratch) / "runtime"
-        session.run(
-            "uv", "sync", "--frozen", "--no-default-groups", "--no-install-project", "--quiet",
-            env={"UV_PROJECT_ENVIRONMENT": str(runtime_env)}, external=True,
-        )  # fmt: skip
-        python = runtime_env / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
-        session.run(
-            "pip-licenses", "--python", str(python), "--from", "mixed", "--partial-match",
-            "--allow-only", ALLOWED_RUNTIME_LICENSES,
-            "--ignore-packages", *RUNTIME_LICENSE_EXCEPTIONS,
-        )  # fmt: skip
-        _check_license_exceptions(session, python)
+        # What ships: the API image's runtime, and the demo image's runtime plus the ui group.
+        for name, groups in (("runtime", ()), ("demo", ("--group", "ui"))):
+            environment = Path(scratch) / name
+            session.run(
+                "uv", "sync", "--frozen", "--no-default-groups", *groups, "--no-install-project",
+                "--quiet", env={"UV_PROJECT_ENVIRONMENT": str(environment)}, external=True,
+            )  # fmt: skip
+            python = environment / (
+                "Scripts/python.exe" if sys.platform == "win32" else "bin/python"
+            )
+            session.run(
+                "pip-licenses", "--python", str(python), "--from", "mixed", "--partial-match",
+                "--allow-only", ALLOWED_RUNTIME_LICENSES,
+                "--ignore-packages", *RUNTIME_LICENSE_EXCEPTIONS,
+            )  # fmt: skip
+            _check_license_exceptions(session, python)
 
     session.run("reuse", "lint")
 

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "276d793ff6d97486ac67ca1a52aba890a7827f2592e2679861354feaac144205",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Nutritional Yeast Flakes",
+        "product_id": "demo-418acf54885c",
+        "size": "4.5 oz"
+      }
+    ],
+    "term": "nutritional yeast"
+  }
+}

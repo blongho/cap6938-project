@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "9a6b2c9dd6c2ba38a1222aaea0917d6850d5dcf837685171b2e1f0f6c18a715c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Asparagus Bunch",
+        "product_id": "demo-b5a6a8dc24a2",
+        "size": "1 lb"
+      }
+    ],
+    "term": "asparagus"
+  }
+}

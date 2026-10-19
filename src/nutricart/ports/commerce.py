@@ -1,35 +1,29 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""Matches a verified shopping list to store products. Never purchases anything.
+"""A grocery store's product search. Never purchases anything.
 
-The port is store-neutral so the pipeline does not change when the store does. Kroger is the
-only implementation. Offline runs replay hand-written fixtures in the store's
-response shape through the cache middleware, so no separate mock adapter exists.
+The port is store-neutral and small: a store only searches its products. Choosing the product
+for each shopping-list item is NutriCart's own logic (:mod:`nutricart.shopping.match`), so
+every store is matched by the same scoring and a new store needs only a search adapter.
+Offline runs replay hand-written fixtures through the cache middleware, so no separate mock
+adapter exists.
 """
 
-from collections.abc import Sequence
 from typing import Protocol
 
-from nutricart.domain.models import CommerceResult, ProductMatch, ShoppingItem, StoreLocationId
+from nutricart.domain.models import ProductSearchResult, StoreLocationId
 
 
 class CommercePort(Protocol):
     """A grocery store integration."""
 
-    def match_products(
-        self, items: Sequence[ShoppingItem], *, location_id: StoreLocationId | None
-    ) -> tuple[ProductMatch, ...]:
-        """Return one match per item, in the same order, near ``location_id`` when given.
-
-        An item without a suitable product comes back with ``matched=False``; it is never
-        dropped, so the list the dietitian receives stays complete.
-        """
+    @property
+    def name(self) -> str:
+        """Registry name, recorded in fixture keys and traces."""
         ...
 
-    def checkout(self, matches: Sequence[ProductMatch], *, idempotency_key: str) -> CommerceResult:
-        """Package the matches and, when the cart step is enabled, add them to a cart.
-
-        ``idempotency_key`` is derived from the plan, so a retried call can never add the
-        same items twice. No order is ever placed.
-        """
+    def search(
+        self, term: str, *, location_id: StoreLocationId | None, limit: int
+    ) -> ProductSearchResult:
+        """Return up to ``limit`` products for a term, near ``location_id`` when given."""
         ...

@@ -18,6 +18,7 @@ from nutricart.config import NutritionSettings
 from nutricart.domain.errors import ConfigError
 from nutricart.domain.models import (
     ClientProfile,
+    DayNutrition,
     Deviation,
     IngredientLine,
     IngredientNutrition,
@@ -39,10 +40,11 @@ ZERO: Final = NutrientTotals(
 
 @dataclass(frozen=True, slots=True)
 class PlanCheck:
-    """A plan's average day and every target it misses beyond tolerance."""
+    """A plan's average day, each day, and every target it misses beyond tolerance."""
 
     average_day: NutrientTotals
     deviations: tuple[Deviation, ...]
+    days: tuple[DayNutrition, ...] = ()
 
     @property
     def within_tolerance(self) -> bool:
@@ -120,12 +122,22 @@ def check_plan(
     kcal_per_day = Decimal(profile.kcal_per_day)
     deviations: list[Deviation] = []
     targets: list[Decimal] = []
+    each_day: list[DayNutrition] = []
     for number in sorted(days):
         target = kcal_per_day * sum((shares[slot] for slot in slots[number]), Decimal(0))
         targets.append(target)
         actual = days[number]["kcal"]
         if abs(actual - target) > target * tolerance:
             deviations.append(_deviation(f"day {number}", "kcal", target, actual))
+        each_day.append(
+            DayNutrition(
+                day=number,
+                target_kcal=_round(target),
+                totals=NutrientTotals(
+                    **{name: _round(value) for name, value in days[number].items()}
+                ),
+            )
+        )
 
     count = Decimal(len(days))
     average = {
@@ -147,6 +159,7 @@ def check_plan(
     return PlanCheck(
         average_day=NutrientTotals(**{name: _round(value) for name, value in average.items()}),
         deviations=tuple(deviations),
+        days=tuple(each_day),
     )
 
 

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "7c63870d833dc03ed8e05acdca7f879328eb5643ec3f1426ffc13cbb4629031b",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Heavy Whipping Cream",
+        "product_id": "demo-5706376f73b7",
+        "size": "16 fl oz"
+      }
+    ],
+    "term": "cream"
+  }
+}

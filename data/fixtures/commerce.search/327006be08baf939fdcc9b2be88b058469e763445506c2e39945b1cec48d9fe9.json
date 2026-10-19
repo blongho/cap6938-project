@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "327006be08baf939fdcc9b2be88b058469e763445506c2e39945b1cec48d9fe9",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Cumin",
+        "product_id": "demo-1530cd17273e",
+        "size": "1.5 oz"
+      }
+    ],
+    "term": "cumin"
+  }
+}

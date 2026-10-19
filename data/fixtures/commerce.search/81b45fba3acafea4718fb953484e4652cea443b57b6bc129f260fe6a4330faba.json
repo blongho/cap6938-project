@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "81b45fba3acafea4718fb953484e4652cea443b57b6bc129f260fe6a4330faba",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Strawberries",
+        "product_id": "demo-b3e3fa6b91dc",
+        "size": "1 lb"
+      }
+    ],
+    "term": "strawberry"
+  }
+}

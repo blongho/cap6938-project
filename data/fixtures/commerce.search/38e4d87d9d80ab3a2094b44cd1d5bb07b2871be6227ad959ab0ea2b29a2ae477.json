@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "38e4d87d9d80ab3a2094b44cd1d5bb07b2871be6227ad959ab0ea2b29a2ae477",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pure Maple Syrup",
+        "product_id": "demo-93afdcb5b243",
+        "size": "12.5 fl oz"
+      }
+    ],
+    "term": "maple syrup"
+  }
+}

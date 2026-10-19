@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "e04f82a2d8e6181fdb6056a439e98d579e2b0f42ddb06d3447166408ead7af40",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Broccoli Crowns",
+        "product_id": "demo-5917ec707143",
+        "size": "1 lb"
+      }
+    ],
+    "term": "broccoli"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "061b1a0e3d3a62f24b3b24cda363ddc5ec817da441938734b5a0919e911426a9",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Creamy Peanut Butter",
+        "product_id": "demo-470286a9ae96",
+        "size": "16 oz"
+      }
+    ],
+    "term": "peanut butter"
+  }
+}

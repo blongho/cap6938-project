@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "4465be4968d0cd0c33f58814463d30d2465e55d2658f92d214a0d6a86b5832f1",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Flat Leaf Parsley Bunch",
+        "product_id": "demo-a94373207cce",
+        "size": "2 oz"
+      }
+    ],
+    "term": "parsley"
+  }
+}

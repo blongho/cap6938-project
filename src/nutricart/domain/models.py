@@ -290,11 +290,23 @@ class Deviation(FrozenModel):
     actual: Amount
 
 
+class DayNutrition(FrozenModel):
+    """One planned day's totals for one person, and the energy the verifier held it to."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    target_kcal: Amount
+    totals: NutrientTotals
+
+
 class MealPlan(FrozenModel):
-    """The selected week, its verified totals and how many repair rounds it took."""
+    """The selected week, its verified totals and how many repair rounds it took.
+
+    ``totals`` is the average planned day; ``days`` gives each planned day's totals.
+    """
 
     slots: tuple[PlannedMeal, ...] = Field(min_length=1)
     totals: NutrientTotals
+    days: tuple[DayNutrition, ...] = ()
     deviations: tuple[Deviation, ...] = ()
     repair_rounds: Annotated[int, Field(ge=0)] = 0
 
@@ -314,12 +326,20 @@ class MealProposal(FrozenModel):
 
 
 class ShoppingItem(FrozenModel):
-    """One merged, purchasable line of the shopping list."""
+    """One merged, purchasable line of the shopping list.
+
+    ``quantity`` is rounded up to an amount a shopper can buy. ``grams`` is the week's need
+    before rounding, so a store match can compare it with a package sized in another unit.
+    ``recipe_ids`` lists the planned recipes that use the item, so a reviewer can trace every
+    line back to the meals that need it.
+    """
 
     name: IngredientName
     quantity: Quantity
     unit: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=32)]
     kg_id: KgId | None = None
+    grams: Amount | None = None
+    recipe_ids: tuple[RecipeId, ...] = ()
 
 
 class ShoppingList(FrozenModel):
@@ -328,11 +348,29 @@ class ShoppingList(FrozenModel):
     items: tuple[ShoppingItem, ...] = Field(min_length=1)
 
 
+class StoreProduct(FrozenModel):
+    """One product a store's search returned, in the store-neutral shape."""
+
+    product_id: ProductId
+    description: Label
+    brand: Label | None = None
+    size: Label | None = None
+
+
+class ProductSearchResult(FrozenModel):
+    """A store's products for one search term, in the store's relevance order."""
+
+    term: Label
+    products: tuple[StoreProduct, ...] = ()
+
+
 class ProductMatch(FrozenModel):
     """One shopping-list item and the store product chosen for it, if any.
 
     An item the store cannot match stays on the list as unmatched rather than being dropped,
-    so the dietitian always receives the complete list.
+    so the dietitian always receives the complete list. ``packages`` is how many of the
+    product cover the item's quantity; it is 1 when the product's size cannot be compared
+    with the item's unit.
     """
 
     item: ShoppingItem
@@ -340,12 +378,15 @@ class ProductMatch(FrozenModel):
     product_id: ProductId | None = None
     description: Label | None = None
     size: Label | None = None
+    packages: Annotated[int, Field(ge=1)] | None = None
     confidence: Annotated[float, Field(ge=0.0, le=1.0, allow_inf_nan=False)] = 0.0
 
     @model_validator(mode="after")
     def _matched_has_a_product(self) -> Self:
         if self.matched != (self.product_id is not None):
             raise ValueError("matched must be true exactly when product_id is set")
+        if self.matched != (self.packages is not None):
+            raise ValueError("packages is set exactly when the item is matched")
         return self
 
 
@@ -376,6 +417,11 @@ class PlanResult(FrozenModel):
     The validator is the last fail-closed gate: whatever the pipeline did, a
     result cannot claim ``ok`` while the final safety re-check found violations, and an
     unverified result never carries store product matches.
+
+    ``details`` says what to do next: the open questions of a ``needs_clarification``
+    result, or why an ``infeasible`` or ``error`` result has no plan to use. ``warnings``
+    are about an ``ok`` result that is complete but degraded, such as a store that could not
+    be reached.
     """
 
     status: PlanStatus
@@ -388,6 +434,7 @@ class PlanResult(FrozenModel):
     rejected: tuple[Violation, ...] = ()
     violations: tuple[Violation, ...] = ()
     clarification: Label | None = None
+    details: tuple[Label, ...] = ()
     warnings: tuple[Label, ...] = ()
     error_code: ErrorCode | None = None
 

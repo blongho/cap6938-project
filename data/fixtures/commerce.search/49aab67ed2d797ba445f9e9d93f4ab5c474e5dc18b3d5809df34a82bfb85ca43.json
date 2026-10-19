@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "49aab67ed2d797ba445f9e9d93f4ab5c474e5dc18b3d5809df34a82bfb85ca43",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Hickory Smoked Bacon",
+        "product_id": "demo-7de64cbff152",
+        "size": "12 oz"
+      }
+    ],
+    "term": "bacon"
+  }
+}

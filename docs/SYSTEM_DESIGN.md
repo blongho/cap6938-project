@@ -115,7 +115,7 @@ flowchart TD
 | 7 | Entity linker | `NutrientSource` | Yes with cache | Accuracy@1/@5 |
 | 8 | Verifier and repair | — | Yes | Tolerance rate, repair success |
 | 9 | List builder | — | Yes | Item F1, quantity accuracy |
-| 10 | Commerce | `CommercePort` | Mock: yes | API success, product-match rate |
+| 10 | Commerce | `CommercePort` | Offline (invented products): yes | API success, product-match rate |
 | 11 | Explanation | `LLMProvider` | At temperature 0 with replay | Claim groundedness |
 
 ### Revision loop (ADR-024)
@@ -179,10 +179,14 @@ sequenceDiagram
             end
         end
         S->>S: build shopping list
-        S->>IC: match_products(items, location)
-        IC-->>S: product matches
-        S->>IC: checkout(matches, idempotency_key)
-        IC-->>S: cart result / export
+        loop each list item
+            S->>IC: search(item name, location)
+            IC-->>S: store products
+        end
+        S->>S: match products (name score + size fit), CSV export
+        opt optional cart (build step 13)
+            S->>IC: add matched items (idempotency key)
+        end
         S->>LLM: explain(context = plan, totals, rejections)
         LLM-->>S: text with citations → citation check
         S-->>UI: PlanResult(ok) + trace_id
@@ -230,7 +234,7 @@ stateDiagram-v2
     Error --> [*]
 ```
 
-If the commerce adapter fails after its retries, the system **degrades gracefully**. The verified plan and shopping list are still returned with a CSV/printable export and a warning, and `commerce.url` is null. Safety-critical steps never degrade.
+If the commerce adapter fails after its retries, the system **degrades gracefully**. The verified plan and shopping list are still returned with a CSV/printable export and a warning, and `commerce` is null. Safety-critical steps never degrade.
 
 ## 8. Data model
 

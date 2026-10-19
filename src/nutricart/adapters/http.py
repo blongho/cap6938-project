@@ -49,3 +49,12 @@ def build_client(
         headers={"User-Agent": f"nutricart/{__version__}"},
         transport=transport,
     )
+
+
+def retry_after(response: httpx.Response) -> float | None:
+    """Seconds a ``Retry-After`` header asks the caller to wait, when it gives a number."""
+    try:
+        seconds = float(response.headers.get("retry-after", ""))
+    except ValueError:
+        return None
+    return seconds if seconds >= 0 else None

@@ -1,14 +1,17 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
 #
-# `docker compose up --build` serves the API on http://127.0.0.1:8000. It uses the live services
-# when their keys are set in the shell or in .env, and falls back to the offline demo when they
-# are not. The published port is bound to localhost only.
+# `docker compose up --build` serves the demo on http://127.0.0.1:8501 and the API on
+# http://127.0.0.1:8000. Both use the live services when their keys are set in the shell or in
+# .env, and fall back to the offline demo when they are not. Published ports are bound to
+# localhost only.
 name: nutricart
 
 services:
   api:
-    build: .
+    build:
+      context: .
+      target: api
     image: nutricart:dev
     environment:
       # Empty unless set, so the live default and its offline fallback apply.
@@ -22,6 +25,29 @@ services:
       NUTRICART_API__HOST: 0.0.0.0
     ports:
       - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700
+      - /app/eval/traces:uid=65532,gid=65532,mode=0700
+      - /app/data/cache:uid=65532,gid=65532,mode=0700
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      target: demo
+    image: nutricart-demo:dev
+    environment:
+      NUTRICART_MODE: ${NUTRICART_MODE:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      FDC_API_KEY: ${FDC_API_KEY:-}
+      KROGER_CLIENT_ID: ${KROGER_CLIENT_ID:-}
+      KROGER_CLIENT_SECRET: ${KROGER_CLIENT_SECRET:-}
+      NUTRICART_UI__HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8501:8501"
     read_only: true
     tmpfs:
       - /tmp:uid=65532,gid=65532,mode=0700

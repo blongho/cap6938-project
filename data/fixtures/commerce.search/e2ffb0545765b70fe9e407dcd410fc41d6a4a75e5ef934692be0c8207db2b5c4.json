@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "e2ffb0545765b70fe9e407dcd410fc41d6a4a75e5ef934692be0c8207db2b5c4",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Chili Powder",
+        "product_id": "demo-ad4a4f9a61aa",
+        "size": "2.5 oz"
+      }
+    ],
+    "term": "chili powder"
+  }
+}

@@ -15,7 +15,7 @@ from typing import Final
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, SecretStr, ValidationError
 
-from nutricart.adapters.http import build_client
+from nutricart.adapters.http import build_client, retry_after
 from nutricart.config import Settings, TokenPrice
 from nutricart.domain.errors import (
     ConfigError,
@@ -204,20 +204,12 @@ def _raise_for_status(response: httpx.Response) -> None:
         return
     _log.warning("llm.http_error", extra={"fields": {"status": status}})
     if status == 429:
-        raise ExternalRateLimited(_SERVICE, retry_after_s=_retry_after(response))
+        raise ExternalRateLimited(_SERVICE, retry_after_s=retry_after(response))
     if status >= 500:
         raise ExternalUnavailable(_SERVICE)
     if _error_code(response) == _SCHEMA_REJECTED:
         raise ExternalMalformedResponse(_SERVICE)
     raise ExternalServiceError(_SERVICE, _REFUSED)
-
-
-def _retry_after(response: httpx.Response) -> float | None:
-    try:
-        seconds = float(response.headers.get("retry-after", ""))
-    except ValueError:
-        return None
-    return seconds if seconds >= 0 else None
 
 
 def _error_code(response: httpx.Response) -> str | None:

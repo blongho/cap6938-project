@@ -4,15 +4,32 @@
 
 A meal's target is ``kcal_per_day * share(slot)`` for one person. Its scale is the target
 divided by the recipe's energy per serving, clamped to ``[scale_min, scale_max]`` and rounded
-to a multiple of ``scale_step``, so no plan asks for 1.13 servings. The verifier then checks
-how close the rounded week lands.
+to a multiple of ``scale_step``, so no plan asks for 1.13 servings.
+
+A day can still miss its target when a meal hits a bound, such as a light soup capped at two
+servings. Such a day is balanced: one step at a time, the meal whose step brings the day
+closest to its target moves, until no step helps. A day already within tolerance is left
+alone, so each meal keeps its own slot's share whenever it can. The day's target is the one
+the verifier checks: the daily energy times the shares of the slots planned that day.
 """
 
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from decimal import ROUND_HALF_EVEN, Decimal
+from typing import Final, get_args
 
 from nutricart.config import NutritionSettings, PlanningSettings
-from nutricart.domain.models import ClientProfile, NutrientTotals, PlannedMeal
+from nutricart.domain.models import ClientProfile, MealType, NutrientTotals, PlannedMeal
+
+_HUNDRED: Final = Decimal(100)
+_SLOT_ORDER: Final[tuple[MealType, ...]] = get_args(MealType)
+
+
+@dataclass(frozen=True, slots=True)
+class _Bounds:
+    low: Decimal
+    high: Decimal
+    step: Decimal
 
 
 def portion(
@@ -22,17 +39,68 @@ def portion(
     planning: PlanningSettings,
     nutrition: NutritionSettings,
 ) -> tuple[PlannedMeal, ...]:
-    """Return the meals with their scales set."""
-    step = Decimal(str(planning.scale_step))
-    low = Decimal(str(planning.scale_min))
-    high = Decimal(str(planning.scale_max))
-    scaled = []
-    for meal in meals:
-        share = Decimal(str(nutrition.slot_energy_shares[meal.slot]))
-        target = Decimal(profile.kcal_per_day) * share
-        kcal = per_serving[meal.recipe_id].kcal
-        raw = target / kcal if kcal > 0 else high
-        steps = (min(max(raw, low), high) / step).quantize(Decimal(1), rounding=ROUND_HALF_EVEN)
-        scale = min(max(steps * step, low), high)
-        scaled.append(meal.model_copy(update={"scale": scale}))
-    return tuple(scaled)
+    """Return the meals with their scales set, in the order given."""
+    bounds = _Bounds(
+        low=Decimal(str(planning.scale_min)),
+        high=Decimal(str(planning.scale_max)),
+        step=Decimal(str(planning.scale_step)),
+    )
+    shares = {slot: Decimal(str(share)) for slot, share in nutrition.slot_energy_shares.items()}
+    kcal_per_day = Decimal(profile.kcal_per_day)
+    kcal = [per_serving[meal.recipe_id].kcal for meal in meals]
+    scales = [
+        _nearest(kcal_per_day * shares[meal.slot], energy, bounds)
+        for meal, energy in zip(meals, kcal, strict=True)
+    ]
+
+    tolerance = Decimal(str(nutrition.energy_tolerance_pct)) / _HUNDRED
+    days: dict[int, list[int]] = {}
+    for position, meal in enumerate(meals):
+        days.setdefault(meal.day, []).append(position)
+    for positions in days.values():
+        slots = {meals[i].slot for i in positions}
+        target = kcal_per_day * sum((shares[slot] for slot in slots), Decimal(0))
+        day = {i: (scales[i], kcal[i]) for i in positions}
+        if _gap(day, target) > target * tolerance:
+            # Ordered by slot, then position, so ties always resolve the same way.
+            order = sorted(positions, key=lambda i: (_SLOT_ORDER.index(meals[i].slot), i))
+            for i, scale in _balance(day, order, target, bounds).items():
+                scales[i] = scale
+    return tuple(
+        meal.model_copy(update={"scale": scale}) for meal, scale in zip(meals, scales, strict=True)
+    )
+
+
+def _nearest(target: Decimal, kcal: Decimal, bounds: _Bounds) -> Decimal:
+    """The scale that brings one meal closest to its own target."""
+    raw = target / kcal if kcal > 0 else bounds.high
+    clamped = min(max(raw, bounds.low), bounds.high)
+    steps = (clamped / bounds.step).quantize(Decimal(1), rounding=ROUND_HALF_EVEN)
+    return min(max(steps * bounds.step, bounds.low), bounds.high)
+
+
+def _gap(day: Mapping[int, tuple[Decimal, Decimal]], target: Decimal) -> Decimal:
+    return abs(sum((scale * kcal for scale, kcal in day.values()), Decimal(0)) - target)
+
+
+def _balance(
+    day: Mapping[int, tuple[Decimal, Decimal]],
+    order: Sequence[int],
+    target: Decimal,
+    bounds: _Bounds,
+) -> dict[int, Decimal]:
+    """Move one meal one step at a time while a step brings the day closer to its target."""
+    current = dict(day)
+    while True:
+        best: tuple[Decimal, int, Decimal] | None = None
+        for i in order:
+            scale, kcal = current[i]
+            for moved in (scale + bounds.step, scale - bounds.step):
+                if not bounds.low <= moved <= bounds.high:
+                    continue
+                distance = _gap({**current, i: (moved, kcal)}, target)
+                if best is None or distance < best[0]:
+                    best = (distance, i, moved)
+        if best is None or best[0] >= _gap(current, target):
+            return {i: scale for i, (scale, _) in current.items()}
+        current[best[1]] = (best[2], current[best[1]][1])

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "4b26529e60df43e52aec314dee6cb7b0a25700ff1f346ded07ec3afb035e2975",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fish Stock",
+        "product_id": "demo-deb0a5ec035a",
+        "size": "32 fl oz"
+      }
+    ],
+    "term": "fish stock"
+  }
+}

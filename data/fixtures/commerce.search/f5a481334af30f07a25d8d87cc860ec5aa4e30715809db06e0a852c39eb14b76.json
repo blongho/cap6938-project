@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "f5a481334af30f07a25d8d87cc860ec5aa4e30715809db06e0a852c39eb14b76",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Creamy Almond Butter",
+        "product_id": "demo-4e394e5d8da3",
+        "size": "12 oz"
+      }
+    ],
+    "term": "almond butter"
+  }
+}

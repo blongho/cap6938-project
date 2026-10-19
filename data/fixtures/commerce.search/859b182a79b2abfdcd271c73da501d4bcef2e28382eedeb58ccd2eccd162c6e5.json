@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "859b182a79b2abfdcd271c73da501d4bcef2e28382eedeb58ccd2eccd162c6e5",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Chopped Kale",
+        "product_id": "demo-15ac20955b5f",
+        "size": "10 oz"
+      }
+    ],
+    "term": "kale"
+  }
+}

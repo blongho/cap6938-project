@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "3d526dfcc69b43be0b448fe55d6df7a6997cab10d9a7084242c2ce475cf10575",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Shallots",
+        "product_id": "demo-a09f8bcd7dea",
+        "size": "8 oz"
+      }
+    ],
+    "term": "shallot"
+  }
+}

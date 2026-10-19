@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "bd4f787078f3aa21029962fa7afb3359a6b26bf26cbc0e315bd1ee3801e58fcb",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Plain Whole Milk Yogurt",
+        "product_id": "demo-426a2e9e8ed0",
+        "size": "32 oz"
+      }
+    ],
+    "term": "yogurt"
+  }
+}

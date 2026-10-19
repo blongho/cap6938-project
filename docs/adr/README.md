@@ -15,7 +15,7 @@ each have a file here.
 | [011](011-layered-configuration.md) | Layered YAML configuration with environment overrides and env-only secrets | Accepted | 2026-10-17 |
 | [012](012-documentation-license.md) | License documentation under CC BY 4.0 and generated contracts under MIT | Proposed | 2026-10-17 |
 | [013](013-step-1-dependencies.md) | Dependency set for the repository skeleton | Accepted | 2026-10-17 |
-| [014](014-kroger-replaces-instacart.md) | Kroger replaces Instacart behind a store-neutral commerce port (supersedes ADR-004) | Accepted | 2026-10-18 |
+| [014](014-kroger-replaces-instacart.md) | Kroger replaces Instacart behind a store-neutral commerce port (supersedes ADR-004) | Accepted (port methods and fixture shape refined by 027) | 2026-10-18 |
 | [015](015-knowledge-graph-v1.md) | Knowledge-graph v1 structure and modelling rules | Proposed | 2026-10-18 |
 | [016](016-certifi-license-exception.md) | Allow certifi (MPL-2.0) as the one named runtime license exception | Accepted | 2026-10-18 |
 | [017](017-offline-embeddings.md) | Offline embeddings from committed recipe vectors and replayed query vectors | Accepted (PyTorch and per-request query caching superseded by 026) | 2026-10-18 |
@@ -28,3 +28,7 @@ each have a file here.
 | [024](024-conversational-revision-agent.md) | A conversational revision agent that edits the plan through typed actions | Accepted | 2026-10-19 |
 | [025](025-committed-nutrient-table.md) | Nutrition from a committed ingredient table, built from recorded FoodData Central data | Accepted | 2026-10-19 |
 | [026](026-fastembed-precomputed-queries.md) | fastembed (ONNX) instead of PyTorch, and every planning query embedded ahead of time | Accepted | 2026-10-19 |
+| [027](027-store-search-port-and-shared-matcher.md) | Stores only search; one matcher picks products; offline mode replays invented products | Accepted | 2026-10-19 |
+| [028](028-shopping-list-units.md) | Shopping-list units from a small project table, rounded up by how people buy | Accepted | 2026-10-19 |
+| [029](029-streamlit-demo-packaging.md) | The Streamlit demo in its own dependency group and image, with nothing phoning home | Accepted | 2026-10-19 |
+| [030](030-plan-outcomes-before-repair.md) | Day-level portion balancing, and no week outside tolerance is ever `ok` | Accepted | 2026-10-19 |

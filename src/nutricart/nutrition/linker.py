@@ -53,7 +53,6 @@ _PENALIZED: Final = frozenset(
     }
 )  # fmt: skip
 _HEAD_WEIGHT: Final = 0.5
-_SPECIFICITY_WEIGHT: Final = 0.5
 # A description without the preferred form keeps this share of its score.
 _OTHER_FORM: Final = 0.8
 _FORM_PENALTY: Final = 0.45
@@ -85,10 +84,26 @@ class ScoredCandidate:
     query: str
 
 
-def score(name: str, description: str, *, canned: bool) -> float | None:
+def score(
+    name: str,
+    description: str,
+    *,
+    canned: bool,
+    head_weight: float = _HEAD_WEIGHT,
+    extra_words_halving: float = _EXTRA_WORDS_HALVING,
+) -> float | None:
     """Score how well ``description`` names the ingredient ``name``, from 0 to 1.
 
-    Returns ``None`` when the description lacks a word of the name.
+    Args:
+        name: The ingredient's name.
+        description: A food or product description.
+        canned: Prefer the canned form over the raw one.
+        head_weight: Weight of the description leading with the name; the rest of the match
+            is specificity. Store products name the food last, so product matching sets 0.
+        extra_words_halving: How many words beyond the name halve the specificity.
+
+    Returns:
+        The score, or ``None`` when the description lacks a word of the name.
     """
     wanted = frozenset(words(name)) - _STOP
     if not wanted:
@@ -108,9 +123,9 @@ def score(name: str, description: str, *, canned: bool) -> float | None:
         head = len(in_segments) / len(prefix)
     preferred = _CANNED_FORMS if canned else _RAW_FORMS
     extra = every - wanted - _STOP - _RAW_FORMS - _CANNED_FORMS - _PENALIZED
-    specificity = 1.0 / (1.0 + len(extra) / _EXTRA_WORDS_HALVING)
+    specificity = 1.0 / (1.0 + len(extra) / extra_words_halving)
     penalized = (every & _PENALIZED) - wanted
-    match = _HEAD_WEIGHT * head + _SPECIFICITY_WEIGHT * specificity
+    match = head_weight * head + (1.0 - head_weight) * specificity
     form = 1.0 if every & preferred else _OTHER_FORM
     return max(0.0, match * form - _FORM_PENALTY * len(penalized))
 

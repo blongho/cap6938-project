@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "0d2031268ea50617b3a6030f3b4042a63a3512790ab57f62814b3fd8fe4a6892",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Black Beans",
+        "product_id": "demo-40f9eb1558d2",
+        "size": "15 oz"
+      }
+    ],
+    "term": "black beans"
+  }
+}

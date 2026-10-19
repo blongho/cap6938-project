@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "9d15da5303259513ddbcd096efdd8d1f67368638240fbc1bc1230f5ab81f21cc",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Chicken Broth",
+        "product_id": "demo-1e285bc6361f",
+        "size": "32 fl oz"
+      }
+    ],
+    "term": "chicken broth"
+  }
+}

@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 
 import pytest
-from opentelemetry.sdk.trace import ReadableSpan
-from opentelemetry.trace import Status, StatusCode
+from opentelemetry.sdk.trace import ReadableSpan, TracerProvider
+from opentelemetry.trace import Status, StatusCode, format_trace_id
 from pydantic import JsonValue
 
 from nutricart.determinism import derive_rng, derive_seed
@@ -15,7 +15,11 @@ from nutricart.observability import semconv
 from nutricart.observability.context import current_request_id, request_scope, run_scope
 from nutricart.observability.logging import JsonFormatter, configure_logging
 from nutricart.observability.redaction import PLACEHOLDER, Redactor
-from nutricart.observability.tracing import JsonlSpanExporter, create_tracer_provider
+from nutricart.observability.tracing import (
+    JsonlSpanExporter,
+    RecentTraces,
+    create_tracer_provider,
+)
 
 LEAKY_KEY = "gsk_abcdefghijklmnopqrstuvwxyz012345"
 
@@ -140,3 +144,41 @@ def test_seeds_are_stable_and_independent() -> None:
     # Pinned: SHA-256 based, so the value is identical on every platform and Python build.
     assert derive_seed(20261017, "retry.llm") == 7003130968677592256
     assert derive_rng(5, "a").random() == derive_rng(5, "a").random()
+
+
+class TestRecentTraces:
+    @staticmethod
+    def provider(keep: int) -> tuple[TracerProvider, RecentTraces]:
+        recent = RecentTraces(Redactor(("s3cret-value",)), max_traces=keep)
+        provider = TracerProvider()
+        provider.add_span_processor(recent)
+        return provider, recent
+
+    def test_keeps_each_runs_spans_under_its_trace_redacted(self) -> None:
+        provider, recent = self.provider(keep=2)
+        tracer = provider.get_tracer("test")
+        with (
+            tracer.start_as_current_span("run") as root,
+            tracer.start_as_current_span("step.parse") as step,
+        ):
+            step.set_attribute("detail", "key s3cret-value")
+        trace_id = format_trace_id(root.get_span_context().trace_id)
+        first, second = recent.spans(trace_id)
+        assert (first["step"], second["step"]) == ("step.parse", "run")
+        assert "s3cret-value" not in json.dumps(first)
+
+    def test_only_the_newest_traces_are_kept(self) -> None:
+        provider, recent = self.provider(keep=2)
+        tracer = provider.get_tracer("test")
+        ids = []
+        for _ in range(3):
+            with tracer.start_as_current_span("run") as span:
+                ids.append(format_trace_id(span.get_span_context().trace_id))
+        assert recent.spans(ids[0]) == ()
+        assert len(recent.spans(ids[2])) == 1
+
+    def test_zero_keeps_nothing(self) -> None:
+        provider, recent = self.provider(keep=0)
+        with provider.get_tracer("test").start_as_current_span("run") as span:
+            trace_id = format_trace_id(span.get_span_context().trace_id)
+        assert recent.spans(trace_id) == ()

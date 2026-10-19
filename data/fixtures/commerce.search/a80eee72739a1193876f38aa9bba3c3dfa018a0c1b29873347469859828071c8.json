@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "a80eee72739a1193876f38aa9bba3c3dfa018a0c1b29873347469859828071c8",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Lamb",
+        "product_id": "demo-3d4dad1de836",
+        "size": "1 lb"
+      }
+    ],
+    "term": "lamb"
+  }
+}

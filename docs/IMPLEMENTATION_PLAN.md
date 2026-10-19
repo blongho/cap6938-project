@@ -179,7 +179,7 @@ Quantities use `Decimal`, never `float`. All models reject unknown fields.
 
 ### 5.6 Shopping list (`shopping/`)
 
-- Normalizes units with `pint` plus a custom table (clove, can, bunch), scales to servings, and merges by `kg_id`.
+- Merges by `kg_id` and scales to servings. Units are converted with a small project table plus the nutrient table's gram weights; `pint` was not needed (ADR-028).
 - Converts to shoppable units (e.g. 340 g → 12 oz) and rounds up to purchasable amounts.
 - **Metric:** item F1 and quantity accuracy within 5% on `gold_lists.jsonl`.
 
@@ -187,14 +187,17 @@ Quantities use `Decimal`, never `float`. All models reject unknown fields.
 
 The commerce step sits behind a store-neutral port, so the store can be swapped later without touching the pipeline. Kroger is the only store implemented:
 
+A store only searches. Choosing each item's product is NutriCart's own matcher
+(`shopping/match.py`), shared by every store (ADR-027). The optional cart adds a port method in
+build step 13.
+
 ```python
 class CommercePort(Protocol):  # ports/commerce.py
-    def match_products(
-        self, items: Sequence[ShoppingItem], *, location_id: StoreLocationId | None
-    ) -> tuple[ProductMatch, ...]: ...
-    def checkout(
-        self, matches: Sequence[ProductMatch], *, idempotency_key: str
-    ) -> CommerceResult: ...  # optional cart; never buys
+    @property
+    def name(self) -> str: ...
+    def search(
+        self, term: str, *, location_id: StoreLocationId | None, limit: int
+    ) -> ProductSearchResult: ...  # StoreProduct(product_id, description, brand, size)
 
 
 class ProductMatch(FrozenModel):  # domain/models.py
@@ -203,6 +206,7 @@ class ProductMatch(FrozenModel):  # domain/models.py
     product_id: ProductId | None
     description: Label | None
     size: Label | None
+    packages: int | None  # how many cover the quantity; set exactly when matched
     confidence: float  # a score in [0, 1], not nutrient arithmetic
 
 
@@ -224,7 +228,7 @@ class CommerceResult(FrozenModel):
 - **Product matching reuses the linker's scoring code** (DRY). Matching quality is the product-match rate, from a manual audit of 30 plans.
 - **Kroger credentials** come from environment variables. OAuth refresh tokens are kept in the OS keychain (`keyring`), never in files or the repo.
 - **Retries:** the idempotency key is a hash of the plan, so a retried cart call never adds items twice. Requests time out at 10 s and back off on 429/5xx.
-- **Offline mode needs no separate mock.** The shared replay/cache middleware (§6) serves hand-written fixtures in Kroger's response format, so offline and live runs go through the same adapter code (DRY).
+- **Offline mode needs no separate mock.** The shared replay/cache middleware (§6) serves fixtures of invented products, rendered by codegen from `data/commerce/products.yaml` in the port's result shape, so offline and live runs go through the same matcher (DRY, ADR-027).
 - **Real Kroger responses are never committed or cached:** the developer terms forbid permanent copies and redistribution, so offline fixtures are hand-written, and a failed live call degrades instead of falling back to a fixture (ADR-022).
 - **Kroger has no shareable list link** (unlike Instacart), so the hand-off is the store-matched list as CSV/printable, plus an optional cart in the user's own account.
 
@@ -355,6 +359,10 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-024** adds a conversational revision agent. The LLM chooses typed actions over the pipeline's tools; tightening applies at once and loosening needs the dietitian's confirmation; rejections feed back into ranking; the dietitian approves the plan once (`docs/adr/024-conversational-revision-agent.md`).
 - **ADR-025** builds nutrition from a committed ingredient table: the linker runs over recorded FDC responses at build time, unit weights come from FDC portions, and gaps are closed by reviewed, counted overrides (`docs/adr/025-committed-nutrient-table.md`).
 - **ADR-026** replaces PyTorch with fastembed (ONNX) for building the index, and embeds every diet and meal-slot query ahead of time, so planning never loads a model (`docs/adr/026-fastembed-precomputed-queries.md`).
+- **ADR-027** makes the commerce port a store search only, with one shared matcher (the linker's word score plus package-size fit) and offline products that are invented and rendered by codegen (`docs/adr/027-store-search-port-and-shared-matcher.md`).
+- **ADR-028** converts shopping-list units with a small project table and the nutrient table's gram weights instead of `pint`, and rounds up by how people buy (`docs/adr/028-shopping-list-units.md`).
+- **ADR-029** packages the Streamlit demo in its own dependency group and image target, with usage statistics and the public-address lookup off (`docs/adr/029-streamlit-demo-packaging.md`).
+- **ADR-030** balances portions within each day and makes any remaining deviation `infeasible` until the repair loop exists (`docs/adr/030-plan-outcomes-before-repair.md`).
 
 ## 12. Open items
 

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "c1466f2f4d2fdc2f98e78c8a333983878893dc16ea6dbfb1f43624e68f7309eb",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Whole Cashews",
+        "product_id": "demo-6e2cd30c2847",
+        "size": "16 oz"
+      }
+    ],
+    "term": "cashew"
+  }
+}

@@ -6,27 +6,14 @@ Both operations only read, so both are idempotent and retried. Their cache keys 
 argument that shapes the answer, so a recorded response always answers exactly that call.
 """
 
-import hashlib
-import json
 from collections.abc import Sequence
 
 from pydantic import JsonValue
 
 from nutricart.domain.models import FdcDataType, FoodNutrients, FoodSearchResult
-from nutricart.middleware.base import Call, Invoker
+from nutricart.middleware.base import Call, Invoker, request_key
 from nutricart.observability import semconv
 from nutricart.ports.nutrients import NutrientSource
-
-
-def nutrient_key(provider: str, operation: str, arguments: dict[str, JsonValue]) -> str:
-    """A digest of the source, the operation and its arguments: the cache and fixture key."""
-    canonical = json.dumps(
-        {"provider": provider, "operation": operation, "arguments": arguments},
-        sort_keys=True,
-        separators=(",", ":"),
-        ensure_ascii=False,
-    )
-    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 class ManagedNutrients:
@@ -56,7 +43,7 @@ class ManagedNutrients:
             operation="search",
             result_type=FoodSearchResult,
             idempotent=True,
-            cache_key=nutrient_key(self.name, "search", arguments),
+            cache_key=request_key(self.name, "search", arguments),
         )
         return self._invoker(
             call, lambda: self._source.search(query, limit=limit, data_types=data_types)
@@ -69,7 +56,7 @@ class ManagedNutrients:
             operation="nutrients",
             result_type=FoodNutrients,
             idempotent=True,
-            cache_key=nutrient_key(self.name, "nutrients", {"fdc_id": fdc_id}),
+            cache_key=request_key(self.name, "nutrients", {"fdc_id": fdc_id}),
             attributes={semconv.FDC_ID: fdc_id},
         )
         return self._invoker(call, lambda: self._source.nutrients(fdc_id))

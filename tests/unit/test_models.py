@@ -65,7 +65,12 @@ IDEMPOTENCY_KEY = "a" * 32
 
 def matched(item: ShoppingItem = LENTILS) -> ProductMatch:
     return ProductMatch(
-        item=item, matched=True, product_id="0001111041700", description="Lentils", confidence=0.9
+        item=item,
+        matched=True,
+        product_id="0001111041700",
+        description="Lentils",
+        packages=1,
+        confidence=0.9,
     )
 
 
@@ -93,6 +98,14 @@ class TestProductMatch:
         with pytest.raises(ValidationError, match="product_id"):
             ProductMatch(item=LENTILS, matched=False, product_id="0001111041700")
 
+    def test_packages_come_only_with_a_matched_product(self) -> None:
+        with pytest.raises(ValidationError, match="packages"):
+            ProductMatch(item=LENTILS, matched=True, product_id="0001111041700")
+        with pytest.raises(ValidationError, match="packages"):
+            ProductMatch(item=LENTILS, matched=False, packages=1)
+        with pytest.raises(ValidationError):
+            ProductMatch(item=LENTILS, matched=True, product_id="0001111041700", packages=0)
+
     @pytest.mark.parametrize("confidence", [-0.1, 1.1, float("nan")])
     def test_confidence_is_a_probability(self, confidence: float) -> None:
         with pytest.raises(ValidationError):
@@ -101,7 +114,7 @@ class TestProductMatch:
     @pytest.mark.parametrize("product_id", ["", "has space", "x" * 65, "../etc"])
     def test_rejects_malformed_product_ids(self, product_id: str) -> None:
         with pytest.raises(ValidationError):
-            ProductMatch(item=LENTILS, matched=True, product_id=product_id)
+            ProductMatch(item=LENTILS, matched=True, product_id=product_id, packages=1)
 
 
 class TestCommerceResult:

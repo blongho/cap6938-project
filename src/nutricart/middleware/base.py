@@ -7,13 +7,30 @@ the chain. Typing the result as a Pydantic model lets the cache serialize any po
 response without knowing the port.
 """
 
+import hashlib
+import json
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Protocol
 
-from pydantic import BaseModel
+from pydantic import BaseModel, JsonValue
 
 from nutricart.domain.models import ServiceName
+
+
+def request_key(provider: str, operation: str, arguments: Mapping[str, JsonValue]) -> str:
+    """A digest of the provider, the operation and its arguments: the cache and fixture key.
+
+    Ports whose replies are a pure function of their arguments use it, so a stored response
+    always answers exactly the call it was stored for.
+    """
+    canonical = json.dumps(
+        {"provider": provider, "operation": operation, "arguments": arguments},
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
