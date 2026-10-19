@@ -1,6 +1,34 @@
 {
   "components": {
     "schemas": {
+      "ApiIndex": {
+        "additionalProperties": false,
+        "description": "What a person or client finds at ``/``: the version and where everything else lives.",
+        "properties": {
+          "links": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Links",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "links"
+        ],
+        "title": "ApiIndex",
+        "type": "object"
+      },
       "ErrorCode": {
         "description": "Every error code the system can emit, in one place.",
         "enum": [
@@ -128,6 +156,42 @@
         "title": "ReadinessCheck",
         "type": "object"
       },
+      "SuccessEnvelope_ApiIndex_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ApiIndex"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "meta": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Meta",
+            "type": "object"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "success": {
+            "const": true,
+            "default": true,
+            "title": "Success",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "message",
+          "data",
+          "request_id"
+        ],
+        "title": "SuccessEnvelope[ApiIndex]",
+        "type": "object"
+      },
       "SuccessEnvelope_HealthData_": {
         "additionalProperties": false,
         "properties": {
@@ -209,6 +273,48 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/": {
+      "get": {
+        "description": "Point a visitor at the docs, the probes and the API contract.\n\nThe docs link is listed only when the interactive docs are enabled, so every link works.",
+        "operationId": "index__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_ApiIndex_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too many requests from this client."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected failure; quote the request ID."
+          }
+        },
+        "summary": "API index",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
     "/v1/health": {
       "get": {
         "description": "Answer while the process can serve requests at all.",

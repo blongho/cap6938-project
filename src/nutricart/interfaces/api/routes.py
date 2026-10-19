@@ -1,14 +1,24 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""Version-1 routes. Each handler adapts HTTP to one service call and nothing more."""
+"""HTTP routes. Each handler adapts HTTP to one service call and nothing more.
+
+Everything is versioned under ``/v1`` except the index at ``/``, which only points to the
+versioned paths and so never needs a version of its own.
+"""
 
 from typing import Annotated, Any, Final
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, FastAPI, Request
 
 from nutricart import __version__
 from nutricart.domain.errors import ServiceNotReady
-from nutricart.domain.models import ErrorEnvelope, HealthData, Readiness, SuccessEnvelope
+from nutricart.domain.models import (
+    ApiIndex,
+    ErrorEnvelope,
+    HealthData,
+    Readiness,
+    SuccessEnvelope,
+)
 from nutricart.interfaces.api.errors import request_id_or_new
 from nutricart.service import NutriCartService
 
@@ -23,6 +33,7 @@ _ERROR_RESPONSES: Final[dict[int | str, dict[str, Any]]] = {
 }
 
 router = APIRouter(prefix=API_PREFIX, responses=_ERROR_RESPONSES)
+index_router = APIRouter(responses=_ERROR_RESPONSES)
 
 
 def get_service(request: Request) -> NutriCartService:
@@ -63,4 +74,23 @@ def ready(service: ServiceDep) -> SuccessEnvelope[Readiness]:
         )
     return SuccessEnvelope[Readiness](
         message="The service is ready.", data=readiness, request_id=request_id_or_new()
+    )
+
+
+@index_router.get("/", summary="API index", tags=["meta"])
+def index(request: Request) -> SuccessEnvelope[ApiIndex]:
+    """Point a visitor at the docs, the probes and the API contract.
+
+    The docs link is listed only when the interactive docs are enabled, so every link works.
+    """
+    app: FastAPI = request.app
+    links = {"health": HEALTH_PATH, "ready": READY_PATH}
+    if app.openapi_url:
+        links["openapi"] = app.openapi_url
+    if app.docs_url:
+        links["docs"] = app.docs_url
+    return SuccessEnvelope[ApiIndex](
+        message="NutriCart API. Follow the links to use it.",
+        data=ApiIndex(name=app.title, version=__version__, links=links),
+        request_id=request_id_or_new(),
     )

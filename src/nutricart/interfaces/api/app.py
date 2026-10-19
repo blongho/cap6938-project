@@ -17,7 +17,7 @@ from nutricart.interfaces.api.middleware import (
     ClientRateLimitMiddleware,
     RequestContextMiddleware,
 )
-from nutricart.interfaces.api.routes import API_PREFIX, PROBE_PATHS, router
+from nutricart.interfaces.api.routes import API_PREFIX, PROBE_PATHS, index_router, router
 from nutricart.middleware.ratelimit import KeyedRateLimiter
 from nutricart.service import NutriCartService
 
@@ -59,6 +59,7 @@ def create_app(
     )
     app.state.service = service or NutriCartService(settings)
     install_error_handlers(app)
+    app.include_router(index_router)
     app.include_router(router)
 
     api = settings.api

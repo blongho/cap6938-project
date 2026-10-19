@@ -79,6 +79,28 @@ def test_health_uses_the_success_envelope(client: TestClient) -> None:
     assert body["request_id"] == response.headers["X-Request-ID"]
 
 
+def test_index_points_to_everything_else(client: TestClient) -> None:
+    response = client.get("/")
+    body = response.json()
+    assert response.status_code == 200
+    assert set(body) == SUCCESS_KEYS
+    assert body["data"]["version"] == __version__
+    links = body["data"]["links"]
+    assert links == {
+        "health": "/v1/health",
+        "ready": "/v1/ready",
+        "openapi": "/v1/openapi.json",
+        "docs": "/docs",
+    }
+    assert all(client.get(path).status_code == 200 for path in links.values())
+
+
+def test_index_omits_docs_when_they_are_disabled(settings: Settings, clock: FakeClock) -> None:
+    with TestClient(create_app(api_settings(settings, docs_enabled=False), clock=clock)) as client:
+        links = client.get("/").json()["data"]["links"]
+    assert "docs" not in links
+
+
 def test_security_headers_on_every_response(client: TestClient) -> None:
     for path in ("/v1/health", "/missing"):
         headers = client.get(path).headers

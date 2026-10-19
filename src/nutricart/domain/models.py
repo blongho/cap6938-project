@@ -417,6 +417,14 @@ class ErrorEnvelope(FrozenModel):
     request_id: str
 
 
+class ApiIndex(FrozenModel):
+    """What a person or client finds at ``/``: the version and where everything else lives."""
+
+    name: str
+    version: str
+    links: dict[str, str]
+
+
 class HealthData(FrozenModel):
     """Liveness: the process is up and serving."""
 
