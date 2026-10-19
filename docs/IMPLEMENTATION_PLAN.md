@@ -90,6 +90,7 @@ nutricart/
 │   ├── shopping/{units,builder,export}.py
 │   ├── explain/rag.py
 │   ├── baselines/single_prompt.py
+│   ├── agent/{actions,loop,session,feedback}.py   # revision agent (ADR-024)
 │   ├── pipeline.py              # orchestrator: runs the step list from config + repair loop
 │   ├── service.py               # application service: the single entry point used by all interfaces
 │   └── interfaces/{cli,api,ui}/ # Typer CLI, FastAPI, Streamlit; thin, no business logic
@@ -236,9 +237,25 @@ class CommerceResult(FrozenModel):
 
 One LLM call takes the note and returns a plan plus a shopping list. Its output goes through the same KG checker, verifier, and list metrics for scoring only; the baseline never sees the results.
 
+### 5.10 Revision agent (`agent/`) — AI agent + recommendation (ADR-024)
+
+- **`actions.py`:** the closed action set as a discriminated union: `swap_recipe`, `remove_ingredient`, `add_exclusion`, `set_energy`, `lock_recipe`, `explain`, `ask` and `relax`. The model emits actions through strict structured output, as the parser does, never through provider-native tool calling.
+- **`loop.py`:** one turn is at most N actions, where N is a setting. After each action, the tool results go back to the model, which picks the next action or replies. Tightening actions apply at once. `relax` creates a pending confirmation that only the UI can resolve. Every plan version passes the fail-closed `PlanResult` gate.
+- **`session.py`:** in-memory plan versions with diffs (recipes, list items, nutrition), rejected recipes and pending confirmations. Nothing persists after the session. "Add to note" returns the intake note with the changes appended.
+- **`feedback.py`:** rejected recipes are never re-proposed. Rocchio feedback moves the slot's query vector away from rejected embeddings, with a configured weight. A configured number of rejections under one KG ancestor triggers an `ask` ("Exclude fish?").
+- **Substitution:** the candidates are KG siblings under the same `is_a` parent, ranked by FDC nutrient similarity. The reasoner vetoes them and the verifier re-checks.
+- **Attention routing:** up to N recipes, where N is a setting, are flagged for review: low preference match, nutrition near the tolerance edge, ties to an open intake question, or a substitution.
+- **Metrics:**
+  - final-state success on scripted conversations, and pass^k;
+  - actions to approval with the simulated reviewer;
+  - ask-or-act and scope accuracy;
+  - loosening without confirmation, which must be 0;
+  - ablations A6 and A7.
+
 ## 6. Orchestration, reliability, tracing
 
 - **`pipeline.run(note, mode) -> PlanResult`** runs the steps in order. Each step is wrapped in `tracer.span(step)`.
+- **`service.revise(session, request) -> PlanResult`** runs one revision turn (§5.10). The request is a button action or a free-text message. Each agent action gets its own span under the turn.
 - **Errors:**
   - `ParseError` and `ConstraintConflict` return `needs_clarification`.
   - `InfeasiblePlan` returns `infeasible`.
@@ -259,6 +276,11 @@ One LLM call takes the note and returns a plan plus a shopping list. Its output 
 
 - **Left panel:** a note input box with a dropdown of 4 scripted scenarios, a mode selector, a fault toggle, and an "LLM-only baseline" comparison toggle.
 - **Right panel tabs:** Profile · Recipes (kept / rejected with KG path) · Nutrition (bars vs. target, repair rounds) · Shopping list (store matches + export) · Explanation (with citations) · Trace (step timeline, tokens, cost).
+- **Review and revise (M3′, ADR-024):**
+  - Recipe cards offer approve, swap and remove-ingredient, with flagged recipes first.
+  - A chat panel takes revision requests. Offline mode offers the scripted turns as suggestion chips.
+  - Pending confirmations appear as a card the dietitian must click.
+  - One "Approve plan" action gates export and the cart.
 - **Target:** under 15 s end to end in `offline` mode, measured in CI by an e2e test.
 
 ## 8. Testing
@@ -267,8 +289,8 @@ One LLM call takes the note and returns a plan plus a shopping list. Its output 
 |---|---|
 | Unit | Schema validation and edge cases; KG closure (whey → milk); checker explanations; unit conversion; portion maths; MMR; linker scoring; retry/backoff; idempotency key stability |
 | Integration | Each adapter against recorded responses; parser with MockLLM (valid, malformed-then-fixed, malformed-twice); repair loop convergence and termination |
-| End-to-end | The 4 demo scenarios in offline mode: status, zero violations, shopping list complete, latency budget |
-| Property-based | Hypothesis: no plan containing a forbidden ingredient ever reaches `status="ok"` |
+| End-to-end | The 5 demo scenarios in offline mode: status, zero violations, shopping list complete, latency budget. Scenario 5 replays the scripted revision turns. |
+| Property-based | Hypothesis: no plan containing a forbidden ingredient ever reaches `status="ok"`, including after any random sequence of revision actions; no `relax` changes the profile without a confirmation |
 | Regression | Every failure in the taxonomy becomes a test case |
 
 The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in GitHub Actions on every push and pull request, across Ubuntu, macOS, and Windows on Python 3.12.
@@ -284,6 +306,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 
 - `python -m eval.run --config eval/ablations/A1.yaml --split test --k 5` writes per-note results, a metrics JSON, and traces.
 - `python -m eval.report` builds the component table, the ablation table, cost and latency (p50/p95), pass^k, and fault-recovery figures, and samples 30 failures for manual labelling into the taxonomy.
+- Revision is evaluated on 30 scripted conversations, graded on the final plan state. A deterministic simulated reviewer rejects recipes containing a scripted client's hidden dislikes and counts the actions needed to reach approval (ADR-024).
 - The dev split is used for tuning only, on the project library. Test results are reported once per configuration.
 - Every run names its recipe library: `project` (ADR-021) or `archive` (ADR-023). The report shows both side by side. Notes the archive cannot support are counted separately, not as failures.
 
@@ -298,11 +321,11 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 | 5 | Dense retrieval + KG filter + greedy selector + portions | M2′ | A plan is produced for scenario 1 |
 | 6 | FDC adapter + naive linker + verifier | M2′ | Totals are computed |
 | 7 | List builder + Kroger adapter on hand-written fixtures + CSV export + Streamlit v1 | M2′ (Nov 1) | **Scenario 1 demo runs end to end** |
-| 8 | Benchmark notes (120) + gold annotations | M2′ → M3′ | Files are complete and validated |
-| 9 | Reranker, MMR, repair loop, conflict detection | M3′ | Scenarios 2–3 work |
+| 8 | Benchmark notes (120) + gold annotations; 30 scripted revision conversations with hidden dislikes and gold final states (ADR-024) | M2′ → M3′ | Files are complete and validated |
+| 9 | Reranker, MMR, repair loop, conflict detection; revision agent with typed actions, plan versions, review cards, relevance feedback and attention routing (ADR-024) | M3′ | Scenarios 2–3 and 5 work |
 | 10 | Linker v2 (hybrid), KG v2 (≈400 ingredients), RAG explanation; archive evaluation library imported at its pinned commit (ADR-023) | M3′ | Dev metrics reported on both libraries; import drop counts recorded |
-| 11 | Fault injector, A0 baseline, eval harness | M3′ → M4′ | Scenario 4 works; A0/A1 run on dev |
-| 12 | Full test runs A0–A5, k = 5, fault runs, taxonomy | M4′ | Report tables are generated for both libraries |
+| 11 | Fault injector, A0 baseline, eval harness, simulated reviewer | M3′ → M4′ | Scenario 4 works; A0/A1 run on dev; conversations replay offline |
+| 12 | Full test runs A0–A7, k = 5, fault runs, taxonomy | M4′ | Report tables are generated for both libraries |
 | 13 | Kroger adapter: register app, product matching (cart via OAuth optional) | M3′ → M4′ | Product-match audit (n = 30) |
 | 14 | Demo polish, backup video, report, slides | M5′ | Dress rehearsal under the time limit |
 | 15 | Release prep: README, data card, NOTICE audit, CITATION, history secret scan | M5′ | Fresh-clone CI job green; repository can be made public |
@@ -328,6 +351,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-021** makes the recipe library project-written (CC BY 4.0), authored as YAML and normalized by codegen, with every ingredient resolved through the knowledge graph (`docs/adr/021-project-written-recipes.md`).
 - **ADR-022** turns Kroger's developer terms into design rules: no committed or cached Kroger content, no fixture fallback for commerce, label checks on matched products, no endorsement claims (`docs/adr/022-kroger-terms.md`).
 - **ADR-023** adds a second recipe library for evaluation only: a rule-selected, pinned import from open-recipe-archive (Unlicense, public-domain cookbooks). RecipeNLG is rejected because of its license and the state of its distribution (`docs/adr/023-archive-evaluation-library.md`).
+- **ADR-024** adds a conversational revision agent. The LLM chooses typed actions over the pipeline's tools; tightening applies at once and loosening needs the dietitian's confirmation; rejections feed back into ranking; the dietitian approves the plan once (`docs/adr/024-conversational-revision-agent.md`).
 
 ## 12. Open items
 

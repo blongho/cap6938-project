@@ -31,6 +31,10 @@ journey
       Check rejected recipes and KG reasons: 5: Dana, NutriCart
       Check nutrition vs targets: 5: Dana, NutriCart
       Read grounded explanation: 4: Dana, NutriCart
+    section Revise
+      Relay the client's reactions: 4: Dana, Client
+      Swap or edit flagged recipes: 4: Dana, NutriCart
+      Approve the plan: 5: Dana
     section Deliver
       Review shopping list: 4: Dana, NutriCart
       Share store-matched list with client: 5: Dana, Client
@@ -47,13 +51,15 @@ journey
 | **5. Check safety** | Be sure nothing unsafe got in | Opens **Recipes → Rejected** | Rejections with KG path ("whey → milk → milk allergen") | The KG checker fails closed; every rejection carries its reason | **This is the trust moment** | Explainable rejections, never silent | Hidden-allergen recall; violation rate = 0 |
 | **6. Check nutrition** | Confirm targets are met | Reads the bars against the targets; notes any repair rounds | **Nutrition** tab | Totals from USDA FDC; ±10% check; repair loop | Distrusts numbers she can't trace | Each ingredient links to its FDC ID; deviations shown | Tolerance rate; linker accuracy |
 | **7. Understand** | Explain the plan to the client | Reads the short rationale | **Explanation** tab with citations | RAG over plan facts; citation check drops unsupported claims | Wary of AI "making things up" | Every claim cites a plan item | Groundedness |
-| **8. Deliver** | Hand the client something usable | Checks the list, downloads it, shares it | **Shopping list** tab | Units merged and scaled; each item matched to a product at a nearby Kroger; CSV/printable export; optional add-to-cart | Duplicates or odd quantities would embarrass her | Merge by KG ID; round up to purchasable sizes | Item F1; quantity accuracy |
+| **8. Revise and approve** | Adjust the plan to what the client actually likes | Relays the client's reactions with card buttons (approve, swap, remove ingredient) or a message ("she hates salmon, make Tuesday lighter"), then approves the plan | Recipe cards with flagged recipes first; chat panel; confirmation card | Turns each request into typed actions, re-runs the affected steps, and shows what changed. Learns from rejections. Loosening waits for her click (ADR-024) | Clients only discover dislikes when they see recipes; reviewing 28 cards one by one would feel like a manual | Flag the few recipes worth a look; one approval for the whole plan; every edit re-checked | Actions to approval; final-state success |
+| **9. Deliver** | Hand the client something usable | Checks the list, downloads it, shares it | **Shopping list** tab | Units merged and scaled; each item matched to a product at a nearby Kroger; CSV/printable export; optional add-to-cart | Duplicates or odd quantities would embarrass her | Merge by KG ID; round up to purchasable sizes | Item F1; quantity accuracy |
 
 ### Moments that matter
 
 1. **First result:** the plan must arrive fast and with visible progress, or Dana stops trusting the tool.
 2. **The safety check:** a visible, explained rejection (stage 5) builds more trust than any number of correct plans.
 3. **Handoff:** a list with duplicates or strange units undoes the trust built earlier.
+4. **The revision:** one sentence from Dana changes the recipes, the list and the numbers, and every change is checked again. Loosening a restriction always asks her first.
 
 ## 3. Alternative and failure journeys
 
@@ -87,7 +93,8 @@ flowchart LR
 | 3 | **Scenario 2:** hidden allergen, with the *LLM-only baseline* toggle on | The baseline plan contains whey; NutriCart rejects it, citing the KG path | More than prompting (answers the instructor's feedback) |
 | 4 | **Scenario 3:** conflicting constraints | A clarifying question, not a bad plan | Neuro-symbolic safety; failure handling |
 | 5 | **Scenario 4:** fault toggle (429 / malformed output) | Retries and recovery in the trace | Reliability |
-| 6 | `uv run nox -s eval -- --provider replay` | The report tables reproduced exactly, with a run manifest | Claims can be verified |
+| 6 | **Scenario 5:** revision conversation (suggestion chips offline) | Affected meals re-planned, list and nutrition updated, a confirmation card when a restriction is loosened | An agent acting on tool results, with symbolic safety (ADR-024) |
+| 7 | `uv run nox -s eval -- --provider replay` | The report tables reproduced exactly, with a run manifest | Claims can be verified |
 
 ## 5. Contributor journey: extend NutriCart
 
@@ -128,7 +135,14 @@ flowchart TB
         T5["Explanation<br/>cited claims"]
         T6["Trace<br/>step timeline · tokens · cost"]
     end
+    subgraph Revise["Revise (M3′)"]
+        RC["Recipe cards<br/>approve · swap · remove ingredient<br/>flagged first"]
+        CH["Chat<br/>requests · questions · confirmations"]
+        AP["Approve plan<br/>gates export and cart"]
+    end
     BTN --> T1 & T2 & T3 & T4 & T5 & T6
+    T2 --> RC
+    RC & CH --> AP
 ```
 
 **Accessibility (WCAG 2.2 AA targets):**
@@ -141,7 +155,7 @@ flowchart TB
 
 ## 7. Out of scope (possible future work)
 
-- Editing a single meal and regenerating only that slot
-- Saving client profiles or keeping a plan history (this would require real PHI handling)
+- Saving client profiles, or keeping plan versions after the session ends (this would require real PHI handling). Single-slot editing moved into scope with ADR-024.
+- Clients using NutriCart directly, with role-based edit rights
 - Pricing and budget constraints
 - Direct sharing to clients, and multi-store comparison

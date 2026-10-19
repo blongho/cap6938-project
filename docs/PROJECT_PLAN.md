@@ -19,10 +19,11 @@ The revision responds to two inputs:
 | Safety checking | Rule-based keyword checker | **Allergen/diet knowledge graph** with reasoning over derived ingredients (whey → milk, tahini → sesame, fish sauce → fish) |
 | Ingredient → USDA matching | Unspecified lookup | **Entity linking** with dense embeddings + lexical match, evaluated on 200 gold IDs |
 | Explanation | None | **RAG**: the plan rationale cites retrieved recipe and nutrient facts |
-| LLM role | Parser + planner | Parser, ambiguity/conflict detection, grounded explanation only |
+| LLM role | Parser + planner | Parser, ambiguity/conflict detection, grounded explanation, and a revision agent that turns the dietitian's requests into typed edits. It never selects recipes or decides safety (ADR-024). |
 | Grocery action | Live Instacart integration is a milestone | Instacart closed new API applications (no waitlist, as of Oct 2026), so it is dropped. **Kroger** provides product matching through its free public API, and adding to a cart by OAuth is optional. Offline mode replays hand-written Kroger-shaped fixtures. A CSV/printable export is always available. |
-| Comparisons | 3 | 6 ablations, each isolating one course concept |
+| Comparisons | 3 | 8 ablations, each isolating one course concept |
 | Demo | Minimal web UI at the end | Thin end-to-end demo by **Nov 1**, with a visible reasoning trace |
+| Plan revision | None | **Conversational revision loop:** NutriCart proposes, the client reacts, and the dietitian revises through recipe-card buttons or conversation, then approves. Every edit re-runs the checks (ADR-024). |
 
 ## 3. Mapping to the course
 
@@ -32,9 +33,9 @@ The revision responds to two inputs:
 | Knowledge graphs | Ingredient–allergen–diet KG | Hidden-allergen recall/precision |
 | Symbolic & neuro-symbolic reasoning | LLM parses language; symbolic KG reasoner enforces hard constraints; repair loop | Violation rate: LLM-only vs. full system |
 | Retrieval & reranking | Dense recipe retrieval + profile-aware reranker | Recall@k, nDCG@10 |
-| RAG | Grounded plan explanation | Claim-level groundedness |
-| Recommendation systems | Constrained recipe recommendation with diversity (MMR) | Satisfaction, diversity, coverage |
-| AI agents | Tool use, bounded repair loop, fault recovery, grocery action (Kroger product match / cart) | Task success, pass^k, recovery rate, cost, latency |
+| RAG | Grounded plan explanation; cited answers to "why this recipe?" | Claim-level groundedness |
+| Recommendation systems | Constrained recipe recommendation with diversity (MMR); relevance feedback from the dietitian's rejections | Satisfaction, diversity, coverage; actions to approval with and without feedback (A7) |
+| AI agents | Revision agent choosing typed actions over the pipeline's tools in response to their results; ask-or-act policy; bounded repair loop, fault recovery, grocery action (Kroger product match / cart) | Final-state success on scripted conversations, pass^k, actions to approval, single-step vs agent loop (A6), recovery rate, cost, latency |
 
 Out of scope: KGE/GNN training and knowledge editing. An optional precomputed "safe substitution" suggestion may be shown if time allows.
 
@@ -54,6 +55,8 @@ Intake note
   → Kroger adapter (replayed offline) → store-matched list (+ optional cart) · CSV/print export
   → [RAG] Grounded explanation
 ```
+
+**Revision loop (ADR-024).** The dietitian reviews the proposal, relaying the client's feedback. Recipe cards offer approve, swap and remove-ingredient, and a chat accepts anything else. The **[LLM] revision agent** turns a request into typed actions over the steps above, reads each tool's result, and decides the next action. The affected steps re-run, and a new plan version shows what changed. Tightening applies at once. Loosening a restriction waits for the dietitian's confirmation. The dietitian approves the whole plan once, with NutriCart flagging the few recipes worth a second look.
 
 Every step writes a trace span: latency, tokens, cost, status, and error code.
 
@@ -83,6 +86,7 @@ All data is synthetic. No real client information is used.
 - Verifier: share of plans within ±10% of energy and macro targets; repair success rate
 - List builder: item F1; quantity accuracy within 5%
 - Commerce (Kroger): API success rate; product-match rate (manual audit, n = 30)
+- Revision agent: final-state success on 30 scripted conversations; actions to approval with a simulated reviewer; ask-or-act and scope accuracy; loosening without confirmation (must be 0)
 
 Every metric is reported on both recipe libraries (§5).
 
@@ -105,10 +109,12 @@ Every metric is reported on both recipe libraries (§5).
 | A3 | No reranker (dense order only) | Value of reranking |
 | A4 | No nutrition verifier / repair | Value of grounding in FDC |
 | A5 | Small vs. large LLM for parser + explanation | Cost–quality trade-off |
+| A6 | Single-step edits: one LLM call per request, no tool results fed back | Value of the agent loop |
+| A7 | No relevance feedback from rejections | Value of learning from the dietitian's edits |
 
 ## 7. Demo plan
 
-The UI is a single page. It shows the input note, the parsed profile, retrieved and rejected recipes (with the KG reason for each rejection), nutrient totals against targets, repair rounds, the store-matched shopping list, and a trace panel.
+The UI is a single page. It shows the input note, the parsed profile, retrieved and rejected recipes (with the KG reason for each rejection), nutrient totals against targets, repair rounds, the store-matched shopping list, and a trace panel. From M3′ it adds recipe cards with approve, swap and remove-ingredient, and a chat for revision requests (ADR-024).
 
 | Scenario | What the audience sees |
 |---|---|
@@ -116,6 +122,7 @@ The UI is a single page. It shows the input note, the parsed profile, retrieved 
 | 2. Hidden allergen (milk allergy, recipe with whey) | LLM-only baseline includes it; NutriCart rejects it, citing the KG path |
 | 3. Conflicting constraints | The system detects infeasibility and asks a clarifying question instead of producing a bad plan |
 | 4. Fault toggle | Injected 429 / malformed output → visible retry and recovery |
+| 5. Revision conversation | "She hates salmon, and make Tuesday lighter." The affected dinners are re-planned, and the list and nutrition update, all re-checked. The agent notices the week now runs low and asks how to rebalance. "She can have peanuts now" waits for the dietitian's confirmation. |
 
 The demo uses the live services when their keys are set and falls back to the offline demo otherwise, or when a call fails after its retries (ADR-019). The recipe index and KG are local, and FDC and LLM responses for the scripted scenarios are committed. A backup screen recording is made before the presentation.
 
@@ -125,8 +132,8 @@ The demo uses the live services when their keys are set and falls back to the of
 |---|---|---|
 | Oct 18 | **Checkpoint** | Revised plan, implementation plan, repo skeleton with schemas |
 | Oct 18–Nov 1 | **M2′ Thin end-to-end** | Every component exists in a basic form; the demo runs scenario 1 on replayed Kroger fixtures; tracing works |
-| Nov 2–15 | **M3′ Knowledge components** | KG v1 + reasoner, reranker, FDC linker, repair loop, RAG explanation; scenarios 2–3 work; component metrics on the dev set |
-| Nov 16–29 | **M4′ Evaluation** | Test-set runs, ablations A0–A5, fault injection, failure taxonomy; Kroger product matching + product-match audit |
+| Nov 2–15 | **M3′ Knowledge components** | KG v1 + reasoner, reranker, FDC linker, repair loop, RAG explanation, revision agent with review cards; scenarios 2–3 and 5 work; component metrics on the dev set |
+| Nov 16–29 | **M4′ Evaluation** | Test-set runs, ablations A0–A7, fault injection, failure taxonomy; Kroger product matching + product-match audit |
 | Nov 30–Dec 6 | **M5′ Delivery** | Demo polish, backup video, final report, presentation; repository ready for public release (README, data card, license check, fresh-clone test) |
 
 ## 9. Risks

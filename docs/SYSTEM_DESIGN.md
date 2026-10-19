@@ -7,7 +7,7 @@ Companion to `PROJECT_PLAN.md` and `IMPLEMENTATION_PLAN.md`. The diagrams use Me
 | Goal | Design response |
 |---|---|
 | Safety cannot depend on the LLM | Symbolic KG checker and nutrition verifier gate every plan; fail closed |
-| More than prompting (instructor feedback) | Retrieval, KG reasoning, reranking, entity linking, and RAG carry the work; the LLM handles language only |
+| More than prompting (instructor feedback) | Retrieval, KG reasoning, reranking, entity linking, and RAG carry the work. The LLM handles language, and as the revision agent chooses typed actions over these tools. It never selects recipes or decides safety (ADR-024). |
 | Demoable and reproducible on any device | Offline replay mode, no keys or GPU, Docker + `uv` lockfile, run manifests |
 | Measurable at every step | Every step emits an OpenTelemetry span and has its own metric |
 | Extendible | Ports and adapters, config-driven step list, entry-point registry |
@@ -117,6 +117,29 @@ flowchart TD
 | 9 | List builder | — | Yes | Item F1, quantity accuracy |
 | 10 | Commerce | `CommercePort` | Mock: yes | API success, product-match rate |
 | 11 | Explanation | `LLMProvider` | At temperature 0 with replay | Claim groundedness |
+
+### Revision loop (ADR-024)
+
+After the first proposal, the dietitian revises the plan using the client's feedback. The steps above become the agent's tools.
+
+```mermaid
+flowchart LR
+    D["Dietitian<br/>card button or message"] --> A["Revision agent<br/>[LLM, typed actions]"]
+    D -->|"approve · swap · remove ingredient"| T
+    A -->|"swap · remove · exclude · set energy · explain"| T["Tools<br/>retrieve · KG check · portions · verify · list"]
+    T -->|"results"| A
+    A -->|"relax a restriction"| CF{"Dietitian<br/>confirms?"}
+    CF -- yes --> T
+    CF -- no --> X["No change"]
+    T --> G["Fail-closed PlanResult gate"] --> PV["New plan version<br/>+ diff + flagged recipes"]
+    PV --> D
+    A -->|"ask"| D
+```
+
+- Card buttons call the tools directly, without the LLM, so they work in every mode.
+- Each turn runs at most a configured number of actions.
+- Rejections feed back into ranking.
+- Plan versions last for the session only.
 
 ## 5. Main sequence (happy path, with repair)
 

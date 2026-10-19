@@ -46,3 +46,66 @@ and cannot be compared with results published on RecipeNLG.
 **Before submission.** Re-check the three issues and the download, and update the dates
 above. Confirm the arXiv number and title of the paper cited in #8 before citing it
 directly.
+
+## The instructor's "just prompting" caution, and how the project answers it
+
+- Observed: the comment came with the proposal feedback. It is recorded here on 2026-10-19.
+- Decisions: [ADR-001](IMPLEMENTATION_PLAN.md#11-decisions-recorded),
+  [ADR-024](adr/024-conversational-revision-agent.md)
+- Report section: introduction, design, evaluation and discussion
+
+**The comment, verbatim:** *"A word of caution is that if it is just prompting a LLM in the
+end, this may get a lower score."*
+
+**The grading criteria (Agent Track):**
+
+| Criterion | Weight |
+|---|---|
+| Difficulty level | 30% |
+| Code runnability | 30% |
+| Presentation, demo and usable system | 20% |
+| Uses course learning | 20% |
+
+**The answer has two parts.** The report should present them together.
+
+1. **The LLM does not decide (ADR-001).** Retrieval, knowledge-graph reasoning, reranking,
+   entity linking and verification choose the recipes and enforce safety. The LLM reads the
+   note and phrases text.
+2. **The LLM still has an agent's job (ADR-024).** It chooses typed actions over those tools
+   while the dietitian revises the plan, and it reacts to the tools' results. Safety stays
+   symbolic: tightening applies at once, and loosening waits for the dietitian's
+   confirmation.
+
+Part 1 alone invites the opposite objection, that a fixed pipeline is a workflow rather
+than an agent. Part 2 answers that objection without giving the LLM a safety decision.
+
+**Evidence to put in front of the reader.** Name each piece as the answer to the comment.
+
+- **Scenario 2:** the single-prompt baseline (A0) puts whey in a milk-allergic client's
+  plan, and NutriCart rejects it with the knowledge-graph path. This is the opening of the
+  presentation, not one row in a table.
+- **The A0 vs A1 table:** violation rate, nutrition within tolerance, list completeness.
+- **The A6 row:** the agent loop against single-step edits. If the loop adds little, report
+  that honestly.
+- **The asymmetric-safety invariant:** zero loosening without confirmation across every
+  test conversation, together with the Hypothesis property over random action sequences.
+
+**Runnability (30%).** The fresh-clone, no-key demo and the exact replay of the evaluation
+tables answer this criterion. The report should show the command and the run manifest.
+
+**Course topics.** Present the honest mapping, including the gaps. The project plan's §3
+holds the full table.
+
+| Topic | Where it does work |
+|---|---|
+| Dense representation | Recipe embeddings; ingredient-to-FDC entity linking |
+| KG learning (KGE, GNN) | **Not used.** The KG is hand-curated for correctness (ADR-002). Learned ranking of substitution candidates was considered and parked. |
+| Symbolic and neuro-symbolic | The KG reasoner gates every plan; the LLM's reading is mapped through the KG (ADR-020) |
+| Retrieval and re-ranking | Dense retrieval, cross-encoder reranking, MMR |
+| RAG | Explanations and "why this recipe?" answers, with citations checked |
+| Recommendation | Constrained recommendation with diversity; relevance feedback from rejections (A7) |
+| AI agents | The revision agent; the bounded repair loop; fault recovery |
+| Knowledge editing | **Not used.** A cheap experiment, a KG edit compared with an in-context edit to the A0 baseline, is parked for M3′ if time allows. |
+
+**Before submission.** Check the topic names against the course slides, so the report uses
+the course's own terms.

@@ -25,3 +25,4 @@ each have a file here.
 | [021](021-project-written-recipes.md) | Project-written recipes, authored as YAML and checked against the knowledge graph | Accepted | 2026-10-19 |
 | [022](022-kroger-terms.md) | What Kroger's API terms require of the commerce step | Accepted | 2026-10-19 |
 | [023](023-archive-evaluation-library.md) | A second, external recipe library from open-recipe-archive, used only for evaluation | Accepted | 2026-10-19 |
+| [024](024-conversational-revision-agent.md) | A conversational revision agent that edits the plan through typed actions | Accepted | 2026-10-19 |
