@@ -276,6 +276,9 @@ nc:ingredient_canned_tomatoes a nc:Ingredient ;
     skos:altLabel "canned diced tomatoes" ;
     nc:derivedFrom nc:ingredient_tomato .
 
+nc:ingredient_cardamom a nc:Ingredient ;
+    rdfs:label "Cardamom" .
+
 nc:ingredient_carrot a nc:Ingredient ;
     rdfs:label "Carrot" ;
     skos:altLabel "carrots" .

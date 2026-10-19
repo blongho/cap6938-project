@@ -22,3 +22,5 @@ each have a file here.
 | [018](018-groq-models.md) | Groq models for parsing and explanation: gpt-oss-20b and gpt-oss-120b | Accepted | 2026-10-18 |
 | [019](019-live-default-offline-fallback.md) | Live services by default, with the offline demo as the fallback | Accepted | 2026-10-19 |
 | [020](020-intake-parsing.md) | Intake parsing: the model reads the note's words, the knowledge graph decides | Accepted | 2026-10-19 |
+| [021](021-project-written-recipes.md) | Project-written recipes, authored as YAML and checked against the knowledge graph | Accepted | 2026-10-19 |
+| [022](022-kroger-terms.md) | What Kroger's API terms require of the commerce step | Accepted | 2026-10-19 |

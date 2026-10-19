@@ -1,0 +1,493 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Breakfast recipes written for NutriCart. They are synthetic research data: plausible home
+# cooking with typical quantities, but not kitchen-tested. Nutrition is computed from USDA
+# FoodData Central and safety from the knowledge graph, never from these files.
+#
+# An ingredient is [quantity, unit, name] or [quantity, unit, name, note]. The name must
+# resolve in data/kg/ingredients.yaml; put preparation and variety in the note ("rolled",
+# "red", "chopped"). Run `uv run nox -s codegen` to rebuild data/recipes/recipes.jsonl.
+source: NutriCart project recipes
+license: CC-BY-4.0
+recipes:
+  - id: overnight-oats-berries
+    title: Overnight oats with berries
+    meal_types: [breakfast]
+    servings: 2
+    tags: [make-ahead, no-cook]
+    ingredients:
+      - [80, g, oats, rolled]
+      - [240, ml, milk]
+      - [120, g, greek yogurt]
+      - [1, tbsp, chia seeds]
+      - [100, g, blueberry]
+      - [1, tbsp, honey]
+
+  - id: vegan-overnight-oats-banana
+    title: Vegan overnight oats with banana and cinnamon
+    meal_types: [breakfast]
+    servings: 2
+    tags: [make-ahead, no-cook]
+    ingredients:
+      - [80, g, gluten free oats, rolled]
+      - [300, ml, soy milk]
+      - [1, tbsp, chia seeds]
+      - [1, piece, banana, sliced]
+      - [1, tbsp, maple syrup]
+      - [0.5, tsp, cinnamon]
+
+  - id: peanut-butter-banana-oatmeal
+    title: Peanut butter banana oatmeal
+    meal_types: [breakfast]
+    servings: 2
+    tags: [quick]
+    ingredients:
+      - [90, g, oats, rolled]
+      - [450, ml, water]
+      - [1, piece, banana, sliced]
+      - [2, tbsp, peanut butter]
+      - [0.5, tsp, cinnamon]
+      - [1, pinch, salt]
+
+  - id: apple-cinnamon-porridge
+    title: Apple cinnamon porridge with walnuts
+    meal_types: [breakfast]
+    servings: 2
+    tags: [quick]
+    ingredients:
+      - [90, g, gluten free oats, rolled]
+      - [400, ml, almond milk]
+      - [1, piece, apple, grated]
+      - [1, tsp, cinnamon]
+      - [30, g, walnut, chopped]
+      - [1, tbsp, maple syrup]
+
+  - id: tofu-scramble-spinach
+    title: Tofu scramble with spinach
+    meal_types: [breakfast]
+    servings: 2
+    tags: [quick, high-protein]
+    ingredients:
+      - [300, g, tofu, "firm, crumbled"]
+      - [60, g, spinach]
+      - [0.5, piece, onion, diced]
+      - [0.5, tsp, turmeric]
+      - [2, tbsp, nutritional yeast]
+      - [1, tbsp, olive oil]
+      - [1, pinch, salt]
+      - [1, pinch, black pepper]
+
+  - id: veggie-omelette
+    title: Vegetable omelette with cheddar
+    meal_types: [breakfast]
+    servings: 2
+    tags: [quick, high-protein, low-carb]
+    ingredients:
+      - [4, piece, egg]
+      - [0.5, piece, bell pepper, diced]
+      - [0.25, piece, onion, diced]
+      - [40, g, spinach]
+      - [40, g, cheddar, grated]
+      - [1, tsp, butter]
+      - [1, pinch, salt]
+
+  - id: shakshuka
+    title: Shakshuka
+    meal_types: [breakfast, lunch]
+    servings: 2
+    tags: [one-pan, mediterranean]
+    ingredients:
+      - [4, piece, egg]
+      - [1, can, canned tomatoes, crushed]
+      - [1, piece, onion, diced]
+      - [1, piece, bell pepper, sliced]
+      - [2, clove, garlic, minced]
+      - [1, tsp, cumin]
+      - [1, tsp, paprika, smoked]
+      - [1, tbsp, olive oil]
+      - [2, tbsp, parsley, chopped]
+
+  - id: greek-yogurt-parfait
+    title: Greek yogurt parfait with berries and pumpkin seeds
+    meal_types: [breakfast, snack]
+    servings: 2
+    tags: [no-cook, quick]
+    ingredients:
+      - [300, g, greek yogurt]
+      - [100, g, strawberry, sliced]
+      - [80, g, blueberry]
+      - [1, tbsp, honey]
+      - [20, g, pumpkin seeds]
+
+  - id: chia-pudding-mango
+    title: Coconut chia pudding with mango
+    meal_types: [breakfast, snack]
+    servings: 2
+    tags: [make-ahead, no-cook]
+    ingredients:
+      - [40, g, chia seeds]
+      - [250, ml, coconut milk]
+      - [1, piece, mango, diced]
+      - [1, tbsp, maple syrup]
+      - [0.5, piece, lime, zested]
+
+  - id: berry-banana-smoothie
+    title: Berry banana smoothie
+    meal_types: [breakfast, snack]
+    servings: 2
+    tags: [no-cook, quick]
+    ingredients:
+      - [1, piece, banana]
+      - [100, g, strawberry]
+      - [80, g, blueberry]
+      - [150, g, yogurt]
+      - [200, ml, milk]
+
+  - id: green-smoothie
+    title: Green smoothie with pineapple and flax
+    meal_types: [breakfast, snack]
+    servings: 2
+    tags: [no-cook, quick]
+    ingredients:
+      - [60, g, spinach]
+      - [1, piece, banana]
+      - [150, g, pineapple]
+      - [1, tbsp, flax seeds, ground]
+      - [200, ml, coconut milk]
+      - [150, ml, water]
+
+  - id: avocado-toast-egg
+    title: Avocado toast with a fried egg
+    meal_types: [breakfast]
+    servings: 2
+    tags: [quick]
+    ingredients:
+      - [2, slice, bread, whole wheat]
+      - [1, piece, avocado]
+      - [2, piece, egg]
+      - [0.5, piece, lemon, juiced]
+      - [1, pinch, red pepper flakes]
+      - [1, pinch, salt]
+
+  - id: avocado-toast-tomato
+    title: Avocado and tomato toast
+    meal_types: [breakfast]
+    servings: 2
+    tags: [quick, no-cook]
+    ingredients:
+      - [2, slice, bread, whole wheat]
+      - [1, piece, avocado]
+      - [1, piece, tomato, sliced]
+      - [0.5, piece, lemon, juiced]
+      - [1, tsp, olive oil]
+      - [1, pinch, black pepper]
+
+  - id: blueberry-pancakes
+    title: Whole wheat blueberry pancakes
+    meal_types: [breakfast]
+    servings: 4
+    tags: [weekend]
+    ingredients:
+      - [200, g, wheat flour, whole wheat]
+      - [300, ml, milk]
+      - [2, piece, egg]
+      - [2, tsp, baking powder]
+      - [2, tbsp, butter, melted]
+      - [150, g, blueberry]
+      - [4, tbsp, maple syrup]
+
+  - id: buckwheat-banana-pancakes
+    title: Buckwheat banana pancakes
+    meal_types: [breakfast]
+    servings: 2
+    tags: [weekend]
+    ingredients:
+      - [120, g, buckwheat, flour]
+      - [1, piece, banana, mashed]
+      - [250, ml, coconut milk]
+      - [1, tsp, baking powder]
+      - [1, tsp, coconut oil]
+      - [100, g, raspberry]
+      - [2, tbsp, maple syrup]
+
+  - id: veggie-egg-muffins
+    title: Spinach and feta egg muffins
+    meal_types: [breakfast, snack]
+    servings: 4
+    tags: [make-ahead, high-protein, low-carb]
+    ingredients:
+      - [8, piece, egg]
+      - [80, g, spinach, chopped]
+      - [1, piece, bell pepper, diced]
+      - [0.5, piece, onion, diced]
+      - [60, g, feta, crumbled]
+      - [1, tsp, olive oil]
+
+  - id: breakfast-burrito
+    title: Bean and egg breakfast burrito
+    meal_types: [breakfast]
+    servings: 2
+    tags: [mexican]
+    ingredients:
+      - [2, piece, flour tortilla, large]
+      - [3, piece, egg]
+      - [120, g, black beans, rinsed]
+      - [60, g, salsa]
+      - [40, g, cheddar, grated]
+      - [0.5, piece, avocado, sliced]
+
+  - id: huevos-rancheros
+    title: Huevos rancheros
+    meal_types: [breakfast, lunch]
+    servings: 2
+    tags: [mexican]
+    ingredients:
+      - [4, piece, corn tortilla]
+      - [4, piece, egg]
+      - [200, g, black beans, rinsed]
+      - [120, g, salsa]
+      - [1, piece, avocado, sliced]
+      - [2, tbsp, cilantro, chopped]
+      - [0.5, piece, lime]
+
+  - id: smoked-salmon-rye
+    title: Smoked salmon on rye with cucumber and dill
+    meal_types: [breakfast, lunch]
+    servings: 2
+    tags: [no-cook, scandinavian]
+    ingredients:
+      - [4, slice, rye bread]
+      - [60, g, cream cheese]
+      - [120, g, salmon, smoked]
+      - [0.5, piece, cucumber, sliced]
+      - [1, tbsp, dill, chopped]
+      - [0.5, piece, lemon]
+
+  - id: cottage-cheese-pineapple-bowl
+    title: Cottage cheese bowl with pineapple and walnuts
+    meal_types: [breakfast, snack]
+    servings: 2
+    tags: [no-cook, high-protein]
+    ingredients:
+      - [300, g, cottage cheese]
+      - [150, g, pineapple, diced]
+      - [30, g, walnut, chopped]
+      - [1, tsp, honey]
+
+  - id: quinoa-breakfast-bowl
+    title: Warm quinoa breakfast bowl with almonds
+    meal_types: [breakfast]
+    servings: 2
+    tags: [make-ahead]
+    ingredients:
+      - [100, g, quinoa, rinsed]
+      - [350, ml, almond milk]
+      - [0.5, tsp, cinnamon]
+      - [120, g, blueberry]
+      - [25, g, almond, sliced]
+      - [1, tbsp, maple syrup]
+
+  - id: sweet-potato-hash-eggs
+    title: Sweet potato hash with eggs
+    meal_types: [breakfast, lunch]
+    servings: 2
+    tags: [one-pan]
+    ingredients:
+      - [1, piece, sweet potato, diced]
+      - [0.5, piece, onion, diced]
+      - [1, piece, bell pepper, diced]
+      - [4, piece, egg]
+      - [1, tbsp, olive oil]
+      - [1, tsp, paprika]
+      - [1, pinch, salt]
+
+  - id: turkey-spinach-scramble
+    title: Turkey and spinach scramble
+    meal_types: [breakfast]
+    servings: 2
+    tags: [high-protein, low-carb, quick]
+    ingredients:
+      - [150, g, turkey, ground]
+      - [4, piece, egg]
+      - [60, g, spinach]
+      - [0.5, piece, onion, diced]
+      - [1, tsp, olive oil]
+      - [1, pinch, black pepper]
+
+  - id: bacon-egg-tomato-plate
+    title: Bacon, eggs and grilled tomato with toast
+    meal_types: [breakfast]
+    servings: 2
+    tags: [weekend]
+    ingredients:
+      - [4, slice, bacon]
+      - [4, piece, egg]
+      - [2, piece, tomato, halved]
+      - [2, slice, bread]
+      - [1, tsp, butter]
+
+  - id: ham-cheese-omelette
+    title: Ham and cheese omelette
+    meal_types: [breakfast]
+    servings: 2
+    tags: [quick, high-protein, low-carb]
+    ingredients:
+      - [4, piece, egg]
+      - [60, g, ham, diced]
+      - [40, g, cheddar, grated]
+      - [2, piece, scallion, sliced]
+      - [1, tsp, butter]
+
+  - id: ginger-scallion-congee
+    title: Ginger scallion congee
+    meal_types: [breakfast]
+    servings: 2
+    tags: [chinese, comfort]
+    ingredients:
+      - [100, g, rice, jasmine]
+      - [1000, ml, vegetable broth]
+      - [1, tbsp, ginger, julienned]
+      - [3, piece, scallion, sliced]
+      - [1, tsp, sesame oil]
+      - [2, tsp, soy sauce]
+
+  - id: kefir-raspberry-smoothie
+    title: Kefir raspberry smoothie with oats
+    meal_types: [breakfast, snack]
+    servings: 2
+    tags: [no-cook, quick]
+    ingredients:
+      - [400, ml, kefir]
+      - [120, g, raspberry]
+      - [1, piece, banana]
+      - [30, g, oats, rolled]
+
+  - id: peanut-butter-banana-toast
+    title: Peanut butter and banana toast
+    meal_types: [breakfast, snack]
+    servings: 2
+    tags: [quick, no-cook]
+    ingredients:
+      - [2, slice, bread, whole wheat]
+      - [2, tbsp, peanut butter]
+      - [1, piece, banana, sliced]
+      - [1, pinch, cinnamon]
+
+  - id: savory-oats-egg
+    title: Savoury oats with spinach, egg and parmesan
+    meal_types: [breakfast]
+    servings: 2
+    tags: [quick]
+    ingredients:
+      - [80, g, oats, rolled]
+      - [400, ml, vegetable broth]
+      - [60, g, spinach]
+      - [2, piece, egg]
+      - [20, g, parmigiano reggiano, grated]
+      - [1, pinch, black pepper]
+
+  - id: millet-coconut-porridge
+    title: Millet coconut porridge with raisins
+    meal_types: [breakfast]
+    servings: 2
+    tags: [allergen-friendly]
+    ingredients:
+      - [100, g, millet, rinsed]
+      - [250, ml, coconut milk]
+      - [250, ml, water]
+      - [0.5, tsp, cinnamon]
+      - [30, g, raisin]
+      - [20, g, pumpkin seeds]
+
+  - id: potato-tofu-skillet
+    title: Potato and tofu breakfast skillet
+    meal_types: [breakfast, lunch]
+    servings: 2
+    tags: [one-pan, high-protein]
+    ingredients:
+      - [2, piece, potato, diced]
+      - [200, g, tofu, "firm, cubed"]
+      - [0.5, piece, onion, diced]
+      - [1, piece, bell pepper, diced]
+      - [1, tsp, paprika, smoked]
+      - [1, tbsp, olive oil]
+      - [1, pinch, salt]
+
+  - id: cornmeal-porridge-strawberries
+    title: Cornmeal porridge with strawberries and sunflower seeds
+    meal_types: [breakfast]
+    servings: 2
+    tags: [allergen-friendly]
+    ingredients:
+      - [80, g, cornmeal]
+      - [500, ml, water]
+      - [2, tbsp, maple syrup]
+      - [150, g, strawberry, sliced]
+      - [20, g, sunflower seeds]
+      - [1, pinch, salt]
+
+  - id: french-toast
+    title: Cinnamon French toast
+    meal_types: [breakfast]
+    servings: 2
+    tags: [weekend]
+    ingredients:
+      - [4, slice, bread]
+      - [2, piece, egg]
+      - [120, ml, milk]
+      - [0.5, tsp, cinnamon]
+      - [0.5, tsp, vanilla extract]
+      - [1, tbsp, butter]
+      - [2, tbsp, maple syrup]
+
+  - id: banana-protein-pancakes
+    title: Banana protein pancakes
+    meal_types: [breakfast]
+    servings: 2
+    tags: [high-protein]
+    ingredients:
+      - [60, g, oats, blended]
+      - [2, piece, egg]
+      - [30, g, whey, protein powder]
+      - [1, piece, banana, mashed]
+      - [1, tsp, baking powder]
+      - [1, tsp, coconut oil]
+
+  - id: black-bean-breakfast-tacos
+    title: Black bean breakfast tacos
+    meal_types: [breakfast, lunch]
+    servings: 2
+    tags: [mexican, quick]
+    ingredients:
+      - [4, piece, corn tortilla]
+      - [200, g, black beans, rinsed]
+      - [1, piece, avocado, sliced]
+      - [80, g, salsa]
+      - [0.5, piece, lime]
+      - [2, tbsp, cilantro, chopped]
+
+  - id: yogurt-mango-lassi-bowl
+    title: Mango yogurt bowl with pistachios
+    meal_types: [breakfast, snack]
+    servings: 2
+    tags: [no-cook, indian]
+    ingredients:
+      - [300, g, yogurt]
+      - [1, piece, mango, diced]
+      - [20, g, pistachio, chopped]
+      - [1, pinch, cardamom]
+
+  - id: spinach-mushroom-frittata
+    title: Spinach and mushroom frittata
+    meal_types: [breakfast, lunch]
+    servings: 4
+    tags: [one-pan, low-carb, high-protein]
+    ingredients:
+      - [8, piece, egg]
+      - [200, g, mushroom, sliced]
+      - [100, g, spinach]
+      - [0.5, piece, onion, diced]
+      - [60, ml, milk]
+      - [40, g, parmigiano reggiano, grated]
+      - [1, tbsp, olive oil]

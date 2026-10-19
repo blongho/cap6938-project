@@ -22,4 +22,5 @@ These licenses are recorded in `REUSE.toml`:
 - Good: prose is reusable with attribution, which is the usual expectation for written work.
 - To confirm: whether the course allows publishing the proposal and plans (plan §10, academic
   integrity). If not, move them out of the public tree before release rather than relicensing
-  them.
+  them. As of 2026-10-19 the repository is private and stays so until grades are released, so
+  nothing is published before this is confirmed.

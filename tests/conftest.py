@@ -38,6 +38,7 @@ def config_root(tmp_path: Path) -> Path:
     """A throwaway project root holding a copy of the real configuration."""
     shutil.copytree(PROJECT_ROOT / "config", tmp_path / "config")
     shutil.copytree(PROJECT_ROOT / "data" / "kg", tmp_path / "data" / "kg")
+    shutil.copytree(PROJECT_ROOT / "data" / "recipes", tmp_path / "data" / "recipes")
     return tmp_path
 
 

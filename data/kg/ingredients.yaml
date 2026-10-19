@@ -243,6 +243,7 @@ ingredients:
   - {id: paprika, label: Paprika, aliases: [smoked paprika]}
   - {id: turmeric, label: Turmeric}
   - {id: cinnamon, label: Cinnamon}
+  - {id: cardamom, label: Cardamom}
   - {id: nutmeg, label: Nutmeg}
   - {id: cayenne, label: Cayenne, aliases: [cayenne pepper]}
   - {id: chili_powder, label: Chili powder}

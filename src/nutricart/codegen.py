@@ -9,6 +9,7 @@ Artifact                               Source
 ``docs/api/openapi.json``               the FastAPI app (``domain/models.py`` shapes)
 ``docs/api/error-codes.md``             ``domain/errors.py`` and the API status map
 ``data/kg/kg.ttl``                      every ``data/kg/*.yaml`` file
+``data/recipes/recipes.jsonl``          ``data/recipes/*/*.yaml``, resolved through the KG
 =====================================  ===============================================
 
 Run ``uv run nox -s codegen`` to write them, or ``python -m nutricart.codegen --check`` to
@@ -29,6 +30,7 @@ VOCABULARY_PATH: Final = Path("src/nutricart/domain/vocabulary.py")
 OPENAPI_PATH: Final = Path("docs/api/openapi.json")
 ERROR_CODES_PATH: Final = Path("docs/api/error-codes.md")
 KG_TURTLE_PATH: Final = Path("data/kg/kg.ttl")
+RECIPES_PATH: Final = Path("data/recipes/recipes.jsonl")
 
 
 def _load_yaml(path: Path) -> object:
@@ -122,6 +124,15 @@ def render_kg_turtle(kg_dir: Path) -> str:
     return to_turtle(load_knowledge_graph(kg_dir))
 
 
+def render_recipe_library(root: Path) -> str:
+    """Render the normalized recipe file from the authored sources."""
+    from nutricart.kg.loader import load_knowledge_graph
+    from nutricart.recipes.library import build_recipes, render_recipes
+
+    kg = load_knowledge_graph(root / "data" / "kg")
+    return render_recipes(build_recipes(root / RECIPES_PATH.parent, kg))
+
+
 def targets(root: Path) -> Mapping[Path, Callable[[], str]]:
     """Every generated artifact and how to render it."""
     return {
@@ -129,6 +140,7 @@ def targets(root: Path) -> Mapping[Path, Callable[[], str]]:
         OPENAPI_PATH: lambda: render_openapi(root),
         ERROR_CODES_PATH: render_error_codes,
         KG_TURTLE_PATH: lambda: render_kg_turtle(root / "data" / "kg"),
+        RECIPES_PATH: lambda: render_recipe_library(root),
     }
 
 

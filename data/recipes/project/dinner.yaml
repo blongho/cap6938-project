@@ -1,0 +1,841 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Dinner recipes written for NutriCart. Synthetic research data: plausible, not kitchen-tested.
+# The format is described in breakfast.yaml.
+source: NutriCart project recipes
+license: CC-BY-4.0
+recipes:
+  - id: chickpea-spinach-curry
+    title: Chickpea and spinach coconut curry
+    meal_types: [dinner]
+    servings: 4
+    tags: [curry, indian, one-pot]
+    ingredients:
+      - [2, can, chickpea, rinsed]
+      - [150, g, spinach]
+      - [400, ml, coconut milk]
+      - [1, can, canned tomatoes, diced]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [1, tbsp, ginger, grated]
+      - [2, tbsp, curry powder]
+      - [1, tbsp, vegetable oil]
+      - [300, g, rice, basmati]
+
+  - id: red-lentil-dal
+    title: Red lentil dal with rice
+    meal_types: [dinner]
+    servings: 4
+    tags: [curry, indian, one-pot, allergen-friendly]
+    ingredients:
+      - [300, g, red lentils, rinsed]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [1, tbsp, ginger, grated]
+      - [1, tsp, turmeric]
+      - [2, tsp, cumin]
+      - [1, can, canned tomatoes, diced]
+      - [900, ml, water]
+      - [2, tbsp, vegetable oil]
+      - [300, g, rice, basmati]
+
+  - id: baked-salmon-asparagus
+    title: Baked salmon with asparagus and potatoes
+    meal_types: [dinner]
+    servings: 4
+    tags: [sheet-pan, high-protein]
+    ingredients:
+      - [600, g, salmon, fillets]
+      - [400, g, asparagus]
+      - [600, g, potato, baby]
+      - [1, piece, lemon, sliced]
+      - [3, tbsp, olive oil]
+      - [2, clove, garlic, minced]
+      - [1, tbsp, dill, chopped]
+
+  - id: chicken-broccoli-stir-fry
+    title: Chicken and broccoli stir-fry
+    meal_types: [dinner]
+    servings: 4
+    tags: [chinese, quick, high-protein]
+    ingredients:
+      - [600, g, chicken, breast sliced]
+      - [400, g, broccoli, florets]
+      - [1, piece, bell pepper, sliced]
+      - [4, tbsp, soy sauce]
+      - [1, tbsp, ginger, grated]
+      - [3, clove, garlic, minced]
+      - [1, tbsp, sesame oil]
+      - [1, tbsp, vegetable oil]
+      - [300, g, rice, jasmine]
+
+  - id: beef-tacos
+    title: Beef tacos
+    meal_types: [dinner]
+    servings: 4
+    tags: [mexican, quick]
+    ingredients:
+      - [500, g, ground beef, lean]
+      - [8, piece, corn tortilla]
+      - [1, piece, lettuce, shredded]
+      - [2, piece, tomato, diced]
+      - [80, g, cheddar, grated]
+      - [120, g, salsa]
+      - [1, tbsp, chili powder]
+      - [1, tsp, cumin]
+
+  - id: spaghetti-bolognese
+    title: Spaghetti bolognese
+    meal_types: [dinner]
+    servings: 4
+    tags: [italian, comfort]
+    ingredients:
+      - [400, g, pasta, spaghetti]
+      - [500, g, ground beef]
+      - [1, piece, onion, diced]
+      - [1, piece, carrot, diced]
+      - [1, piece, celery, diced]
+      - [1, can, canned tomatoes, crushed]
+      - [2, tbsp, tomato paste]
+      - [2, clove, garlic, minced]
+      - [2, tbsp, olive oil]
+      - [40, g, parmigiano reggiano, grated]
+
+  - id: vegetable-lasagna
+    title: Spinach and zucchini lasagna
+    meal_types: [dinner]
+    servings: 6
+    tags: [italian, baked, make-ahead]
+    ingredients:
+      - [250, g, pasta, lasagna sheets]
+      - [400, g, ricotta]
+      - [250, g, mozzarella, grated]
+      - [200, g, spinach]
+      - [2, piece, zucchini, sliced]
+      - [2, can, canned tomatoes, crushed]
+      - [3, clove, garlic, minced]
+      - [10, g, basil]
+      - [1, piece, egg]
+
+  - id: tofu-vegetable-stir-fry
+    title: Tofu vegetable stir-fry
+    meal_types: [dinner]
+    servings: 4
+    tags: [chinese, quick]
+    ingredients:
+      - [400, g, tofu, "firm, cubed"]
+      - [300, g, broccoli, florets]
+      - [2, piece, carrot, sliced]
+      - [150, g, peas, snap]
+      - [4, tbsp, soy sauce]
+      - [1, tbsp, ginger, grated]
+      - [2, clove, garlic, minced]
+      - [2, tbsp, vegetable oil]
+      - [300, g, rice, jasmine]
+
+  - id: black-bean-burgers
+    title: Black bean burgers
+    meal_types: [dinner]
+    servings: 4
+    tags: [american]
+    ingredients:
+      - [2, can, black beans, "drained, mashed"]
+      - [60, g, breadcrumbs]
+      - [1, piece, egg]
+      - [0.5, piece, onion, finely diced]
+      - [1, tsp, cumin]
+      - [4, piece, bread, burger buns]
+      - [4, piece, lettuce, leaves]
+      - [1, piece, tomato, sliced]
+
+  - id: garlic-shrimp-pasta
+    title: Garlic shrimp pasta
+    meal_types: [dinner]
+    servings: 4
+    tags: [italian, quick]
+    ingredients:
+      - [500, g, shrimp, peeled]
+      - [350, g, pasta, linguine]
+      - [4, clove, garlic, sliced]
+      - [3, tbsp, olive oil]
+      - [1, piece, lemon, juiced]
+      - [15, g, parsley, chopped]
+      - [1, pinch, red pepper flakes]
+
+  - id: roast-chicken-vegetables
+    title: Roast chicken with root vegetables
+    meal_types: [dinner]
+    servings: 4
+    tags: [sheet-pan, allergen-friendly]
+    ingredients:
+      - [800, g, chicken, thighs]
+      - [600, g, potato, chunks]
+      - [3, piece, carrot, chunks]
+      - [1, piece, onion, wedges]
+      - [2, tsp, rosemary, chopped]
+      - [3, tbsp, olive oil]
+      - [4, clove, garlic, whole]
+
+  - id: turkey-meatballs-zucchini
+    title: Turkey meatballs with zucchini in tomato sauce
+    meal_types: [dinner]
+    servings: 4
+    tags: [italian, low-carb, high-protein]
+    ingredients:
+      - [500, g, turkey, ground]
+      - [1, piece, egg]
+      - [30, g, parmigiano reggiano, grated]
+      - [2, clove, garlic, minced]
+      - [3, piece, zucchini, sliced]
+      - [1, can, canned tomatoes, crushed]
+      - [10, g, basil]
+      - [2, tbsp, olive oil]
+
+  - id: fish-tacos-cod
+    title: Cod fish tacos with cabbage slaw
+    meal_types: [dinner]
+    servings: 4
+    tags: [mexican, quick]
+    ingredients:
+      - [500, g, cod, fillets]
+      - [8, piece, corn tortilla]
+      - [200, g, cabbage, shredded]
+      - [2, piece, lime]
+      - [10, g, cilantro]
+      - [1, piece, avocado, sliced]
+      - [1, tsp, chili powder]
+      - [1, tbsp, vegetable oil]
+
+  - id: stuffed-bell-peppers
+    title: Turkey and rice stuffed peppers
+    meal_types: [dinner]
+    servings: 4
+    tags: [baked]
+    ingredients:
+      - [4, piece, bell pepper, halved]
+      - [400, g, turkey, ground]
+      - [150, g, rice, cooked]
+      - [1, can, canned tomatoes, diced]
+      - [1, piece, onion, diced]
+      - [80, g, cheddar, grated]
+      - [1, tsp, cumin]
+
+  - id: mushroom-risotto
+    title: Mushroom risotto
+    meal_types: [dinner]
+    servings: 4
+    tags: [italian, comfort]
+    ingredients:
+      - [320, g, rice, arborio]
+      - [400, g, mushroom, sliced]
+      - [1, piece, onion, finely diced]
+      - [1200, ml, vegetable broth]
+      - [50, g, parmigiano reggiano, grated]
+      - [2, tbsp, butter]
+      - [1, tsp, thyme, fresh]
+
+  - id: sweet-potato-enchiladas
+    title: Sweet potato and black bean enchiladas
+    meal_types: [dinner]
+    servings: 4
+    tags: [mexican, baked]
+    ingredients:
+      - [8, piece, corn tortilla]
+      - [2, piece, sweet potato, "roasted, mashed"]
+      - [1, can, black beans, rinsed]
+      - [250, g, salsa]
+      - [100, g, cheddar, grated]
+      - [1, tsp, cumin]
+      - [1, piece, onion, diced]
+
+  - id: eggplant-parmesan
+    title: Eggplant parmesan
+    meal_types: [dinner]
+    servings: 4
+    tags: [italian, baked]
+    ingredients:
+      - [2, piece, eggplant, sliced]
+      - [2, piece, egg, beaten]
+      - [100, g, breadcrumbs]
+      - [200, g, mozzarella, sliced]
+      - [40, g, parmigiano reggiano, grated]
+      - [1, can, canned tomatoes, crushed]
+      - [10, g, basil]
+      - [3, tbsp, olive oil]
+
+  - id: coconut-curry-tofu
+    title: Coconut curry with tofu and vegetables
+    meal_types: [dinner]
+    servings: 4
+    tags: [curry, thai]
+    ingredients:
+      - [400, g, tofu, "firm, cubed"]
+      - [400, ml, coconut milk]
+      - [2, tbsp, curry powder]
+      - [1, piece, bell pepper, sliced]
+      - [1, piece, zucchini, sliced]
+      - [10, g, basil]
+      - [300, g, rice, jasmine]
+      - [1, piece, lime, juiced]
+      - [1, tbsp, soy sauce]
+
+  - id: pork-tenderloin-apples
+    title: Pork tenderloin with apples and green beans
+    meal_types: [dinner]
+    servings: 4
+    tags: [sheet-pan, high-protein, allergen-friendly]
+    ingredients:
+      - [600, g, pork, tenderloin]
+      - [2, piece, apple, sliced]
+      - [1, piece, onion, sliced]
+      - [1, tsp, thyme, dried]
+      - [2, tbsp, olive oil]
+      - [400, g, green beans]
+
+  - id: lamb-kofta-pita
+    title: Lamb kofta with yogurt and pita
+    meal_types: [dinner]
+    servings: 4
+    tags: [middle-eastern, high-protein]
+    ingredients:
+      - [500, g, lamb, ground]
+      - [0.5, piece, onion, grated]
+      - [2, clove, garlic, minced]
+      - [2, tsp, cumin]
+      - [1, tsp, coriander seed, ground]
+      - [15, g, parsley, chopped]
+      - [200, g, greek yogurt]
+      - [4, piece, pita]
+      - [1, piece, cucumber, diced]
+
+  - id: herb-halibut-quinoa
+    title: Lemon herb halibut with quinoa and green beans
+    meal_types: [dinner]
+    servings: 4
+    tags: [high-protein, allergen-friendly]
+    ingredients:
+      - [600, g, halibut, fillets]
+      - [1, piece, lemon]
+      - [3, tbsp, olive oil]
+      - [2, clove, garlic, minced]
+      - [15, g, parsley, chopped]
+      - [250, g, quinoa]
+      - [400, g, green beans]
+
+  - id: chicken-fajitas
+    title: Chicken fajitas
+    meal_types: [dinner]
+    servings: 4
+    tags: [mexican, quick]
+    ingredients:
+      - [600, g, chicken, breast strips]
+      - [2, piece, bell pepper, sliced]
+      - [1, piece, onion, sliced]
+      - [8, piece, flour tortilla]
+      - [2, tsp, chili powder]
+      - [1, tsp, cumin]
+      - [1, piece, lime, juiced]
+      - [2, tbsp, olive oil]
+      - [120, g, sour cream]
+
+  - id: sweet-potato-chili
+    title: Sweet potato and bean chili
+    meal_types: [dinner]
+    servings: 4
+    tags: [chili, one-pot, allergen-friendly]
+    ingredients:
+      - [2, piece, sweet potato, diced]
+      - [1, can, black beans, rinsed]
+      - [1, can, kidney beans, rinsed]
+      - [1, can, canned tomatoes, diced]
+      - [1, piece, onion, diced]
+      - [2, tbsp, chili powder]
+      - [1, tsp, cumin]
+      - [500, ml, vegetable broth]
+      - [1, tbsp, olive oil]
+
+  - id: pasta-primavera
+    title: Pasta primavera
+    meal_types: [dinner]
+    servings: 4
+    tags: [italian, quick]
+    ingredients:
+      - [350, g, pasta, penne]
+      - [1, piece, zucchini, diced]
+      - [200, g, broccoli, florets]
+      - [150, g, peas]
+      - [2, clove, garlic, minced]
+      - [3, tbsp, olive oil]
+      - [40, g, parmigiano reggiano, grated]
+      - [0.5, piece, lemon, zested]
+
+  - id: beef-and-broccoli
+    title: Beef and broccoli
+    meal_types: [dinner]
+    servings: 4
+    tags: [chinese, high-protein]
+    ingredients:
+      - [500, g, beef, flank sliced]
+      - [400, g, broccoli, florets]
+      - [4, tbsp, soy sauce]
+      - [3, clove, garlic, minced]
+      - [1, tbsp, ginger, grated]
+      - [1, tbsp, cornstarch]
+      - [300, g, rice]
+      - [2, tbsp, vegetable oil]
+
+  - id: teriyaki-salmon
+    title: Honey ginger salmon with rice and broccoli
+    meal_types: [dinner]
+    servings: 4
+    tags: [japanese, high-protein]
+    ingredients:
+      - [600, g, salmon, fillets]
+      - [3, tbsp, soy sauce]
+      - [2, tbsp, honey]
+      - [1, tbsp, ginger, grated]
+      - [2, clove, garlic, minced]
+      - [300, g, rice]
+      - [400, g, broccoli]
+
+  - id: chicken-curry
+    title: Chicken curry with yogurt
+    meal_types: [dinner]
+    servings: 4
+    tags: [curry, indian]
+    ingredients:
+      - [700, g, chicken, thighs]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [1, tbsp, ginger, grated]
+      - [2, tsp, garam masala]
+      - [1, can, canned tomatoes, crushed]
+      - [150, g, yogurt]
+      - [2, tbsp, vegetable oil]
+      - [300, g, rice, basmati]
+
+  - id: lentil-shepherds-pie
+    title: Lentil shepherd's pie
+    meal_types: [dinner]
+    servings: 6
+    tags: [baked, comfort, make-ahead]
+    ingredients:
+      - [300, g, green lentils]
+      - [2, piece, carrot, diced]
+      - [1, piece, onion, diced]
+      - [150, g, peas]
+      - [800, ml, vegetable broth]
+      - [2, tbsp, tomato paste]
+      - [1000, g, potato, peeled]
+      - [3, tbsp, olive oil]
+      - [1, tsp, thyme, dried]
+
+  - id: baked-cod-potatoes
+    title: Baked cod with paprika potatoes
+    meal_types: [dinner]
+    servings: 4
+    tags: [sheet-pan, allergen-friendly]
+    ingredients:
+      - [600, g, cod, fillets]
+      - [700, g, potato, wedges]
+      - [3, tbsp, olive oil]
+      - [2, tsp, paprika]
+      - [1, piece, lemon]
+      - [15, g, parsley, chopped]
+      - [300, g, green beans]
+
+  - id: tempeh-tacos
+    title: Smoky tempeh tacos
+    meal_types: [dinner]
+    servings: 4
+    tags: [mexican]
+    ingredients:
+      - [400, g, tempeh, crumbled]
+      - [8, piece, corn tortilla]
+      - [200, g, cabbage, shredded]
+      - [1, piece, avocado, sliced]
+      - [150, g, salsa]
+      - [1, piece, lime]
+      - [2, tsp, chili powder]
+      - [1, tbsp, vegetable oil]
+
+  - id: chicken-quinoa-veg-bake
+    title: Oregano chicken with quinoa and roasted vegetables
+    meal_types: [dinner]
+    servings: 4
+    tags: [sheet-pan, allergen-friendly, high-protein]
+    ingredients:
+      - [600, g, chicken, breast]
+      - [250, g, quinoa]
+      - [2, piece, zucchini, chopped]
+      - [2, piece, bell pepper, chopped]
+      - [3, tbsp, olive oil]
+      - [1, piece, lemon]
+      - [2, tsp, oregano, dried]
+
+  - id: zucchini-noodles-pesto-chicken
+    title: Zucchini noodles with pesto chicken
+    meal_types: [dinner]
+    servings: 2
+    tags: [low-carb, italian, quick]
+    ingredients:
+      - [3, piece, zucchini, spiralised]
+      - [300, g, chicken, breast]
+      - [60, g, pesto]
+      - [150, g, tomato, cherry]
+      - [1, tbsp, olive oil]
+
+  - id: steak-salad
+    title: Steak salad with balsamic dressing
+    meal_types: [dinner, lunch]
+    servings: 2
+    tags: [low-carb, high-protein, salad]
+    ingredients:
+      - [350, g, beef, sirloin]
+      - [1, piece, lettuce]
+      - [2, piece, tomato, wedges]
+      - [1, piece, cucumber, sliced]
+      - [0.5, piece, onion, "red, sliced"]
+      - [3, tbsp, olive oil]
+      - [1, tbsp, balsamic vinegar]
+
+  - id: pork-cabbage-stir-fry
+    title: Pork and cabbage stir-fry
+    meal_types: [dinner]
+    servings: 4
+    tags: [chinese, quick]
+    ingredients:
+      - [500, g, pork, sliced]
+      - [400, g, cabbage, shredded]
+      - [2, piece, carrot, julienned]
+      - [3, tbsp, soy sauce]
+      - [1, tbsp, ginger, grated]
+      - [2, clove, garlic, minced]
+      - [1, tbsp, sesame oil]
+      - [300, g, rice]
+
+  - id: vegetable-paella
+    title: Vegetable paella
+    meal_types: [dinner]
+    servings: 4
+    tags: [spanish, one-pan, allergen-friendly]
+    ingredients:
+      - [300, g, rice, short grain]
+      - [2, piece, bell pepper, sliced]
+      - [150, g, peas]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [1, can, canned tomatoes, diced]
+      - [2, tsp, paprika, smoked]
+      - [900, ml, vegetable broth]
+      - [3, tbsp, olive oil]
+      - [1, piece, lemon, wedges]
+
+  - id: seafood-paella
+    title: Seafood paella
+    meal_types: [dinner]
+    servings: 4
+    tags: [spanish, one-pan]
+    ingredients:
+      - [300, g, rice, short grain]
+      - [300, g, shrimp, peeled]
+      - [500, g, mussel, cleaned]
+      - [200, g, squid, rings]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [1, can, canned tomatoes, diced]
+      - [2, tsp, paprika]
+      - [900, ml, fish stock]
+      - [3, tbsp, olive oil]
+
+  - id: mussels-tomato-broth
+    title: Mussels in tomato and garlic broth
+    meal_types: [dinner]
+    servings: 2
+    tags: [french, quick]
+    ingredients:
+      - [1000, g, mussel, cleaned]
+      - [1, can, canned tomatoes, diced]
+      - [3, clove, garlic, sliced]
+      - [1, piece, shallot, diced]
+      - [15, g, parsley, chopped]
+      - [2, tbsp, olive oil]
+      - [2, slice, bread, crusty]
+
+  - id: seared-tuna-potatoes
+    title: Seared tuna with crushed potatoes and green beans
+    meal_types: [dinner]
+    servings: 2
+    tags: [high-protein]
+    ingredients:
+      - [300, g, tuna, steaks]
+      - [400, g, potato, baby]
+      - [200, g, green beans]
+      - [2, tbsp, olive oil]
+      - [0.5, piece, lemon]
+      - [1, pinch, black pepper]
+
+  - id: chicken-parmesan
+    title: Chicken parmesan with spaghetti
+    meal_types: [dinner]
+    servings: 4
+    tags: [italian, comfort]
+    ingredients:
+      - [600, g, chicken, breast]
+      - [80, g, breadcrumbs]
+      - [1, piece, egg, beaten]
+      - [40, g, parmigiano reggiano, grated]
+      - [150, g, mozzarella, sliced]
+      - [1, can, canned tomatoes, crushed]
+      - [300, g, pasta, spaghetti]
+      - [2, tbsp, olive oil]
+
+  - id: burrito-bowl
+    title: Pinto bean burrito bowl
+    meal_types: [dinner, lunch]
+    servings: 4
+    tags: [bowl, mexican, allergen-friendly]
+    ingredients:
+      - [300, g, brown rice]
+      - [2, can, pinto beans, rinsed]
+      - [200, g, corn]
+      - [200, g, salsa]
+      - [1, piece, lettuce, shredded]
+      - [2, piece, avocado, sliced]
+      - [2, piece, lime]
+
+  - id: stuffed-portobello
+    title: Spinach and ricotta stuffed portobello mushrooms
+    meal_types: [dinner]
+    servings: 2
+    tags: [low-carb, baked]
+    ingredients:
+      - [4, piece, mushroom, portobello caps]
+      - [150, g, spinach]
+      - [200, g, ricotta]
+      - [2, clove, garlic, minced]
+      - [30, g, parmigiano reggiano, grated]
+      - [1, tbsp, olive oil]
+
+  - id: cauliflower-steaks-tahini
+    title: Roasted cauliflower steaks with chickpeas and tahini
+    meal_types: [dinner]
+    servings: 4
+    tags: [sheet-pan, middle-eastern]
+    ingredients:
+      - [1, piece, cauliflower, sliced into steaks]
+      - [1, can, chickpea, rinsed]
+      - [4, tbsp, tahini]
+      - [1, piece, lemon, juiced]
+      - [2, clove, garlic, minced]
+      - [3, tbsp, olive oil]
+      - [15, g, parsley, chopped]
+      - [200, g, quinoa]
+
+  - id: tofu-peanut-noodles
+    title: Tofu peanut noodles with broccoli
+    meal_types: [dinner]
+    servings: 4
+    tags: [thai, quick]
+    ingredients:
+      - [300, g, rice noodles]
+      - [400, g, tofu, "firm, cubed"]
+      - [4, tbsp, peanut butter]
+      - [3, tbsp, soy sauce]
+      - [1, piece, lime, juiced]
+      - [300, g, broccoli, florets]
+      - [3, piece, scallion, sliced]
+
+  - id: chicken-souvlaki
+    title: Chicken souvlaki with tzatziki and pita
+    meal_types: [dinner]
+    servings: 4
+    tags: [greek, high-protein]
+    ingredients:
+      - [600, g, chicken, breast cubes]
+      - [1, piece, lemon, juiced]
+      - [2, tsp, oregano, dried]
+      - [3, clove, garlic, minced]
+      - [3, tbsp, olive oil]
+      - [4, piece, pita]
+      - [1, piece, cucumber, grated]
+      - [250, g, greek yogurt]
+      - [2, piece, tomato, sliced]
+
+  - id: tilapia-brown-rice
+    title: Garlic butter tilapia with brown rice and broccoli
+    meal_types: [dinner]
+    servings: 4
+    tags: [quick]
+    ingredients:
+      - [600, g, tilapia, fillets]
+      - [300, g, brown rice]
+      - [400, g, broccoli]
+      - [1, piece, lemon]
+      - [2, tbsp, butter]
+      - [3, clove, garlic, minced]
+
+  - id: lamb-stew
+    title: Lamb and root vegetable stew
+    meal_types: [dinner]
+    servings: 4
+    tags: [stew, comfort, allergen-friendly]
+    ingredients:
+      - [700, g, lamb, shoulder cubed]
+      - [600, g, potato, chunks]
+      - [3, piece, carrot, chunks]
+      - [1, piece, onion, diced]
+      - [1000, ml, beef broth]
+      - [1, tsp, thyme, dried]
+      - [1, tsp, rosemary, dried]
+      - [2, tbsp, olive oil]
+
+  - id: beef-stew
+    title: Classic beef stew
+    meal_types: [dinner]
+    servings: 6
+    tags: [stew, comfort, make-ahead]
+    ingredients:
+      - [900, g, beef, chuck cubed]
+      - [800, g, potato, chunks]
+      - [4, piece, carrot, chunks]
+      - [2, piece, celery, sliced]
+      - [1, piece, onion, diced]
+      - [1200, ml, beef broth]
+      - [2, tbsp, tomato paste]
+      - [1, tsp, thyme, dried]
+      - [3, tbsp, wheat flour]
+      - [2, tbsp, vegetable oil]
+
+  - id: kidney-bean-curry
+    title: Kidney bean curry
+    meal_types: [dinner]
+    servings: 4
+    tags: [curry, indian, one-pot, allergen-friendly]
+    ingredients:
+      - [2, can, kidney beans, rinsed]
+      - [1, piece, onion, diced]
+      - [3, piece, tomato, chopped]
+      - [2, tsp, garam masala]
+      - [1, tbsp, ginger, grated]
+      - [3, clove, garlic, minced]
+      - [2, tbsp, vegetable oil]
+      - [300, g, rice, basmati]
+
+  - id: scallops-cauliflower-mash
+    title: Seared scallops with cauliflower mash and spinach
+    meal_types: [dinner]
+    servings: 2
+    tags: [low-carb, high-protein]
+    ingredients:
+      - [300, g, scallop]
+      - [1, piece, cauliflower, florets]
+      - [2, tbsp, butter]
+      - [2, clove, garlic, minced]
+      - [0.5, piece, lemon]
+      - [150, g, spinach]
+
+  - id: sausage-peppers-potatoes
+    title: Sausage with peppers and potatoes
+    meal_types: [dinner]
+    servings: 4
+    tags: [sheet-pan]
+    ingredients:
+      - [500, g, sausage, links]
+      - [3, piece, bell pepper, sliced]
+      - [1, piece, onion, sliced]
+      - [600, g, potato, chunks]
+      - [2, tbsp, olive oil]
+      - [1, tsp, oregano, dried]
+
+  - id: cauliflower-fried-rice
+    title: Cauliflower egg fried rice
+    meal_types: [dinner, lunch]
+    servings: 2
+    tags: [low-carb, chinese, quick]
+    ingredients:
+      - [1, piece, cauliflower, riced]
+      - [3, piece, egg]
+      - [100, g, peas]
+      - [3, piece, scallion, sliced]
+      - [2, tbsp, soy sauce]
+      - [1, tbsp, sesame oil]
+
+  - id: crab-cakes-salad
+    title: Crab cakes with green salad
+    meal_types: [dinner]
+    servings: 4
+    tags: [american]
+    ingredients:
+      - [450, g, crab, lump meat]
+      - [60, g, breadcrumbs]
+      - [1, piece, egg]
+      - [3, tbsp, mayonnaise]
+      - [1, tsp, mustard]
+      - [1, piece, lemon]
+      - [1, piece, lettuce]
+      - [2, tbsp, olive oil]
+
+  - id: buddha-bowl
+    title: Sweet potato chickpea buddha bowl
+    meal_types: [dinner, lunch]
+    servings: 4
+    tags: [bowl, make-ahead]
+    ingredients:
+      - [2, piece, sweet potato, cubed]
+      - [1, can, chickpea, rinsed]
+      - [150, g, kale, chopped]
+      - [200, g, quinoa]
+      - [4, tbsp, tahini]
+      - [1, piece, lemon, juiced]
+      - [2, tbsp, olive oil]
+
+  - id: ginger-garlic-tofu-rice-bowl
+    title: Ginger garlic tofu and green bean rice bowl
+    meal_types: [dinner]
+    servings: 4
+    tags: [bowl, quick]
+    ingredients:
+      - [400, g, tofu, "firm, cubed"]
+      - [300, g, green beans]
+      - [300, g, rice]
+      - [1, tbsp, ginger, grated]
+      - [3, clove, garlic, minced]
+      - [3, tbsp, soy sauce]
+      - [1, tbsp, rice vinegar]
+      - [2, tbsp, vegetable oil]
+
+  - id: chicken-shawarma-plate
+    title: Chicken shawarma with rice and salad
+    meal_types: [dinner]
+    servings: 4
+    tags: [middle-eastern, high-protein, allergen-friendly]
+    ingredients:
+      - [700, g, chicken, thighs]
+      - [2, tsp, cumin]
+      - [2, tsp, paprika]
+      - [1, tsp, turmeric]
+      - [3, clove, garlic, minced]
+      - [3, tbsp, olive oil]
+      - [1, piece, lemon, juiced]
+      - [300, g, rice, basmati]
+      - [2, piece, tomato, diced]
+      - [1, piece, cucumber, diced]
+
+  - id: white-bean-ratatouille
+    title: Ratatouille with white beans
+    meal_types: [dinner]
+    servings: 4
+    tags: [french, one-pot, allergen-friendly]
+    ingredients:
+      - [1, piece, eggplant, diced]
+      - [2, piece, zucchini, diced]
+      - [2, piece, bell pepper, diced]
+      - [1, piece, onion, diced]
+      - [1, can, canned tomatoes, diced]
+      - [1, can, white beans, rinsed]
+      - [3, clove, garlic, minced]
+      - [3, tbsp, olive oil]
+      - [1, tsp, thyme, dried]
+      - [300, g, quinoa]

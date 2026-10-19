@@ -32,6 +32,9 @@ All notable changes to this project are documented here. The format follows
   recording of the same request (ADR-019).
 - Ten synthetic dev notes with gold profiles (`data/benchmark/`).
 - Diet aliases and ambiguous allergy words in the KG YAML.
+- A recipe library of 163 project-written recipes (CC BY 4.0), authored as YAML and normalized
+  by codegen into `data/recipes/recipes.jsonl`. The build fails on an unknown ingredient or a
+  license off the allowlist, and tests check coverage of every diet and allergen (ADR-021).
 
 ### Changed
 

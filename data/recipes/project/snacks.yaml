@@ -1,0 +1,267 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Snack recipes written for NutriCart. Synthetic research data: plausible, not kitchen-tested.
+# The format is described in breakfast.yaml.
+source: NutriCart project recipes
+license: CC-BY-4.0
+recipes:
+  - id: apple-peanut-butter
+    title: Apple slices with peanut butter
+    meal_types: [snack]
+    servings: 1
+    tags: [no-cook, quick]
+    ingredients:
+      - [1, piece, apple, sliced]
+      - [2, tbsp, peanut butter]
+
+  - id: hummus-veggie-sticks
+    title: Hummus with carrot and cucumber sticks
+    meal_types: [snack]
+    servings: 2
+    tags: [no-cook, quick]
+    ingredients:
+      - [120, g, hummus]
+      - [2, piece, carrot, sticks]
+      - [1, piece, cucumber, sticks]
+
+  - id: yogurt-honey-walnuts
+    title: Greek yogurt with honey and walnuts
+    meal_types: [snack]
+    servings: 1
+    tags: [no-cook, quick, high-protein]
+    ingredients:
+      - [170, g, greek yogurt]
+      - [1, tsp, honey]
+      - [15, g, walnut, chopped]
+
+  - id: trail-mix
+    title: Nut and seed trail mix
+    meal_types: [snack]
+    servings: 4
+    tags: [no-cook, make-ahead]
+    ingredients:
+      - [50, g, almond]
+      - [50, g, cashew]
+      - [40, g, raisin]
+      - [30, g, pumpkin seeds]
+      - [30, g, sunflower seeds]
+
+  - id: roasted-chickpeas
+    title: Crispy paprika roasted chickpeas
+    meal_types: [snack]
+    servings: 4
+    tags: [baked, allergen-friendly]
+    ingredients:
+      - [2, can, chickpea, "drained, dried"]
+      - [2, tbsp, olive oil]
+      - [2, tsp, paprika, smoked]
+      - [0.5, tsp, salt]
+
+  - id: salted-edamame
+    title: Steamed edamame with sea salt
+    meal_types: [snack]
+    servings: 2
+    tags: [quick, high-protein]
+    ingredients:
+      - [300, g, edamame, in pods]
+      - [0.5, tsp, salt, flaky]
+
+  - id: hard-boiled-eggs
+    title: Hard-boiled eggs with pepper
+    meal_types: [snack]
+    servings: 2
+    tags: [high-protein, low-carb, make-ahead]
+    ingredients:
+      - [4, piece, egg]
+      - [1, pinch, salt]
+      - [1, pinch, black pepper]
+
+  - id: banana-almond-butter
+    title: Banana with almond butter
+    meal_types: [snack]
+    servings: 1
+    tags: [no-cook, quick]
+    ingredients:
+      - [1, piece, banana]
+      - [1, tbsp, almond butter]
+
+  - id: cheddar-apple-plate
+    title: Cheddar and apple plate
+    meal_types: [snack]
+    servings: 2
+    tags: [no-cook, quick]
+    ingredients:
+      - [60, g, cheddar, sliced]
+      - [1, piece, apple, sliced]
+
+  - id: guacamole-veggies
+    title: Guacamole with pepper and carrot sticks
+    meal_types: [snack]
+    servings: 4
+    tags: [no-cook, mexican, allergen-friendly]
+    ingredients:
+      - [2, piece, avocado]
+      - [1, piece, lime, juiced]
+      - [0.25, piece, onion, minced]
+      - [10, g, cilantro, chopped]
+      - [1, piece, tomato, diced]
+      - [1, piece, bell pepper, sticks]
+      - [2, piece, carrot, sticks]
+
+  - id: peanut-butter-energy-bites
+    title: Peanut butter oat energy bites
+    meal_types: [snack]
+    servings: 6
+    tags: [no-cook, make-ahead]
+    ingredients:
+      - [100, g, oats, rolled]
+      - [80, g, peanut butter]
+      - [3, tbsp, honey]
+      - [2, tbsp, chia seeds]
+
+  - id: seed-energy-bites
+    title: Sunflower seed and raisin energy bites
+    meal_types: [snack]
+    servings: 6
+    tags: [no-cook, make-ahead, allergen-friendly]
+    ingredients:
+      - [100, g, gluten free oats]
+      - [80, g, sunflower seeds]
+      - [3, tbsp, maple syrup]
+      - [40, g, raisin]
+      - [20, g, coconut, shredded]
+
+  - id: berries-and-yogurt
+    title: Mixed berries with yogurt
+    meal_types: [snack]
+    servings: 2
+    tags: [no-cook, quick]
+    ingredients:
+      - [250, g, yogurt]
+      - [100, g, strawberry]
+      - [80, g, raspberry]
+
+  - id: mango-coconut-smoothie
+    title: Mango coconut smoothie
+    meal_types: [snack, breakfast]
+    servings: 2
+    tags: [no-cook, quick, allergen-friendly]
+    ingredients:
+      - [1, piece, mango, diced]
+      - [1, piece, banana]
+      - [250, ml, coconut milk]
+      - [100, ml, water]
+
+  - id: stovetop-popcorn
+    title: Stovetop popcorn
+    meal_types: [snack]
+    servings: 4
+    tags: [quick, allergen-friendly]
+    ingredients:
+      - [80, g, corn, popcorn kernels]
+      - [2, tbsp, coconut oil]
+      - [0.5, tsp, salt]
+
+  - id: orange-pumpkin-seeds
+    title: Orange with pumpkin seeds
+    meal_types: [snack]
+    servings: 1
+    tags: [no-cook, quick, allergen-friendly]
+    ingredients:
+      - [1, piece, orange]
+      - [20, g, pumpkin seeds]
+
+  - id: tuna-cucumber-bites
+    title: Tuna yogurt cucumber bites
+    meal_types: [snack]
+    servings: 2
+    tags: [no-cook, high-protein, low-carb]
+    ingredients:
+      - [1, can, tuna, drained]
+      - [2, tbsp, greek yogurt]
+      - [1, piece, cucumber, thick slices]
+      - [1, tsp, dill, chopped]
+
+  - id: turkey-lettuce-roll-ups
+    title: Turkey and cheddar lettuce roll-ups
+    meal_types: [snack]
+    servings: 2
+    tags: [no-cook, low-carb, high-protein]
+    ingredients:
+      - [120, g, turkey, sliced roast]
+      - [4, piece, lettuce, leaves]
+      - [2, tsp, mustard]
+      - [40, g, cheddar, sliced]
+
+  - id: cocoa-banana-smoothie
+    title: Cocoa peanut butter banana smoothie
+    meal_types: [snack, breakfast]
+    servings: 2
+    tags: [no-cook, quick]
+    ingredients:
+      - [2, piece, banana]
+      - [2, tbsp, cocoa powder]
+      - [400, ml, soy milk]
+      - [2, tbsp, peanut butter]
+
+  - id: kale-chips
+    title: Baked kale chips
+    meal_types: [snack]
+    servings: 2
+    tags: [baked, allergen-friendly]
+    ingredients:
+      - [150, g, kale, torn]
+      - [1, tbsp, olive oil]
+      - [1, tbsp, nutritional yeast]
+      - [1, pinch, salt]
+
+  - id: spiced-pumpkin-seeds
+    title: Cumin spiced pumpkin seeds
+    meal_types: [snack]
+    servings: 4
+    tags: [baked, allergen-friendly]
+    ingredients:
+      - [150, g, pumpkin seeds]
+      - [1, tbsp, olive oil]
+      - [1, tsp, cumin]
+      - [0.5, tsp, salt]
+
+  - id: mango-chili-lime
+    title: Mango with chili and lime
+    meal_types: [snack]
+    servings: 2
+    tags: [no-cook, mexican, allergen-friendly]
+    ingredients:
+      - [1, piece, mango, sliced]
+      - [0.5, piece, lime, juiced]
+      - [1, pinch, chili powder]
+
+  - id: pita-hummus
+    title: Warm pita with hummus
+    meal_types: [snack]
+    servings: 2
+    tags: [quick]
+    ingredients:
+      - [2, piece, pita, wedges]
+      - [120, g, hummus]
+      - [1, tsp, olive oil]
+
+  - id: cottage-cheese-berries
+    title: Cottage cheese with raspberries
+    meal_types: [snack]
+    servings: 1
+    tags: [no-cook, high-protein]
+    ingredients:
+      - [150, g, cottage cheese]
+      - [80, g, raspberry]
+
+  - id: pineapple-coconut-bowl
+    title: Pineapple with toasted coconut
+    meal_types: [snack]
+    servings: 2
+    tags: [no-cook, allergen-friendly]
+    ingredients:
+      - [250, g, pineapple, diced]
+      - [20, g, coconut, toasted flakes]
+      - [0.5, piece, lime, zested]

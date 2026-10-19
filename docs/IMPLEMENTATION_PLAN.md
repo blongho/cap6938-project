@@ -223,7 +223,7 @@ class CommerceResult(FrozenModel):
 - **Kroger credentials** come from environment variables. OAuth refresh tokens are kept in the OS keychain (`keyring`), never in files or the repo.
 - **Retries:** the idempotency key is a hash of the plan, so a retried cart call never adds items twice. Requests time out at 10 s and back off on 429/5xx.
 - **Offline mode needs no separate mock.** The shared replay/cache middleware (§6) serves hand-written fixtures in Kroger's response format, so offline and live runs go through the same adapter code (DRY).
-- **Before committing any real Kroger response,** check that the developer terms allow redistributing it. Until then, the fixtures are hand-written.
+- **Real Kroger responses are never committed or cached:** the developer terms forbid permanent copies and redistribution, so offline fixtures are hand-written, and a failed live call degrades instead of falling back to a fixture (ADR-022).
 - **Kroger has no shareable list link** (unlike Instacart), so the hand-off is the store-matched list as CSV/printable, plus an optional cart in the user's own account.
 
 ### 5.8 Grounded explanation (`explain/rag.py`) — RAG
@@ -324,12 +324,13 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-018** pins `openai/gpt-oss-20b` (default) and `openai/gpt-oss-120b` (large, for ablation A5) on Groq, because Groq retired the Llama models (`docs/adr/018-groq-models.md`).
 - **ADR-019** makes the live services the default, with the offline demo as the fallback at startup and per call (`docs/adr/019-live-default-offline-fallback.md`).
 - **ADR-020** sets how intake parsing works: the model extracts the note's words, the knowledge graph maps them, and replies are committed as one fixture per request (`docs/adr/020-intake-parsing.md`).
+- **ADR-021** makes the recipe library project-written (CC BY 4.0), authored as YAML and normalized by codegen, with every ingredient resolved through the knowledge graph (`docs/adr/021-project-written-recipes.md`).
+- **ADR-022** turns Kroger's developer terms into design rules: no committed or cached Kroger content, no fixture fallback for commerce, label checks on matched products, no endorsement claims (`docs/adr/022-kroger-terms.md`).
 
 ## 12. Open items
 
-- Confirm the recipe source allows redistribution by Oct 20.
-- Confirm the course policy on publishing before grading.
-- Register a Kroger developer app and read its terms (redistribution of responses, attribution, display rules) before building the adapter.
+- The repository is private until grades are released. Confirm the course policy on publishing before making it public.
+- Read the Kroger API documentation for any attribution it requires (ADR-022 §6b), and re-read the terms before the evaluation runs.
 - Check whether the course's fixed checkpoint dates require realigning the M2′–M5′ dates.
 - Public hosting is deferred until after grading. For the course, the demo runs locally (native or `docker compose up`). Options to revisit afterwards: a Docker app host (Hugging Face Spaces or Fly.io), plus a project page on the author's shared hosting, plus an optional lite API via Passenger and ONNX if the hosting's resource limits allow.
 

@@ -31,7 +31,7 @@ repos:
         entry: uv run --frozen python -m nutricart.codegen
         language: system
         pass_filenames: false
-        files: ^(data/kg/.*\.yaml|src/nutricart/.*\.py)$
+        files: ^(data/(kg|recipes)/.*\.yaml|src/nutricart/.*\.py)$
       - id: ruff-format
         name: ruff format
         entry: uv run --frozen ruff format

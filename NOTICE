@@ -16,6 +16,8 @@ Third-party material in this repository
 * The ingredient relations in data/kg/ingredients.yaml also cite FDA guidance on food
   allergens, the FARE allergen avoidance guides and the Academy of Nutrition and Dietetics
   position paper on vegetarian diets. They cite these sources only and copy no text from them.
+* The recipes in data/recipes/project/ were written for this project, drafted with an AI coding
+  assistant, and are licensed under CC BY 4.0. They are synthetic and not kitchen-tested.
 
 * data/fixtures/llm.complete/ holds replies recorded from the openai/gpt-oss-20b model, an
   open-weights model released under the Apache License 2.0, served by Groq. They answer the

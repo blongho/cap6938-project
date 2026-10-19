@@ -1,0 +1,660 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Lunch recipes written for NutriCart. Synthetic research data: plausible, not kitchen-tested.
+# The format is described in breakfast.yaml.
+source: NutriCart project recipes
+license: CC-BY-4.0
+recipes:
+  - id: red-lentil-soup
+    title: Red lentil soup with cumin
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, make-ahead, middle-eastern]
+    ingredients:
+      - [250, g, red lentils, rinsed]
+      - [1, piece, onion, diced]
+      - [2, piece, carrot, diced]
+      - [2, piece, celery, diced]
+      - [2, clove, garlic, minced]
+      - [1, can, canned tomatoes, diced]
+      - [1200, ml, vegetable broth]
+      - [2, tsp, cumin]
+      - [2, tbsp, olive oil]
+      - [0.5, piece, lemon, juiced]
+
+  - id: minestrone
+    title: Minestrone with white beans
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, italian, make-ahead]
+    ingredients:
+      - [1, can, white beans, rinsed]
+      - [100, g, pasta, small shapes]
+      - [2, piece, carrot, diced]
+      - [2, piece, celery, diced]
+      - [1, piece, zucchini, diced]
+      - [1, piece, onion, diced]
+      - [2, clove, garlic, minced]
+      - [1, can, canned tomatoes, diced]
+      - [1200, ml, vegetable broth]
+      - [2, tbsp, olive oil]
+      - [10, g, basil, torn]
+
+  - id: chicken-caesar-salad
+    title: Chicken Caesar salad
+    meal_types: [lunch]
+    servings: 2
+    tags: [salad, high-protein]
+    ingredients:
+      - [300, g, chicken, breast]
+      - [1, piece, lettuce, romaine]
+      - [4, tbsp, caesar dressing]
+      - [30, g, parmigiano reggiano, shaved]
+      - [2, slice, bread, cubed and toasted]
+      - [1, tsp, olive oil]
+
+  - id: greek-chickpea-salad
+    title: Greek salad with chickpeas
+    meal_types: [lunch]
+    servings: 2
+    tags: [salad, mediterranean, no-cook]
+    ingredients:
+      - [1, can, chickpea, rinsed]
+      - [1, piece, cucumber, diced]
+      - [2, piece, tomato, diced]
+      - [0.5, piece, onion, "red, sliced"]
+      - [80, g, feta, crumbled]
+      - [2, tbsp, olive oil]
+      - [1, tsp, oregano, dried]
+      - [0.5, piece, lemon, juiced]
+
+  - id: quinoa-black-bean-salad
+    title: Quinoa and black bean salad
+    meal_types: [lunch]
+    servings: 4
+    tags: [salad, make-ahead, mexican]
+    ingredients:
+      - [200, g, quinoa, rinsed]
+      - [1, can, black beans, rinsed]
+      - [150, g, corn, kernels]
+      - [1, piece, bell pepper, diced]
+      - [15, g, cilantro, chopped]
+      - [1, piece, lime, juiced]
+      - [3, tbsp, olive oil]
+      - [1, tsp, cumin]
+
+  - id: tuna-salad-sandwich
+    title: Tuna salad sandwich
+    meal_types: [lunch]
+    servings: 2
+    tags: [sandwich, quick]
+    ingredients:
+      - [1, can, tuna, drained]
+      - [2, tbsp, mayonnaise]
+      - [1, piece, celery, finely diced]
+      - [4, slice, bread, whole wheat]
+      - [2, piece, lettuce, leaves]
+      - [0.5, piece, lemon, juiced]
+
+  - id: hummus-veggie-wrap
+    title: Hummus and crunchy vegetable wrap
+    meal_types: [lunch]
+    servings: 2
+    tags: [wrap, no-cook, quick]
+    ingredients:
+      - [2, piece, flour tortilla, large]
+      - [120, g, hummus]
+      - [0.5, piece, cucumber, sliced]
+      - [1, piece, carrot, grated]
+      - [40, g, spinach]
+      - [0.5, piece, bell pepper, sliced]
+
+  - id: falafel-pita
+    title: Baked falafel pita with tahini
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [middle-eastern]
+    ingredients:
+      - [2, can, chickpea, drained]
+      - [1, piece, onion, chopped]
+      - [3, clove, garlic]
+      - [20, g, parsley]
+      - [2, tsp, cumin]
+      - [3, tbsp, wheat flour]
+      - [2, tbsp, vegetable oil]
+      - [4, piece, pita]
+      - [4, tbsp, tahini]
+      - [2, piece, tomato, diced]
+      - [1, piece, cucumber, diced]
+
+  - id: turkey-avocado-wrap
+    title: Turkey and avocado wrap
+    meal_types: [lunch]
+    servings: 2
+    tags: [wrap, quick, high-protein]
+    ingredients:
+      - [2, piece, flour tortilla, large]
+      - [150, g, turkey, sliced roast]
+      - [1, piece, avocado, sliced]
+      - [2, piece, lettuce, leaves]
+      - [1, piece, tomato, sliced]
+      - [2, tsp, mustard]
+
+  - id: chicken-noodle-soup
+    title: Chicken noodle soup
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, comfort]
+    ingredients:
+      - [400, g, chicken, thigh]
+      - [150, g, egg noodles]
+      - [2, piece, carrot, sliced]
+      - [2, piece, celery, sliced]
+      - [1, piece, onion, diced]
+      - [1500, ml, chicken broth]
+      - [1, tsp, thyme, dried]
+      - [2, tbsp, parsley, chopped]
+
+  - id: tomato-basil-soup
+    title: Creamy tomato basil soup
+    meal_types: [lunch]
+    servings: 4
+    tags: [soup, comfort]
+    ingredients:
+      - [2, can, canned tomatoes, whole]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [500, ml, vegetable broth]
+      - [15, g, basil]
+      - [2, tbsp, olive oil]
+      - [100, ml, cream]
+
+  - id: butternut-squash-soup
+    title: Butternut squash and ginger soup
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, make-ahead]
+    ingredients:
+      - [1, piece, butternut squash, cubed]
+      - [1, piece, onion, diced]
+      - [1, tbsp, ginger, grated]
+      - [1000, ml, vegetable broth]
+      - [200, ml, coconut milk]
+      - [1, pinch, nutmeg]
+      - [1, tbsp, olive oil]
+
+  - id: black-bean-soup
+    title: Black bean soup with lime
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, mexican, make-ahead]
+    ingredients:
+      - [2, can, black beans, rinsed]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [1, piece, bell pepper, diced]
+      - [2, tsp, cumin]
+      - [1000, ml, vegetable broth]
+      - [1, piece, lime, juiced]
+      - [15, g, cilantro, chopped]
+      - [1, tbsp, olive oil]
+
+  - id: caprese-sandwich
+    title: Caprese sandwich
+    meal_types: [lunch]
+    servings: 2
+    tags: [sandwich, italian, quick]
+    ingredients:
+      - [4, slice, bread, sourdough]
+      - [125, g, mozzarella, sliced]
+      - [2, piece, tomato, sliced]
+      - [10, g, basil]
+      - [1, tbsp, olive oil]
+      - [1, tsp, balsamic vinegar]
+
+  - id: egg-salad-lettuce-cups
+    title: Egg salad lettuce cups
+    meal_types: [lunch, snack]
+    servings: 2
+    tags: [low-carb, quick]
+    ingredients:
+      - [4, piece, egg, hard-boiled]
+      - [2, tbsp, mayonnaise]
+      - [1, piece, celery, finely diced]
+      - [1, tsp, mustard]
+      - [6, piece, lettuce, leaves]
+      - [1, tbsp, dill, chopped]
+
+  - id: salmon-rice-bowl
+    title: Salmon rice bowl with edamame
+    meal_types: [lunch, dinner]
+    servings: 2
+    tags: [bowl, japanese, high-protein]
+    ingredients:
+      - [250, g, salmon, fillet]
+      - [150, g, brown rice]
+      - [0.5, piece, cucumber, sliced]
+      - [1, piece, avocado, sliced]
+      - [100, g, edamame, shelled]
+      - [2, tbsp, soy sauce]
+      - [1, tsp, sesame seed]
+      - [2, piece, scallion, sliced]
+
+  - id: peanut-noodle-salad
+    title: Peanut noodle salad
+    meal_types: [lunch]
+    servings: 2
+    tags: [thai, make-ahead]
+    ingredients:
+      - [150, g, rice noodles]
+      - [3, tbsp, peanut butter]
+      - [2, tbsp, soy sauce]
+      - [1, piece, lime, juiced]
+      - [1, piece, carrot, julienned]
+      - [150, g, cabbage, shredded]
+      - [10, g, cilantro]
+      - [2, piece, scallion, sliced]
+
+  - id: chicken-quinoa-salad
+    title: Lemon chicken quinoa salad
+    meal_types: [lunch]
+    servings: 2
+    tags: [salad, high-protein, make-ahead]
+    ingredients:
+      - [250, g, chicken, breast]
+      - [120, g, quinoa, rinsed]
+      - [1, piece, cucumber, diced]
+      - [2, piece, tomato, diced]
+      - [15, g, parsley, chopped]
+      - [1, piece, lemon, juiced]
+      - [2, tbsp, olive oil]
+
+  - id: lentil-feta-salad
+    title: Green lentil salad with feta
+    meal_types: [lunch]
+    servings: 2
+    tags: [salad, mediterranean, make-ahead]
+    ingredients:
+      - [150, g, green lentils]
+      - [0.5, piece, cucumber, diced]
+      - [2, piece, tomato, diced]
+      - [0.25, piece, onion, "red, minced"]
+      - [60, g, feta, crumbled]
+      - [2, tbsp, olive oil]
+      - [0.5, piece, lemon, juiced]
+      - [10, g, parsley, chopped]
+
+  - id: stuffed-sweet-potato
+    title: Black bean stuffed sweet potatoes
+    meal_types: [lunch, dinner]
+    servings: 2
+    tags: [mexican]
+    ingredients:
+      - [2, piece, sweet potato]
+      - [1, can, black beans, rinsed]
+      - [80, g, salsa]
+      - [1, piece, avocado, diced]
+      - [10, g, cilantro]
+      - [80, g, greek yogurt]
+
+  - id: vegetable-fried-rice
+    title: Vegetable egg fried rice
+    meal_types: [lunch, dinner]
+    servings: 2
+    tags: [chinese, quick]
+    ingredients:
+      - [300, g, rice, cooked and cooled]
+      - [2, piece, egg]
+      - [100, g, peas, frozen]
+      - [1, piece, carrot, diced]
+      - [3, piece, scallion, sliced]
+      - [2, tbsp, soy sauce]
+      - [1, tbsp, vegetable oil]
+      - [2, clove, garlic, minced]
+
+  - id: shrimp-avocado-salad
+    title: Shrimp and avocado salad
+    meal_types: [lunch]
+    servings: 2
+    tags: [salad, low-carb, high-protein]
+    ingredients:
+      - [250, g, shrimp, cooked]
+      - [1, piece, avocado, diced]
+      - [1, piece, lettuce, chopped]
+      - [2, piece, tomato, diced]
+      - [1, piece, lime, juiced]
+      - [2, tbsp, olive oil]
+      - [10, g, cilantro]
+
+  - id: chickpea-tahini-sandwich
+    title: Smashed chickpea and tahini sandwich
+    meal_types: [lunch]
+    servings: 2
+    tags: [sandwich, quick]
+    ingredients:
+      - [1, can, chickpea, rinsed]
+      - [1, piece, celery, diced]
+      - [2, tbsp, tahini]
+      - [0.5, piece, lemon, juiced]
+      - [1, tbsp, dill, chopped]
+      - [4, slice, bread, whole wheat]
+
+  - id: kale-white-bean-soup
+    title: Kale and white bean soup
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, italian, make-ahead]
+    ingredients:
+      - [2, can, white beans, rinsed]
+      - [150, g, kale, chopped]
+      - [2, piece, carrot, diced]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [1200, ml, vegetable broth]
+      - [2, tbsp, olive oil]
+      - [1, pinch, red pepper flakes]
+
+  - id: beef-barley-soup
+    title: Beef and barley soup
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, comfort]
+    ingredients:
+      - [400, g, beef, stewing]
+      - [150, g, barley, pearl]
+      - [2, piece, carrot, diced]
+      - [2, piece, celery, diced]
+      - [1, piece, onion, diced]
+      - [1500, ml, beef broth]
+      - [1, tsp, thyme, dried]
+
+  - id: turkey-chili
+    title: Turkey and kidney bean chili
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [chili, make-ahead, high-protein]
+    ingredients:
+      - [500, g, turkey, ground]
+      - [1, can, kidney beans, rinsed]
+      - [1, can, canned tomatoes, diced]
+      - [1, piece, onion, diced]
+      - [1, piece, bell pepper, diced]
+      - [2, tbsp, chili powder]
+      - [1, tsp, cumin]
+      - [250, ml, chicken broth]
+      - [1, tbsp, olive oil]
+
+  - id: three-bean-chili
+    title: Three bean chili
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [chili, make-ahead]
+    ingredients:
+      - [1, can, kidney beans, rinsed]
+      - [1, can, black beans, rinsed]
+      - [1, can, pinto beans, rinsed]
+      - [1, can, canned tomatoes, diced]
+      - [1, piece, onion, diced]
+      - [1, piece, bell pepper, diced]
+      - [2, tbsp, chili powder]
+      - [1, tsp, cumin]
+      - [250, ml, vegetable broth]
+      - [1, tbsp, olive oil]
+
+  - id: cobb-salad
+    title: Cobb salad
+    meal_types: [lunch]
+    servings: 2
+    tags: [salad, high-protein, low-carb]
+    ingredients:
+      - [1, piece, lettuce, romaine]
+      - [200, g, chicken, cooked]
+      - [4, slice, bacon, crisp]
+      - [2, piece, egg, hard-boiled]
+      - [1, piece, avocado, diced]
+      - [2, piece, tomato, diced]
+      - [40, g, cheddar, crumbled]
+      - [2, tbsp, olive oil]
+      - [1, tbsp, vinegar, red wine]
+
+  - id: nicoise-salad
+    title: Tuna nicoise salad
+    meal_types: [lunch]
+    servings: 2
+    tags: [salad, french]
+    ingredients:
+      - [1, can, tuna, drained]
+      - [300, g, potato, small]
+      - [150, g, green beans]
+      - [2, piece, egg, hard-boiled]
+      - [2, piece, tomato, quartered]
+      - [1, piece, lettuce]
+      - [2, tbsp, olive oil]
+      - [1, tsp, mustard]
+      - [1, tbsp, vinegar]
+
+  - id: tabbouleh-chickpeas
+    title: Tabbouleh with chickpeas
+    meal_types: [lunch]
+    servings: 4
+    tags: [salad, middle-eastern, make-ahead]
+    ingredients:
+      - [150, g, bulgur]
+      - [40, g, parsley, chopped]
+      - [10, g, mint, chopped]
+      - [3, piece, tomato, diced]
+      - [1, piece, cucumber, diced]
+      - [1, piece, lemon, juiced]
+      - [3, tbsp, olive oil]
+      - [1, can, chickpea, rinsed]
+
+  - id: veggie-quesadilla
+    title: Black bean and pepper quesadilla
+    meal_types: [lunch]
+    servings: 2
+    tags: [mexican, quick]
+    ingredients:
+      - [4, piece, flour tortilla]
+      - [100, g, cheddar, grated]
+      - [150, g, black beans, rinsed]
+      - [1, piece, bell pepper, diced]
+      - [0.5, piece, onion, diced]
+      - [80, g, salsa]
+
+  - id: miso-tofu-soup-rice
+    title: Miso soup with tofu and rice
+    meal_types: [lunch]
+    servings: 2
+    tags: [soup, japanese, quick]
+    ingredients:
+      - [2, tbsp, miso]
+      - [800, ml, water]
+      - [200, g, tofu, silken]
+      - [60, g, spinach]
+      - [2, piece, scallion, sliced]
+      - [150, g, rice, short grain]
+
+  - id: pesto-pasta-salad
+    title: Pesto pasta salad
+    meal_types: [lunch]
+    servings: 4
+    tags: [salad, italian, make-ahead]
+    ingredients:
+      - [300, g, pasta, fusilli]
+      - [100, g, pesto]
+      - [250, g, tomato, cherry]
+      - [125, g, mozzarella, small balls]
+      - [60, g, spinach]
+
+  - id: roasted-veg-couscous
+    title: Roasted vegetable couscous with chickpeas
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [mediterranean]
+    ingredients:
+      - [250, g, couscous]
+      - [1, piece, zucchini, chopped]
+      - [1, piece, bell pepper, chopped]
+      - [1, piece, eggplant, chopped]
+      - [1, can, chickpea, rinsed]
+      - [3, tbsp, olive oil]
+      - [2, tsp, cumin]
+      - [1, piece, lemon, juiced]
+
+  - id: sardine-rye-toast
+    title: Sardines on rye with tomato
+    meal_types: [lunch, breakfast]
+    servings: 2
+    tags: [quick, no-cook]
+    ingredients:
+      - [4, slice, rye bread]
+      - [1, can, sardine, in olive oil]
+      - [2, piece, tomato, sliced]
+      - [0.5, piece, lemon]
+      - [1, tbsp, parsley, chopped]
+
+  - id: chicken-tortilla-soup
+    title: Chicken tortilla soup
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, mexican]
+    ingredients:
+      - [400, g, chicken, breast]
+      - [4, piece, corn tortilla, cut into strips]
+      - [1, can, canned tomatoes, diced]
+      - [1, piece, onion, diced]
+      - [3, clove, garlic, minced]
+      - [1200, ml, chicken broth]
+      - [1, can, black beans, rinsed]
+      - [150, g, corn]
+      - [1, piece, lime, juiced]
+      - [10, g, cilantro]
+
+  - id: rice-and-beans-bowl
+    title: Rice and beans bowl with salsa and avocado
+    meal_types: [lunch, dinner]
+    servings: 2
+    tags: [bowl, mexican, allergen-friendly]
+    ingredients:
+      - [150, g, brown rice]
+      - [1, can, black beans, rinsed]
+      - [100, g, salsa]
+      - [1, piece, avocado, sliced]
+      - [100, g, corn]
+      - [1, piece, lime]
+
+  - id: tempeh-farro-bowl
+    title: Tempeh and farro bowl with tahini
+    meal_types: [lunch, dinner]
+    servings: 2
+    tags: [bowl, high-protein]
+    ingredients:
+      - [200, g, tempeh, sliced]
+      - [150, g, farro]
+      - [100, g, kale, chopped]
+      - [1, piece, carrot, grated]
+      - [3, tbsp, tahini]
+      - [0.5, piece, lemon, juiced]
+      - [1, tbsp, olive oil]
+
+  - id: potato-leek-soup
+    title: Potato and leek soup
+    meal_types: [lunch]
+    servings: 4
+    tags: [soup, comfort]
+    ingredients:
+      - [600, g, potato, peeled and diced]
+      - [2, piece, leek, sliced]
+      - [1000, ml, vegetable broth]
+      - [2, tbsp, butter]
+      - [200, ml, milk]
+      - [1, tsp, thyme, dried]
+
+  - id: mushroom-barley-soup
+    title: Mushroom barley soup
+    meal_types: [lunch, dinner]
+    servings: 4
+    tags: [soup, comfort]
+    ingredients:
+      - [400, g, mushroom, sliced]
+      - [150, g, barley, pearl]
+      - [1, piece, onion, diced]
+      - [2, piece, carrot, diced]
+      - [1500, ml, vegetable broth]
+      - [1, tsp, thyme, dried]
+      - [2, tbsp, olive oil]
+
+  - id: spinach-feta-quiche
+    title: Spinach and feta quiche
+    meal_types: [lunch]
+    servings: 4
+    tags: [make-ahead, baked]
+    ingredients:
+      - [180, g, wheat flour]
+      - [90, g, butter, cold]
+      - [5, piece, egg]
+      - [250, ml, milk]
+      - [150, g, spinach]
+      - [100, g, feta, crumbled]
+      - [1, pinch, nutmeg]
+
+  - id: edamame-rice-salad
+    title: Edamame brown rice salad
+    meal_types: [lunch]
+    servings: 2
+    tags: [salad, make-ahead]
+    ingredients:
+      - [150, g, brown rice]
+      - [150, g, edamame, shelled]
+      - [1, piece, carrot, grated]
+      - [0.5, piece, cucumber, diced]
+      - [2, tbsp, rice vinegar]
+      - [1, tbsp, sesame oil]
+      - [2, piece, scallion, sliced]
+
+  - id: chickpea-shawarma-bowl
+    title: Chickpea shawarma bowl
+    meal_types: [lunch, dinner]
+    servings: 2
+    tags: [bowl, middle-eastern]
+    ingredients:
+      - [1, can, chickpea, rinsed]
+      - [1, tsp, cumin]
+      - [1, tsp, paprika]
+      - [0.5, tsp, turmeric]
+      - [150, g, rice, basmati]
+      - [1, piece, cucumber, diced]
+      - [2, piece, tomato, diced]
+      - [2, tbsp, olive oil]
+      - [0.5, piece, lemon, juiced]
+
+  - id: chicken-rice-soup
+    title: Lemon chicken rice soup
+    meal_types: [lunch]
+    servings: 4
+    tags: [soup, greek, allergen-friendly]
+    ingredients:
+      - [350, g, chicken, breast]
+      - [120, g, rice]
+      - [1, piece, onion, diced]
+      - [2, piece, carrot, diced]
+      - [1500, ml, chicken broth]
+      - [1, piece, lemon, juiced]
+      - [10, g, dill, chopped]
+
+  - id: tofu-banh-mi-bowl
+    title: Tofu banh mi rice bowl
+    meal_types: [lunch]
+    servings: 2
+    tags: [bowl, vietnamese]
+    ingredients:
+      - [300, g, tofu, firm]
+      - [150, g, rice]
+      - [1, piece, carrot, julienned]
+      - [0.5, piece, cucumber, sliced]
+      - [2, tbsp, rice vinegar]
+      - [1, piece, jalapeno, sliced]
+      - [10, g, cilantro]
+      - [1, tbsp, soy sauce]
+      - [1, tbsp, vegetable oil]

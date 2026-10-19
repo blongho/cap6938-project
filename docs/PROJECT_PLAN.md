@@ -150,7 +150,7 @@ The project will be released as open source. This affects data choices, reposito
 | Benchmark, KG, and project-written recipes | CC BY 4.0 | All synthetic; no personal data |
 | USDA FoodData Central data and cached responses | U.S. public domain | Can be committed. Citing USDA in `NOTICE` is good practice. |
 | Third-party recipes | The source's own license | Committed only if redistribution is allowed; otherwise fetched by script |
-| Kroger API credentials, responses, and marks | Kroger developer terms | Never committed until the terms are checked. Credentials and OAuth tokens stay on the user's machine. Offline fixtures are written by hand. No Kroger logos. |
+| Kroger API credentials, responses, and marks | Kroger developer terms | Never committed: the terms forbid permanent copies and redistribution of responses, and embedding credentials in open-source projects (ADR-022). Credentials and OAuth tokens stay on the user's machine. Offline fixtures are written by hand. No Kroger logos, and no claim of endorsement. |
 | LLM (gpt-oss via Groq) | Apache License 2.0 (open weights) | Weights are not redistributed. Recorded replies are committed as replay fixtures and listed in `NOTICE`. Groq retired the Llama models first planned here (ADR-018). |
 | Embedding and reranker models | Their own model-card licenses | Downloaded at runtime, not committed. Each license is listed in `NOTICE`. |
 
