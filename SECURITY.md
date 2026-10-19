@@ -14,7 +14,7 @@ Do not include real API keys or real personal or health data in a report.
 
 ## Supported versions
 
-Only the `main` branch is supported until the first release.
+Only the `master` branch is supported until the first release.
 
 ## Scope
 
