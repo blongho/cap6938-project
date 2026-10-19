@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:17:41+00:00",
+  "request_sha256": "4192480037cf7ba62ae9f3924ae39117c76daab01962dcf5cfc5c6916e303852",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Limes, raw",
+    "fdc_id": 168155,
+    "per_100g": {
+      "carb_g": "10.54",
+      "fat_g": "0.2",
+      "kcal": "30.0",
+      "protein_g": "0.7"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "67.0",
+        "unit": "fruit (2\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "67.0",
+        "unit": "NLEA serving"
+      }
+    ]
+  }
+}

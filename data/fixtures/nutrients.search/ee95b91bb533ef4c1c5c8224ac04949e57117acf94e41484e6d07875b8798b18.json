@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:17:05+00:00",
+  "request_sha256": "ee95b91bb533ef4c1c5c8224ac04949e57117acf94e41484e6d07875b8798b18",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, ground lamb, raw",
+        "fdc_id": 172617
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, ground, raw",
+        "fdc_id": 174370
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lamb, ground, raw",
+        "fdc_id": 2727570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, ground lamb, cooked, braised",
+        "fdc_id": 172616
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, lamb, junior",
+        "fdc_id": 173482
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, lamb, strained",
+        "fdc_id": 173481
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, ground, cooked, broiled",
+        "fdc_id": 172544
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, vegetables and lamb, junior",
+        "fdc_id": 172262
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, brains, raw",
+        "fdc_id": 174437
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, heart, raw",
+        "fdc_id": 174444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, kidney, raw",
+        "fdc_id": 174442
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, liver, raw",
+        "fdc_id": 172615
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, sweetbread, raw",
+        "fdc_id": 174446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, testes, raw",
+        "fdc_id": 172619
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, brain, raw",
+        "fdc_id": 172525
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, heart, raw",
+        "fdc_id": 172527
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, kidneys, raw",
+        "fdc_id": 174354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, liver, raw",
+        "fdc_id": 172531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, lungs, raw",
+        "fdc_id": 174359
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, pancreas, raw",
+        "fdc_id": 172538
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, spleen, raw",
+        "fdc_id": 174364
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, tongue, raw",
+        "fdc_id": 174366
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, Australian, imported, fresh, external fat, cooked",
+        "fdc_id": 174891
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, Australian, imported, fresh, external fat, raw",
+        "fdc_id": 174892
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, Australian, imported, fresh, seam fat, cooked",
+        "fdc_id": 172656
+      }
+    ],
+    "query": "Lamb"
+  }
+}

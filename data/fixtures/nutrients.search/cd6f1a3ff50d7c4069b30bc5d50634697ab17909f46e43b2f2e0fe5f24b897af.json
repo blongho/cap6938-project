@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:27:25+00:00",
+  "request_sha256": "cd6f1a3ff50d7c4069b30bc5d50634697ab17909f46e43b2f2e0fe5f24b897af",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract",
+        "fdc_id": 173471
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract, imitation, alcohol",
+        "fdc_id": 172235
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract, imitation, no alcohol",
+        "fdc_id": 172236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein concentrate, produced by alcohol extraction",
+        "fdc_id": 172447
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweetener, herbal extract powder from Stevia leaf",
+        "fdc_id": 170679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+        "fdc_id": 174099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, rice flour and rice bran extract, cooked, DE BOLES",
+        "fdc_id": 173264
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, vanilla",
+        "fdc_id": 167575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Vanilla, soymilk",
+        "fdc_id": 175219
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, Vanilla Shake",
+        "fdc_id": 170700
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, fudge, vanilla with nuts",
+        "fdc_id": 167580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, vanilla, light",
+        "fdc_id": 167572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, vanilla, rich",
+        "fdc_id": 167573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk shakes, thick vanilla",
+        "fdc_id": 170884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, vanilla, ready-to-eat",
+        "fdc_id": 169608
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shake, fast food, vanilla",
+        "fdc_id": 173226
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK French Vanilla Creamer",
+        "fdc_id": 175232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Light Vanilla, soymilk",
+        "fdc_id": 173772
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Very Vanilla, soymilk",
+        "fdc_id": 173774
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk, original and vanilla, unfortified",
+        "fdc_id": 172446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, vanilla, lowfat",
+        "fdc_id": 170907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, vanilla, nonfat",
+        "fdc_id": 170902
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, vanilla, low fat.",
+        "fdc_id": 170888
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, vanilla, non-fat",
+        "fdc_id": 170906
+      }
+    ],
+    "query": "Vanilla extract"
+  }
+}

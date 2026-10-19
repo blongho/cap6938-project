@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:24+00:00",
+  "request_sha256": "d7865cffd374c396805445298069e0893678dbbfa4f53c05f96e972e34938191",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "fdc_id": 171265,
+    "per_100g": {
+      "carb_g": "4.8",
+      "fat_g": "3.25",
+      "kcal": "61.0",
+      "protein_g": "3.15"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "30.5",
+        "unit": "fl oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "244.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "976.0",
+        "unit": "quart"
+      }
+    ]
+  }
+}

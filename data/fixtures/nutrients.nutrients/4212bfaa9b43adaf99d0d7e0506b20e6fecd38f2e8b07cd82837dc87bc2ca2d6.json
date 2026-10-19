@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:26:29+00:00",
+  "request_sha256": "4212bfaa9b43adaf99d0d7e0506b20e6fecd38f2e8b07cd82837dc87bc2ca2d6",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Thyme, fresh",
+    "fdc_id": 173470,
+    "per_100g": {
+      "carb_g": "24.45",
+      "fat_g": "1.68",
+      "kcal": "101.0",
+      "protein_g": "5.56"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "0.8",
+        "unit": "tsp"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "0.4",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

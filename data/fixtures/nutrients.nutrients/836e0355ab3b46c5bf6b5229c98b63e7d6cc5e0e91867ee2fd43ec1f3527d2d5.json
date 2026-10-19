@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:16:37+00:00",
+  "request_sha256": "836e0355ab3b46c5bf6b5229c98b63e7d6cc5e0e91867ee2fd43ec1f3527d2d5",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peppers, jalapeno, raw",
+    "fdc_id": 168576,
+    "per_100g": {
+      "carb_g": "6.5",
+      "fat_g": "0.37",
+      "kcal": "29.0",
+      "protein_g": "0.91"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "14.0",
+        "unit": "pepper"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "90.0",
+        "unit": "cup, sliced"
+      }
+    ]
+  }
+}

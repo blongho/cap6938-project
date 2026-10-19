@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:16:21+00:00",
+  "request_sha256": "a46c544d1503043f062ab6a0d407b3768479101b1bee5253a18d85fc24734126",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Hummus, commercial",
+        "fdc_id": 174289
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Hummus, commercial",
+        "fdc_id": 321358
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hummus, home prepared",
+        "fdc_id": 172454
+      }
+    ],
+    "query": "Hummus"
+  }
+}

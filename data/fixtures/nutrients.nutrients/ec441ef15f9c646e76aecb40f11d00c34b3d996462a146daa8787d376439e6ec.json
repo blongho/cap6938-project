@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:23:45+00:00",
+  "request_sha256": "ec441ef15f9c646e76aecb40f11d00c34b3d996462a146daa8787d376439e6ec",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Salt, table",
+    "fdc_id": 173468,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.0",
+      "kcal": "0.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "292.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "18.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "0.4",
+        "unit": "dash"
+      }
+    ]
+  }
+}

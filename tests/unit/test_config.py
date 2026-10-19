@@ -220,3 +220,27 @@ def test_retry_ceiling_must_cover_the_base(
     with pytest.raises(ConfigError) as caught:
         load_settings(root=config_root, use_env_file=False)
     assert "retry" in caught.value.errors
+
+
+@pytest.mark.parametrize(
+    ("variable", "value"),
+    [
+        (
+            "NUTRICART_NUTRITION__SLOT_ENERGY_SHARES",
+            '{"breakfast": 0.5, "lunch": 0.5, "dinner": 0.5, "snack": 0.1}',
+        ),
+        ("NUTRICART_NUTRITION__SLOT_ENERGY_SHARES", '{"breakfast": 0.5, "dinner": 0.5}'),
+        (
+            "NUTRICART_NUTRITION__SERVING_KCAL",
+            '{"breakfast": [900, 150], "lunch": [1, 2], "dinner": [1, 2], "snack": [1, 2]}',
+        ),
+        ("NUTRICART_NUTRITION__DATA_TYPES", "[]"),
+    ],
+)
+def test_nutrition_settings_must_be_consistent(
+    config_root: Path, monkeypatch: pytest.MonkeyPatch, variable: str, value: str
+) -> None:
+    monkeypatch.setenv(variable, value)
+    with pytest.raises(ConfigError) as caught:
+        load_settings(root=config_root, use_env_file=False)
+    assert any(key.startswith("nutrition") for key in caught.value.errors)

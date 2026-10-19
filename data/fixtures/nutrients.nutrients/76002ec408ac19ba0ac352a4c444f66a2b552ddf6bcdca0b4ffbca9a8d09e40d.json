@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:28:05+00:00",
+  "request_sha256": "76002ec408ac19ba0ac352a4c444f66a2b552ddf6bcdca0b4ffbca9a8d09e40d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Water, bottled, generic",
+    "fdc_id": 174158,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.0",
+      "kcal": "0.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "237.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "29.6",
+        "unit": "fl oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "1.0",
+        "unit": "ml"
+      }
+    ]
+  }
+}

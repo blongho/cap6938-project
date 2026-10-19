@@ -1,0 +1,110 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:10:09+00:00",
+  "request_sha256": "0f0d54b9a37bd43a056148cfc2ebad427ba802cb264381041fc01892fb683370",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, cheddar",
+        "fdc_id": 328637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, american cheddar, imitation",
+        "fdc_id": 169901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheddar, sharp, sliced",
+        "fdc_id": 170899
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheddar, nonfat or fat free",
+        "fdc_id": 171295
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, low fat, cheddar or colby",
+        "fdc_id": 173439
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, low-sodium, cheddar or colby",
+        "fdc_id": 173440
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "LEAN POCKETS, Ham N Cheddar",
+        "fdc_id": 172108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, mashed cheddar potatoes and broccoli, toddlers",
+        "fdc_id": 170989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Imitation cheese, american or cheddar, low cholesterol",
+        "fdc_id": 168089
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, pork and beef, with cheddar cheese, smoked",
+        "fdc_id": 172955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, pasteurized process, cheddar or American, low sodium",
+        "fdc_id": 168121
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepperidge Farm, Goldfish, Baked Snack Crackers, Cheddar",
+        "fdc_id": 168005
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, summer, pork and beef, sticks, with cheddar cheese",
+        "fdc_id": 174599
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese spread, American or Cheddar cheese base, reduced fat",
+        "fdc_id": 170896
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 173414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, FRITOLAY, SUNCHIPS, Multigrain Snack, Harvest Cheddar flavor",
+        "fdc_id": 174789
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, corn grits, instant, cheddar cheese flavor, dry",
+        "fdc_id": 173898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, M&M MARS, COMBOS Snacks Cheddar Cheese Pretzel",
+        "fdc_id": 167964
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheddar, reduced fat (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 171292
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HOT POCKETS, CROISSANT POCKETS Chicken, Broccoli, and Cheddar Stuffed Sandwich, frozen",
+        "fdc_id": 173326
+      }
+    ],
+    "query": "Cheddar"
+  }
+}

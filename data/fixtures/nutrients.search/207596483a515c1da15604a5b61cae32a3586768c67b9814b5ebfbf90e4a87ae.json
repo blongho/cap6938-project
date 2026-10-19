@@ -1,0 +1,60 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:11:45+00:00",
+  "request_sha256": "207596483a515c1da15604a5b61cae32a3586768c67b9814b5ebfbf90e4a87ae",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, cod liver",
+        "fdc_id": 173577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Atlantic, raw",
+        "fdc_id": 171955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Pacific, cooked",
+        "fdc_id": 175178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Atlantic, dried and salted",
+        "fdc_id": 174190
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cod, Pacific or Alaskan, frozen, wild caught",
+        "fdc_id": 2747654
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Atlantic, canned, solids and liquid",
+        "fdc_id": 174189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Atlantic, cooked, dry heat",
+        "fdc_id": 171956
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, cod, Atlantic, wild caught, raw",
+        "fdc_id": 2684444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Pacific, raw (may have been previously frozen)",
+        "fdc_id": 174191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Pacific, cooked, dry heat (may contain additives to retain moisture)",
+        "fdc_id": 171990
+      }
+    ],
+    "query": "Cod"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:12:57+00:00",
+  "request_sha256": "50f7e3aaf64b26f07daaef16b457743686396006d2e67b75e45c428546bdd812",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crustaceans, crab, blue, raw",
+    "fdc_id": 174204,
+    "per_100g": {
+      "carb_g": "0.04",
+      "fat_g": "1.08",
+      "kcal": "87.0",
+      "protein_g": "18.06"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "21.0",
+        "unit": "crab"
+      }
+    ]
+  }
+}

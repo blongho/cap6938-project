@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:20:49+00:00",
+  "request_sha256": "fbd4de2341b8c2a0bce4934e1872dd30441ec84bb988878ce63bb400d7322c07",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peas, green, raw",
+    "fdc_id": 170419,
+    "per_100g": {
+      "carb_g": "14.45",
+      "fat_g": "0.4",
+      "kcal": "81.0",
+      "protein_g": "5.42"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "145.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

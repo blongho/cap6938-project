@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:22:53+00:00",
+  "request_sha256": "10255f65b77dfa9c32b295b06d342b525fc79a79c5d98db74816a0aadd96b322",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Rice noodles, dry",
+    "fdc_id": 169742,
+    "per_100g": {
+      "carb_g": "80.18",
+      "fat_g": "0.56",
+      "kcal": "364.0",
+      "protein_g": "5.95"
+    },
+    "portions": [
+      {
+        "amount": "2.0",
+        "gram_weight": "57.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

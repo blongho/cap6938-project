@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:32:14+00:00",
+  "request_sha256": "7a4fe563ca63123dc0bb715e0bf8f4fc161a7d69c2491f5d6bcdbe6ce519b7be",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peanut butter, chunk style, with salt",
+    "fdc_id": 174265,
+    "per_100g": {
+      "carb_g": "21.57",
+      "fat_g": "49.94",
+      "kcal": "589.0",
+      "protein_g": "24.06"
+    },
+    "portions": [
+      {
+        "amount": "2.0",
+        "gram_weight": "32.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "258.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

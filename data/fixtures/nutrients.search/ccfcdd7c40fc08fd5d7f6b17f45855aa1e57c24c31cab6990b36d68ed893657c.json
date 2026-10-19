@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:14:21+00:00",
+  "request_sha256": "ccfcdd7c40fc08fd5d7f6b17f45855aa1e57c24c31cab6990b36d68ed893657c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, fish, home-prepared",
+        "fdc_id": 172885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, fish sticks, frozen, prepared",
+        "fdc_id": 174195
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish broth",
+        "fdc_id": 171606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, surimi",
+        "fdc_id": 173702
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, beef, home-prepared",
+        "fdc_id": 172883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, chicken, home-prepared",
+        "fdc_id": 172884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, herring",
+        "fdc_id": 172340
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, menhaden",
+        "fdc_id": 172341
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, salmon",
+        "fdc_id": 172343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, sardine",
+        "fdc_id": 173578
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, bluefish, raw",
+        "fdc_id": 171949
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, burbot, raw",
+        "fdc_id": 171950
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, butterfish, raw",
+        "fdc_id": 171951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, carp, raw",
+        "fdc_id": 171952
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cisco, raw",
+        "fdc_id": 171953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cisco, smoked",
+        "fdc_id": 171954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cusk, raw",
+        "fdc_id": 171958
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, haddock, raw",
+        "fdc_id": 333374
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, haddock, raw",
+        "fdc_id": 171964
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, haddock, smoked",
+        "fdc_id": 174199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, ling, raw",
+        "fdc_id": 173670
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, lingcod, raw",
+        "fdc_id": 173671
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, mackerel, salted",
+        "fdc_id": 168149
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, mahimahi, raw",
+        "fdc_id": 171959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, milkfish, raw",
+        "fdc_id": 173675
+      }
+    ],
+    "query": "Fish stock"
+  }
+}

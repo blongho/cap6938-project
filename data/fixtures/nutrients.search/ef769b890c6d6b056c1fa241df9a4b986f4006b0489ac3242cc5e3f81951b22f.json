@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:21:57+00:00",
+  "request_sha256": "ef769b890c6d6b056c1fa241df9a4b986f4006b0489ac3242cc5e3f81951b22f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Quinoa, cooked",
+        "fdc_id": 168917
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Quinoa, uncooked",
+        "fdc_id": 168874
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, quinoa",
+        "fdc_id": 2512372
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, corn flour and quinoa flour, cooked, ANCIENT HARVEST",
+        "fdc_id": 172027
+      }
+    ],
+    "query": "Quinoa"
+  }
+}

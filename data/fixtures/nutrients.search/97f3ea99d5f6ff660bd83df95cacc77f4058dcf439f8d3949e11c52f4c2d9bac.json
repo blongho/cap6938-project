@@ -1,0 +1,60 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:10:41+00:00",
+  "request_sha256": "97f3ea99d5f6ff660bd83df95cacc77f4058dcf439f8d3949e11c52f4c2d9bac",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Chickpea flour (besan)",
+        "fdc_id": 174288
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Chickpeas, (garbanzo beans, bengal gram), dry",
+        "fdc_id": 2644282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+        "fdc_id": 173756
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",
+        "fdc_id": 2644288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+        "fdc_id": 173800
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, solids and liquids",
+        "fdc_id": 175206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, with salt",
+        "fdc_id": 173799
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "fdc_id": 173757
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water",
+        "fdc_id": 173801
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, solids and liquids, low sodium",
+        "fdc_id": 175250
+      }
+    ],
+    "query": "Chickpea"
+  }
+}

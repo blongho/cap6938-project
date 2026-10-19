@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:16+00:00",
+  "request_sha256": "7599e371f413b706636bfa4117b04b797ac8b0ed911b131544628f69e5310675",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Ham, sliced, regular (approximately 11% fat)",
+    "fdc_id": 173864,
+    "per_100g": {
+      "carb_g": "3.63",
+      "fat_g": "8.8",
+      "kcal": "164.0",
+      "protein_g": "16.6"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "56.0",
+        "gram_weight": "56.0",
+        "unit": "grams 1 serving"
+      }
+    ]
+  }
+}

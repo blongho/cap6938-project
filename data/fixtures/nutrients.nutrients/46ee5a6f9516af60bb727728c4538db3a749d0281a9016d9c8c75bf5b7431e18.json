@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:12:55+00:00",
+  "request_sha256": "46ee5a6f9516af60bb727728c4538db3a749d0281a9016d9c8c75bf5b7431e18",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Soup, stock, beef, home-prepared",
+    "fdc_id": 172883,
+    "per_100g": {
+      "carb_g": "1.2",
+      "fat_g": "0.09",
+      "kcal": "13.0",
+      "protein_g": "1.97"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "240.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

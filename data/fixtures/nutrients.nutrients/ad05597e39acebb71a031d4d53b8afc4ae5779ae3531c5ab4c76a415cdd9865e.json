@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:26:37+00:00",
+  "request_sha256": "ad05597e39acebb71a031d4d53b8afc4ae5779ae3531c5ab4c76a415cdd9865e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, tilapia, raw",
+    "fdc_id": 175176,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "1.7",
+      "kcal": "96.0",
+      "protein_g": "20.08"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "116.0",
+        "unit": "fillet"
+      }
+    ]
+  }
+}

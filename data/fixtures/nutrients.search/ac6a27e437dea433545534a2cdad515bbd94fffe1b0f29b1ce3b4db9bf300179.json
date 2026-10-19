@@ -1,0 +1,70 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:06:53+00:00",
+  "request_sha256": "ac6a27e437dea433545534a2cdad515bbd94fffe1b0f29b1ce3b4db9bf300179",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley, hulled",
+        "fdc_id": 170283
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, barley",
+        "fdc_id": 2512376
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley flour or meal",
+        "fdc_id": 169739
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley malt flour",
+        "fdc_id": 169740
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley, pearled, cooked",
+        "fdc_id": 170285
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley, pearled, raw",
+        "fdc_id": 170284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, barley, dry fortified",
+        "fdc_id": 171358
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef barley, ready to serve",
+        "fdc_id": 174073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom barley, canned, condensed",
+        "fdc_id": 171154
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, barley, prepared with whole milk",
+        "fdc_id": 172296
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S CHUNKY, Hearty Beef Barley Soup",
+        "fdc_id": 174552
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom barley, canned, prepared with equal volume water",
+        "fdc_id": 172914
+      }
+    ],
+    "query": "Barley"
+  }
+}

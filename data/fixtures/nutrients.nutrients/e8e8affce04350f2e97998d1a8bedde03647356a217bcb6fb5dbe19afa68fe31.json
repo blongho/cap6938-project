@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:22+00:00",
+  "request_sha256": "e8e8affce04350f2e97998d1a8bedde03647356a217bcb6fb5dbe19afa68fe31",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beef, chuck for stew, separable lean and fat, all grades, raw",
+    "fdc_id": 171206,
+    "per_100g": {
+      "carb_g": "0.16",
+      "fat_g": "4.48",
+      "kcal": "128.0",
+      "protein_g": "21.75"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

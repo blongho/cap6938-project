@@ -24,9 +24,15 @@ Third-party material in this repository
   synthetic notes in data/benchmark/ and contain no credentials. NutriCart does not bundle the
   model itself.
 
+* data/fixtures/nutrients.search/, data/fixtures/nutrients.nutrients/ and
+  data/nutrition/ingredients.jsonl hold data from USDA FoodData Central (U.S. Department of
+  Agriculture, Agricultural Research Service, https://fdc.nal.usda.gov/). FoodData Central data
+  is in the U.S. public domain (CC0 1.0). NutriCart keeps only the description, energy,
+  macronutrients and household portions of each food it uses.
+
 No other third-party data, models or recipes are bundled yet. An entry is added here in the same
-change that adds such material, including USDA FoodData Central responses (U.S. public domain),
-the licenses of downloaded embedding and reranker models, and every recipe source.
+change that adds such material, including the licenses of downloaded embedding and reranker
+models, and every recipe source.
 
 Runtime dependencies are installed from PyPI and are not redistributed here. CI restricts them
 to permissive licenses (nox -s security), with one named exception:

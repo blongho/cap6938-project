@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:20:05+00:00",
+  "request_sha256": "a14c72848f6e2923426e0c7c90fd525f89b65eb58c3b41eac86dd6a62c53a311",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, paprika",
+    "fdc_id": 171329,
+    "per_100g": {
+      "carb_g": "53.99",
+      "fat_g": "12.89",
+      "kcal": "282.0",
+      "protein_g": "14.14"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.8",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.3",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

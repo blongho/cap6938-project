@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:09:17+00:00",
+  "request_sha256": "6b0270b6f179d7e53301ad90a3924ef08ee555b98fdb6c09f3487dbfdc691d8d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Salad dressing, caesar dressing, regular",
+    "fdc_id": 169055,
+    "per_100g": {
+      "carb_g": "3.3",
+      "fat_g": "57.85",
+      "kcal": "542.0",
+      "protein_g": "2.17"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "14.7",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "30.0",
+        "unit": "serving (2 tbsp)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "235.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:14:37+00:00",
+  "request_sha256": "5ac6e5ec879d9ccb8671abb465ad8c9e7f1a9d91c9671ce5300e2f6eafd45763",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Seeds, flaxseed",
+    "fdc_id": 169414,
+    "per_100g": {
+      "carb_g": "28.88",
+      "fat_g": "42.16",
+      "kcal": "534.0",
+      "protein_g": "18.29"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.5",
+        "unit": "tsp, ground"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "7.0",
+        "unit": "tbsp, ground"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "168.0",
+        "unit": "cup, whole"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "10.3",
+        "unit": "tbsp, whole"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "3.4",
+        "unit": "tsp, whole"
+      }
+    ]
+  }
+}

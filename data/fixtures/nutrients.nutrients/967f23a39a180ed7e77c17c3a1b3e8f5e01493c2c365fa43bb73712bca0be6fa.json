@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:16:25+00:00",
+  "request_sha256": "967f23a39a180ed7e77c17c3a1b3e8f5e01493c2c365fa43bb73712bca0be6fa",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Hummus, commercial",
+    "fdc_id": 174289,
+    "per_100g": {
+      "carb_g": "15.0",
+      "fat_g": "17.82",
+      "kcal": "237.0",
+      "protein_g": "7.78"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "246.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

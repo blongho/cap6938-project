@@ -1,0 +1,53 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:13:09+00:00",
+  "request_sha256": "0a83d78cedb5bee38302ffac8ec9577d5a6acd9e796fafcce3b4473024fb6d46",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cucumber, peeled, raw",
+    "fdc_id": 169225,
+    "per_100g": {
+      "carb_g": "2.16",
+      "fat_g": "0.16",
+      "kcal": "10.0",
+      "protein_g": "0.59"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "7.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "119.0",
+        "unit": "cup, sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "280.0",
+        "unit": "large (8-1/4\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "158.0",
+        "unit": "small (6-3/8\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "9.0",
+        "unit": "stick (4\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "201.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "133.0",
+        "unit": "cup, pared, chopped"
+      }
+    ]
+  }
+}

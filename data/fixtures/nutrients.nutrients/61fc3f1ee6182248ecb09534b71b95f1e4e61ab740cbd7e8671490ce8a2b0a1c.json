@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:17:17+00:00",
+  "request_sha256": "61fc3f1ee6182248ecb09534b71b95f1e4e61ab740cbd7e8671490ce8a2b0a1c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Leeks, (bulb and lower leaf-portion), raw",
+    "fdc_id": 169246,
+    "per_100g": {
+      "carb_g": "14.15",
+      "fat_g": "0.3",
+      "kcal": "61.0",
+      "protein_g": "1.5"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "89.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "89.0",
+        "unit": "leek"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "slice"
+      }
+    ]
+  }
+}

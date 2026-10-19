@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:23:37+00:00",
+  "request_sha256": "60e9f45941bc10f685909bb2f793c807434af9fc31e7c027090b4cab17d1f4c0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sauce, salsa, ready-to-serve",
+    "fdc_id": 174524,
+    "per_100g": {
+      "carb_g": "6.64",
+      "fat_g": "0.17",
+      "kcal": "29.0",
+      "protein_g": "1.52"
+    },
+    "portions": [
+      {
+        "amount": "2.0",
+        "gram_weight": "36.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "259.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "130.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:14:17+00:00",
+  "request_sha256": "a309b13173982a51f5547982089fede6c69f9449cf1756b908e60cb8e02ce2dd",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, feta",
+    "fdc_id": 173420,
+    "per_100g": {
+      "carb_g": "3.88",
+      "fat_g": "21.49",
+      "kcal": "265.0",
+      "protein_g": "14.21"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "150.0",
+        "unit": "cup, crumbled"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "cubic inch"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "38.0",
+        "unit": "wedge (1.33 oz)"
+      }
+    ]
+  }
+}

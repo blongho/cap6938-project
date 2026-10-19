@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:23:43+00:00",
+  "request_sha256": "7803de06c21b5486c9f960139900d800ed3436694538e637fa41b145b06b72a0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, salted",
+        "fdc_id": 173410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salt, table",
+        "fdc_id": 173468
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, salted",
+        "fdc_id": 790508
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, whipped, with salt",
+        "fdc_id": 173411
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, without salt",
+        "fdc_id": 173430
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, mustard, salted",
+        "fdc_id": 169891
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, mackerel, salted",
+        "fdc_id": 168149
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellyfish, dried, salted",
+        "fdc_id": 168129
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin, canned, with salt",
+        "fdc_id": 170527
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Salt, table, iodized",
+        "fdc_id": 746775
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro, cooked, with salt",
+        "fdc_id": 170543
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Applesauce, canned, sweetened, with salt",
+        "fdc_id": 167773
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, light, stick, with salt",
+        "fdc_id": 173581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, green, cooked, with salt",
+        "fdc_id": 169391
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, wheat, low salt",
+        "fdc_id": 175059
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, shiitake, cooked, with salt",
+        "fdc_id": 170097
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nopales, cooked, without salt",
+        "fdc_id": 169388
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, baked, flesh, with salt",
+        "fdc_id": 170112
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin, canned, without salt",
+        "fdc_id": 168450
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, pita chips, salted",
+        "fdc_id": 173147
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, plantain chips, salted",
+        "fdc_id": 173142
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro, cooked, without salt",
+        "fdc_id": 168486
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro, shoots, cooked, with salt",
+        "fdc_id": 170135
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro, tahitian, cooked, with salt",
+        "fdc_id": 170136
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, salted and fermented (fuyu)",
+        "fdc_id": 174280
+      }
+    ],
+    "query": "Salt"
+  }
+}

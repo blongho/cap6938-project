@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:11:17+00:00",
+  "request_sha256": "909126aec255613263391578433c3bfb85b9b7151a6919d01a79c6c74fa08e66",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cocoa, dry powder, unsweetened",
+    "fdc_id": 169593,
+    "per_100g": {
+      "carb_g": "57.9",
+      "fat_g": "13.7",
+      "kcal": "228.0",
+      "protein_g": "19.6"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "5.4",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "86.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

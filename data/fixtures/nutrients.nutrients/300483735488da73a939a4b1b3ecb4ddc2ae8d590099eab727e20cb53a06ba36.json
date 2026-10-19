@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:36+00:00",
+  "request_sha256": "300483735488da73a939a4b1b3ecb4ddc2ae8d590099eab727e20cb53a06ba36",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D",
+    "fdc_id": 175215,
+    "per_100g": {
+      "carb_g": "1.74",
+      "fat_g": "1.61",
+      "kcal": "33.0",
+      "protein_g": "2.86"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "243.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

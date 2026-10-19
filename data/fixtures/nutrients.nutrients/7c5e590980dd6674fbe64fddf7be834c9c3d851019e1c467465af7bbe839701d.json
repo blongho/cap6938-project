@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:17:57+00:00",
+  "request_sha256": "7c5e590980dd6674fbe64fddf7be834c9c3d851019e1c467465af7bbe839701d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Syrups, maple",
+    "fdc_id": 169661,
+    "per_100g": {
+      "carb_g": "67.04",
+      "fat_g": "0.06",
+      "kcal": "260.0",
+      "protein_g": "0.04"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "315.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "83.0",
+        "unit": "serving 1/4 cup"
+      }
+    ]
+  }
+}

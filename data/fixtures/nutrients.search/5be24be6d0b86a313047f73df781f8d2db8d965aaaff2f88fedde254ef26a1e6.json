@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:28:25+00:00",
+  "request_sha256": "5be24be6d0b86a313047f73df781f8d2db8d965aaaff2f88fedde254ef26a1e6",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, white, mature seeds, canned",
+        "fdc_id": 175204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, white, mature seeds, raw",
+        "fdc_id": 175202
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Small White (0% moisture)",
+        "fdc_id": 747442
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, small white, mature seeds, raw",
+        "fdc_id": 173749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, white, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175249
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, small white, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175246
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, white, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 175203
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, small white, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 173750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, liquid from stewed kidney beans",
+        "fdc_id": 169885
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, cannellini, dry",
+        "fdc_id": 2644281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, canned",
+        "fdc_id": 175207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "ON THE BORDER, refried beans",
+        "fdc_id": 169032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yardlong bean, raw",
+        "fdc_id": 169222
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, white, commercial",
+        "fdc_id": 2758993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, white chocolate",
+        "fdc_id": 167571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white (Navajo)",
+        "fdc_id": 168038
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hominy, canned, white",
+        "fdc_id": 169701
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushrooms, white button",
+        "fdc_id": 1999629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, microwaved",
+        "fdc_id": 169402
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, raw",
+        "fdc_id": 169251
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, white, raw",
+        "fdc_id": 1104962
+      }
+    ],
+    "query": "White beans"
+  }
+}

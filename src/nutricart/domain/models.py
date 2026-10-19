@@ -435,19 +435,56 @@ class FoodSearchResult(FrozenModel):
 
 
 class FoodPortion(FrozenModel):
-    """A household measure and its gram weight, used for unit-to-gram conversion."""
+    """A household measure and its gram weight, used for unit-to-gram conversion.
+
+    ``unit`` is the measure as the source words it, such as "medium (3-inch dia)" or
+    "cup, chopped", so the conversion can say exactly which measure it used.
+    """
 
     amount: Quantity
-    unit: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=32)]
+    unit: Label
     gram_weight: Quantity
 
 
 class FoodNutrients(FrozenModel):
-    """Nutrients per 100 g of one FoodData Central item, with its portions."""
+    """Nutrients per 100 g of one FoodData Central item, with its portions.
+
+    ``per_100g`` is ``None`` when the food lacks energy or a macronutrient. That is an answer,
+    not a failure, so it is cached and replayed like any other, and the linker moves on to
+    the next candidate the same way online and offline.
+    """
 
     fdc_id: Annotated[int, Field(gt=0)]
-    per_100g: NutrientTotals
+    description: Label
+    data_type: FdcDataType
+    per_100g: NutrientTotals | None
     portions: tuple[FoodPortion, ...] = ()
+
+
+class UnitWeight(FrozenModel):
+    """The grams in one recipe unit of one ingredient, and where that weight came from."""
+
+    grams: Quantity
+    source: Label
+
+
+class IngredientNutrition(FrozenModel):
+    """One knowledge-graph ingredient linked to a FoodData Central food.
+
+    The nutrient table holds one row per ingredient the recipe library uses. ``linked_by``
+    says whether the linker chose the food or a reviewed override did, so linker quality
+    stays measurable. ``unit_weights`` covers every unit the library uses with the
+    ingredient, except grams.
+    """
+
+    kg_id: KgId
+    fdc_id: Annotated[int, Field(gt=0)]
+    description: Label
+    data_type: FdcDataType
+    linked_by: Literal["linker", "override"]
+    link_score: Annotated[float, Field(ge=0)] | None = None
+    per_100g: NutrientTotals
+    unit_weights: dict[Annotated[str, StringConstraints(min_length=1, max_length=32)], UnitWeight]
 
 
 # --- Benchmark --------------------------------------------------------------------------

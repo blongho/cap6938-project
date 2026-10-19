@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:13:25+00:00",
+  "request_sha256": "fc97b5eb1220c5761486b434f14f0eebc35566fd5f8a6996b878c9ac579b3dfb",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, curry powder",
+    "fdc_id": 170924,
+    "per_100g": {
+      "carb_g": "55.83",
+      "fat_g": "14.01",
+      "kcal": "325.0",
+      "protein_g": "14.29"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.3",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

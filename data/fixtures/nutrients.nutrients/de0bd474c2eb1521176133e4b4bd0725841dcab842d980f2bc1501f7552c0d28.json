@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:06:19+00:00",
+  "request_sha256": "de0bd474c2eb1521176133e4b4bd0725841dcab842d980f2bc1501f7552c0d28",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Asparagus, raw",
+    "fdc_id": 168389,
+    "per_100g": {
+      "carb_g": "3.88",
+      "fat_g": "0.12",
+      "kcal": "20.0",
+      "protein_g": "2.2"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "134.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "24.0",
+        "unit": "spear, extra large (8-3/4\" to 10\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "spear, large (7-1/4\" to 8-1/2\")"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "3.5",
+        "unit": "spear tip (2\" long or less)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "spear, medium (5-1/4\" to 7\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "12.0",
+        "unit": "spear, small (5\" long or less)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:52+00:00",
+  "request_sha256": "036d2c4e2327498b36e8cecc843c0fbe8d607d5f891b840585dab8527db52ea5",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sauce, pesto, ready-to-serve, refrigerated",
+    "fdc_id": 171579,
+    "per_100g": {
+      "carb_g": "10.09",
+      "fat_g": "37.6",
+      "kcal": "418.0",
+      "protein_g": "9.83"
+    },
+    "portions": [
+      {
+        "amount": "0.25",
+        "gram_weight": "63.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

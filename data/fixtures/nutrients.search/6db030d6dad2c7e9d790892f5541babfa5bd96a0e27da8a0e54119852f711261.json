@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:20:01+00:00",
+  "request_sha256": "6db030d6dad2c7e9d790892f5541babfa5bd96a0e27da8a0e54119852f711261",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, paprika",
+        "fdc_id": 171329
+      }
+    ],
+    "query": "Paprika"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:12:56+00:00",
+  "request_sha256": "0c860cf1c0a47cbc58af9cb01357bcaa8cf4227d4da7948e21f8b368bf83939c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, cinnamon, ground",
+    "fdc_id": 171320,
+    "per_100g": {
+      "carb_g": "80.59",
+      "fat_g": "1.24",
+      "kcal": "247.0",
+      "protein_g": "3.99"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.6",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "7.8",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

@@ -171,7 +171,8 @@ Quantities use `Decimal`, never `float`. All models reject unknown fields.
 
 ### 5.5 Nutrition (`nutrition/`) — entity linking + verification
 
-- **Linker:** the ingredient name goes to the FDC search API (cached) to get candidates, which are scored by `α·lexical (rapidfuzz) + β·embedding cosine + data-type prior` (Foundation/SR Legacy are preferred over Branded). Unit-to-gram conversion uses FDC portion data, with a fallback density table.
+- **Nutrient table (ADR-025):** the linker runs when the table is built, not while planning. `nox -s record -- nutrients` records the FDC responses, and codegen replays them into `data/nutrition/ingredients.jsonl`: one row per library ingredient, with nutrients per 100 g and a cited gram weight for each unit the recipes use. Gaps fail the build until a reviewed override in `data/nutrition/overrides.yaml` closes them.
+- **Linker:** the naive linker (step 6) scores FDC search hits by words: the hit must contain the whole name, should lead with it, and should be in raw form (or canned, when recipes measure in cans). The hybrid linker (step 10) adds `α·lexical (rapidfuzz) + β·embedding cosine + data-type prior`. Unit-to-gram conversion uses FDC portion data: the same-named measure, then volume density, then the portion named by the unit's word.
 - **Verifier:** computes plan totals and checks energy and macro targets within ±10%, returning per-slot deviations.
 - **Repair loop** (in `pipeline.py`): swap in the next-ranked safe candidate for the slot with the largest deviation, for at most 2 rounds. If that still fails, return `status="infeasible"` with the reason.
 - **Metric:** accuracy@1/@5 on `gold_fdc.jsonl`, tolerance rate, repair success rate, and the A4 ablation.
@@ -352,6 +353,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-022** turns Kroger's developer terms into design rules: no committed or cached Kroger content, no fixture fallback for commerce, label checks on matched products, no endorsement claims (`docs/adr/022-kroger-terms.md`).
 - **ADR-023** adds a second recipe library for evaluation only: a rule-selected, pinned import from open-recipe-archive (Unlicense, public-domain cookbooks). RecipeNLG is rejected because of its license and the state of its distribution (`docs/adr/023-archive-evaluation-library.md`).
 - **ADR-024** adds a conversational revision agent. The LLM chooses typed actions over the pipeline's tools; tightening applies at once and loosening needs the dietitian's confirmation; rejections feed back into ranking; the dietitian approves the plan once (`docs/adr/024-conversational-revision-agent.md`).
+- **ADR-025** builds nutrition from a committed ingredient table: the linker runs over recorded FDC responses at build time, unit weights come from FDC portions, and gaps are closed by reviewed, counted overrides (`docs/adr/025-committed-nutrient-table.md`).
 
 ## 12. Open items
 

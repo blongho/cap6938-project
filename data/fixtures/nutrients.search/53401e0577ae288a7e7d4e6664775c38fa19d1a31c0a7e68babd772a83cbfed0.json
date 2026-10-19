@@ -1,0 +1,50 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:16:41+00:00",
+  "request_sha256": "53401e0577ae288a7e7d4e6664775c38fa19d1a31c0a7e68babd772a83cbfed0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Kale, raw",
+        "fdc_id": 168421
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Kale, raw",
+        "fdc_id": 323505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kale, frozen, unprepared",
+        "fdc_id": 169239
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kale, cooked, boiled, drained, with salt",
+        "fdc_id": 169355
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kale, cooked, boiled, drained, without salt",
+        "fdc_id": 169238
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kale, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 169356
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kale, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 169240
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Kale, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 326196
+      }
+    ],
+    "query": "Kale"
+  }
+}

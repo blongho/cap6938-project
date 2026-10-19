@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:11:57+00:00",
+  "request_sha256": "c07213432e9e0ba2cbc7f8973e91c5a91ae79e051d20e58241adfcb4db9c7351",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Oil, corn",
+        "fdc_id": 748323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, yellow",
+        "fdc_id": 170288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with cream style corn",
+        "fdc_id": 168478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn bran, crude",
+        "fdc_id": 170289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, dried (Navajo)",
+        "fdc_id": 167631
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, corn and canola",
+        "fdc_id": 169867
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, corn cakes",
+        "fdc_id": 168857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, dark",
+        "fdc_id": 168836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, light",
+        "fdc_id": 168837
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tostada shells, corn",
+        "fdc_id": 167525
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with whole kernel corn, solids and liquids",
+        "fdc_id": 168479
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn dogs, frozen, prepared",
+        "fdc_id": 173345
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn pudding, home prepared",
+        "fdc_id": 170492
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, raw",
+        "fdc_id": 168538
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, raw",
+        "fdc_id": 169998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, white, steamed (Navajo)",
+        "fdc_id": 168037
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corned beef loaf, jellied",
+        "fdc_id": 173860
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, corn, commercially prepared",
+        "fdc_id": 175002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, corn, toaster-type",
+        "fdc_id": 175004
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, corn, peanut, and olive",
+        "fdc_id": 167737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, tamale, corn",
+        "fdc_id": 167664
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, steamed corn (Navajo)",
+        "fdc_id": 167637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), raw",
+        "fdc_id": 169300
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, high-fructose",
+        "fdc_id": 169659
+      }
+    ],
+    "query": "Corn"
+  }
+}

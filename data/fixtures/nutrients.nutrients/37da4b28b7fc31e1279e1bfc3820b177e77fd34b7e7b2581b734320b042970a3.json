@@ -1,0 +1,17 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:00+00:00",
+  "request_sha256": "37da4b28b7fc31e1279e1bfc3820b177e77fd34b7e7b2581b734320b042970a3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Yogurt, Greek, plain, whole milk",
+    "fdc_id": 171304,
+    "per_100g": {
+      "carb_g": "3.98",
+      "fat_g": "5.0",
+      "kcal": "97.0",
+      "protein_g": "9.0"
+    },
+    "portions": []
+  }
+}

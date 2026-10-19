@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:14:13+00:00",
+  "request_sha256": "0a5dedcb3b2c3d2e6ab0440d04faa129232a93f7ec8aeede7b0e1615e79ccc13",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, feta",
+        "fdc_id": 173420
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, feta, whole milk, crumbled",
+        "fdc_id": 2259796
+      }
+    ],
+    "query": "Feta"
+  }
+}

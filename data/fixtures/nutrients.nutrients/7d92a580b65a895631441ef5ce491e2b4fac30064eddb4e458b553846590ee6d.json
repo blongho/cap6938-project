@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:12:56+00:00",
+  "request_sha256": "7d92a580b65a895631441ef5ce491e2b4fac30064eddb4e458b553846590ee6d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, coriander seed",
+    "fdc_id": 170922,
+    "per_100g": {
+      "carb_g": "54.99",
+      "fat_g": "17.77",
+      "kcal": "298.0",
+      "protein_g": "12.37"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "5.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "1.8",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

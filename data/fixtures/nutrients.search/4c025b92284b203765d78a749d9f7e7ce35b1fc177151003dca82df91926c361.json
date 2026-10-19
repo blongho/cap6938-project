@@ -1,0 +1,75 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:06:19+00:00",
+  "request_sha256": "4c025b92284b203765d78a749d9f7e7ce35b1fc177151003dca82df91926c361",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, raw",
+        "fdc_id": 168389
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, frozen, unprepared",
+        "fdc_id": 169208
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Asparagus, green, raw",
+        "fdc_id": 2710823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, canned, drained solids",
+        "fdc_id": 169207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, cooked, boiled, drained",
+        "fdc_id": 168390
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, cooked, boiled, drained, with salt",
+        "fdc_id": 169313
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of asparagus, canned, condensed",
+        "fdc_id": 171537
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, canned, no salt added, solids and liquids",
+        "fdc_id": 169314
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, canned, regular pack, solids and liquids",
+        "fdc_id": 169206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 168494
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 169209
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of asparagus, canned, prepared with equal volume milk",
+        "fdc_id": 172891
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of asparagus, canned, prepared with equal volume water",
+        "fdc_id": 174549
+      }
+    ],
+    "query": "Asparagus"
+  }
+}

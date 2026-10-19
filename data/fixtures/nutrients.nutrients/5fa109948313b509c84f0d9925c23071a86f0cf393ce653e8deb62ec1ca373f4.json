@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:04+00:00",
+  "request_sha256": "5fa109948313b509c84f0d9925c23071a86f0cf393ce653e8deb62ec1ca373f4",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+    "fdc_id": 168165,
+    "per_100g": {
+      "carb_g": "79.32",
+      "fat_g": "0.25",
+      "kcal": "299.0",
+      "protein_g": "3.3"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz (60 raisins)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "14.0",
+        "unit": "miniature box (.5 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "43.0",
+        "unit": "small box (1.5 oz)"
+      },
+      {
+        "amount": "50.0",
+        "gram_weight": "26.0",
+        "unit": "raisins"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "145.0",
+        "unit": "cup (not packed)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "165.0",
+        "unit": "cup, packed"
+      }
+    ]
+  }
+}

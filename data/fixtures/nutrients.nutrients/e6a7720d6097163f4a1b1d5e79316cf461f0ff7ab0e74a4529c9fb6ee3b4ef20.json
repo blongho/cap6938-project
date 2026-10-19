@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:18:37+00:00",
+  "request_sha256": "e6a7720d6097163f4a1b1d5e79316cf461f0ff7ab0e74a4529c9fb6ee3b4ef20",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Miso",
+    "fdc_id": 172442,
+    "per_100g": {
+      "carb_g": "25.37",
+      "fat_g": "6.01",
+      "kcal": "198.0",
+      "protein_g": "12.79"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "275.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

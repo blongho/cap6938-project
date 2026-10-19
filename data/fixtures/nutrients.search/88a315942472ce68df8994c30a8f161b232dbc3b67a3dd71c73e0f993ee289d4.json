@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:09:29+00:00",
+  "request_sha256": "88a315942472ce68df8994c30a8f161b232dbc3b67a3dd71c73e0f993ee289d4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cardamom",
+        "fdc_id": 170919
+      }
+    ],
+    "query": "Cardamom"
+  }
+}

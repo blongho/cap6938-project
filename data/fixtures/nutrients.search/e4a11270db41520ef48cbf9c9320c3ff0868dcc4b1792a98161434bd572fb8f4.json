@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:13:57+00:00",
+  "request_sha256": "e4a11270db41520ef48cbf9c9320c3ff0868dcc4b1792a98161434bd572fb8f4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Eggplant, pickled",
+        "fdc_id": 169892
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Eggplant, raw",
+        "fdc_id": 169228
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggplant, raw",
+        "fdc_id": 2685577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Eggplant, cooked, boiled, drained, with salt",
+        "fdc_id": 169352
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Eggplant, cooked, boiled, drained, without salt",
+        "fdc_id": 169229
+      }
+    ],
+    "query": "Eggplant"
+  }
+}

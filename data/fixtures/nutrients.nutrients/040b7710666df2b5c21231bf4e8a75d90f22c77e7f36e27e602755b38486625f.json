@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:06:20+00:00",
+  "request_sha256": "040b7710666df2b5c21231bf4e8a75d90f22c77e7f36e27e602755b38486625f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Avocados, raw, California",
+    "fdc_id": 171706,
+    "per_100g": {
+      "carb_g": "8.64",
+      "fat_g": "15.41",
+      "kcal": "167.0",
+      "protein_g": "1.96"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "136.0",
+        "unit": "fruit, without skin and seed"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "230.0",
+        "unit": "cup, pureed"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "50.0",
+        "unit": "NLEA serving"
+      }
+    ]
+  }
+}

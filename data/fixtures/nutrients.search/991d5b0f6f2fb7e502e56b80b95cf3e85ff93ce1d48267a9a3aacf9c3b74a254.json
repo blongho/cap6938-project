@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:12:55+00:00",
+  "request_sha256": "991d5b0f6f2fb7e502e56b80b95cf3e85ff93ce1d48267a9a3aacf9c3b74a254",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Coriander (cilantro) leaves, raw",
+        "fdc_id": 169997
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander seed",
+        "fdc_id": 170922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander leaf, dried",
+        "fdc_id": 170921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Drumstick leaves, raw",
+        "fdc_id": 168416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Amaranth leaves, raw",
+        "fdc_id": 168385
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, leaves, raw",
+        "fdc_id": 169329
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chrysanthemum leaves, raw",
+        "fdc_id": 168491
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fireweed, leaves, raw",
+        "fdc_id": 169399
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Grape leaves, canned",
+        "fdc_id": 169393
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Grape leaves, raw",
+        "fdc_id": 168575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin leaves, raw",
+        "fdc_id": 169272
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro leaves, raw",
+        "fdc_id": 168487
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato leaves, raw",
+        "fdc_id": 169303
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seasoning mix, dry, sazon, coriander & annatto",
+        "fdc_id": 172242
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Winged bean leaves, raw",
+        "fdc_id": 170478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rhubarb, wild, leaves (Alaska Native)",
+        "fdc_id": 168022
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sourdock, young leaves (Alaska Native)",
+        "fdc_id": 168028
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro, leaves, cooked, steamed, with salt",
+        "fdc_id": 170544
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Willow, leaves in oil (Alaska Native)",
+        "fdc_id": 168035
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato leaves, cooked, steamed, with salt",
+        "fdc_id": 170133
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Amaranth leaves, cooked, boiled, drained, with salt",
+        "fdc_id": 168492
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Drumstick leaves, cooked, boiled, drained, with salt",
+        "fdc_id": 168531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fireweed, young leaves, raw (Alaska Native)",
+        "fdc_id": 168988
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin leaves, cooked, boiled, drained, with salt",
+        "fdc_id": 170120
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro leaves, cooked, steamed, without salt",
+        "fdc_id": 168488
+      }
+    ],
+    "query": "coriander leaves"
+  }
+}

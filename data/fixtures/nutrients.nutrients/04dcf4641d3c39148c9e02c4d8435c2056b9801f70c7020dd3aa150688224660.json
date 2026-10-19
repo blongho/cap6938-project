@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:17:25+00:00",
+  "request_sha256": "04dcf4641d3c39148c9e02c4d8435c2056b9801f70c7020dd3aa150688224660",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lemons, raw, without peel",
+    "fdc_id": 167746,
+    "per_100g": {
+      "carb_g": "9.32",
+      "fat_g": "0.3",
+      "kcal": "29.0",
+      "protein_g": "1.1"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "212.0",
+        "unit": "cup, sections"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "84.0",
+        "unit": "fruit (2-3/8\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "58.0",
+        "unit": "fruit (2-1/8\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "58.0",
+        "unit": "NLEA serving"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "7.0",
+        "unit": "wedge or slice (1/8 of one 2-1/8\" dia lemon)"
+      }
+    ]
+  }
+}

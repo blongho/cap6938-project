@@ -109,3 +109,34 @@ holds the full table.
 
 **Before submission.** Check the topic names against the course slides, so the report uses
 the course's own terms.
+
+## FoodData Central keyword search misses plain staples, which caps a naive linker
+
+- Observed: 2026-10-19, building the nutrient table
+- Decision: [ADR-025](adr/025-committed-nutrient-table.md)
+- Report section: entity linking (dense knowledge representation), and evaluation
+
+The naive linker matches FDC search hits by words. Its choice stood for **115 of 174
+ingredients (66%)**. The other 59 needed a reviewed override, recorded with a reason in
+`data/nutrition/overrides.yaml`.
+
+**The main cause is retrieval, not scoring.** For one-word staples, FDC's keyword search
+(`/foods/search`, SR Legacy and Foundation) does not return the plain food in its top 25
+hits:
+
+- "Milk" returns milk crackers, frozen milk desserts, a protein powder and sheep milk, but
+  not "Milk, whole, 3.25% milkfat".
+- "Rice" returns rice cakes and rice flour.
+- "Oats" returns oat bran products.
+
+Given only near misses, word scoring picks a plausible but wrong food: sheep milk, pork
+backfat for pork (812 kcal per 100 g), wild rice, oat bran, sour cream for cream. Most of
+these pass a name check and would distort nutrition without a review.
+
+**Point for the report.** This motivates the hybrid linker (dense retrieval over a local FDC
+index, plus lexical and data-type features). It also gives a measured baseline: accuracy@1
+of the naive linker against the reviewed links, to compare with the hybrid linker on the
+gold set.
+
+**Caveat.** The 115 accepted links were reviewed by name only, not one by one against
+alternatives. The gold set in build step 8 should re-check a sample of them.

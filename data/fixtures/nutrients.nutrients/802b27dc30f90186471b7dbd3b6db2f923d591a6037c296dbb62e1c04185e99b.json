@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:14:01+00:00",
+  "request_sha256": "802b27dc30f90186471b7dbd3b6db2f923d591a6037c296dbb62e1c04185e99b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Eggplant, raw",
+    "fdc_id": 169228,
+    "per_100g": {
+      "carb_g": "5.88",
+      "fat_g": "0.18",
+      "kcal": "25.0",
+      "protein_g": "0.98"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "548.0",
+        "unit": "eggplant, unpeeled (approx 1-1/4 lb)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "458.0",
+        "unit": "eggplant, peeled (yield from 1-1/4 lb)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "82.0",
+        "unit": "cup, cubes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:00+00:00",
+  "request_sha256": "a93886c33c07268477628747dff5e02f46df08bffe88f7466ce6ebdbdbca552f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Seeds, pumpkin and squash seed kernels, dried",
+    "fdc_id": 170556,
+    "per_100g": {
+      "carb_g": "10.71",
+      "fat_g": "49.05",
+      "kcal": "559.0",
+      "protein_g": "30.23"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "129.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

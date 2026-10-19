@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:25:33+00:00",
+  "request_sha256": "bfddd39a5f2dbd5ad7a559bea3216333816f5944d30f6ec47d304cb9c9a53206",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spinach, raw",
+    "fdc_id": 168462,
+    "per_100g": {
+      "carb_g": "3.63",
+      "fat_g": "0.39",
+      "kcal": "23.0",
+      "protein_g": "2.86"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "340.0",
+        "unit": "bunch"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "leaf"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "30.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "284.0",
+        "unit": "package (10 oz)"
+      }
+    ]
+  }
+}

@@ -67,6 +67,26 @@ llm:
 groq:
   base_url: https://api.groq.com/openai/v1
 
+fdc:
+  base_url: https://api.nal.usda.gov/fdc/v1
+  timeout_s: 10.0
+
+nutrition:
+  source: fdc
+  data_types: [SR Legacy, Foundation]
+  search_limit: 25
+  min_link_score: 0.4
+  candidates_tried: 3
+  piece_portions: [medium, whole, fruit, head, stalk, large]
+  energy_tolerance_pct: 10.0
+  macro_tolerance_pct: 10.0
+  slot_energy_shares: {breakfast: 0.25, lunch: 0.30, dinner: 0.35, snack: 0.10}
+  serving_kcal:
+    breakfast: [150, 900]
+    lunch: [200, 1100]
+    dinner: [250, 1300]
+    snack: [50, 500]
+
 intake:
   max_note_bytes: 4096
   reprompts: 1

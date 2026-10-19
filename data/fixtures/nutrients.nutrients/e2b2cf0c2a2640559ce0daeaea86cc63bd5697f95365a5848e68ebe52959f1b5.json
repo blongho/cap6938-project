@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:52+00:00",
+  "request_sha256": "e2b2cf0c2a2640559ce0daeaea86cc63bd5697f95365a5848e68ebe52959f1b5",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Ginger root, raw",
+    "fdc_id": 169231,
+    "per_100g": {
+      "carb_g": "17.77",
+      "fat_g": "0.75",
+      "kcal": "80.0",
+      "protein_g": "1.82"
+    },
+    "portions": [
+      {
+        "amount": "5.0",
+        "gram_weight": "11.0",
+        "unit": "slices (1\" dia)"
+      },
+      {
+        "amount": "0.25",
+        "gram_weight": "24.0",
+        "unit": "cup slices (1\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.0",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:22:17+00:00",
+  "request_sha256": "52cee0f8dbb6c242e17ca2f0f8631b9974ef6de24d926c9dd002cc069fd56787",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Raspberries, raw",
+    "fdc_id": 167755,
+    "per_100g": {
+      "carb_g": "11.94",
+      "fat_g": "0.65",
+      "kcal": "52.0",
+      "protein_g": "1.2"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "312.0",
+        "unit": "pint as purchased, yields"
+      },
+      {
+        "amount": "10.0",
+        "gram_weight": "19.0",
+        "unit": "raspberries"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "123.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

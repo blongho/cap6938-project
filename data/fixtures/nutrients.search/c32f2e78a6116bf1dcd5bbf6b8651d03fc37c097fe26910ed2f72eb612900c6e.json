@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:09:37+00:00",
+  "request_sha256": "c32f2e78a6116bf1dcd5bbf6b8651d03fc37c097fe26910ed2f72eb612900c6e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrot, dehydrated",
+        "fdc_id": 170500
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, raw",
+        "fdc_id": 170393
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, carrots, toddler",
+        "fdc_id": 169871
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrot juice, canned",
+        "fdc_id": 170491
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Carrots, baby, raw",
+        "fdc_id": 2258587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, baby, raw",
+        "fdc_id": 168568
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Carrots, frozen, unprepared",
+        "fdc_id": 746764
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Carrots, mature, raw",
+        "fdc_id": 2258586
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, carrots and beef, strained",
+        "fdc_id": 173518
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange-carrot",
+        "fdc_id": 169043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, carrots, junior",
+        "fdc_id": 173507
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, carrots, strained",
+        "fdc_id": 173506
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, frozen, unprepared",
+        "fdc_id": 170425
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, cooked, boiled, drained, with salt",
+        "fdc_id": 169339
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, Vietnamese Carrot Lemongrass",
+        "fdc_id": 171184
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, pudding-type, carrot, dry mix",
+        "fdc_id": 174932
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, canned, no salt added, drained solids",
+        "fdc_id": 168518
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, canned, no salt added, solids and liquids",
+        "fdc_id": 169340
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, canned, regular pack, drained solids",
+        "fdc_id": 170396
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, canned, regular pack, solids and liquids",
+        "fdc_id": 170395
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, cooked, boiled, drained, without salt",
+        "fdc_id": 170394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 168519
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 169984
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, canned, no salt added, solids and liquids",
+        "fdc_id": 170512
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, canned, regular pack, solids and liquids",
+        "fdc_id": 170424
+      }
+    ],
+    "query": "Carrot"
+  }
+}

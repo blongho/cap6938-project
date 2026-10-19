@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:26:09+00:00",
+  "request_sha256": "fb1195f26158af1353234349b703850d5387531e409728e9680e9c22f7019c90",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, tahini, type of kernels unspecified",
+        "fdc_id": 168604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+        "fdc_id": 169410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",
+        "fdc_id": 170189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, tahini, from unroasted kernels (non-chemically removed seed coat)",
+        "fdc_id": 169406
+      }
+    ],
+    "query": "Tahini"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:23:53+00:00",
+  "request_sha256": "20ef82ceb3aca43d0c3a32a5c3250ca02306ea5808b3313c8cc013a9c69f2c0f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, sardine, Atlantic, canned in oil, drained solids with bone",
+    "fdc_id": 175139,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "11.45",
+      "kcal": "208.0",
+      "protein_g": "24.62"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "12.0",
+        "unit": "small (2-2/3\" x 1/2\" x 1/4\")"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "92.0",
+        "unit": "can (3.75 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "149.0",
+        "unit": "cup, drained"
+      },
+      {
+        "amount": "2.0",
+        "gram_weight": "24.0",
+        "unit": "sardines"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "cubic inch"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

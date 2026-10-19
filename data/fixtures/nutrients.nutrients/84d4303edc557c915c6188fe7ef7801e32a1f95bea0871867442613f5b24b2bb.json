@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:25:09+00:00",
+  "request_sha256": "84d4303edc557c915c6188fe7ef7801e32a1f95bea0871867442613f5b24b2bb",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cream, sour, cultured",
+    "fdc_id": 171257,
+    "per_100g": {
+      "carb_g": "4.63",
+      "fat_g": "19.35",
+      "kcal": "198.0",
+      "protein_g": "2.44"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "12.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "230.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

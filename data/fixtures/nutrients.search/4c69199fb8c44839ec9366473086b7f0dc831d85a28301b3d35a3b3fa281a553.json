@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:15:29+00:00",
+  "request_sha256": "4c69199fb8c44839ec9366473086b7f0dc831d85a28301b3d35a3b3fa281a553",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, microwaved",
+        "fdc_id": 169965
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, snap, green, raw",
+        "fdc_id": 2346400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, raw",
+        "fdc_id": 169961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, green beans and turkey, strained",
+        "fdc_id": 169049
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, green beans, dices, toddler",
+        "fdc_id": 172273
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetable, green beans and potatoes",
+        "fdc_id": 173504
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, green beans, junior",
+        "fdc_id": 172272
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, green beans, strained",
+        "fdc_id": 172271
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, cooked, boiled, drained, with salt",
+        "fdc_id": 169321
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, frozen, all styles, microwaved",
+        "fdc_id": 169964
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetables, mixed (corn, lima beans, peas, green beans, carrots) canned, no salt added",
+        "fdc_id": 169085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, canned, no salt added, drained solids",
+        "fdc_id": 168505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, canned, no salt added, solids and liquids",
+        "fdc_id": 168502
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, canned, regular pack, drained solids",
+        "fdc_id": 169143
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, snap, green, canned, regular pack, drained solids",
+        "fdc_id": 321611
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, canned, regular pack, solids and liquids",
+        "fdc_id": 169142
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, cooked, boiled, drained, without salt",
+        "fdc_id": 169141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 169325
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, frozen, cooked, boiled, drained without salt",
+        "fdc_id": 169963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, frozen, all styles, unprepared (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 169962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, liquid from stewed kidney beans",
+        "fdc_id": 169885
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Asparagus, green, raw",
+        "fdc_id": 2710823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beet greens, raw",
+        "fdc_id": 170375
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beet greens, raw",
+        "fdc_id": 2747653
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, green, raw",
+        "fdc_id": 2346407
+      }
+    ],
+    "query": "Green beans"
+  }
+}

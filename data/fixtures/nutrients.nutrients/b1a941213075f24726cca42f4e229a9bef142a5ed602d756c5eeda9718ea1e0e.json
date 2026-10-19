@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:21:21+00:00",
+  "request_sha256": "b1a941213075f24726cca42f4e229a9bef142a5ed602d756c5eeda9718ea1e0e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, pistachio nuts, raw",
+    "fdc_id": 170184,
+    "per_100g": {
+      "carb_g": "27.17",
+      "fat_g": "45.32",
+      "kcal": "560.0",
+      "protein_g": "20.16"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz (49 kernels)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "123.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "0.7",
+        "unit": "kernel"
+      }
+    ]
+  }
+}

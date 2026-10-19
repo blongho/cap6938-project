@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:25:25+00:00",
+  "request_sha256": "33dae108c6f0ee311cb2a0af89744d9fe573383245edb113c7609fd52c57074b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Soy sauce made from soy (tamari)",
+    "fdc_id": 174278,
+    "per_100g": {
+      "carb_g": "5.57",
+      "fat_g": "0.1",
+      "kcal": "60.0",
+      "protein_g": "10.51"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "18.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

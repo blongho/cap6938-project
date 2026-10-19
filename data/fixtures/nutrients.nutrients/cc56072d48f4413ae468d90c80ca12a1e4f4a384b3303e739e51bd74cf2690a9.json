@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:06:57+00:00",
+  "request_sha256": "cc56072d48f4413ae468d90c80ca12a1e4f4a384b3303e739e51bd74cf2690a9",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Barley, pearled, raw",
+    "fdc_id": 170284,
+    "per_100g": {
+      "carb_g": "77.72",
+      "fat_g": "1.16",
+      "kcal": "352.0",
+      "protein_g": "9.91"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "200.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

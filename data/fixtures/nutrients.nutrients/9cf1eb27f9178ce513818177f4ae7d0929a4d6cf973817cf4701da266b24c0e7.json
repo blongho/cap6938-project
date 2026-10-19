@@ -1,0 +1,63 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:09:41+00:00",
+  "request_sha256": "9cf1eb27f9178ce513818177f4ae7d0929a4d6cf973817cf4701da266b24c0e7",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Carrots, raw",
+    "fdc_id": 170393,
+    "per_100g": {
+      "carb_g": "9.58",
+      "fat_g": "0.24",
+      "kcal": "41.0",
+      "protein_g": "0.93"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "110.0",
+        "unit": "cup grated"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "3.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "7.0",
+        "unit": "strip large (3\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "50.0",
+        "unit": "small (5-1/2\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "61.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "72.0",
+        "unit": "large (7-1/4\" to 8-/1/2\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "128.0",
+        "unit": "cup chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.0",
+        "unit": "strip medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "122.0",
+        "unit": "cup strips or slices"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:20+00:00",
+  "request_sha256": "129118781a04815cef238d3dfd3a16b5b83081ab710e56f8efa76cad8304dd1a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Salad dressing, mayonnaise, regular",
+    "fdc_id": 171009,
+    "per_100g": {
+      "carb_g": "0.57",
+      "fat_g": "74.85",
+      "kcal": "680.0",
+      "protein_g": "0.96"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "13.8",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "220.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "packet"
+      }
+    ]
+  }
+}

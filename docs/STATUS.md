@@ -15,11 +15,11 @@ Last updated: 2026-10-19.
 | # | Build-order task (plan §10) | Status | Evidence / what is missing |
 |---|---|---|---|
 | 1 | Repo skeleton | Done | CI is green on Ubuntu, macOS and Windows for commit `a6f63c1` (`.github/workflows/ci.yml`), as reported by the author. CI runs lint, types, tests and a generated-file drift check on each OS; the secret scan, vulnerability audit, license allowlist and REUSE; and a job that starts the API with `docker compose up` and probes it. Locally, `uv run nox -s lint types tests` (535 tests) and `uv run nox -s security` pass, and `docker compose up` comes up healthy. |
-| 2 | Recipe source and 150+ normalized recipes | Done | 163 project-written recipes (CC BY 4.0, ADR-021) in `data/recipes/project/*.yaml`, normalized by codegen into `data/recipes/recipes.jsonl`, which validates against the `Recipe` model (`tests/unit/test_recipe_library.py`, run on macOS). Every ingredient resolves to a knowledge-graph node. Every restrictive diet and allergen leaves at least 10 compliant recipes per main meal and 8 snacks, checked with the reasoner. **Pending:** the author's spot-check of a sample, and per-serving energy checks once step 6 exists. |
+| 2 | Recipe source and 150+ normalized recipes | Done | 163 project-written recipes (CC BY 4.0, ADR-021) in `data/recipes/project/*.yaml`, normalized by codegen into `data/recipes/recipes.jsonl`, which validates against the `Recipe` model (`tests/unit/test_recipe_library.py`, run on macOS). Every ingredient resolves to a knowledge-graph node. Every restrictive diet and allergen leaves at least 10 compliant recipes per main meal and 8 snacks, checked with the reasoner. Every recipe's energy per serving is in its meal type's range (step 6). **Pending:** the author's spot-check of a sample. |
 | 3 | KG v1 and reasoner | Done | 230 ingredients, 9 allergen classes and 6 diets (`data/kg/*.yaml`, ADR-015). There is a validating loader (`kg/loader.py`), a reasoner implementing `Checker` (`kg/reasoner.py`) and a Turtle export (`data/kg/kg.ttl`). The closure tests pass on macOS (`tests/unit/test_kg_reasoner.py`, `tests/unit/test_kg_loader.py`, 81 tests, including a property test against graph reachability). The reasoner is not yet called by a pipeline; that happens in step 5. |
 | 4 | Parser, MockLLM, Groq adapter, cache | Done | The 10 dev notes parse offline from committed fixtures, and each equals its gold profile (`tests/integration/test_intake_offline.py`, run on macOS). The fixtures were recorded live from Groq with `uv run nox -s record -- --split dev`. The live path was also checked from the container. The parser, profile mapping, Groq adapter, fixture stores and fallback have unit tests: 535 tests in total pass (`uv run nox -s lint types tests`). The scripted test double is `ScriptedLLM` (`tests/support.py`). The parser is not yet called by a pipeline; that happens in step 5. |
 | 5 | Retrieval, KG filter, selector, portions | Not started | `Retriever`, `Reranker` and `Step` ports are defined. |
-| 6 | FDC adapter, naive linker, verifier | Not started | The `NutrientSource` port is defined. |
+| 6 | FDC adapter, naive linker, verifier | Done | Every ingredient the library uses, 174 in all, is linked to a FoodData Central food and weighed for each unit the recipes use. The table is `data/nutrition/ingredients.jsonl`, rebuilt by codegen from the recorded responses in `data/fixtures/nutrients.*` and drift-tested (ADR-025). The naive linker's choice stands for 115 ingredients; 59 use a reviewed override with a reason (`data/nutrition/overrides.yaml`). Every one of the 163 recipes has energy per serving within its meal type's range (`tests/unit/test_nutrition_library.py`). The verifier checks plan days and macronutrients against targets (`tests/unit/test_nutrition_verifier.py`). `uv run nox -s lint types tests` (667 tests) and `uv run nox -s security` pass on macOS. The verifier is not yet called by a pipeline; that happens in step 5. |
 | 7 | List builder, Kroger adapter on hand-written fixtures, CSV export, Streamlit v1 | Not started | The store-neutral `CommercePort` and the `ProductMatch` and `CommerceResult` models are defined (ADR-014). |
 | 8–15 | Benchmark onward | Not started | |
 
@@ -30,6 +30,18 @@ Last updated: 2026-10-19.
 | Recipe sources: one YAML file per meal type, with source and license per file | `data/recipes/project/` | `tests/unit/test_recipe_library.py` |
 | Source schema, normalization through the KG, license allowlist | `src/nutricart/recipes/` | `tests/unit/test_recipe_library.py` |
 | Generated `recipes.jsonl`, drift-tested | `src/nutricart/codegen.py`, `data/recipes/recipes.jsonl` | `tests/unit/test_recipe_library.py`, `tests/unit/test_codegen.py` |
+
+## Built in step 6
+
+| Area | Where | Tests |
+|---|---|---|
+| FoodData Central adapter, key in a header, registry entry (`nutricart.nutrient_sources`) | `src/nutricart/adapters/nutrients/fdc.py`, `src/nutricart/registry.py` | `tests/unit/test_fdc_adapter.py` |
+| Managed nutrient port: keyed cache and fixture replay | `src/nutricart/middleware/nutrients.py`, `data/fixtures/nutrients.*` | `tests/unit/test_nutrient_port.py` |
+| Naive linker (ADR-025) | `src/nutricart/nutrition/linker.py` | `tests/unit/test_nutrition_linker.py` |
+| Unit-to-gram conversion from FDC portions | `src/nutricart/nutrition/units.py` | `tests/unit/test_nutrition_units.py` |
+| Committed nutrient table, rebuilt by codegen; reviewed overrides | `src/nutricart/nutrition/table.py`, `data/nutrition/` | `tests/unit/test_nutrition_table.py`, `tests/unit/test_codegen.py` |
+| Recipe and plan totals against targets, in `Decimal` | `src/nutricart/nutrition/verifier.py` | `tests/unit/test_nutrition_verifier.py`, including a property test |
+| Plausible energy per serving for every library recipe; per-recipe report | `src/nutricart/nutrition/__main__.py` | `tests/unit/test_nutrition_library.py` |
 
 ## Built in step 4
 

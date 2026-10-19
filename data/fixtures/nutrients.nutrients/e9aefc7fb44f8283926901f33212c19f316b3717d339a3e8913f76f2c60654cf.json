@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:24+00:00",
+  "request_sha256": "e9aefc7fb44f8283926901f33212c19f316b3717d339a3e8913f76f2c60654cf",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tortillas, ready-to-bake or -fry, corn",
+    "fdc_id": 175036,
+    "per_100g": {
+      "carb_g": "44.64",
+      "fat_g": "2.85",
+      "kcal": "218.0",
+      "protein_g": "5.7"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "19.0",
+        "unit": "enchilada"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "24.0",
+        "unit": "tortilla"
+      }
+    ]
+  }
+}

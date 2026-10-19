@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:24+00:00",
+  "request_sha256": "080c14d3f9ee7d4b9b8e1c81b618a26afa331b565e836345428e2b4316d227e4",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sausage, Italian, pork, mild, raw",
+    "fdc_id": 171631,
+    "per_100g": {
+      "carb_g": "2.97",
+      "fat_g": "24.26",
+      "kcal": "290.0",
+      "protein_g": "13.9"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "101.0",
+        "unit": "link"
+      }
+    ]
+  }
+}

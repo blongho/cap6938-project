@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:09:13+00:00",
+  "request_sha256": "f83baf34c8a297a3dd7dfab441dcea87622377eda3c753e4fd880d4b25d6c24e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, caesar dressing, regular",
+        "fdc_id": 169055
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, caesar, fat-free",
+        "fdc_id": 171045
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, caesar, low calorie",
+        "fdc_id": 169877
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, russian dressing",
+        "fdc_id": 171005
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, ranch dressing, regular",
+        "fdc_id": 173592
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Dressing, Ranch",
+        "fdc_id": 2758988
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, commercial, regular",
+        "fdc_id": 171414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, fat-free",
+        "fdc_id": 171420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, reduced calorie",
+        "fdc_id": 167693
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, reduced fat",
+        "fdc_id": 171404
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Salad dressing, Italian dressing, commercial, regular",
+        "fdc_id": 2758987
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, commercial, regular",
+        "fdc_id": 171019
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, fat-free",
+        "fdc_id": 173590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, reduced calorie",
+        "fdc_id": 168096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, peppercorn dressing, commercial, regular",
+        "fdc_id": 168093
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, ranch dressing, fat-free",
+        "fdc_id": 173591
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, ranch dressing, reduced fat",
+        "fdc_id": 173593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, russian dressing, low calorie",
+        "fdc_id": 171007
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, sesame seed dressing, regular",
+        "fdc_id": 171006
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "LITTLE CAESARS 14\" Cheese Pizza, Thin Crust",
+        "fdc_id": 173289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, blue or roquefort cheese dressing, light",
+        "fdc_id": 167692
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, honey mustard dressing, reduced calorie",
+        "fdc_id": 171034
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, commercial, reduced fat",
+        "fdc_id": 171405
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, spray-style dressing, assorted flavors",
+        "fdc_id": 171036
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, thousand island dressing, fat-free",
+        "fdc_id": 172356
+      }
+    ],
+    "query": "Caesar dressing"
+  }
+}

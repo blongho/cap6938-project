@@ -1,0 +1,55 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:17:37+00:00",
+  "request_sha256": "66fbd529177d80f6d685017531b073c3819750fd11fcf3e7075cab478036f864",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Limes, raw",
+        "fdc_id": 168155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lime juice, raw",
+        "fdc_id": 168156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen novelties, ice type, lime",
+        "fdc_id": 169638
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lime juice, canned or bottled, unsweetened",
+        "fdc_id": 168157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Key Lime soy yogurt",
+        "fdc_id": 175229
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, lemon-lime soda, no caffeine",
+        "fdc_id": 173205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, SPRITE, lemon-lime, without caffeine",
+        "fdc_id": 173206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, 2% fat, key lime blend, CHOBANI",
+        "fdc_id": 173434
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, COCA-COLA, POWERADE, lemon-lime flavored, ready-to-drink",
+        "fdc_id": 175108
+      }
+    ],
+    "query": "Lime"
+  }
+}

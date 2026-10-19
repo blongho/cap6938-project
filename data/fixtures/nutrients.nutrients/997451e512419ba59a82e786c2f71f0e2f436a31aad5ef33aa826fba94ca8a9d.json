@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:23:13+00:00",
+  "request_sha256": "997451e512419ba59a82e786c2f71f0e2f436a31aad5ef33aa826fba94ca8a9d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Rosemary, fresh",
+    "fdc_id": 173473,
+    "per_100g": {
+      "carb_g": "20.7",
+      "fat_g": "5.86",
+      "kcal": "131.0",
+      "protein_g": "3.31"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "1.7",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "0.7",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

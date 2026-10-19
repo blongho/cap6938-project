@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:23:21+00:00",
+  "request_sha256": "409121b61017f8cae5b77d6039202b42d24531e540499df44450bf2233022a70",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bread, rye",
+    "fdc_id": 172684,
+    "per_100g": {
+      "carb_g": "48.3",
+      "fat_g": "3.3",
+      "kcal": "259.0",
+      "protein_g": "8.5"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "7.0",
+        "unit": "slice, snack-size"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "25.0",
+        "unit": "slice, thin"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "32.0",
+        "unit": "slice, regular"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:23:10+00:00",
+  "request_sha256": "b6e7633301a5122ac84481108d4016d6b60eaa2fbf17ba0ddcb8a919f9cafdea",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Rosemary, fresh",
+        "fdc_id": 173473
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, rosemary, dried",
+        "fdc_id": 171333
+      }
+    ],
+    "query": "Rosemary"
+  }
+}

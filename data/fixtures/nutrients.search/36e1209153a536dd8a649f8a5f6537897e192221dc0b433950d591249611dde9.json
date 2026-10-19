@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:12:59+00:00",
+  "request_sha256": "36e1209153a536dd8a649f8a5f6537897e192221dc0b433950d591249611dde9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream",
+        "fdc_id": 173418
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese spread, cream cheese base",
+        "fdc_id": 169081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, creamed, with fruit",
+        "fdc_id": 172180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream, fat free",
+        "fdc_id": 172207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream, low fat",
+        "fdc_id": 169079
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cream cheese, full fat, block",
+        "fdc_id": 2346385
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, creamed, large or small curd",
+        "fdc_id": 172179
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frostings, cream cheese-flavor, ready-to-eat",
+        "fdc_id": 169619
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, light (coffee cream or table cream)",
+        "fdc_id": 170857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, whipped, cream topping, pressurized",
+        "fdc_id": 170860
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cream, heavy",
+        "fdc_id": 2346386
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cream, La Moderna Rikis Cream Crackers",
+        "fdc_id": 167531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream puff, eclair, custard or cream filled, iced",
+        "fdc_id": 167534
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, powdered",
+        "fdc_id": 171263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, sour, cultured",
+        "fdc_id": 171257
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream sandwich",
+        "fdc_id": 172226
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, chocolate",
+        "fdc_id": 168809
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, strawberry",
+        "fdc_id": 168810
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, vanilla",
+        "fdc_id": 167575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sour cream, light",
+        "fdc_id": 173443
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toppings, marshmallow cream",
+        "fdc_id": 169664
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream sandwich, made with light ice cream, vanilla",
+        "fdc_id": 172229
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carbonated beverage, cream soda",
+        "fdc_id": 173199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, CREAM OF RICE, dry",
+        "fdc_id": 173900
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cream, Gamesa Sabrosas",
+        "fdc_id": 167530
+      }
+    ],
+    "query": "Cream cheese"
+  }
+}

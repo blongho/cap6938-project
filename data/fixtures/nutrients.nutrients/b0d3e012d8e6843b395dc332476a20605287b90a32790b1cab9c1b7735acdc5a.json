@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:46:00+00:00",
+  "request_sha256": "b0d3e012d8e6843b395dc332476a20605287b90a32790b1cab9c1b7735acdc5a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Wheat flour, white, all-purpose, enriched, bleached",
+    "fdc_id": 168894,
+    "per_100g": {
+      "carb_g": "76.31",
+      "fat_g": "0.98",
+      "kcal": "364.0",
+      "protein_g": "10.33"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "125.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

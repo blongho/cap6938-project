@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:06:41+00:00",
+  "request_sha256": "abe33fbfe129d82ba0b42b9101dc72124c0581dcb9c4a49c4a5b359a60f695e8",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Vinegar, balsamic",
+    "fdc_id": 172241,
+    "per_100g": {
+      "carb_g": "17.03",
+      "fat_g": "0.0",
+      "kcal": "88.0",
+      "protein_g": "0.49"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "5.3",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "255.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

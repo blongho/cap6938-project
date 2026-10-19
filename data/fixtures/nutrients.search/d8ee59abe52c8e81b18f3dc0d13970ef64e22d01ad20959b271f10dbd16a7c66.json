@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:06:19+00:00",
+  "request_sha256": "d8ee59abe52c8e81b18f3dc0d13970ef64e22d01ad20959b271f10dbd16a7c66",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, avocado",
+        "fdc_id": 173573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Avocados, raw, California",
+        "fdc_id": 171706
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Avocados, raw, Florida",
+        "fdc_id": 171707
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Avocado, Hass, peeled, raw",
+        "fdc_id": 2710824
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Avocados, raw, all commercial varieties",
+        "fdc_id": 171705
+      }
+    ],
+    "query": "Avocado"
+  }
+}

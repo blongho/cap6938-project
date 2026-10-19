@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:13:53+00:00",
+  "request_sha256": "c6aa022d3881200a82c9c7b55b71140302b50682ed4022b725c5d2bd0c817c72",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Noodles, egg, dry, enriched",
+    "fdc_id": 169731,
+    "per_100g": {
+      "carb_g": "71.27",
+      "fat_g": "4.44",
+      "kcal": "384.0",
+      "protein_g": "14.16"
+    },
+    "portions": [
+      {
+        "amount": "2.0",
+        "gram_weight": "57.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "38.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

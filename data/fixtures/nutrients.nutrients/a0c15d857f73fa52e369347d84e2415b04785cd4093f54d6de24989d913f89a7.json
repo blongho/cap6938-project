@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:21+00:00",
+  "request_sha256": "a0c15d857f73fa52e369347d84e2415b04785cd4093f54d6de24989d913f89a7",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beverages, almond milk, unsweetened, shelf stable",
+    "fdc_id": 174832,
+    "per_100g": {
+      "carb_g": "1.31",
+      "fat_g": "0.96",
+      "kcal": "15.0",
+      "protein_g": "0.4"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "262.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

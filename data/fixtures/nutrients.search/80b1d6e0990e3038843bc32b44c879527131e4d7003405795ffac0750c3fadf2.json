@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:23:18+00:00",
+  "request_sha256": "80b1d6e0990e3038843bc32b44c879527131e4d7003405795ffac0750c3fadf2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye",
+        "fdc_id": 172684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye, toasted",
+        "fdc_id": 172685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, rye",
+        "fdc_id": 174920
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rye",
+        "fdc_id": 2512375
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye grain",
+        "fdc_id": 168884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, crispbread, rye",
+        "fdc_id": 172739
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, rye",
+        "fdc_id": 175029
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye flour, dark",
+        "fdc_id": 168885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye flour, light",
+        "fdc_id": 168887
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye flour, medium",
+        "fdc_id": 168886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rye, wafers, plain",
+        "fdc_id": 172744
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rye, wafers, seasoned",
+        "fdc_id": 172745
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, melba toast, rye (includes pumpernickel)",
+        "fdc_id": 174978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rye, sandwich-type with cheese filling",
+        "fdc_id": 172743
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, rye",
+        "fdc_id": 168855
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cinnamon",
+        "fdc_id": 171849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, Italian",
+        "fdc_id": 174913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal",
+        "fdc_id": 172678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, potato",
+        "fdc_id": 167943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pumpernickel",
+        "fdc_id": 174918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat",
+        "fdc_id": 172686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cracked-wheat",
+        "fdc_id": 172672
+      }
+    ],
+    "query": "Rye bread"
+  }
+}

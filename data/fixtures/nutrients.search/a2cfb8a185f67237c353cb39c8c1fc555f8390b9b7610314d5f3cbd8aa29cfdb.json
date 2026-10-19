@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:20:45+00:00",
+  "request_sha256": "a2cfb8a185f67237c353cb39c8c1fc555f8390b9b7610314d5f3cbd8aa29cfdb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Blackeye pea, dry",
+        "fdc_id": 2644284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, raw",
+        "fdc_id": 170419
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, raw",
+        "fdc_id": 170010
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas and brown rice",
+        "fdc_id": 169865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas, dices, toddler",
+        "fdc_id": 170940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, peas, strained",
+        "fdc_id": 170939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, frozen, unprepared",
+        "fdc_id": 170425
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, frozen, unprepared",
+        "fdc_id": 170020
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, frozen, unprepared",
+        "fdc_id": 170012
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, canned, solids and liquids",
+        "fdc_id": 170019
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, mature seeds, sprouted, raw",
+        "fdc_id": 170422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, Moroccan Chick Pea",
+        "fdc_id": 171182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, peas, roasted, wasabi-flavored",
+        "fdc_id": 173157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, green, canned, condensed",
+        "fdc_id": 171554
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, canned, seasoned, solids and liquids",
+        "fdc_id": 170014
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, cooked, boiled, drained, with salt",
+        "fdc_id": 170102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, split, mature seeds, raw",
+        "fdc_id": 172428
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, split with ham, canned, condensed",
+        "fdc_id": 171157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, boiled, drained, without salt",
+        "fdc_id": 170011
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, cooked, boiled, drained, with salt",
+        "fdc_id": 170509
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Blackeye pea, canned, sodium added, drained and rinsed",
+        "fdc_id": 2644293
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, canned, no salt added, solids and liquids",
+        "fdc_id": 170512
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, canned, regular pack, solids and liquids",
+        "fdc_id": 170424
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170513
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170514
+      }
+    ],
+    "query": "Peas"
+  }
+}

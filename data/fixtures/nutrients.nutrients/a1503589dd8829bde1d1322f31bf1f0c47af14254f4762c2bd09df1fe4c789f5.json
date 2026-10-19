@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:19:01+00:00",
+  "request_sha256": "a1503589dd8829bde1d1322f31bf1f0c47af14254f4762c2bd09df1fe4c789f5",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mollusks, mussel, blue, raw",
+    "fdc_id": 174216,
+    "per_100g": {
+      "carb_g": "3.69",
+      "fat_g": "2.24",
+      "kcal": "86.0",
+      "protein_g": "11.9"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "150.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "medium"
+      }
+    ]
+  }
+}

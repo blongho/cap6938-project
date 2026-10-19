@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:20:17+00:00",
+  "request_sha256": "5bc648d765cb889434d553db5e5c69c48abba91915f0a17819c1c784513b4ead",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, parmesan, grated",
+    "fdc_id": 171247,
+    "per_100g": {
+      "carb_g": "13.91",
+      "fat_g": "27.84",
+      "kcal": "420.0",
+      "protein_g": "28.42"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "100.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "5.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

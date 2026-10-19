@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:46:04+00:00",
+  "request_sha256": "d3e525bf1fc17fa2a5db1178a254a32ecd3d98263e82eb67990a95636e277749",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beverages, Whey protein powder isolate",
+    "fdc_id": 173177,
+    "per_100g": {
+      "carb_g": "29.07",
+      "fat_g": "1.16",
+      "kcal": "359.0",
+      "protein_g": "58.14"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "86.0",
+        "unit": "scoop"
+      }
+    ]
+  }
+}

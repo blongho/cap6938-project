@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:44+00:00",
+  "request_sha256": "7cce2c53454f037facfd547e9dd75102d4be51938659bc127e2b7af12e0c293d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+    "fdc_id": 168482,
+    "per_100g": {
+      "carb_g": "20.12",
+      "fat_g": "0.05",
+      "kcal": "86.0",
+      "protein_g": "1.57"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "133.0",
+        "unit": "cup, cubes"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "130.0",
+        "unit": "sweetpotato, 5\" long"
+      }
+    ]
+  }
+}

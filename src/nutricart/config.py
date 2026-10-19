@@ -42,7 +42,14 @@ from pydantic_settings import (
 )
 
 from nutricart.domain.errors import ConfigError, validation_messages
-from nutricart.domain.models import CachePolicy, HttpsUrl, MealType, Mode, ServiceName
+from nutricart.domain.models import (
+    CachePolicy,
+    FdcDataType,
+    HttpsUrl,
+    MealType,
+    Mode,
+    ServiceName,
+)
 from nutricart.domain.vocabulary import Diet
 from nutricart.yamlio import read_mapping
 
@@ -239,6 +246,62 @@ class IntakeSettings(Section):
     default_meal_slots: dict[MealType, Annotated[int, Field(ge=0, le=7)]]
 
 
+class FdcSettings(Section):
+    """USDA FoodData Central, the default nutrient source."""
+
+    base_url: HttpsUrl
+    timeout_s: PositiveFloat
+
+
+class NutritionSettings(Section):
+    """Linking ingredients to foods, converting units, and checking plans against targets.
+
+    Attributes:
+        source: Registered nutrient-source name.
+        data_types: FoodData Central data types the linker searches, most preferred first.
+        search_limit: Candidates fetched per search.
+        min_link_score: Lowest linker score accepted; below it an ingredient is unlinked.
+        candidates_tried: Complete candidates fetched per ingredient while looking for one
+            whose portions weigh every unit the recipes use.
+        piece_portions: Words of a food's portion names tried in order to weigh one "piece",
+            such as "medium" for "medium (3" dia)". The ingredient's own name words, as in
+            "1 leek", are tried after them.
+        energy_tolerance_pct: Allowed deviation of a day's energy from its target.
+        macro_tolerance_pct: Allowed deviation of each macronutrient from its target grams.
+        slot_energy_shares: Share of a day's energy each meal slot carries.
+        serving_kcal: Plausible energy of one serving per meal type, as [low, high].
+    """
+
+    source: Annotated[str, Field(min_length=1)]
+    data_types: tuple[FdcDataType, ...] = Field(min_length=1)
+    search_limit: Annotated[int, Field(ge=1, le=200)]
+    min_link_score: Probability
+    candidates_tried: Annotated[int, Field(ge=1, le=10)]
+    piece_portions: tuple[Annotated[str, Field(min_length=1)], ...] = Field(min_length=1)
+    energy_tolerance_pct: Annotated[float, Field(gt=0.0, le=50.0)]
+    macro_tolerance_pct: Annotated[float, Field(gt=0.0, le=50.0)]
+    slot_energy_shares: dict[MealType, Probability]
+    serving_kcal: dict[MealType, tuple[PositiveInt, PositiveInt]]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        meal_types = set(get_args(MealType))
+        for name, table in (
+            ("slot_energy_shares", self.slot_energy_shares),
+            ("serving_kcal", self.serving_kcal),
+        ):
+            if set(table) != meal_types:
+                raise ValueError(
+                    f"{name} must give every meal type: {', '.join(sorted(meal_types))}"
+                )
+        total = sum(self.slot_energy_shares.values())
+        if total > 1.0 and not math.isclose(total, 1.0):
+            raise ValueError("slot_energy_shares must sum to at most 1")
+        if any(low >= high for low, high in self.serving_kcal.values()):
+            raise ValueError("each serving_kcal range must be [low, high] with low below high")
+        return self
+
+
 @dataclass(frozen=True, slots=True)
 class ModeFallback:
     """Why the process runs offline although another mode was the default."""
@@ -273,6 +336,8 @@ class Settings(BaseSettings):
     llm: LlmSettings
     groq: GroqSettings
     intake: IntakeSettings
+    fdc: FdcSettings
+    nutrition: NutritionSettings
     groq_api_key: SecretStr | None = Field(default=None, validation_alias="GROQ_API_KEY")
     fdc_api_key: SecretStr | None = Field(default=None, validation_alias="FDC_API_KEY")
     kroger_client_id: SecretStr | None = Field(default=None, validation_alias="KROGER_CLIENT_ID")

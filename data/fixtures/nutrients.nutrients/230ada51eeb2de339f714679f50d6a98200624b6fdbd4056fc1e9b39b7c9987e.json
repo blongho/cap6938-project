@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:19:17+00:00",
+  "request_sha256": "230ada51eeb2de339f714679f50d6a98200624b6fdbd4056fc1e9b39b7c9987e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, nutmeg, ground",
+    "fdc_id": 171326,
+    "per_100g": {
+      "carb_g": "49.29",
+      "fat_g": "36.31",
+      "kcal": "525.0",
+      "protein_g": "5.84"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "7.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.2",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

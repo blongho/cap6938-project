@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:24+00:00",
+  "request_sha256": "07aad265f1dc83de0b335f0fddef63b948c29d174d3d2f15c436a89fae5e7357",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+    "fdc_id": 171077,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "2.62",
+      "kcal": "120.0",
+      "protein_g": "22.5"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "926.0",
+        "unit": "package"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "272.0",
+        "unit": "piece"
+      }
+    ]
+  }
+}

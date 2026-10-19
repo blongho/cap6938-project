@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:13:17+00:00",
+  "request_sha256": "a9e18368685f039a29d7616fa5ddffc85524d5249a183043149451f5c8fd52a0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, cumin seed",
+    "fdc_id": 170923,
+    "per_100g": {
+      "carb_g": "44.24",
+      "fat_g": "22.27",
+      "kcal": "375.0",
+      "protein_g": "17.81"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.1",
+        "unit": "tsp, whole"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "tbsp, whole"
+      }
+    ]
+  }
+}

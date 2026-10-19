@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:18:21+00:00",
+  "request_sha256": "d14251e8544a2890f6a389e2fe059398edf904f126d7b9d5adc8ac6751cd30a9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Millet flour",
+        "fdc_id": 172023
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Millet, cooked",
+        "fdc_id": 168871
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Millet, puffed",
+        "fdc_id": 167724
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Millet, raw",
+        "fdc_id": 169702
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Millet, whole grain",
+        "fdc_id": 2512379
+      }
+    ],
+    "query": "Millet"
+  }
+}

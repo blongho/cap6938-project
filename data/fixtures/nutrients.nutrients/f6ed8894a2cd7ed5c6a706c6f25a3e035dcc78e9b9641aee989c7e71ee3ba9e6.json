@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:16:53+00:00",
+  "request_sha256": "f6ed8894a2cd7ed5c6a706c6f25a3e035dcc78e9b9641aee989c7e71ee3ba9e6",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Kefir, lowfat, plain, LIFEWAY",
+    "fdc_id": 170904,
+    "per_100g": {
+      "carb_g": "4.77",
+      "fat_g": "1.02",
+      "kcal": "43.0",
+      "protein_g": "3.79"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "971.0",
+        "unit": "bottle"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "243.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

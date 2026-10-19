@@ -1,0 +1,58 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:06:49+00:00",
+  "request_sha256": "335b0e45d510a4b0a18b590ca7428717105eb18114f8b8d6937e86ec01518824",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bananas, raw",
+    "fdc_id": 173944,
+    "per_100g": {
+      "carb_g": "22.84",
+      "fat_g": "0.33",
+      "kcal": "89.0",
+      "protein_g": "1.09"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "126.0",
+        "unit": "NLEA serving"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "152.0",
+        "unit": "extra large (9\" or longer)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "136.0",
+        "unit": "large (8\" to 8-7/8\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "150.0",
+        "unit": "cup, sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "101.0",
+        "unit": "small (6\" to 6-7/8\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "81.0",
+        "unit": "extra small (less than 6\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "118.0",
+        "unit": "medium (7\" to 7-7/8\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "225.0",
+        "unit": "cup, mashed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:20:21+00:00",
+  "request_sha256": "7b3b6d7157fc5257f8b84901d875bf6449594e8837b191e67d4fe3719bc600d7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Parsley, fresh",
+        "fdc_id": 170416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Parsley, freeze-dried",
+        "fdc_id": 170486
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, parsley, dried",
+        "fdc_id": 170930
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander leaf, dried",
+        "fdc_id": 170921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Coriander (cilantro) leaves, raw",
+        "fdc_id": 169997
+      }
+    ],
+    "query": "Parsley"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:24:25+00:00",
+  "request_sha256": "7ff70e3924ad18c0b9572189d86d50cdf783e391709c237271041bd9504c99de",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, scallop, raw",
+        "fdc_id": 169289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, scallop, mixed species, raw",
+        "fdc_id": 174220
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, scalloped, dry mix, unprepared",
+        "fdc_id": 170449
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, scalloped, home-prepared with butter",
+        "fdc_id": 170038
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, scalloped, home-prepared with margarine",
+        "fdc_id": 170525
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Scallops, sea, frozen, wild caught",
+        "fdc_id": 2747667
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, scallop, (bay and sea), cooked, steamed",
+        "fdc_id": 167742
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Scallops, bay, Patagonian, frozen, wild caught",
+        "fdc_id": 2747666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, scallop, mixed species, cooked, breaded and fried",
+        "fdc_id": 174221
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, scallop, cooked, boiled, drained, with salt",
+        "fdc_id": 170533
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, scallop, mixed species, imitation, made from surimi",
+        "fdc_id": 174222
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, scallop, cooked, boiled, drained, without salt",
+        "fdc_id": 169290
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, scalloped, dry mix, prepared with water, whole milk and butter",
+        "fdc_id": 170450
+      }
+    ],
+    "query": "Scallop"
+  }
+}

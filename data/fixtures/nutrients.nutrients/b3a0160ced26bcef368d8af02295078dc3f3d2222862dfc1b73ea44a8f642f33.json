@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:23+00:00",
+  "request_sha256": "b3a0160ced26bcef368d8af02295078dc3f3d2222862dfc1b73ea44a8f642f33",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bread, whole-wheat, commercially prepared",
+    "fdc_id": 172688,
+    "per_100g": {
+      "carb_g": "42.71",
+      "fat_g": "3.5",
+      "kcal": "252.0",
+      "protein_g": "12.45"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "32.0",
+        "unit": "slice"
+      }
+    ]
+  }
+}

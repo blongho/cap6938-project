@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:11:01+00:00",
+  "request_sha256": "4ce687219757ea284c776994eca42ee67853ea63678e6dbae15dfed4fc6566a6",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Coriander (cilantro) leaves, raw",
+    "fdc_id": 169997,
+    "per_100g": {
+      "carb_g": "3.67",
+      "fat_g": "0.52",
+      "kcal": "23.0",
+      "protein_g": "2.13"
+    },
+    "portions": [
+      {
+        "amount": "9.0",
+        "gram_weight": "20.0",
+        "unit": "sprigs"
+      },
+      {
+        "amount": "0.25",
+        "gram_weight": "4.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

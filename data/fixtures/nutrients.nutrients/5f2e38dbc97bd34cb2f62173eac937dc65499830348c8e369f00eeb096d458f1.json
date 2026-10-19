@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:23+00:00",
+  "request_sha256": "5f2e38dbc97bd34cb2f62173eac937dc65499830348c8e369f00eeb096d458f1",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+    "fdc_id": 169703,
+    "per_100g": {
+      "carb_g": "76.25",
+      "fat_g": "3.2",
+      "kcal": "367.0",
+      "protein_g": "7.54"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "185.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

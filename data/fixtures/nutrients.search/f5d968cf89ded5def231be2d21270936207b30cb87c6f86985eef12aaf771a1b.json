@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:25:29+00:00",
+  "request_sha256": "f5d968cf89ded5def231be2d21270936207b30cb87c6f86985eef12aaf771a1b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach souffle",
+        "fdc_id": 170494
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Spinach, baby",
+        "fdc_id": 1999632
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Spinach, mature",
+        "fdc_id": 1999633
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, raw",
+        "fdc_id": 168462
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Malabar spinach, cooked",
+        "fdc_id": 169400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, spinach, cooked",
+        "fdc_id": 168912
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, spinach, dry",
+        "fdc_id": 168911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard spinach, (tendergreen), raw",
+        "fdc_id": 168438
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "New Zealand spinach, raw",
+        "fdc_id": 168440
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, spinach, creamed, strained",
+        "fdc_id": 170941
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, spinach, enriched, cooked",
+        "fdc_id": 169734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, spinach, enriched, dry",
+        "fdc_id": 169733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, fresh-refrigerated, spinach, as purchased",
+        "fdc_id": 169729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, fresh-refrigerated, spinach, cooked",
+        "fdc_id": 169730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, cooked, boiled, drained, with salt",
+        "fdc_id": 170531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, canned, no salt added, solids and liquids",
+        "fdc_id": 170123
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, canned, regular pack, drained solids",
+        "fdc_id": 169286
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, canned, regular pack, solids and liquids",
+        "fdc_id": 169285
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, cooked, boiled, drained, without salt",
+        "fdc_id": 168463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard spinach, (tendergreen), cooked, boiled, drained, with salt",
+        "fdc_id": 170505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "New zealand spinach, cooked, boiled, drained, with salt",
+        "fdc_id": 170506
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard spinach, (tendergreen), cooked, boiled, drained, without salt",
+        "fdc_id": 168439
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "New Zealand spinach, cooked, boiled, drained, without salt",
+        "fdc_id": 168441
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, with salt",
+        "fdc_id": 170124
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, without salt",
+        "fdc_id": 169288
+      }
+    ],
+    "query": "Spinach"
+  }
+}

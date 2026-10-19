@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:18:33+00:00",
+  "request_sha256": "beef9e2aebbd19fc7b36046b50eb23039eb7b328a588ece064c00f47bb108d88",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Miso",
+        "fdc_id": 172442
+      }
+    ],
+    "query": "Miso"
+  }
+}

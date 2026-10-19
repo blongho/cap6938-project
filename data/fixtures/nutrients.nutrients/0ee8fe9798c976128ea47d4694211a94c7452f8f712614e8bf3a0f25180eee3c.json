@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:32:02+00:00",
+  "request_sha256": "0ee8fe9798c976128ea47d4694211a94c7452f8f712614e8bf3a0f25180eee3c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beans, kidney, red, mature seeds, canned, drained solids",
+    "fdc_id": 174285,
+    "per_100g": {
+      "carb_g": "21.49",
+      "fat_g": "1.05",
+      "kcal": "124.0",
+      "protein_g": "7.98"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "266.0",
+        "unit": "can drained solids"
+      }
+    ]
+  }
+}

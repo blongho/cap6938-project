@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:56+00:00",
+  "request_sha256": "6c57c5f31ecd84584f11dff6d7fd0a3702f0cdbc85e3eabd6e55aff3b5997c67",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cereals, oats, regular and quick, not fortified, dry",
+    "fdc_id": 173904,
+    "per_100g": {
+      "carb_g": "67.7",
+      "fat_g": "6.52",
+      "kcal": "379.0",
+      "protein_g": "13.15"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "81.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "0.33",
+        "gram_weight": "27.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

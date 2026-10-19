@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:13:01+00:00",
+  "request_sha256": "817f8b9c9b1acd239404624d4d2546a60c09fc4cee681efea8e6412464cda639",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, cream",
+    "fdc_id": 173418,
+    "per_100g": {
+      "carb_g": "5.52",
+      "fat_g": "34.44",
+      "kcal": "350.0",
+      "protein_g": "6.15"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "cubic inch"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "232.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "tbsp, whipped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "85.0",
+        "unit": "package, small (3 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "14.5",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

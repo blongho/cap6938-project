@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:14:10+00:00",
+  "request_sha256": "89dc4fc8d613925d77c6123888838ba16c92bb55e89855cf57231743b03ab90b",
+  "response": {
+    "data_type": "Foundation",
+    "description": "Farro, pearled, dry, raw",
+    "fdc_id": 2710828,
+    "per_100g": {
+      "carb_g": "72.13156",
+      "fat_g": "3.103",
+      "kcal": "344.0049964",
+      "protein_g": "12.63944"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "45.0",
+        "unit": "RACC"
+      }
+    ]
+  }
+}

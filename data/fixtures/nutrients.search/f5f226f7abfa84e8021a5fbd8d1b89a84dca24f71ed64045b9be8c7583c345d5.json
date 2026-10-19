@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:23:33+00:00",
+  "request_sha256": "f5f226f7abfa84e8021a5fbd8d1b89a84dca24f71ed64045b9be8c7583c345d5",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Dip, salsa con queso, cheese and salsa- medium",
+        "fdc_id": 174068
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sauce, salsa, ready-to-serve",
+        "fdc_id": 746777
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, salsa, ready-to-serve",
+        "fdc_id": 174524
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, salsa, verde, ready-to-serve",
+        "fdc_id": 171824
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dip, TOSTITOS, salsa con queso, medium",
+        "fdc_id": 174069
+      }
+    ],
+    "query": "Salsa"
+  }
+}

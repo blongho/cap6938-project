@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:27:41+00:00",
+  "request_sha256": "a5d6387c57c757480e24095764d182e7081e2c7c9c540084d6f2262f0d6f8b30",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, vegetable, soybean, refined",
+        "fdc_id": 172370
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetable oil, palm kernel",
+        "fdc_id": 171422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening industrial, lard and vegetable oil",
+        "fdc_id": 173566
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, household, lard and vegetable oil",
+        "fdc_id": 172327
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetable oil-butter spread, reduced calorie",
+        "fdc_id": 167691
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, potato, french fried in vegetable oil",
+        "fdc_id": 170698
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, filled, fluid, with blend of hydrogenated vegetable oils",
+        "fdc_id": 170861
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, liquid, with hydrogenated vegetable oil and soy protein",
+        "fdc_id": 171261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, 20% fat, with salt",
+        "fdc_id": 172354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, fat-free, tub",
+        "fdc_id": 172353
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, stick or tub, sweetened",
+        "fdc_id": 169860
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil-butter spread, tub, with salt",
+        "fdc_id": 173580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, 20% fat, without salt",
+        "fdc_id": 172355
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, 60% fat, stick, with salt",
+        "fdc_id": 172348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, 60% fat, tub, with salt",
+        "fdc_id": 173582
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, fat free, liquid, with salt",
+        "fdc_id": 172351
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, approximately 37% fat, unspecified oils, with salt, with added vitamin D",
+        "fdc_id": 171434
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine, margarine-like vegetable oil spread, 67-70% fat, tub",
+        "fdc_id": 171431
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil-butter spread, reduced calorie, tub, with salt",
+        "fdc_id": 169053
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, soy (partially hydrogenated), principal uses popcorn and flavoring vegetables",
+        "fdc_id": 173596
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, vegetable, Natreon canola, high stability, non trans, high oleic (70%)",
+        "fdc_id": 171033
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil spread, 60% fat, stick/tub/bottle, with salt",
+        "fdc_id": 173583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, garden vegetable, strained",
+        "fdc_id": 172284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, mix vegetables junior",
+        "fdc_id": 172283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, mix vegetables strained",
+        "fdc_id": 173515
+      }
+    ],
+    "query": "Vegetable oil"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:12:29+00:00",
+  "request_sha256": "64e02a460f7d3f0a9448e920a8a4dbef0710cd621748badc83c8e30194d78ed2",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cornstarch",
+    "fdc_id": 169698,
+    "per_100g": {
+      "carb_g": "91.27",
+      "fat_g": "0.05",
+      "kcal": "381.0",
+      "protein_g": "0.26"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "128.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:32:54+00:00",
+  "request_sha256": "2874996a0d49f1451c92f496d838149b4dc1f798b58e561251bf1bfb9a726bb5",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, walnuts, english",
+    "fdc_id": 170187,
+    "per_100g": {
+      "carb_g": "13.71",
+      "fat_g": "65.21",
+      "kcal": "654.0",
+      "protein_g": "15.23"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "80.0",
+        "unit": "cup, ground"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "117.0",
+        "unit": "cup, chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "cup, in shell, edible yield (7 nuts)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "120.0",
+        "unit": "cup pieces or chips"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "100.0",
+        "unit": "cup shelled (50 halves)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz (14 halves)"
+      }
+    ]
+  }
+}

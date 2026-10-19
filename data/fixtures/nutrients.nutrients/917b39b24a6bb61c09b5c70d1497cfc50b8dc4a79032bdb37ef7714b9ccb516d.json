@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:04+00:00",
+  "request_sha256": "917b39b24a6bb61c09b5c70d1497cfc50b8dc4a79032bdb37ef7714b9ccb516d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lentils, raw",
+    "fdc_id": 172420,
+    "per_100g": {
+      "carb_g": "63.35",
+      "fat_g": "1.06",
+      "kcal": "352.0",
+      "protein_g": "24.63"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "12.0",
+        "unit": "tablespoon"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "192.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

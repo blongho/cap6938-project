@@ -1,0 +1,65 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:09:53+00:00",
+  "request_sha256": "320bf0e1a72749f924efb506eaa03d802b132c446eddc022fb473740518da14c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Cauliflower, raw",
+        "fdc_id": 2685573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, raw",
+        "fdc_id": 169986
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, frozen, unprepared",
+        "fdc_id": 170398
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, green, raw",
+        "fdc_id": 169389
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, green, cooked, with salt",
+        "fdc_id": 169391
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, cooked, boiled, drained, with salt",
+        "fdc_id": 168520
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, green, cooked, no salt added",
+        "fdc_id": 169390
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, cooked, boiled, drained, without salt",
+        "fdc_id": 170397
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 168521
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, chowchow, with cauliflower onion mustard, sweet",
+        "fdc_id": 169397
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170399
+      }
+    ],
+    "query": "Cauliflower"
+  }
+}

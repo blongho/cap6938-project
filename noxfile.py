@@ -7,6 +7,7 @@
     uv run nox -s codegen              # regenerate derived artifacts
     uv run nox -s api                  # serve the API on the configured host and port
     uv run nox -s record -- --split dev  # record live replies for offline replay (needs keys)
+    uv run nox -s record -- nutrients    # record FoodData Central foods for the nutrient table
 
 Sessions run in the uv-managed project environment rather than building their own, so the
 tools and versions are exactly those pinned in ``uv.lock``.

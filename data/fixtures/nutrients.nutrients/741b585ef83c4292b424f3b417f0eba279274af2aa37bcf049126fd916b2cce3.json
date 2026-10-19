@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:27:29+00:00",
+  "request_sha256": "741b585ef83c4292b424f3b417f0eba279274af2aa37bcf049126fd916b2cce3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Vanilla extract",
+    "fdc_id": 173471,
+    "per_100g": {
+      "carb_g": "12.65",
+      "fat_g": "0.06",
+      "kcal": "288.0",
+      "protein_g": "0.06"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "4.2",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "208.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "13.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

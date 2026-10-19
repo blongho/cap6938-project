@@ -1,0 +1,75 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:17:45+00:00",
+  "request_sha256": "891b28ca37af1cbd754bd4cc4d4b97fc3234fe74006ec875fe3fc4493b2c2848",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Mangos, raw",
+        "fdc_id": 169910
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mango nectar, canned",
+        "fdc_id": 167785
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mango, dried, sweetened",
+        "fdc_id": 169091
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mango, Ataulfo, peeled, raw",
+        "fdc_id": 2710834
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit dessert, mango with tapioca",
+        "fdc_id": 171341
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mango, Tommy Atkins, peeled, raw",
+        "fdc_id": 2710833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, V8 SPLASH Smoothies, Peach Mango",
+        "fdc_id": 173186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, 2% fat, mango, CHOBANI",
+        "fdc_id": 172199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, GERBER, 3rd Foods, apple, mango and kiwi",
+        "fdc_id": 172254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, V8 SPLASH Juice Drinks, Mango Peach",
+        "fdc_id": 174165
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, V8 V-FUSION Juices, Peach Mango",
+        "fdc_id": 171933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, MIGHTY MANGO",
+        "fdc_id": 167795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, FUZE, orange mango, fortified with vitamins A, C, E, B6",
+        "fdc_id": 173173
+      }
+    ],
+    "query": "Mango"
+  }
+}

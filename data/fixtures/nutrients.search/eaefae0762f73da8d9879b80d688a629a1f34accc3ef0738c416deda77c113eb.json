@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:21:02+00:00",
+  "request_sha256": "eaefae0762f73da8d9879b80d688a629a1f34accc3ef0738c416deda77c113eb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Pineapple, raw",
+        "fdc_id": 2346398
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toppings, pineapple",
+        "fdc_id": 169665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and pineapple",
+        "fdc_id": 170963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange Pineapple Juice Blend",
+        "fdc_id": 167792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple, frozen, chunks, sweetened",
+        "fdc_id": 169946
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple, raw, all varieties",
+        "fdc_id": 169124
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple, raw, traditional varieties",
+        "fdc_id": 168193
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce and pineapple, junior",
+        "fdc_id": 171344
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce and pineapple, strained",
+        "fdc_id": 171343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, pears and pineapple, junior",
+        "fdc_id": 171347
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, pears and pineapple, strained",
+        "fdc_id": 170955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple, canned, juice pack, drained",
+        "fdc_id": 167767
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple, raw, extra sweet variety",
+        "fdc_id": 168194
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dessert, fruit pudding, pineapple, strained",
+        "fdc_id": 170982
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas and pineapple with tapioca, junior",
+        "fdc_id": 170953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas and pineapple with tapioca, strained",
+        "fdc_id": 170954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, pineapple and grapefruit juice drink, canned",
+        "fdc_id": 173224
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, pineapple and orange juice drink, canned",
+        "fdc_id": 173225
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen novelties, ice type, pineapple-coconut",
+        "fdc_id": 168847
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple juice, frozen concentrate, unsweetened, undiluted",
+        "fdc_id": 169948
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple, canned, juice pack, solids and liquids",
+        "fdc_id": 169126
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple, canned, water pack, solids and liquids",
+        "fdc_id": 169125
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, 2% fat, pineapple, CHOBANI",
+        "fdc_id": 170909
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, V8 SPLASH Juice Drinks, Orange Pineapple",
+        "fdc_id": 174166
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, pineapple upside-down, prepared from recipe",
+        "fdc_id": 172703
+      }
+    ],
+    "query": "Pineapple"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:36+00:00",
+  "request_sha256": "7c62de62e8da048d912f9b413ae1c80a9cab0535e5116ae68ffae79735b1d5dc",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mushrooms, white, raw",
+    "fdc_id": 169251,
+    "per_100g": {
+      "carb_g": "3.26",
+      "fat_g": "0.34",
+      "kcal": "22.0",
+      "protein_g": "3.09"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "70.0",
+        "unit": "cup, pieces or slices"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "96.0",
+        "unit": "cup, whole"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "18.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "23.0",
+        "unit": "large"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "35.0",
+        "unit": "cup pieces"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:08:37+00:00",
+  "request_sha256": "4c821ab7bea9cc99fd14296b8c374859f1235b36a17b326de8e658a440352feb",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Buckwheat",
+    "fdc_id": 170286,
+    "per_100g": {
+      "carb_g": "71.5",
+      "fat_g": "3.4",
+      "kcal": "343.0",
+      "protein_g": "13.25"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "170.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

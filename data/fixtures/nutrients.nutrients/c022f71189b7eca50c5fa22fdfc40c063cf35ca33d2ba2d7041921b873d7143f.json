@@ -1,0 +1,53 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:10:05+00:00",
+  "request_sha256": "c022f71189b7eca50c5fa22fdfc40c063cf35ca33d2ba2d7041921b873d7143f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Celery, raw",
+    "fdc_id": 169988,
+    "per_100g": {
+      "carb_g": "2.97",
+      "fat_g": "0.17",
+      "kcal": "14.0",
+      "protein_g": "0.69"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "7.5",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "40.0",
+        "unit": "stalk, medium (7-1/2\" - 8\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "stalk, small (5\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "101.0",
+        "unit": "cup chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.0",
+        "unit": "strip (4\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "110.0",
+        "unit": "NLEA serving"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "64.0",
+        "unit": "stalk, large (11\"-12\" long)"
+      }
+    ]
+  }
+}

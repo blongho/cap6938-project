@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:28:29+00:00",
+  "request_sha256": "4ef42bf6e36fc5d0a499720041476f3a8586820a6f8981facb810d060d8d4577",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beans, white, mature seeds, canned",
+    "fdc_id": 175204,
+    "per_100g": {
+      "carb_g": "21.2",
+      "fat_g": "0.29",
+      "kcal": "114.0",
+      "protein_g": "7.26"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "262.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

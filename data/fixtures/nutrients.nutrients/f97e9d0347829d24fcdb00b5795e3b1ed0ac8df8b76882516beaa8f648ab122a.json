@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:31:06+00:00",
+  "request_sha256": "f97e9d0347829d24fcdb00b5795e3b1ed0ac8df8b76882516beaa8f648ab122a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, almonds",
+    "fdc_id": 170567,
+    "per_100g": {
+      "carb_g": "21.55",
+      "fat_g": "49.93",
+      "kcal": "579.0",
+      "protein_g": "21.15"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz (23 whole kernels)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "1.2",
+        "unit": "almond"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "143.0",
+        "unit": "cup, whole"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "108.0",
+        "unit": "cup, slivered"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "95.0",
+        "unit": "cup, ground"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "92.0",
+        "unit": "cup, sliced"
+      }
+    ]
+  }
+}

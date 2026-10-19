@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:27:21+00:00",
+  "request_sha256": "5c1e9a1c75ee417619950141f1f5d8cb41f4ed472de9de8a610e97a18c1958b4",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, turmeric, ground",
+    "fdc_id": 172231,
+    "per_100g": {
+      "carb_g": "67.14",
+      "fat_g": "3.25",
+      "kcal": "312.0",
+      "protein_g": "9.68"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "3.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "9.4",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

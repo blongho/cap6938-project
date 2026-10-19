@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:25:37+00:00",
+  "request_sha256": "b70c0466176c8b455e29f3a5373eae9debe961852ece8d0aa84e9c10806e426f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, squid, mixed species, raw",
+        "fdc_id": 174223
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squid (calamari), frozen, tubes only",
+        "fdc_id": 2747671
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, squid, mixed species, cooked, fried",
+        "fdc_id": 171982
+      }
+    ],
+    "query": "Squid"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:08:57+00:00",
+  "request_sha256": "41860bcfddb7e1605325cdc70f34dd3a70a2e2fd3a9bdb8bfe6333d251d27481",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, butternut, raw",
+        "fdc_id": 169295
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squash, winter, butternut, raw",
+        "fdc_id": 2685570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetable, butternut squash and corn",
+        "fdc_id": 173510
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, butternut, frozen, unprepared",
+        "fdc_id": 168473
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, butternut, cooked, baked, with salt",
+        "fdc_id": 170130
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, butternut, cooked, baked, without salt",
+        "fdc_id": 169296
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, butternut, frozen, cooked, boiled, with salt",
+        "fdc_id": 170536
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, butternut, frozen, cooked, boiled, without salt",
+        "fdc_id": 168474
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, butternuts, dried",
+        "fdc_id": 170570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, squash, junior",
+        "fdc_id": 172275
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, squash, strained",
+        "fdc_id": 172274
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, Indian, raw (Navajo)",
+        "fdc_id": 168040
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, scallop, raw",
+        "fdc_id": 169289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, acorn, raw",
+        "fdc_id": 168472
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squash, winter, acorn, raw",
+        "fdc_id": 2685571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, hubbard, raw",
+        "fdc_id": 168475
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, spaghetti, raw",
+        "fdc_id": 169298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, zucchini, baby, raw",
+        "fdc_id": 168565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, Indian, cooked, boiled (Navajo)",
+        "fdc_id": 167632
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squash, spaghetti, peeled, seeded, raw",
+        "fdc_id": 2727579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, all varieties, raw",
+        "fdc_id": 170487
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, crookneck and straightneck, raw",
+        "fdc_id": 168464
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, all varieties, raw",
+        "fdc_id": 170489
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, hubbard, baked, with salt",
+        "fdc_id": 170537
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, mutton, corn, squash (Navajo)",
+        "fdc_id": 168044
+      }
+    ],
+    "query": "Butternut squash"
+  }
+}

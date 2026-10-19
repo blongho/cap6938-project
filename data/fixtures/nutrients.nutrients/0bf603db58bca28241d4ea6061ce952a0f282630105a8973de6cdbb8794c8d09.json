@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:11:49+00:00",
+  "request_sha256": "0bf603db58bca28241d4ea6061ce952a0f282630105a8973de6cdbb8794c8d09",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, cod, Atlantic, raw",
+    "fdc_id": 171955,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.67",
+      "kcal": "82.0",
+      "protein_g": "17.81"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "231.0",
+        "unit": "fillet"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

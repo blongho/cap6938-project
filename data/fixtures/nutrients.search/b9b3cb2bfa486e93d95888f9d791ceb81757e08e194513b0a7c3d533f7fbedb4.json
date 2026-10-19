@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:27:33+00:00",
+  "request_sha256": "b9b3cb2bfa486e93d95888f9d791ceb81757e08e194513b0a7c3d533f7fbedb4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, SWANSON, vegetable broth",
+        "fdc_id": 171180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, vegetable broth, ready to serve",
+        "fdc_id": 171583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, vegetable with beef broth, canned, condensed",
+        "fdc_id": 171164
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, vegetable with beef broth, canned, prepared with equal volume water",
+        "fdc_id": 172921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish broth",
+        "fdc_id": 171606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, canned, no broth",
+        "fdc_id": 171110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, garden vegetable, strained",
+        "fdc_id": 172284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, mix vegetables junior",
+        "fdc_id": 172283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, mix vegetables strained",
+        "fdc_id": 173515
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, canned, meat only, with broth",
+        "fdc_id": 171099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth, cubed, dry",
+        "fdc_id": 171561
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth cubes, dry",
+        "fdc_id": 171563
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth or bouillon, dry",
+        "fdc_id": 171562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth, canned, condensed",
+        "fdc_id": 171542
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth, ready-to-serve",
+        "fdc_id": 174536
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, canned, meat only, with broth",
+        "fdc_id": 171101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, vegetable chips, made from garden vegetables",
+        "fdc_id": 174796
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth or bouillon, powder, dry",
+        "fdc_id": 171560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth, cubed, prepared with water",
+        "fdc_id": 172923
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth, low sodium, canned",
+        "fdc_id": 171609
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, SWANSON, beef broth, lower sodium",
+        "fdc_id": 171179
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, crackers, vegetable",
+        "fdc_id": 170972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, with vegetables",
+        "fdc_id": 169078
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth bouillon and consomme, canned, condensed",
+        "fdc_id": 171548
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth or bouillon canned, ready-to-serve",
+        "fdc_id": 171538
+      }
+    ],
+    "query": "Vegetable broth"
+  }
+}

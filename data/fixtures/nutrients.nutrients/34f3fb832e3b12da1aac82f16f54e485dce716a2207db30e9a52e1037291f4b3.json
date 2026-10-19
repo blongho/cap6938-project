@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:28+00:00",
+  "request_sha256": "34f3fb832e3b12da1aac82f16f54e485dce716a2207db30e9a52e1037291f4b3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Onions, spring or scallions (includes tops and bulb), raw",
+    "fdc_id": 170005,
+    "per_100g": {
+      "carb_g": "7.34",
+      "fat_g": "0.19",
+      "kcal": "32.0",
+      "protein_g": "1.83"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "5.0",
+        "unit": "small (3\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "tbsp chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "100.0",
+        "unit": "cup, chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "medium (4-1/8\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "25.0",
+        "unit": "large"
+      }
+    ]
+  }
+}

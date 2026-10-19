@@ -1,0 +1,68 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:19:45+00:00",
+  "request_sha256": "097f28e01114f7f66dc6f74b65a2e756dfe0e9e9b816f9c55e667298e6508f8e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Onions, raw",
+    "fdc_id": 170000,
+    "per_100g": {
+      "carb_g": "9.34",
+      "fat_g": "0.1",
+      "kcal": "40.0",
+      "protein_g": "1.1"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "160.0",
+        "unit": "cup, chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "14.0",
+        "unit": "slice, medium (1/8\" thick)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "110.0",
+        "unit": "medium (2-1/2\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "150.0",
+        "unit": "large"
+      },
+      {
+        "amount": "10.0",
+        "gram_weight": "60.0",
+        "unit": "rings"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "tbsp chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "115.0",
+        "unit": "cup, sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "9.0",
+        "unit": "slice, thin"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "70.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "38.0",
+        "unit": "slice, large (1/4\" thick)"
+      }
+    ]
+  }
+}

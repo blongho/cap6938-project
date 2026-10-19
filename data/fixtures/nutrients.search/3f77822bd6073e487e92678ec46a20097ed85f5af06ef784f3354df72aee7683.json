@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:13:21+00:00",
+  "request_sha256": "3f77822bd6073e487e92678ec46a20097ed85f5af06ef784f3354df72aee7683",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, curry powder",
+        "fdc_id": 170924
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baobab powder",
+        "fdc_id": 167806
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, powdered",
+        "fdc_id": 169656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato powder",
+        "fdc_id": 170461
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, Thai Coconut Curry",
+        "fdc_id": 171183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Lemonade, powder",
+        "fdc_id": 174858
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, powdered",
+        "fdc_id": 171263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dessert topping, powdered",
+        "fdc_id": 170865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg substitute, powder",
+        "fdc_id": 173429
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, chili powder",
+        "fdc_id": 171319
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, garlic powder",
+        "fdc_id": 171325
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, onion powder",
+        "fdc_id": 171327
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bananas, dehydrated, or banana powder",
+        "fdc_id": 173945
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, powder",
+        "fdc_id": 174122
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, rich chocolate, powder",
+        "fdc_id": 173182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened",
+        "fdc_id": 169593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, flavored, powdered",
+        "fdc_id": 172214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, powdered, light",
+        "fdc_id": 167688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gelatins, dry powder, unsweetened",
+        "fdc_id": 169599
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, mushroom, dry, powder",
+        "fdc_id": 171171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, pork, dry, powder",
+        "fdc_id": 171173
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemonade, powder, prepared with water",
+        "fdc_id": 174859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate powder, no sugar added",
+        "fdc_id": 174824
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, decaffeinated, powder",
+        "fdc_id": 174133
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, regular, powder",
+        "fdc_id": 171893
+      }
+    ],
+    "query": "Curry powder"
+  }
+}

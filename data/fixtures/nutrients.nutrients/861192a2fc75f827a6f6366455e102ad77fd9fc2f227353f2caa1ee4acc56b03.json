@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:24:45+00:00",
+  "request_sha256": "861192a2fc75f827a6f6366455e102ad77fd9fc2f227353f2caa1ee4acc56b03",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Seeds, sesame butter, paste",
+    "fdc_id": 170191,
+    "per_100g": {
+      "carb_g": "24.05",
+      "fat_g": "50.87",
+      "kcal": "586.0",
+      "protein_g": "18.08"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

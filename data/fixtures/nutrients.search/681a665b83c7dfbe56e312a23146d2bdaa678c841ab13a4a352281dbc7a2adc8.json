@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:08:41+00:00",
+  "request_sha256": "681a665b83c7dfbe56e312a23146d2bdaa678c841ab13a4a352281dbc7a2adc8",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bulgur, cooked",
+        "fdc_id": 170287
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bulgur, dry",
+        "fdc_id": 170688
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bulgur, dry, raw",
+        "fdc_id": 2710820
+      }
+    ],
+    "query": "Bulgur"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:27:10+00:00",
+  "request_sha256": "9b562e2e7d1390d0dafbf3f00d7ebf95dc12f5a19615b570114b34538ddc2857",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, turkey",
+        "fdc_id": 173857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, turkey",
+        "fdc_id": 173571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, turkey",
+        "fdc_id": 171625
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pastrami, turkey",
+        "fdc_id": 172927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, mechanically deboned, from turkey frames, raw",
+        "fdc_id": 171504
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon, turkey, microwaved",
+        "fdc_id": 171639
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon, turkey, unprepared",
+        "fdc_id": 174592
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, turkey, dry",
+        "fdc_id": 171569
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salami, cooked, turkey",
+        "fdc_id": 172937
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey and gravy, frozen",
+        "fdc_id": 171500
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, Ground, cooked",
+        "fdc_id": 171506
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, Ground, raw",
+        "fdc_id": 171505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, turkey, junior",
+        "fdc_id": 172251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, turkey, strained",
+        "fdc_id": 172250
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon, turkey, low sodium",
+        "fdc_id": 171640
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, chicken, turkey, pork",
+        "fdc_id": 172970
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, pork and turkey, lite",
+        "fdc_id": 174609
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, pork, turkey and beef",
+        "fdc_id": 174610
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, instant turkey, dry",
+        "fdc_id": 171590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Italian, turkey, smoked",
+        "fdc_id": 174604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, fresh, cooked",
+        "fdc_id": 173871
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, fresh, raw",
+        "fdc_id": 174617
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, hot, smoked",
+        "fdc_id": 174606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey breast, sliced, prepackaged",
+        "fdc_id": 172941
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, giblets, raw",
+        "fdc_id": 171083
+      }
+    ],
+    "query": "Turkey"
+  }
+}

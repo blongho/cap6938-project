@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:18:25+00:00",
+  "request_sha256": "6cf5245607f40e318d832be1a26bb23b0a1f6e6cb470ef45c8c08e6c44c9c753",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Millet, raw",
+    "fdc_id": 169702,
+    "per_100g": {
+      "carb_g": "72.85",
+      "fat_g": "4.22",
+      "kcal": "378.0",
+      "protein_g": "11.02"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "200.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

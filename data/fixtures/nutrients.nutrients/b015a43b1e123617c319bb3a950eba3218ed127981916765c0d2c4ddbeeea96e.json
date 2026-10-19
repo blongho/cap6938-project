@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:16+00:00",
+  "request_sha256": "b015a43b1e123617c319bb3a950eba3218ed127981916765c0d2c4ddbeeea96e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Vinegar, distilled",
+    "fdc_id": 172237,
+    "per_100g": {
+      "carb_g": "0.04",
+      "fat_g": "0.0",
+      "kcal": "18.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "14.9",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "5.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "238.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

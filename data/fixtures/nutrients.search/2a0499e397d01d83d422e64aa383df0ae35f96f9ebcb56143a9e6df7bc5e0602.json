@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:11:05+00:00",
+  "request_sha256": "2a0499e397d01d83d422e64aa383df0ae35f96f9ebcb56143a9e6df7bc5e0602",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cinnamon",
+        "fdc_id": 171849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, raisin-cinnamon (includes apple-cinnamon)",
+        "fdc_id": 174997
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, cinnamon-raisin",
+        "fdc_id": 172664
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cinnamon, ground",
+        "fdc_id": 171320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, raisin-cinnamon, toasted (includes apple-cinnamon)",
+        "fdc_id": 172760
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, cinnamon-raisin, toasted",
+        "fdc_id": 172665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Danish pastry, cinnamon, enriched",
+        "fdc_id": 172753
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Danish pastry, cinnamon, unenriched",
+        "fdc_id": 172824
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, miniature cinnamon rolls",
+        "fdc_id": 172079
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toaster pastries, brown-sugar-cinnamon",
+        "fdc_id": 172801
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cinnamon buns, frosted (includes honey buns)",
+        "fdc_id": 167940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Cinnamon Rolls with Icing, refrigerated dough",
+        "fdc_id": 167513
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cinnamon, commercially prepared with raisins",
+        "fdc_id": 175034
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cinnamon, refrigerated dough with frosting",
+        "fdc_id": 172798
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, QUAKER, Oatmeal Squares, cinnamon",
+        "fdc_id": 174623
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, instant, fortified, with cinnamon and spice, dry",
+        "fdc_id": 171664
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, apples and cinnamon, dry",
+        "fdc_id": 171663
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, Cinnamon-Spice, dry",
+        "fdc_id": 174636
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, weight control, cinnamon",
+        "fdc_id": 173926
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, graham crackers, plain or honey (includes cinnamon)",
+        "fdc_id": 174957
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cinnamon, refrigerated dough with frosting, baked",
+        "fdc_id": 172799
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, finger snacks, GERBER, GRADUATES, PUFFS, apple and cinnamon",
+        "fdc_id": 172252
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, cinnamon with crumb topping, commercially prepared, enriched",
+        "fdc_id": 172700
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, cinnamon with crumb topping, commercially prepared, unenriched",
+        "fdc_id": 175052
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, cinnamon with crumb topping, dry mix, prepared",
+        "fdc_id": 174938
+      }
+    ],
+    "query": "Cinnamon"
+  }
+}

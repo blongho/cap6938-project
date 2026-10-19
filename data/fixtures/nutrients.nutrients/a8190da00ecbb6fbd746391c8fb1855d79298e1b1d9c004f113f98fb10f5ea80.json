@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:08+00:00",
+  "request_sha256": "a8190da00ecbb6fbd746391c8fb1855d79298e1b1d9c004f113f98fb10f5ea80",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, pepper, red or cayenne",
+    "fdc_id": 170932,
+    "per_100g": {
+      "carb_g": "56.63",
+      "fat_g": "17.27",
+      "kcal": "318.0",
+      "protein_g": "12.01"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "5.3",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "1.8",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

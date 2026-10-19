@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:25:05+00:00",
+  "request_sha256": "76eb55a89536d8150d73ded8f82f9b72523eaae013949fd4cbc20a9f30fb777a",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, sour, cultured",
+        "fdc_id": 171257
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sour cream, light",
+        "fdc_id": 173443
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cream, sour, full fat",
+        "fdc_id": 2346387
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sour cream, fat free",
+        "fdc_id": 173444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sour cream, imitation, cultured",
+        "fdc_id": 170869
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sour cream, reduced fat",
+        "fdc_id": 173442
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, sour, reduced fat, cultured",
+        "fdc_id": 171256
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "KRAFT BREAKSTONE'S Reduced Fat Sour Cream",
+        "fdc_id": 172210
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "KRAFT BREAKSTONE'S FREE Fat Free Sour Cream",
+        "fdc_id": 172211
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, potato chips, sour-cream-and-onion-flavor",
+        "fdc_id": 167963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sour dressing, non-butterfat, cultured, filled cream-type",
+        "fdc_id": 171259
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Creamy dressing, made with sour cream and/or buttermilk and oil, reduced calorie",
+        "fdc_id": 167684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sour",
+        "fdc_id": 169379
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Creamy dressing, made with sour cream and/or buttermilk and oil, reduced calorie, cholesterol-free",
+        "fdc_id": 168100
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Creamy dressing, made with sour cream and/or buttermilk and oil, reduced calorie, fat-free",
+        "fdc_id": 168099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, potato chips, made from dried potatoes, sour-cream and onion-flavor",
+        "fdc_id": 167554
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, whiskey sour",
+        "fdc_id": 173662
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherries, sour, red, raw",
+        "fdc_id": 173954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, sweet and sour",
+        "fdc_id": 169875
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, whiskey sour, canned",
+        "fdc_id": 174810
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Whiskey sour mix, bottled",
+        "fdc_id": 174811
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Whiskey sour mix, powder",
+        "fdc_id": 173163
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sour, low sodium",
+        "fdc_id": 168562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, sweet and sour chicken",
+        "fdc_id": 168081
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Restaurant, Chinese, sweet and sour pork",
+        "fdc_id": 746774
+      }
+    ],
+    "query": "Sour cream"
+  }
+}

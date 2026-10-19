@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:40+00:00",
+  "request_sha256": "6de779779877744d0b3a05510e652ca398b54218925b87a0a1287993c1a303ca",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mustard, prepared, yellow",
+    "fdc_id": 172234,
+    "per_100g": {
+      "carb_g": "5.83",
+      "fat_g": "3.34",
+      "kcal": "60.0",
+      "protein_g": "3.74"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "249.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "5.0",
+        "unit": "tsp or 1 packet"
+      }
+    ]
+  }
+}

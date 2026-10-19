@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:09:57+00:00",
+  "request_sha256": "6390c230a8a3f386fb145aeb085e6ae42376eb4d501771270778c21285f07609",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cauliflower, raw",
+    "fdc_id": 169986,
+    "per_100g": {
+      "carb_g": "4.97",
+      "fat_g": "0.28",
+      "kcal": "25.0",
+      "protein_g": "1.92"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "13.0",
+        "unit": "floweret"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "588.0",
+        "unit": "head medium (5-6\" dia.)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "265.0",
+        "unit": "head small (4\" dia.)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "840.0",
+        "unit": "head large (6-7\" dia.)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "107.0",
+        "unit": "cup chopped (1/2\" pieces)"
+      }
+    ]
+  }
+}

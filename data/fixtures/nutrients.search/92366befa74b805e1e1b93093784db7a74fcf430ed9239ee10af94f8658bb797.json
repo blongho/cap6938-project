@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:14:05+00:00",
+  "request_sha256": "92366befa74b805e1e1b93093784db7a74fcf430ed9239ee10af94f8658bb797",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Farro, pearled, dry, raw",
+        "fdc_id": 2710828
+      }
+    ],
+    "query": "Farro"
+  }
+}

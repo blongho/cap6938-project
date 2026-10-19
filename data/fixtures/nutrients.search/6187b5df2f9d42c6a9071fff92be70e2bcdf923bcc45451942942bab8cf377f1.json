@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:26:17+00:00",
+  "request_sha256": "6187b5df2f9d42c6a9071fff92be70e2bcdf923bcc45451942942bab8cf377f1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Tempeh",
+        "fdc_id": 174272
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tempeh, cooked",
+        "fdc_id": 172467
+      }
+    ],
+    "query": "Tempeh"
+  }
+}

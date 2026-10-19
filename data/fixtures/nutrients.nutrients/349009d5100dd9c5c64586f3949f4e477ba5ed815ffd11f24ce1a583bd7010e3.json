@@ -1,0 +1,83 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:48+00:00",
+  "request_sha256": "349009d5100dd9c5c64586f3949f4e477ba5ed815ffd11f24ce1a583bd7010e3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tomatoes, red, ripe, raw, year round average",
+    "fdc_id": 170457,
+    "per_100g": {
+      "carb_g": "3.89",
+      "fat_g": "0.2",
+      "kcal": "18.0",
+      "protein_g": "0.88"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "123.0",
+        "unit": "medium whole (2-3/5\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "slice, medium (1/4\" thick)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "182.0",
+        "unit": "large whole (3\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "cherry"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "62.0",
+        "unit": "Italian tomato"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "slice, thin/small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "180.0",
+        "unit": "cup, chopped or sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "91.0",
+        "unit": "small whole (2-2/5\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "27.0",
+        "unit": "slice, thick/large (1/2\" thick)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "149.0",
+        "unit": "cup cherry tomatoes"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "31.0",
+        "unit": "wedge (1/4 of medium tomato)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "148.0",
+        "unit": "NLEA serving"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "62.0",
+        "unit": "plum tomato"
+      }
+    ]
+  }
+}

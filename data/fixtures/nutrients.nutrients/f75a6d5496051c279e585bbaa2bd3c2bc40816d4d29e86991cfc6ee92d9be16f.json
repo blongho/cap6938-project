@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:22:25+00:00",
+  "request_sha256": "f75a6d5496051c279e585bbaa2bd3c2bc40816d4d29e86991cfc6ee92d9be16f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lentils, pink or red, raw",
+    "fdc_id": 174284,
+    "per_100g": {
+      "carb_g": "63.1",
+      "fat_g": "2.17",
+      "kcal": "358.0",
+      "protein_g": "23.91"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "192.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

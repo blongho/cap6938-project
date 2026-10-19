@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:16:45+00:00",
+  "request_sha256": "7445acdd1f351b0cd770be9626bff0a5cd7147465223e46650e7971e200b94ee",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Kale, raw",
+    "fdc_id": 168421,
+    "per_100g": {
+      "carb_g": "4.42",
+      "fat_g": "1.49",
+      "kcal": "35.0",
+      "protein_g": "2.92"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "21.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

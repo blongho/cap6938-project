@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:26:13+00:00",
+  "request_sha256": "4e75e157e415df219d6ea31bf53d830017622bcec5252d2c04200bd565938da9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, paste",
+        "fdc_id": 170191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond paste",
+        "fdc_id": 170160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sesame crunch",
+        "fdc_id": 169588
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sesame butter, creamy",
+        "fdc_id": 2262073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, sesame, salad or cooking",
+        "fdc_id": 171016
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, sesame chicken",
+        "fdc_id": 168087
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, paste, canned, without salt added",
+        "fdc_id": 2685580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame flour, high-fat",
+        "fdc_id": 170192
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame flour, low-fat",
+        "fdc_id": 170560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame flour, partially defatted",
+        "fdc_id": 170153
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame meal, partially defatted",
+        "fdc_id": 170561
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seeds, whole, dried",
+        "fdc_id": 170150
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, sesame seed dressing, regular",
+        "fdc_id": 171006
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seed kernels, dried (decorticated)",
+        "fdc_id": 169412
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seeds, whole, roasted and toasted",
+        "fdc_id": 170151
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, sesame sticks, wheat-based, salted",
+        "fdc_id": 168856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, sesame sticks, wheat-based, unsalted",
+        "fdc_id": 170653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, tahini, type of kernels unspecified",
+        "fdc_id": 168604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, sesame seed",
+        "fdc_id": 167557
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seed kernels, toasted, with salt added (decorticated)",
+        "fdc_id": 169416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, sesame seed, unsalted",
+        "fdc_id": 170652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",
+        "fdc_id": 174899
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, plain, unenriched, with calcium propionate (includes onion, poppy, sesame)",
+        "fdc_id": 175050
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+        "fdc_id": 169410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seed kernels, toasted, without salt added (decorticated)",
+        "fdc_id": 170152
+      }
+    ],
+    "query": "sesame paste"
+  }
+}

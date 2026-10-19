@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:21:05+00:00",
+  "request_sha256": "562cc1a51308a63e0dd3469e9e1f4efeb02560b1556327ae8f3a83a11efb78c6",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pineapple, raw, all varieties",
+    "fdc_id": 169124,
+    "per_100g": {
+      "carb_g": "13.12",
+      "fat_g": "0.12",
+      "kcal": "50.0",
+      "protein_g": "0.54"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "56.0",
+        "unit": "slice, thin (3-1/2\" dia x 1/2\" thick)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "166.0",
+        "unit": "slice (4-2/3\" dia x 3/4\" thick)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "905.0",
+        "unit": "fruit"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "165.0",
+        "unit": "cup, chunks"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "84.0",
+        "unit": "slice (3-1/2\" dia x 3/4\" thick)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:44+00:00",
+  "request_sha256": "7fe02fd9b15bd5a780c7080627c3b89103aa57df0731b13e2f3155717095aa80",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Edamame, frozen, unprepared",
+    "fdc_id": 168410,
+    "per_100g": {
+      "carb_g": "7.61",
+      "fat_g": "4.73",
+      "kcal": "109.0",
+      "protein_g": "11.22"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "432.0",
+        "unit": "package"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "118.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

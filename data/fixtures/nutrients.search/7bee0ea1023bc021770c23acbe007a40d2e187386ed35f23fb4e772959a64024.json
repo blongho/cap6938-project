@@ -1,0 +1,105 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:24:58+00:00",
+  "request_sha256": "7bee0ea1023bc021770c23acbe007a40d2e187386ed35f23fb4e772959a64024",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, shrimp, cooked",
+        "fdc_id": 175180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, shrimp, raw",
+        "fdc_id": 175179
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, shrimp cracker",
+        "fdc_id": 173160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, Double Crunch Shrimp",
+        "fdc_id": 169008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, golden fried shrimp",
+        "fdc_id": 168077
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, shrimp and vegetables",
+        "fdc_id": 168080
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Crustaceans, shrimp, farm raised, raw",
+        "fdc_id": 2684443
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, shrimp, mixed species, canned",
+        "fdc_id": 171972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, shrimp, breaded and fried",
+        "fdc_id": 172037
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of shrimp, canned, condensed",
+        "fdc_id": 171159
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "T.G.I. FRIDAY'S, FRIDAY'S Shrimp, breaded",
+        "fdc_id": 169832
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CRACKER BARREL, country fried shrimp platter",
+        "fdc_id": 168074
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, shrimp, breaded and fried",
+        "fdc_id": 169838
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, shrimp, mixed species, cooked, breaded and fried",
+        "fdc_id": 171970
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, shrimp, mixed species, imitation, made from surimi",
+        "fdc_id": 171973
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of shrimp, canned, prepared with equal volume water",
+        "fdc_id": 172918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",
+        "fdc_id": 174210
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of shrimp, canned, prepared with equal volume low fat (2%) milk",
+        "fdc_id": 172898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+        "fdc_id": 171971
+      }
+    ],
+    "query": "Shrimp"
+  }
+}

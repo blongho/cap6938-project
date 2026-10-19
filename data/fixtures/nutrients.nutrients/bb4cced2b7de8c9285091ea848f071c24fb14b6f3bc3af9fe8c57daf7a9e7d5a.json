@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:46:08+00:00",
+  "request_sha256": "bb4cced2b7de8c9285091ea848f071c24fb14b6f3bc3af9fe8c57daf7a9e7d5a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Yogurt, plain, whole milk",
+    "fdc_id": 171284,
+    "per_100g": {
+      "carb_g": "4.66",
+      "fat_g": "3.25",
+      "kcal": "61.0",
+      "protein_g": "3.47"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "227.0",
+        "unit": "container (8 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "170.0",
+        "unit": "container (6 oz)"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "113.0",
+        "unit": "container (4 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "245.0",
+        "unit": "cup (8 fl oz)"
+      }
+    ]
+  }
+}

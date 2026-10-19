@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:23:05+00:00",
+  "request_sha256": "603f30d37ce3442fee1933e410e1dde2e8c4ede826df9c007c15f023a04dc59d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, ricotta, whole milk",
+    "fdc_id": 170851,
+    "per_100g": {
+      "carb_g": "7.27",
+      "fat_g": "10.18",
+      "kcal": "150.0",
+      "protein_g": "7.54"
+    },
+    "portions": [
+      {
+        "amount": "0.5",
+        "gram_weight": "124.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "246.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:32+00:00",
+  "request_sha256": "34cebb81a1a2b8fbab5809612743d35770c94e82dee4faefddee140197710411",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, cottage, creamed, large or small curd",
+    "fdc_id": 172179,
+    "per_100g": {
+      "carb_g": "3.38",
+      "fat_g": "4.3",
+      "kcal": "98.0",
+      "protein_g": "11.12"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "210.0",
+        "unit": "cup, large curd (not packed)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "225.0",
+        "unit": "cup, small curd (not packed)"
+      }
+    ]
+  }
+}

@@ -146,7 +146,7 @@ recipes:
       - [0.5, piece, onion, finely diced]
       - [1, tsp, cumin]
       - [4, piece, bread, burger buns]
-      - [4, piece, lettuce, leaves]
+      - [40, g, lettuce, leaves]
       - [1, piece, tomato, sliced]
 
   - id: garlic-shrimp-pasta
@@ -558,7 +558,7 @@ recipes:
       - [1000, g, mussel, cleaned]
       - [1, can, canned tomatoes, diced]
       - [3, clove, garlic, sliced]
-      - [1, piece, shallot, diced]
+      - [2, tbsp, shallot, diced]
       - [15, g, parsley, chopped]
       - [2, tbsp, olive oil]
       - [2, slice, bread, crusty]

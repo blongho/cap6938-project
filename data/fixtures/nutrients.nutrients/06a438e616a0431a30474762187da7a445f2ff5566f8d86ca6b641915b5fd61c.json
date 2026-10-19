@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:09:49+00:00",
+  "request_sha256": "06a438e616a0431a30474762187da7a445f2ff5566f8d86ca6b641915b5fd61c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, cashew nuts, raw",
+    "fdc_id": 170162,
+    "per_100g": {
+      "carb_g": "30.19",
+      "fat_g": "43.85",
+      "kcal": "553.0",
+      "protein_g": "18.22"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

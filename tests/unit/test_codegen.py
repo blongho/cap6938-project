@@ -24,9 +24,16 @@ def test_check_mode_passes_on_the_committed_tree(project_root: Path) -> None:
 
 
 def test_adding_an_allergen_regenerates_the_vocabulary(config_root: Path) -> None:
+    project = Path(__file__).resolve().parents[2]
     for relative in codegen.targets(config_root):
         (config_root / relative).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(Path(__file__).resolve().parents[2] / relative, config_root / relative)
+        shutil.copy(project / relative, config_root / relative)
+    # The nutrient table is rebuilt by replaying the recorded FoodData Central responses.
+    shutil.copytree(project / "data" / "fixtures", config_root / "data" / "fixtures")
+    shutil.copy(
+        project / "data" / "nutrition" / "overrides.yaml",
+        config_root / "data" / "nutrition" / "overrides.yaml",
+    )
     allergens = config_root / "data" / "kg" / "allergens.yaml"
     mustard = "  - id: mustard\n    label: Mustard\n    reference: EU Regulation 1169/2011\n"
     text = allergens.read_text(encoding="utf-8")

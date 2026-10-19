@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:22:01+00:00",
+  "request_sha256": "753acdd0a9e077d7bbda14ad22f64fc349fc9fabbb1903ba8fbecb699b013d5e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Quinoa, uncooked",
+    "fdc_id": 168874,
+    "per_100g": {
+      "carb_g": "64.16",
+      "fat_g": "6.07",
+      "kcal": "368.0",
+      "protein_g": "14.12"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "170.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:13:06+00:00",
+  "request_sha256": "b90ea9593c238cae7820ab653ffa43b4641c7aeab9f944a3d5de98a7358332ec",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cucumber, peeled, raw",
+        "fdc_id": 169225
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cucumber, with peel, raw",
+        "fdc_id": 2346406
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cucumber, with peel, raw",
+        "fdc_id": 168409
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sour",
+        "fdc_id": 169379
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pickles, cucumber, dill or kosher dill",
+        "fdc_id": 324653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, dill or kosher dill",
+        "fdc_id": 168558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, dill, reduced sodium",
+        "fdc_id": 168563
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sour, low sodium",
+        "fdc_id": 168562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sea cucumber, yane (Alaska Native)",
+        "fdc_id": 167618
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sweet (includes bread and butter pickles)",
+        "fdc_id": 169378
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sweet, low sodium (includes bread and butter pickles)",
+        "fdc_id": 169380
+      }
+    ],
+    "query": "Cucumber"
+  }
+}

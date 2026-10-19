@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:24:34+00:00",
+  "request_sha256": "2bd26b8f57b0f645e2e89e6c653de602c5e4985c8dcd36e22965e5cac137775f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, sesame, salad or cooking",
+        "fdc_id": 171016
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sesame crunch",
+        "fdc_id": 169588
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sesame butter, creamy",
+        "fdc_id": 2262073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, sesame chicken",
+        "fdc_id": 168087
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, paste",
+        "fdc_id": 170191
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, canola",
+        "fdc_id": 748278
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, canola",
+        "fdc_id": 172336
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame flour, high-fat",
+        "fdc_id": 170192
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame flour, low-fat",
+        "fdc_id": 170560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame flour, partially defatted",
+        "fdc_id": 170153
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame meal, partially defatted",
+        "fdc_id": 170561
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seeds, whole, dried",
+        "fdc_id": 170150
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, almond",
+        "fdc_id": 171031
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, avocado",
+        "fdc_id": 173573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, babassu",
+        "fdc_id": 171428
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, coconut",
+        "fdc_id": 171412
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, coconut",
+        "fdc_id": 330458
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, corn",
+        "fdc_id": 748323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, grapeseed",
+        "fdc_id": 171028
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, hazelnut",
+        "fdc_id": 171427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, mustard",
+        "fdc_id": 172337
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, oat",
+        "fdc_id": 173576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, palm",
+        "fdc_id": 171015
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, peanut",
+        "fdc_id": 1750348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, poppyseed",
+        "fdc_id": 171423
+      }
+    ],
+    "query": "Sesame oil"
+  }
+}

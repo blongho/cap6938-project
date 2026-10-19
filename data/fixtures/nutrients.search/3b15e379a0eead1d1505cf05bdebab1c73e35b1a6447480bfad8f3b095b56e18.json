@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:09:05+00:00",
+  "request_sha256": "3b15e379a0eead1d1505cf05bdebab1c73e35b1a6447480bfad8f3b095b56e18",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, kimchi",
+        "fdc_id": 170392
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, raw",
+        "fdc_id": 169975
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, green, raw",
+        "fdc_id": 2346407
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, mustard, salted",
+        "fdc_id": 169891
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, napa, cooked",
+        "fdc_id": 168572
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, red, raw",
+        "fdc_id": 2346408
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, red, raw",
+        "fdc_id": 169977
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, savoy, raw",
+        "fdc_id": 170388
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, bok choy, raw",
+        "fdc_id": 2685572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, chinese (pak-choi), raw",
+        "fdc_id": 170390
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, chinese (pe-tsai), raw",
+        "fdc_id": 169979
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, japanese style, fresh, pickled",
+        "fdc_id": 169890
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, napa, leaf, destemmed, raw",
+        "fdc_id": 2727583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, common, cooked, boiled, drained, with salt",
+        "fdc_id": 168514
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, cooked, boiled, drained, without salt",
+        "fdc_id": 169976
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, red, cooked, boiled, drained, with salt",
+        "fdc_id": 168515
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, savoy, cooked, boiled, drained, with salt",
+        "fdc_id": 168516
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, red, cooked, boiled, drained, without salt",
+        "fdc_id": 169978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, savoy, cooked, boiled, drained, without salt",
+        "fdc_id": 170389
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, chinese (pak-choi), cooked, boiled, drained, with salt",
+        "fdc_id": 168517
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, with salt",
+        "fdc_id": 169337
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, common (danish, domestic, and pointed types), stored, raw",
+        "fdc_id": 169336
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",
+        "fdc_id": 170391
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt",
+        "fdc_id": 169980
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, common (danish, domestic, and pointed types), freshly harvest, raw",
+        "fdc_id": 169335
+      }
+    ],
+    "query": "Cabbage"
+  }
+}

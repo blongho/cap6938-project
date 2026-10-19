@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:19:37+00:00",
+  "request_sha256": "933ea693a1b8f6d480eb0501653bbe7bbc0a6d900403245431b0ff4fbd5ed253",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Oil, olive, salad or cooking",
+    "fdc_id": 171413,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "100.0",
+      "kcal": "884.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "13.5",
+        "unit": "tablespoon"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.5",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "216.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

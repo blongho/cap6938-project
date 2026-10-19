@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:36+00:00",
+  "request_sha256": "50502ec1f89277c55ee11104b602f1964ebfc0b507ca998078160cc9ad4e58e1",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cream, fluid, heavy whipping",
+    "fdc_id": 170859,
+    "per_100g": {
+      "carb_g": "2.84",
+      "fat_g": "36.08",
+      "kcal": "340.0",
+      "protein_g": "2.84"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "120.0",
+        "unit": "cup, whipped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "238.0",
+        "unit": "cup, fluid (yields 2 cups whipped)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "29.8",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

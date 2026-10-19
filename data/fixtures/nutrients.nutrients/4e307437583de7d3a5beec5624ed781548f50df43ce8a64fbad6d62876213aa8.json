@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:28+00:00",
+  "request_sha256": "4e307437583de7d3a5beec5624ed781548f50df43ce8a64fbad6d62876213aa8",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spearmint, fresh",
+    "fdc_id": 173475,
+    "per_100g": {
+      "carb_g": "8.41",
+      "fat_g": "0.73",
+      "kcal": "44.0",
+      "protein_g": "3.29"
+    },
+    "portions": [
+      {
+        "amount": "2.0",
+        "gram_weight": "11.4",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "2.0",
+        "gram_weight": "0.3",
+        "unit": "leaves"
+      }
+    ]
+  }
+}

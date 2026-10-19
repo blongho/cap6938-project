@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:25:41+00:00",
+  "request_sha256": "6bb7aed419e0d8d54d1dfb7aa040d298c500ccc2def948998b35cd5bb7528057",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mollusks, squid, mixed species, raw",
+    "fdc_id": 174223,
+    "per_100g": {
+      "carb_g": "3.08",
+      "fat_g": "1.38",
+      "kcal": "92.0",
+      "protein_g": "15.58"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz, boneless"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

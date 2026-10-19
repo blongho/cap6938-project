@@ -2,16 +2,24 @@
 # SPDX-License-Identifier: MIT
 """Nutrient facts for entity linking and verification (USDA FoodData Central by default)."""
 
+from collections.abc import Sequence
 from typing import Protocol
 
-from nutricart.domain.models import FoodNutrients, FoodSearchResult
+from nutricart.domain.models import FdcDataType, FoodNutrients, FoodSearchResult
 
 
 class NutrientSource(Protocol):
     """Searches foods and returns their nutrients and portions."""
 
-    def search(self, query: str, *, limit: int) -> FoodSearchResult:
-        """Return up to ``limit`` candidate foods for an ingredient name."""
+    @property
+    def name(self) -> str:
+        """Registry name, recorded in fixture keys and traces."""
+        ...
+
+    def search(
+        self, query: str, *, limit: int, data_types: Sequence[FdcDataType]
+    ) -> FoodSearchResult:
+        """Return up to ``limit`` candidate foods of the given data types for a name."""
         ...
 
     def nutrients(self, fdc_id: int) -> FoodNutrients:

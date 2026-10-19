@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:52+00:00",
+  "request_sha256": "5fd8418c611176210e2d9c3c8c2dd7761ca911c94ed07fdeda35af481ea38e2f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+    "fdc_id": 170459,
+    "per_100g": {
+      "carb_g": "18.91",
+      "fat_g": "0.47",
+      "kcal": "82.0",
+      "protein_g": "4.32"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "170.0",
+        "unit": "can (6 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "0.25",
+        "gram_weight": "66.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "262.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:21:29+00:00",
+  "request_sha256": "2a66cc18bd6ccfa0d9b251c613fda04417d9ab326412acc7c556d4c562dfa6ad",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bread, pita, whole-wheat",
+    "fdc_id": 174916,
+    "per_100g": {
+      "carb_g": "55.89",
+      "fat_g": "1.71",
+      "kcal": "262.0",
+      "protein_g": "9.8"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "64.0",
+        "unit": "pita, large (6-1/2\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "pita, small  (4\" dia)"
+      }
+    ]
+  }
+}

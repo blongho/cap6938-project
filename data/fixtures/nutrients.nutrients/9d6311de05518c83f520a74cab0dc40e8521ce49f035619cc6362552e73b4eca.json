@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:24:53+00:00",
+  "request_sha256": "9d6311de05518c83f520a74cab0dc40e8521ce49f035619cc6362552e73b4eca",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Shallots, raw",
+    "fdc_id": 170499,
+    "per_100g": {
+      "carb_g": "16.8",
+      "fat_g": "0.1",
+      "kcal": "72.0",
+      "protein_g": "2.5"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "tbsp chopped"
+      }
+    ]
+  }
+}

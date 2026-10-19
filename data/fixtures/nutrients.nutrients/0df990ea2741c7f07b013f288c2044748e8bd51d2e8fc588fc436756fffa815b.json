@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:10:45+00:00",
+  "request_sha256": "0df990ea2741c7f07b013f288c2044748e8bd51d2e8fc588fc436756fffa815b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+    "fdc_id": 173800,
+    "per_100g": {
+      "carb_g": "22.53",
+      "fat_g": "2.77",
+      "kcal": "139.0",
+      "protein_g": "7.05"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "253.0",
+        "unit": "can drained"
+      }
+    ]
+  }
+}

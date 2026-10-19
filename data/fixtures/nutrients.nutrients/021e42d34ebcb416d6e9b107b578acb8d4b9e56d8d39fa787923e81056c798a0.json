@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:24:29+00:00",
+  "request_sha256": "021e42d34ebcb416d6e9b107b578acb8d4b9e56d8d39fa787923e81056c798a0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mollusks, scallop, mixed species, raw",
+    "fdc_id": 174220,
+    "per_100g": {
+      "carb_g": "3.18",
+      "fat_g": "0.49",
+      "kcal": "69.0",
+      "protein_g": "12.06"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "30.0",
+        "unit": "unit 2 large or 5 small"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

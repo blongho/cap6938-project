@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:09:01+00:00",
+  "request_sha256": "95a827597dc5aa4026aa09316bd6c99a542291188cba77d14846538952e8cb8e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Squash, winter, butternut, raw",
+    "fdc_id": 169295,
+    "per_100g": {
+      "carb_g": "11.69",
+      "fat_g": "0.1",
+      "kcal": "45.0",
+      "protein_g": "1.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "140.0",
+        "unit": "cup, cubes"
+      }
+    ]
+  }
+}

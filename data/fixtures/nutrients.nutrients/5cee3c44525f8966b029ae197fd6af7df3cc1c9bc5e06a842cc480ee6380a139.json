@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:13:45+00:00",
+  "request_sha256": "5cee3c44525f8966b029ae197fd6af7df3cc1c9bc5e06a842cc480ee6380a139",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Egg, whole, raw, fresh",
+    "fdc_id": 171287,
+    "per_100g": {
+      "carb_g": "0.72",
+      "fat_g": "9.51",
+      "kcal": "143.0",
+      "protein_g": "12.56"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "243.0",
+        "unit": "cup (4.86 large eggs)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "44.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "56.0",
+        "unit": "extra large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "38.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "63.0",
+        "unit": "jumbo"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "50.0",
+        "unit": "large"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:26:33+00:00",
+  "request_sha256": "2ed65e737237d1e225d5ec0b0c054259a1d7616a92aebe43edc6fbcff252d6de",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tilapia, raw",
+        "fdc_id": 175176
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tilapia, cooked, dry heat",
+        "fdc_id": 175177
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, tilapia, farm raised, raw",
+        "fdc_id": 2684442
+      }
+    ],
+    "query": "Tilapia"
+  }
+}

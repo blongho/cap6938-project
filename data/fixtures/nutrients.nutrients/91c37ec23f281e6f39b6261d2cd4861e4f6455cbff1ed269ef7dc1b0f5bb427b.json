@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:31:34+00:00",
+  "request_sha256": "91c37ec23f281e6f39b6261d2cd4861e4f6455cbff1ed269ef7dc1b0f5bb427b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, cheddar, sharp, sliced",
+    "fdc_id": 170899,
+    "per_100g": {
+      "carb_g": "2.13",
+      "fat_g": "33.82",
+      "kcal": "410.0",
+      "protein_g": "24.25"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "slice (1 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "21.0",
+        "unit": "slice (3/4 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "19.0",
+        "unit": "slice (2/3 oz)"
+      }
+    ]
+  }
+}

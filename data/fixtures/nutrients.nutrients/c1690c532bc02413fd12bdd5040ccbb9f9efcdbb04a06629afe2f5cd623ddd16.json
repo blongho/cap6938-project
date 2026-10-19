@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:11:41+00:00",
+  "request_sha256": "c1690c532bc02413fd12bdd5040ccbb9f9efcdbb04a06629afe2f5cd623ddd16",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Oil, coconut",
+    "fdc_id": 171412,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "99.06",
+      "kcal": "892.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "218.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.5",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "13.6",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

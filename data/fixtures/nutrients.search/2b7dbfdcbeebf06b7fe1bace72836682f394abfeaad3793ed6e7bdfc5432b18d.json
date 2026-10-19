@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:17:13+00:00",
+  "request_sha256": "2b7dbfdcbeebf06b7fe1bace72836682f394abfeaad3793ed6e7bdfc5432b18d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower leaf-portion), raw",
+        "fdc_id": 169246
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Leeks, bulb and greens, root removed, raw",
+        "fdc_id": 2727584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower-leaf portion), freeze-dried",
+        "fdc_id": 170485
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, with salt",
+        "fdc_id": 168535
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, without salt",
+        "fdc_id": 168426
+      }
+    ],
+    "query": "Leek"
+  }
+}

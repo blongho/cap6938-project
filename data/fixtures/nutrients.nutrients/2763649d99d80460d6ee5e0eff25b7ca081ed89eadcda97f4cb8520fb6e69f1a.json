@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:10:53+00:00",
+  "request_sha256": "2763649d99d80460d6ee5e0eff25b7ca081ed89eadcda97f4cb8520fb6e69f1a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, chili powder",
+    "fdc_id": 171319,
+    "per_100g": {
+      "carb_g": "49.7",
+      "fat_g": "14.28",
+      "kcal": "282.0",
+      "protein_g": "13.46"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "8.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.7",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

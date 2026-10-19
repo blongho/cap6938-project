@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:27:17+00:00",
+  "request_sha256": "776ed52ed52d83c2f52292fb385e66ffc817e0ab069192c6a7c2e1df362d6613",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, turmeric, ground",
+        "fdc_id": 172231
+      }
+    ],
+    "query": "Turmeric"
+  }
+}

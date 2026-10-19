@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:07:45+00:00",
+  "request_sha256": "06babf3ba7575a711b20d28d02d17e0ca8b2a712ce99b0c9397539ed59fffce8",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, pepper, black",
+    "fdc_id": 170931,
+    "per_100g": {
+      "carb_g": "63.95",
+      "fat_g": "3.26",
+      "kcal": "251.0",
+      "protein_g": "10.39"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.9",
+        "unit": "tbsp, ground"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "0.1",
+        "unit": "dash"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.3",
+        "unit": "tsp, ground"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.9",
+        "unit": "tsp, whole"
+      }
+    ]
+  }
+}

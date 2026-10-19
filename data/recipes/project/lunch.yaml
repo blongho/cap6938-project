@@ -176,7 +176,7 @@ recipes:
     servings: 4
     tags: [soup, make-ahead]
     ingredients:
-      - [1, piece, butternut squash, cubed]
+      - [6, cup, butternut squash, cubed]
       - [1, piece, onion, diced]
       - [1, tbsp, ginger, grated]
       - [1000, ml, vegetable broth]
@@ -187,7 +187,7 @@ recipes:
   - id: black-bean-soup
     title: Black bean soup with lime
     meal_types: [lunch, dinner]
-    servings: 4
+    servings: 3
     tags: [soup, mexican, make-ahead]
     ingredients:
       - [2, can, black beans, rinsed]
@@ -223,7 +223,7 @@ recipes:
       - [2, tbsp, mayonnaise]
       - [1, piece, celery, finely diced]
       - [1, tsp, mustard]
-      - [6, piece, lettuce, leaves]
+      - [60, g, lettuce, leaves]
       - [1, tbsp, dill, chopped]
 
   - id: salmon-rice-bowl

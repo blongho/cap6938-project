@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:12+00:00",
+  "request_sha256": "10449c6d51d708a8494d54b84cf4adb93ac3120b35c74513885fc2a030cc604b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Rice, white, long-grain, regular, raw, enriched",
+    "fdc_id": 168877,
+    "per_100g": {
+      "carb_g": "79.95",
+      "fat_g": "0.66",
+      "kcal": "365.0",
+      "protein_g": "7.13"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "185.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

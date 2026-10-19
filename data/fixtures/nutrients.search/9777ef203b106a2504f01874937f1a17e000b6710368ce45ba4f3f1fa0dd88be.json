@@ -1,0 +1,65 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:06:37+00:00",
+  "request_sha256": "9777ef203b106a2504f01874937f1a17e000b6710368ce45ba4f3f1fa0dd88be",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, balsamic",
+        "fdc_id": 172241
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, cider",
+        "fdc_id": 173469
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, distilled",
+        "fdc_id": 172237
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, red wine",
+        "fdc_id": 172240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Balsam-pear (bitter gourd), pods, raw",
+        "fdc_id": 168393
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Balsam-pear (bitter gourd), leafy tips, raw",
+        "fdc_id": 168391
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, home recipe, vinegar and oil",
+        "fdc_id": 171417
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Balsam-pear (bitter gourd), pods, cooked, boiled, drained, with salt",
+        "fdc_id": 168496
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Balsam-pear (bitter gourd), leafy tips, cooked, boiled, drained, with salt",
+        "fdc_id": 168495
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt",
+        "fdc_id": 168394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Balsam-pear (bitter gourd), leafy tips, cooked, boiled, drained, without salt",
+        "fdc_id": 168392
+      }
+    ],
+    "query": "Balsamic vinegar"
+  }
+}

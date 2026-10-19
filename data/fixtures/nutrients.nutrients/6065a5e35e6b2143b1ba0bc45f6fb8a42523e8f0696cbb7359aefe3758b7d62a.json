@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:44+00:00",
+  "request_sha256": "6065a5e35e6b2143b1ba0bc45f6fb8a42523e8f0696cbb7359aefe3758b7d62a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Leavening agents, yeast, baker's, active dry",
+    "fdc_id": 175043,
+    "per_100g": {
+      "carb_g": "41.22",
+      "fat_g": "7.61",
+      "kcal": "325.0",
+      "protein_g": "40.44"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "12.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "7.2",
+        "unit": "packet"
+      }
+    ]
+  }
+}

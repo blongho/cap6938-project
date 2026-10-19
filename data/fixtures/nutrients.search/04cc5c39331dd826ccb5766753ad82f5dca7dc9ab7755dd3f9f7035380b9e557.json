@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:16:13+00:00",
+  "request_sha256": "04cc5c39331dd826ccb5766753ad82f5dca7dc9ab7755dd3f9f7035380b9e557",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Honey",
+        "fdc_id": 169640
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, HONEY BUNCHES OF OATS, honey roasted",
+        "fdc_id": 168138
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, honey, smoked, cooked",
+        "fdc_id": 174611
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Honey roll sausage, beef",
+        "fdc_id": 172943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with honey, dry",
+        "fdc_id": 170968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, honey-combed, with peanut butter",
+        "fdc_id": 167546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dressing, honey mustard, fat-free",
+        "fdc_id": 171046
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds, honey roasted, unblanched",
+        "fdc_id": 168592
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, honey mustard, regular",
+        "fdc_id": 171043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cinnamon buns, frosted (includes honey buns)",
+        "fdc_id": 167940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, graham crackers, plain or honey, lowfat",
+        "fdc_id": 174083
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oscar Mayer, Chicken Breast (honey glazed)",
+        "fdc_id": 172945
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, mixed, with honey, prepared with whole milk",
+        "fdc_id": 173532
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with honey, prepared with whole milk",
+        "fdc_id": 172298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, rice, with honey, prepared with whole milk",
+        "fdc_id": 172300
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, NESTLE, BIT-O'-HONEY Candy Chews",
+        "fdc_id": 167564
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, TOBLERONE, milk chocolate with honey and almond nougat",
+        "fdc_id": 167947
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, graham crackers, plain or honey (includes cinnamon)",
+        "fdc_id": 174957
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, honey mustard dressing, reduced calorie",
+        "fdc_id": 171034
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, green, ready to drink, ginseng and honey, sweetened",
+        "fdc_id": 171883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, MALT-O-MEAL, Honey BUZZERS",
+        "fdc_id": 174642
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, HONEY BUNCHES OF OATS, with almonds",
+        "fdc_id": 169859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, Honey Nut Shredded Wheat",
+        "fdc_id": 173894
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, QUAKER, HONEY GRAHAM OH!S",
+        "fdc_id": 174621
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+        "fdc_id": 172758
+      }
+    ],
+    "query": "Honey"
+  }
+}

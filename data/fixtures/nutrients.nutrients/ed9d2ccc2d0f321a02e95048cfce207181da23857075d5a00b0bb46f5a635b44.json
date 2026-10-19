@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:07:05+00:00",
+  "request_sha256": "ed9d2ccc2d0f321a02e95048cfce207181da23857075d5a00b0bb46f5a635b44",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Basil, fresh",
+    "fdc_id": 172232,
+    "per_100g": {
+      "carb_g": "2.65",
+      "fat_g": "0.64",
+      "kcal": "23.0",
+      "protein_g": "3.15"
+    },
+    "portions": [
+      {
+        "amount": "2.0",
+        "gram_weight": "5.3",
+        "unit": "tbsp, chopped"
+      },
+      {
+        "amount": "5.0",
+        "gram_weight": "2.5",
+        "unit": "leaves"
+      },
+      {
+        "amount": "0.25",
+        "gram_weight": "6.0",
+        "unit": "cup leaves, whole"
+      }
+    ]
+  }
+}

@@ -35,8 +35,28 @@ All notable changes to this project are documented here. The format follows
 - A recipe library of 163 project-written recipes (CC BY 4.0), authored as YAML and normalized
   by codegen into `data/recipes/recipes.jsonl`. The build fails on an unknown ingredient or a
   license off the allowlist, and tests check coverage of every diet and allergen (ADR-021).
+- Nutrition (build step 6):
+  - A FoodData Central adapter behind the `NutrientSource` port. The key travels in the
+    `X-Api-Key` header, never in the URL.
+  - A managed nutrient port with keyed caching and fixture replay.
+  - A naive word-based linker.
+  - A committed nutrient table, `data/nutrition/ingredients.jsonl`, which codegen rebuilds
+    from recorded FoodData Central responses. Reviewed overrides close the table's gaps
+    (ADR-025).
+  - Unit-to-gram conversion from FoodData Central portions.
+  - A `Decimal` verifier for recipe and plan totals against energy and macronutrient
+    targets.
+  - `python -m nutricart.nutrition`, a per-recipe report, and a test that every recipe's
+    energy per serving is plausible.
+- `uv run nox -s record -- nutrients` records FoodData Central responses for the table.
 
 ### Changed
+
+- Five recipes were corrected after the nutrient check:
+  - Lettuce leaves are now weighed in grams, because "piece" weighs a whole head.
+  - Butternut squash is measured in cups and shallot in tablespoons.
+  - The black bean soup serves 3 instead of 4.
+  - The chia pudding uses 200 ml of coconut milk.
 
 - The default mode is `live`. Without the live keys, and unless a mode is set explicitly,
   NutriCart falls back to `offline`. Live and cached modes reject a read-only cache.

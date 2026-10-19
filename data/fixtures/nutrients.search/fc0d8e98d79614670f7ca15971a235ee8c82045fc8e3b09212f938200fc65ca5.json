@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:12:25+00:00",
+  "request_sha256": "fc0d8e98d79614670f7ca15971a235ee8c82045fc8e3b09212f938200fc65ca5",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornstarch",
+        "fdc_id": 169698
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, Pretzels, gluten- free made with cornstarch and potato flour",
+        "fdc_id": 174806
+      }
+    ],
+    "query": "Cornstarch"
+  }
+}

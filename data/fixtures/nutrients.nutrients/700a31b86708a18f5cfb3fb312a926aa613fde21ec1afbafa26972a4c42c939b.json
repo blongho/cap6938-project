@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:17:49+00:00",
+  "request_sha256": "700a31b86708a18f5cfb3fb312a926aa613fde21ec1afbafa26972a4c42c939b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mangos, raw",
+    "fdc_id": 169910,
+    "per_100g": {
+      "carb_g": "14.98",
+      "fat_g": "0.38",
+      "kcal": "60.0",
+      "protein_g": "0.82"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "336.0",
+        "unit": "fruit without refuse"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "165.0",
+        "unit": "cup pieces"
+      }
+    ]
+  }
+}

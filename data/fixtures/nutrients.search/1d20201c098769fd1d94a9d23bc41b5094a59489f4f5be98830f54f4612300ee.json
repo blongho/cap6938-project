@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:19:49+00:00",
+  "request_sha256": "1d20201c098769fd1d94a9d23bc41b5094a59489f4f5be98830f54f4612300ee",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Marmalade, orange",
+        "fdc_id": 168819
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sherbet, orange",
+        "fdc_id": 167577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange",
+        "fdc_id": 171354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, orange",
+        "fdc_id": 174854
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange peel, raw",
+        "fdc_id": 169103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, Florida",
+        "fdc_id": 169918
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oranges, raw, navels",
+        "fdc_id": 746771
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, with peel",
+        "fdc_id": 169919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, orange, raw",
+        "fdc_id": 170502
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apple",
+        "fdc_id": 171355
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apricot",
+        "fdc_id": 170961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and banana",
+        "fdc_id": 170962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and pineapple",
+        "fdc_id": 170963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange-carrot",
+        "fdc_id": 169043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, prune and orange",
+        "fdc_id": 171356
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange juice drink",
+        "fdc_id": 169044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry-orange relish, canned",
+        "fdc_id": 173962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, roughy, orange, raw",
+        "fdc_id": 175133
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, canned, unsweetened",
+        "fdc_id": 169099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange Pineapple Juice Blend",
+        "fdc_id": 167792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, California, valencias",
+        "fdc_id": 169916
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, orange, raw",
+        "fdc_id": 2258591
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, orange chicken",
+        "fdc_id": 167679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tangerines, (mandarin oranges), raw",
+        "fdc_id": 169105
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, GERBER, Banana with orange medley",
+        "fdc_id": 169792
+      }
+    ],
+    "query": "Orange"
+  }
+}

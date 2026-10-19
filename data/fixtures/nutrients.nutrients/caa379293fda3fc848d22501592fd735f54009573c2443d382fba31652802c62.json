@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:31:07+00:00",
+  "request_sha256": "caa379293fda3fc848d22501592fd735f54009573c2443d382fba31652802c62",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, almond butter, plain, with salt added",
+    "fdc_id": 168603,
+    "per_100g": {
+      "carb_g": "18.82",
+      "fat_g": "55.5",
+      "kcal": "614.0",
+      "protein_g": "20.96"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "250.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

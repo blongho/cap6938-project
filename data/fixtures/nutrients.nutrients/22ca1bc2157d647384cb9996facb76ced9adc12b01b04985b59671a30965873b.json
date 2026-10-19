@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:24:37+00:00",
+  "request_sha256": "22ca1bc2157d647384cb9996facb76ced9adc12b01b04985b59671a30965873b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Oil, sesame, salad or cooking",
+    "fdc_id": 171016,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "100.0",
+      "kcal": "884.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "13.6",
+        "unit": "tablespoon"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.5",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "218.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

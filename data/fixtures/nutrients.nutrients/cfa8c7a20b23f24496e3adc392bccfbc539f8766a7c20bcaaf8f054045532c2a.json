@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:31:11+00:00",
+  "request_sha256": "cfa8c7a20b23f24496e3adc392bccfbc539f8766a7c20bcaaf8f054045532c2a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beans, black turtle, mature seeds, canned",
+    "fdc_id": 175188,
+    "per_100g": {
+      "carb_g": "16.55",
+      "fat_g": "0.29",
+      "kcal": "91.0",
+      "protein_g": "6.03"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "240.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

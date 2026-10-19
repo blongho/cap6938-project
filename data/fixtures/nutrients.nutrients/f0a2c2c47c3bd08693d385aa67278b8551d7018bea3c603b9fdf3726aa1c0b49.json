@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:27:45+00:00",
+  "request_sha256": "f0a2c2c47c3bd08693d385aa67278b8551d7018bea3c603b9fdf3726aa1c0b49",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Oil, vegetable, soybean, refined",
+    "fdc_id": 172370,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "100.0",
+      "kcal": "884.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "13.6",
+        "unit": "tablespoon"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.5",
+        "unit": "teaspoon"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "218.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

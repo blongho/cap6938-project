@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:08+00:00",
+  "request_sha256": "bb20aea00f3fd764e765c44ceeae101c8e5671f4b5f807745ff461020a99e6f2",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+    "fdc_id": 174036,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "20.0",
+      "kcal": "254.0",
+      "protein_g": "17.17"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

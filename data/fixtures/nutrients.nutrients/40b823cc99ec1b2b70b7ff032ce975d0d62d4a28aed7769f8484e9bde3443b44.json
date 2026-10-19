@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:14:25+00:00",
+  "request_sha256": "40b823cc99ec1b2b70b7ff032ce975d0d62d4a28aed7769f8484e9bde3443b44",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Soup, stock, fish, home-prepared",
+    "fdc_id": 172885,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.81",
+      "kcal": "16.0",
+      "protein_g": "2.26"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "233.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

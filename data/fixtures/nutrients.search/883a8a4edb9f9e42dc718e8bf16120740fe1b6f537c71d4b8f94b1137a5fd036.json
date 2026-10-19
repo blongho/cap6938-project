@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:07:17+00:00",
+  "request_sha256": "883a8a4edb9f9e42dc718e8bf16120740fe1b6f537c71d4b8f94b1137a5fd036",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth, cubed, dry",
+        "fdc_id": 171561
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth or bouillon, powder, dry",
+        "fdc_id": 171560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth, cubed, prepared with water",
+        "fdc_id": 172923
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, SWANSON, beef broth, lower sodium",
+        "fdc_id": 171179
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, vegetable with beef broth, canned, condensed",
+        "fdc_id": 171164
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth bouillon and consomme, canned, condensed",
+        "fdc_id": 171548
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth or bouillon canned, ready-to-serve",
+        "fdc_id": 171538
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth or bouillon, powder, prepared with water",
+        "fdc_id": 172922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth, less/reduced sodium, ready to serve",
+        "fdc_id": 172889
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth, bouillon, consomme, prepared with equal volume water",
+        "fdc_id": 174557
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, vegetable with beef broth, canned, prepared with equal volume water",
+        "fdc_id": 172921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish broth",
+        "fdc_id": 171606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, canned, no broth",
+        "fdc_id": 171110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, SWANSON, vegetable broth",
+        "fdc_id": 171180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, canned, meat only, with broth",
+        "fdc_id": 171099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth cubes, dry",
+        "fdc_id": 171563
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth or bouillon, dry",
+        "fdc_id": 171562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth, canned, condensed",
+        "fdc_id": 171542
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth, ready-to-serve",
+        "fdc_id": 174536
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, vegetable broth, ready to serve",
+        "fdc_id": 171583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, canned, meat only, with broth",
+        "fdc_id": 171101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth, low sodium, canned",
+        "fdc_id": 171609
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, corned beef, canned",
+        "fdc_id": 170602
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth cubes, dry, prepared with water",
+        "fdc_id": 174566
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth or bouillon, dry, prepared with water",
+        "fdc_id": 172924
+      }
+    ],
+    "query": "Beef broth"
+  }
+}

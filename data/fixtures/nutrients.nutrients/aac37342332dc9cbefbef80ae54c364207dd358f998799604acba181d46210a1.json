@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:20:25+00:00",
+  "request_sha256": "aac37342332dc9cbefbef80ae54c364207dd358f998799604acba181d46210a1",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Parsley, fresh",
+    "fdc_id": 170416,
+    "per_100g": {
+      "carb_g": "6.33",
+      "fat_g": "0.79",
+      "kcal": "36.0",
+      "protein_g": "2.97"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "60.0",
+        "unit": "cup chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "3.8",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "10.0",
+        "gram_weight": "10.0",
+        "unit": "sprigs"
+      }
+    ]
+  }
+}

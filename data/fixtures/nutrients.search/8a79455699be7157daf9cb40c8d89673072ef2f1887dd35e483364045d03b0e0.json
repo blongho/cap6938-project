@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:20:09+00:00",
+  "request_sha256": "8a79455699be7157daf9cb40c8d89673072ef2f1887dd35e483364045d03b0e0",
+  "response": {
+    "candidates": [],
+    "query": "Parmigiano-Reggiano"
+  }
+}

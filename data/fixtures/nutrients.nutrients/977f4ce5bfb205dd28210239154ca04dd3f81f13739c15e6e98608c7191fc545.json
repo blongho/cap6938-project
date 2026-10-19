@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:11:25+00:00",
+  "request_sha256": "977f4ce5bfb205dd28210239154ca04dd3f81f13739c15e6e98608c7191fc545",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, coconut meat, raw",
+    "fdc_id": 170169,
+    "per_100g": {
+      "carb_g": "15.23",
+      "fat_g": "33.49",
+      "kcal": "354.0",
+      "protein_g": "3.33"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "80.0",
+        "unit": "cup, shredded"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "397.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "45.0",
+        "unit": "piece (2\" x 2\" x 1/2\")"
+      }
+    ]
+  }
+}

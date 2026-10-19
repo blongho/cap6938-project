@@ -35,6 +35,9 @@ nutricart-api = "nutricart.interfaces.api.__main__:main"
 [project.entry-points."nutricart.llm_providers"]
 groq = "nutricart.adapters.llm.groq:create"
 
+[project.entry-points."nutricart.nutrient_sources"]
+fdc = "nutricart.adapters.nutrients.fdc:create"
+
 [build-system]
 requires = ["uv_build>=0.11.2,<0.12"]
 build-backend = "uv_build"

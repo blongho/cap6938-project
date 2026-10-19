@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:25:01+00:00",
+  "request_sha256": "ed4bc28e9541ff920d1f879167e753851a08a144bcaef491ba9ea8449cc7db73",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crustaceans, shrimp, raw",
+    "fdc_id": 175179,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.51",
+      "kcal": "85.0",
+      "protein_g": "20.1"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

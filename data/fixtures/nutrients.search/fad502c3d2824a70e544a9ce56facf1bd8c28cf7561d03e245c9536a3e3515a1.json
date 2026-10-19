@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:13:49+00:00",
+  "request_sha256": "fad502c3d2824a70e544a9ce56facf1bd8c28cf7561d03e245c9536a3e3515a1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, dry, enriched",
+        "fdc_id": 169731
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, dry, unenriched",
+        "fdc_id": 169755
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, enriched, cooked",
+        "fdc_id": 169732
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, spinach, enriched, cooked",
+        "fdc_id": 169734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, spinach, enriched, dry",
+        "fdc_id": 169733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, cooked, enriched, with added salt",
+        "fdc_id": 168919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, cooked, unenriched, with added salt",
+        "fdc_id": 169762
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, unenriched, cooked, without added salt",
+        "fdc_id": 168926
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg white",
+        "fdc_id": 747997
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg whole",
+        "fdc_id": 748967
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg yolk",
+        "fdc_id": 748236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice noodles, cooked",
+        "fdc_id": 168914
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice noodles, dry",
+        "fdc_id": 169742
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, egg",
+        "fdc_id": 174901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, chinese, chow mein",
+        "fdc_id": 168905
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, japanese, soba, cooked",
+        "fdc_id": 168907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, japanese, soba, dry",
+        "fdc_id": 168906
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, japanese, somen, cooked",
+        "fdc_id": 168909
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, japanese, somen, dry",
+        "fdc_id": 168908
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, egg",
+        "fdc_id": 172741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg substitute, powder",
+        "fdc_id": 173429
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      }
+    ],
+    "query": "Egg noodles"
+  }
+}

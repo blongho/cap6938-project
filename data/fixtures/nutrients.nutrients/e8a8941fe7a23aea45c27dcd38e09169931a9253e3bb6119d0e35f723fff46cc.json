@@ -1,0 +1,53 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:48+00:00",
+  "request_sha256": "e8a8941fe7a23aea45c27dcd38e09169931a9253e3bb6119d0e35f723fff46cc",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tortillas, ready-to-bake or -fry, flour, refrigerated",
+    "fdc_id": 175037,
+    "per_100g": {
+      "carb_g": "49.38",
+      "fat_g": "7.99",
+      "kcal": "306.0",
+      "protein_g": "8.2"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "117.0",
+        "unit": "tortilla (approx 12\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "407.0",
+        "unit": "package"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "48.0",
+        "unit": "tortilla"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "30.0",
+        "unit": "tortilla medium (approx 6\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "49.0",
+        "unit": "tortilla (approx 7-8\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "72.0",
+        "unit": "tortilla (approx 10\" dia)"
+      }
+    ]
+  }
+}

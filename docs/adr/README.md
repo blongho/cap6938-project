@@ -26,3 +26,4 @@ each have a file here.
 | [022](022-kroger-terms.md) | What Kroger's API terms require of the commerce step | Accepted | 2026-10-19 |
 | [023](023-archive-evaluation-library.md) | A second, external recipe library from open-recipe-archive, used only for evaluation | Accepted | 2026-10-19 |
 | [024](024-conversational-revision-agent.md) | A conversational revision agent that edits the plan through typed actions | Accepted | 2026-10-19 |
+| [025](025-committed-nutrient-table.md) | Nutrition from a committed ingredient table, built from recorded FoodData Central data | Accepted | 2026-10-19 |

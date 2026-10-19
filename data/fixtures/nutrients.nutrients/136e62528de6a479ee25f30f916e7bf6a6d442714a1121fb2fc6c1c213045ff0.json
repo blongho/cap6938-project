@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:27:13+00:00",
+  "request_sha256": "136e62528de6a479ee25f30f916e7bf6a6d442714a1121fb2fc6c1c213045ff0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Turkey, Ground, raw",
+    "fdc_id": 171505,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "7.66",
+      "kcal": "148.0",
+      "protein_g": "19.66"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "453.6",
+        "unit": "lb"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "114.0",
+        "unit": "patty, 4 oz"
+      },
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

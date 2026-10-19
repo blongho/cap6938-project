@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:25:45+00:00",
+  "request_sha256": "f4bc9b8d3e0e460b7fa63748f156f8c778c41cf96951d0b120bd6a5ea1a13267",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Strawberries, raw",
+        "fdc_id": 167762
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Strawberries, raw",
+        "fdc_id": 2346409
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toppings, strawberry",
+        "fdc_id": 168758
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Guavas, strawberry, raw",
+        "fdc_id": 173045
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, strawberry",
+        "fdc_id": 168810
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Strawberry Sundae",
+        "fdc_id": 172062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, sundae, strawberry",
+        "fdc_id": 172036
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kefir, lowfat, strawberry, LIFEWAY",
+        "fdc_id": 171301
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Strawberry soy yogurt",
+        "fdc_id": 175228
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Strawberries, frozen, sweetened, sliced",
+        "fdc_id": 168174
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, strawberry, lowfat",
+        "fdc_id": 171300
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, strawberry, nonfat",
+        "fdc_id": 330415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, strawberry, nonfat",
+        "fdc_id": 170901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, banana and strawberry, junior",
+        "fdc_id": 170998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Kiwi Strawberry Juice Drink",
+        "fdc_id": 174111
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, shake, fast food, strawberry",
+        "fdc_id": 175102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, TWIZZLERS Strawberry Twists Candy",
+        "fdc_id": 167583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Banana-Strawberry soy yogurt",
+        "fdc_id": 175230
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Strawberry-flavor beverage mix, powder",
+        "fdc_id": 174869
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, strawberry, DANNON OIKOS",
+        "fdc_id": 171297
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Strawberry Filled",
+        "fdc_id": 175076
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, V8 SPLASH Smoothies, Strawberry Banana",
+        "fdc_id": 174829
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, ODWALLA, strawberry banana",
+        "fdc_id": 168213
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, strawberry, DANNON OIKOS",
+        "fdc_id": 171299
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, V8 SPLASH Juice Drinks, Strawberry Banana",
+        "fdc_id": 174168
+      }
+    ],
+    "query": "Strawberry"
+  }
+}

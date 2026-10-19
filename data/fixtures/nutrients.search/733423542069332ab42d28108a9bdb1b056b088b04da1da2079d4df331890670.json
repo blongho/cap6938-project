@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:08:09+00:00",
+  "request_sha256": "733423542069332ab42d28108a9bdb1b056b088b04da1da2079d4df331890670",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, crumbs, dry, grated, plain",
+        "fdc_id": 174928
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, crumbs, dry, grated, seasoned",
+        "fdc_id": 172806
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+        "fdc_id": 174924
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nabisco, Nabisco Oreo Crunchies, Cookie Crumb Topping",
+        "fdc_id": 175084
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, cinnamon with crumb topping, commercially prepared, enriched",
+        "fdc_id": 172700
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, cinnamon with crumb topping, commercially prepared, unenriched",
+        "fdc_id": 175052
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, cinnamon with crumb topping, dry mix, prepared",
+        "fdc_id": 174938
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cinnamon",
+        "fdc_id": 171849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, Italian",
+        "fdc_id": 174913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal",
+        "fdc_id": 172678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, potato",
+        "fdc_id": 167943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pumpernickel",
+        "fdc_id": 174918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye",
+        "fdc_id": 172684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat",
+        "fdc_id": 172686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cracked-wheat",
+        "fdc_id": 172672
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, mulitgrain, commercial",
+        "fdc_id": 2758995
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran",
+        "fdc_id": 172676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal, toasted",
+        "fdc_id": 172679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, enriched",
+        "fdc_id": 172680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, unenriched",
+        "fdc_id": 172817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rice bran",
+        "fdc_id": 174923
+      }
+    ],
+    "query": "bread crumbs"
+  }
+}

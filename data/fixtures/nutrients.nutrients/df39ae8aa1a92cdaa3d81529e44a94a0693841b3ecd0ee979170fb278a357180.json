@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:21+00:00",
+  "request_sha256": "df39ae8aa1a92cdaa3d81529e44a94a0693841b3ecd0ee979170fb278a357180",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pork, cured, bacon, unprepared",
+    "fdc_id": 168277,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "37.13",
+      "kcal": "393.0",
+      "protein_g": "13.66"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "442.0",
+        "unit": "package"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "slice raw"
+      },
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

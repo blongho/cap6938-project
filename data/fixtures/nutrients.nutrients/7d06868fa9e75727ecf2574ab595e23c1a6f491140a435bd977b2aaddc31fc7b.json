@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:17:09+00:00",
+  "request_sha256": "7d06868fa9e75727ecf2574ab595e23c1a6f491140a435bd977b2aaddc31fc7b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lamb, ground, raw",
+    "fdc_id": 174370,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "23.41",
+      "kcal": "282.0",
+      "protein_g": "16.56"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

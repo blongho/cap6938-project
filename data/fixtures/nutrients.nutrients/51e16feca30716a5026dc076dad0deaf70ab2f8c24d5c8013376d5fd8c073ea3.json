@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:20+00:00",
+  "request_sha256": "51e16feca30716a5026dc076dad0deaf70ab2f8c24d5c8013376d5fd8c073ea3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, salmon, Atlantic, farmed, raw",
+    "fdc_id": 175167,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "13.42",
+      "kcal": "208.0",
+      "protein_g": "20.42"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "198.0",
+        "unit": "fillet"
+      }
+    ]
+  }
+}

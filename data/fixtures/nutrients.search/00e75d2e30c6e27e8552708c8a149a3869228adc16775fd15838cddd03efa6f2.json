@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:23:01+00:00",
+  "request_sha256": "00e75d2e30c6e27e8552708c8a149a3869228adc16775fd15838cddd03efa6f2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 746766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 170851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, ricotta, part skim milk",
+        "fdc_id": 171248
+      }
+    ],
+    "query": "Ricotta"
+  }
+}

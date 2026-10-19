@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:14:33+00:00",
+  "request_sha256": "cbfb2e320ee866158aa9f6a98e3778d5cb724cde56980dce57eee77d9e6c344f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flaxseed, ground",
+        "fdc_id": 2262075
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, flaxseed",
+        "fdc_id": 169414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, flaxseed, contains added sliced flaxseed",
+        "fdc_id": 171442
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, flaxseed, cold pressed",
+        "fdc_id": 167702
+      }
+    ],
+    "query": "flaxseed"
+  }
+}

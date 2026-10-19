@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:46:12+00:00",
+  "request_sha256": "f2f822af14088387b7ec6fb9ac97ad39b05e54243c2457e48a53bdc419163e09",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Squash, summer, zucchini, includes skin, raw",
+    "fdc_id": 169291,
+    "per_100g": {
+      "carb_g": "3.11",
+      "fat_g": "0.32",
+      "kcal": "17.0",
+      "protein_g": "1.21"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "323.0",
+        "unit": "large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "196.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "9.9",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "118.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "124.0",
+        "unit": "cup, chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "113.0",
+        "unit": "cup, sliced"
+      }
+    ]
+  }
+}

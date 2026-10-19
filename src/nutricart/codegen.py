@@ -10,6 +10,8 @@ Artifact                               Source
 ``docs/api/error-codes.md``             ``domain/errors.py`` and the API status map
 ``data/kg/kg.ttl``                      every ``data/kg/*.yaml`` file
 ``data/recipes/recipes.jsonl``          ``data/recipes/*/*.yaml``, resolved through the KG
+``data/nutrition/ingredients.jsonl``    recorded FoodData Central fixtures, the recipes and
+                                       ``data/nutrition/overrides.yaml``
 =====================================  ===============================================
 
 Run ``uv run nox -s codegen`` to write them, or ``python -m nutricart.codegen --check`` to
@@ -31,6 +33,7 @@ OPENAPI_PATH: Final = Path("docs/api/openapi.json")
 ERROR_CODES_PATH: Final = Path("docs/api/error-codes.md")
 KG_TURTLE_PATH: Final = Path("data/kg/kg.ttl")
 RECIPES_PATH: Final = Path("data/recipes/recipes.jsonl")
+NUTRITION_PATH: Final = Path("data/nutrition/ingredients.jsonl")
 
 
 def _load_yaml(path: Path) -> object:
@@ -133,6 +136,40 @@ def render_recipe_library(root: Path) -> str:
     return render_recipes(build_recipes(root / RECIPES_PATH.parent, kg))
 
 
+def render_nutrition(root: Path) -> str:
+    """Render the nutrient table by replaying the committed FoodData Central fixtures."""
+    from nutricart.config import load_settings
+    from nutricart.domain.errors import CacheMiss, ConfigError
+    from nutricart.kg.loader import load_knowledge_graph
+    from nutricart.middleware.nutrients import ManagedNutrients
+    from nutricart.middleware.stack import build_fixture_store, build_invoker
+    from nutricart.nutrition.table import (
+        OVERRIDES_FILE,
+        build_nutrition_table,
+        load_overrides,
+        render_nutrition_table,
+    )
+    from nutricart.recipes.library import build_recipes
+    from nutricart.registry import create_nutrient_source
+
+    settings = load_settings(root=root, mode="offline", use_env_file=False)
+    kg = load_knowledge_graph(root / "data" / "kg")
+    recipes = build_recipes(root / RECIPES_PATH.parent, kg)
+    invoker = build_invoker(
+        settings, "nutrients", tracer=None, cache_store=build_fixture_store(settings)
+    )
+    source = ManagedNutrients(create_nutrient_source(settings), invoker)
+    overrides = load_overrides(root / "data" / OVERRIDES_FILE)
+    try:
+        rows = build_nutrition_table(kg, recipes, source, settings.nutrition, overrides)
+    except CacheMiss:
+        raise ConfigError(
+            "A FoodData Central response the nutrient table needs is not recorded. "
+            "Run `uv run nox -s record -- nutrients` with FDC_API_KEY set."
+        ) from None
+    return render_nutrition_table(rows)
+
+
 def targets(root: Path) -> Mapping[Path, Callable[[], str]]:
     """Every generated artifact and how to render it."""
     return {
@@ -141,6 +178,7 @@ def targets(root: Path) -> Mapping[Path, Callable[[], str]]:
         ERROR_CODES_PATH: render_error_codes,
         KG_TURTLE_PATH: lambda: render_kg_turtle(root / "data" / "kg"),
         RECIPES_PATH: lambda: render_recipe_library(root),
+        NUTRITION_PATH: lambda: render_nutrition(root),
     }
 
 

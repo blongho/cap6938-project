@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:48+00:00",
+  "request_sha256": "01610e4e446386075dce050d96229264281995cbb904a4165b77499e95908121",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, oregano, dried",
+    "fdc_id": 171328,
+    "per_100g": {
+      "carb_g": "68.92",
+      "fat_g": "4.28",
+      "kcal": "265.0",
+      "protein_g": "9.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "1.0",
+        "unit": "tsp, leaves"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "1.8",
+        "unit": "tsp, ground"
+      }
+    ]
+  }
+}

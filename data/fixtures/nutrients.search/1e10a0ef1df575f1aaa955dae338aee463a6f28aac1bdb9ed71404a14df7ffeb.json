@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:21:25+00:00",
+  "request_sha256": "1e10a0ef1df575f1aaa955dae338aee463a6f28aac1bdb9ed71404a14df7ffeb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, white, enriched",
+        "fdc_id": 174915
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, white, unenriched",
+        "fdc_id": 172816
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, whole-wheat",
+        "fdc_id": 174916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, pita chips, salted",
+        "fdc_id": 173147
+      }
+    ],
+    "query": "Pita"
+  }
+}

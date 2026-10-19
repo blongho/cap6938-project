@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:12:01+00:00",
+  "request_sha256": "d92fc6279ddae20675aaf31562d850eb6ad99c616a7428e2b82e59155b08e2f3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Corn, sweet, white, raw",
+    "fdc_id": 168538,
+    "per_100g": {
+      "carb_g": "19.02",
+      "fat_g": "1.18",
+      "kcal": "86.0",
+      "protein_g": "3.22"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "143.0",
+        "unit": "ear, large (7-3/4\" to 9\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "154.0",
+        "unit": "cup kernels"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "73.0",
+        "unit": "ear, small (5-1/2\" to 6-1/2\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "90.0",
+        "unit": "ear, medium (6-3/4\" to 7-1/2\" long)"
+      }
+    ]
+  }
+}

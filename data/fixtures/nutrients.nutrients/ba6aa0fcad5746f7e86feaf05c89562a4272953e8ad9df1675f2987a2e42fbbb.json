@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:19:53+00:00",
+  "request_sha256": "ba6aa0fcad5746f7e86feaf05c89562a4272953e8ad9df1675f2987a2e42fbbb",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Oranges, raw, Florida",
+    "fdc_id": 169918,
+    "per_100g": {
+      "carb_g": "11.54",
+      "fat_g": "0.21",
+      "kcal": "46.0",
+      "protein_g": "0.7"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "151.0",
+        "unit": "fruit (2-11/16\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "141.0",
+        "unit": "fruit (2-5/8\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "185.0",
+        "unit": "cup sections, without membranes"
+      }
+    ]
+  }
+}

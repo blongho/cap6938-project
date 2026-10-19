@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:11:53+00:00",
+  "request_sha256": "4509dda3e244523e566566d5d224acb09e7f2e8bb6b89ab1f31f63238c2229a4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander seed",
+        "fdc_id": 170922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Coriander (cilantro) leaves, raw",
+        "fdc_id": 169997
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander leaf, dried",
+        "fdc_id": 170921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seasoning mix, dry, sazon, coriander & annatto",
+        "fdc_id": 172242
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadfruit seeds, boiled",
+        "fdc_id": 170145
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadfruit seeds, raw",
+        "fdc_id": 170144
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadfruit seeds, roasted",
+        "fdc_id": 170595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, chia seeds, dried",
+        "fdc_id": 170554
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, hemp seed, hulled",
+        "fdc_id": 170148
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, lotus seeds, dried",
+        "fdc_id": 170149
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, lotus seeds, raw",
+        "fdc_id": 168591
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadnut tree seeds, dried",
+        "fdc_id": 170553
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadnut tree seeds, raw",
+        "fdc_id": 170552
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Seeds, pumpkin seeds (pepitas), raw",
+        "fdc_id": 2515380
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, safflower seed kernels, dried",
+        "fdc_id": 170558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seeds, whole, dried",
+        "fdc_id": 170150
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sunflower seed kernels, dried",
+        "fdc_id": 170562
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Seeds, sunflower seed, kernel, raw",
+        "fdc_id": 2515381
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, watermelon seed kernels, dried",
+        "fdc_id": 169407
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raisins, seeded",
+        "fdc_id": 168166
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, flaxseed",
+        "fdc_id": 169414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, pumpkin and squash seed kernels, dried",
+        "fdc_id": 170556
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, safflower seed meal, partially defatted",
+        "fdc_id": 170559
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seed kernels, dried (decorticated)",
+        "fdc_id": 169412
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seeds, whole, roasted and toasted",
+        "fdc_id": 170151
+      }
+    ],
+    "query": "Coriander seed"
+  }
+}

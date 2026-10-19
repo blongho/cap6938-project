@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:10:38+00:00",
+  "request_sha256": "136cf4d912a72e701d565eb6df38c59f9c1ecc8a942d3e46c9c35861106b0d00",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Soup, chicken broth, ready-to-serve",
+    "fdc_id": 174536,
+    "per_100g": {
+      "carb_g": "0.44",
+      "fat_g": "0.21",
+      "kcal": "6.0",
+      "protein_g": "0.64"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "249.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

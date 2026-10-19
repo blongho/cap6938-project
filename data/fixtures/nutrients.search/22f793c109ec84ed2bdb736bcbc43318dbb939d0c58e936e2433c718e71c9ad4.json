@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:21:10+00:00",
+  "request_sha256": "22f793c109ec84ed2bdb736bcbc43318dbb939d0c58e936e2433c718e71c9ad4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Refried beans, canned (pinto)",
+        "fdc_id": 2758984
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Pinto (0% moisture)",
+        "fdc_id": 747445
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, canned, drained solids",
+        "fdc_id": 174286
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, immature seeds, frozen, unprepared",
+        "fdc_id": 169958
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, sprouted, raw",
+        "fdc_id": 170086
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, pinto bean and hominy, badufsuki (Hopi)",
+        "fdc_id": 169006
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, pinto, canned, sodium added, drained and rinsed",
+        "fdc_id": 2644292
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, canned, solids and liquids",
+        "fdc_id": 175201
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 173796
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 175200
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, immature seeds, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 168501
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, canned, solids and liquids, low sodium",
+        "fdc_id": 175247
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, sprouted, cooked, boiled, drained, with salt",
+        "fdc_id": 169319
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, immature seeds, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 169959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, canned, drained solids, rinsed in tap water",
+        "fdc_id": 173797
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, sprouted, cooked, boiled, drained, without salt",
+        "fdc_id": 170087
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 175199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, liquid from stewed kidney beans",
+        "fdc_id": 169885
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, cannellini, dry",
+        "fdc_id": 2644281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, canned",
+        "fdc_id": 175207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "ON THE BORDER, refried beans",
+        "fdc_id": 169032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yardlong bean, raw",
+        "fdc_id": 169222
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, baked, canned, vegetarian",
+        "fdc_id": 2758983
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with beef",
+        "fdc_id": 175183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with franks",
+        "fdc_id": 175184
+      }
+    ],
+    "query": "Pinto beans"
+  }
+}

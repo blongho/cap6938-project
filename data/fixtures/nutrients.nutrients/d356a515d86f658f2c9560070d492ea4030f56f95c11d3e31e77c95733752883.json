@@ -1,0 +1,53 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:22+00:00",
+  "request_sha256": "d356a515d86f658f2c9560070d492ea4030f56f95c11d3e31e77c95733752883",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peppers, sweet, red, raw",
+    "fdc_id": 170108,
+    "per_100g": {
+      "carb_g": "6.03",
+      "fat_g": "0.3",
+      "kcal": "26.0",
+      "protein_g": "0.99"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "164.0",
+        "unit": "large (2-1/4 per pound, approx 3-3/4\" long, 3\" dia.)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "9.3",
+        "unit": "tablespoon"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "92.0",
+        "unit": "cup, sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "149.0",
+        "unit": "cup, chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "ring (3\" dia., 1/4\" thick)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "119.0",
+        "unit": "medium (approx 2-3/4\" long, 2-1/2 dia.)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "74.0",
+        "unit": "small"
+      }
+    ]
+  }
+}

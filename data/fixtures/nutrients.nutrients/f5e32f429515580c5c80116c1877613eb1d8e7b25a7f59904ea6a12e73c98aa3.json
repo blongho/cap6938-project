@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:15:01+00:00",
+  "request_sha256": "f5e32f429515580c5c80116c1877613eb1d8e7b25a7f59904ea6a12e73c98aa3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Garlic, raw",
+    "fdc_id": 169230,
+    "per_100g": {
+      "carb_g": "33.06",
+      "fat_g": "0.5",
+      "kcal": "149.0",
+      "protein_g": "6.36"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.8",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "3.0",
+        "unit": "clove"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "9.0",
+        "unit": "cloves"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "136.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

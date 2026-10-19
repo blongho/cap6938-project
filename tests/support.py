@@ -3,9 +3,20 @@
 """Test doubles shared across suites."""
 
 import json
+from collections.abc import Sequence
 from decimal import Decimal
 
-from nutricart.domain.models import LLMRequest, LLMResponse, Usage
+from nutricart.domain.models import (
+    FdcDataType,
+    FoodCandidate,
+    FoodNutrients,
+    FoodPortion,
+    FoodSearchResult,
+    LLMRequest,
+    LLMResponse,
+    NutrientTotals,
+    Usage,
+)
 
 VALID_EXTRACTION: dict[str, object] = {
     "servings": 2,
@@ -75,3 +86,71 @@ class ScriptedLLM:
             model=request.model,
             usage=Usage(tokens_in=100, tokens_out=20, cost_usd=Decimal("0.00001")),
         )
+
+
+class ScriptedNutrients:
+    """A nutrient-source double that answers from dictionaries and records every call."""
+
+    def __init__(
+        self,
+        searches: dict[str, FoodSearchResult] | None = None,
+        foods: dict[int, FoodNutrients] | None = None,
+        *,
+        name: str = "scripted",
+    ) -> None:
+        self.searches = searches or {}
+        self.foods = foods or {}
+        self.name = name
+        self.calls: list[tuple[str, object]] = []
+
+    def search(
+        self, query: str, *, limit: int, data_types: Sequence[FdcDataType]
+    ) -> FoodSearchResult:
+        self.calls.append(("search", query))
+        return self.searches.get(query, FoodSearchResult(query=query))
+
+    def nutrients(self, fdc_id: int) -> FoodNutrients:
+        self.calls.append(("nutrients", fdc_id))
+        return self.foods[fdc_id]
+
+
+def per_100g(kcal: str, protein: str = "0", fat: str = "0", carb: str = "0") -> NutrientTotals:
+    """Nutrients per 100 g from short strings."""
+    return NutrientTotals(
+        kcal=Decimal(kcal), protein_g=Decimal(protein), fat_g=Decimal(fat), carb_g=Decimal(carb)
+    )
+
+
+def food(
+    fdc_id: int,
+    description: str,
+    *portions: tuple[str, str],
+    nutrients: NutrientTotals | None = None,
+    data_type: FdcDataType = "SR Legacy",
+) -> FoodNutrients:
+    """A food with portions given as (name, grams) for one of each."""
+    return FoodNutrients(
+        fdc_id=fdc_id,
+        description=description,
+        data_type=data_type,
+        per_100g=nutrients if nutrients is not None else per_100g("100", "10", "5", "10"),
+        portions=tuple(
+            FoodPortion(amount=Decimal(1), unit=unit, gram_weight=Decimal(grams))
+            for unit, grams in portions
+        ),
+    )
+
+
+def hits(query: str, *items: tuple[int, str] | tuple[int, str, FdcDataType]) -> FoodSearchResult:
+    """A search result from (fdc_id, description[, data type]) tuples."""
+    return FoodSearchResult(
+        query=query,
+        candidates=tuple(
+            FoodCandidate(
+                fdc_id=item[0],
+                description=item[1],
+                data_type=item[2] if len(item) == 3 else "SR Legacy",
+            )
+            for item in items
+        ),
+    )

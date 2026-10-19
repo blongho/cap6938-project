@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:19:13+00:00",
+  "request_sha256": "7cbf8dd64bff046ef14797815b10aaec33cac2fc365bbbaa1120b388ca097f32",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, nutmeg butter",
+        "fdc_id": 172335
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, nutmeg, ground",
+        "fdc_id": 171326
+      }
+    ],
+    "query": "Nutmeg"
+  }
+}

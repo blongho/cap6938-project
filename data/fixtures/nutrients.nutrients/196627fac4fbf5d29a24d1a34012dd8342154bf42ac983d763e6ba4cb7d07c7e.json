@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:12:45+00:00",
+  "request_sha256": "196627fac4fbf5d29a24d1a34012dd8342154bf42ac983d763e6ba4cb7d07c7e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Couscous, dry",
+    "fdc_id": 169699,
+    "per_100g": {
+      "carb_g": "77.43",
+      "fat_g": "0.64",
+      "kcal": "376.0",
+      "protein_g": "12.76"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "173.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

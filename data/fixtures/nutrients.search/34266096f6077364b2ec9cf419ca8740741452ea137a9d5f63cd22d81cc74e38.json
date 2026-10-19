@@ -1,0 +1,75 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:12:56+00:00",
+  "request_sha256": "34266096f6077364b2ec9cf419ca8740741452ea137a9d5f63cd22d81cc74e38",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, blue, crab cakes, home recipe",
+        "fdc_id": 171967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, blue, canned",
+        "fdc_id": 171966
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, blue, raw",
+        "fdc_id": 174204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, dungeness, raw",
+        "fdc_id": 171968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, queen, raw",
+        "fdc_id": 171969
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, alaska king, raw",
+        "fdc_id": 175164
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Snow crab, legs only, frozen",
+        "fdc_id": 2747670
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, blue, cooked, moist heat",
+        "fdc_id": 174205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, dungeness, cooked, moist heat",
+        "fdc_id": 172007
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, queen, cooked, moist heat",
+        "fdc_id": 172008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, alaska king, cooked, moist heat",
+        "fdc_id": 174202
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Crustaceans, crab, blue swimming, lump, pasteurized, refrigerated",
+        "fdc_id": 2684446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, alaska king, imitation, made from surimi",
+        "fdc_id": 174203
+      }
+    ],
+    "query": "Crab"
+  }
+}

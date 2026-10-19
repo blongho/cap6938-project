@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:26:21+00:00",
+  "request_sha256": "5bf841b2be1b5380b1f359018bedd4a329a7771839c4e7e1d35feb49bbd7bc32",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tempeh",
+    "fdc_id": 174272,
+    "per_100g": {
+      "carb_g": "7.64",
+      "fat_g": "10.8",
+      "kcal": "192.0",
+      "protein_g": "20.29"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "166.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

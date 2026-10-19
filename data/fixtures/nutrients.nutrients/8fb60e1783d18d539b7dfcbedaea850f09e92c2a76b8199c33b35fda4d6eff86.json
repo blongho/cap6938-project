@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:32+00:00",
+  "request_sha256": "8fb60e1783d18d539b7dfcbedaea850f09e92c2a76b8199c33b35fda4d6eff86",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, mozzarella, whole milk",
+    "fdc_id": 170845,
+    "per_100g": {
+      "carb_g": "2.4",
+      "fat_g": "22.14",
+      "kcal": "299.0",
+      "protein_g": "22.17"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "112.0",
+        "unit": "cup, shredded"
+      },
+      {
+        "amount": "6.0",
+        "gram_weight": "170.0",
+        "unit": "slices"
+      }
+    ]
+  }
+}

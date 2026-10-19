@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:12:54+00:00",
+  "request_sha256": "70cf49a06e9f9095f0795a9896798293d0e8ae23695923c94665d69356362c28",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, beef, home-prepared",
+        "fdc_id": 172883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom with beef stock, canned, condensed",
+        "fdc_id": 171156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom with beef stock, canned, prepared with equal volume water",
+        "fdc_id": 174558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, chicken, home-prepared",
+        "fdc_id": 172884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, fish, home-prepared",
+        "fdc_id": 172885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, corned beef, canned",
+        "fdc_id": 170602
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, corned beef, brisket, cooked",
+        "fdc_id": 170200
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, corned beef, brisket, raw",
+        "fdc_id": 170199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, beef",
+        "fdc_id": 172012
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bologna, beef",
+        "fdc_id": 2758991
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, corned beef hash, with potato, canned",
+        "fdc_id": 173332
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, manufacturing beef, raw",
+        "fdc_id": 173086
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, manufacturing beef, cooked, boiled",
+        "fdc_id": 174730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, variety meats and by-products, mechanically separated beef, raw",
+        "fdc_id": 168630
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon and beef sticks",
+        "fdc_id": 174602
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, dried",
+        "fdc_id": 170604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, pastrami",
+        "fdc_id": 170204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beerwurst, pork and beef",
+        "fdc_id": 172961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, beef and pork",
+        "fdc_id": 172013
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, beef tallow",
+        "fdc_id": 171400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, beef, heated",
+        "fdc_id": 174614
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Frankfurter, beef, unheated",
+        "fdc_id": 323121
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, beef, unheated",
+        "fdc_id": 173862
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lebanon bologna, beef",
+        "fdc_id": 173868
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mortadella, beef, pork",
+        "fdc_id": 174573
+      }
+    ],
+    "query": "beef stock"
+  }
+}

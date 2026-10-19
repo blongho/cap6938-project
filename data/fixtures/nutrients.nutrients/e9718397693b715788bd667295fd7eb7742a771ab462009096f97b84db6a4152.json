@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:32:06+00:00",
+  "request_sha256": "e9718397693b715788bd667295fd7eb7742a771ab462009096f97b84db6a4152",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lettuce, cos or romaine, raw",
+    "fdc_id": 169247,
+    "per_100g": {
+      "carb_g": "3.29",
+      "fat_g": "0.3",
+      "kcal": "17.0",
+      "protein_g": "1.23"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "47.0",
+        "unit": "cup shredded"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "leaf inner"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "626.0",
+        "unit": "head"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "leaf outer"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "85.0",
+        "unit": "NLEA serving"
+      }
+    ]
+  }
+}

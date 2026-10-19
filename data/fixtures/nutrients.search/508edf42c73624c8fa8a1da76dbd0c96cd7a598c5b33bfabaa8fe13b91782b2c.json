@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:17:53+00:00",
+  "request_sha256": "508edf42c73624c8fa8a1da76dbd0c96cd7a598c5b33bfabaa8fe13b91782b2c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, maple",
+        "fdc_id": 169661
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrup, maple, Canadian",
+        "fdc_id": 170276
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, table blends, pancake, with 2% maple",
+        "fdc_id": 168838
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, table blends, pancake, with 2% maple, with added potassium",
+        "fdc_id": 170646
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, maple",
+        "fdc_id": 169658
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit syrup",
+        "fdc_id": 167953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrup, Cane",
+        "fdc_id": 167743
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, grenadine",
+        "fdc_id": 168088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, malt",
+        "fdc_id": 169660
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, sorghum",
+        "fdc_id": 169662
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate syrup",
+        "fdc_id": 174117
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweetener, syrup, agave",
+        "fdc_id": 170277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrup, fruit flavored",
+        "fdc_id": 167957
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrup, NESTLE, chocolate",
+        "fdc_id": 170681
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, dark",
+        "fdc_id": 168836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, light",
+        "fdc_id": 168837
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, sugar free",
+        "fdc_id": 169878
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toppings, nuts in syrup",
+        "fdc_id": 169666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, chocolate, HERSHEY'S Genuine Chocolate Flavored Lite Syrup",
+        "fdc_id": 168834
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Boysenberries, canned, heavy syrup",
+        "fdc_id": 171712
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jackfruit, canned, syrup pack",
+        "fdc_id": 168190
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mangosteen, canned, syrup pack",
+        "fdc_id": 169090
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nance, canned, syrup, drained",
+        "fdc_id": 167788
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rambutan, canned, syrup pack",
+        "fdc_id": 168167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, chocolate, fudge-type",
+        "fdc_id": 168835
+      }
+    ],
+    "query": "Maple syrup"
+  }
+}

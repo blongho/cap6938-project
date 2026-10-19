@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:26:41+00:00",
+  "request_sha256": "cb4b681f8bf308db1e6a31add16f21728a42b36ecad3e84e7d61b857958d95b4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu yogurt",
+        "fdc_id": 167722
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, fried",
+        "fdc_id": 172451
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mayonnaise, made with tofu",
+        "fdc_id": 167695
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, dried-frozen (koyadofu)",
+        "fdc_id": 172450
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, hard, prepared with nigari",
+        "fdc_id": 174291
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, salted and fermented (fuyu)",
+        "fdc_id": 174280
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HOUSE FOODS Premium Firm Tofu",
+        "fdc_id": 173788
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HOUSE FOODS Premium Soft Tofu",
+        "fdc_id": 173787
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "MORI-NU, Tofu, silken, firm",
+        "fdc_id": 172461
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "MORI-NU, Tofu, silken, soft",
+        "fdc_id": 174292
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, extra firm, prepared with nigari",
+        "fdc_id": 174290
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, fried, prepared with calcium sulfate",
+        "fdc_id": 174304
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA Azumaya, Firm Tofu",
+        "fdc_id": 175236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA Azumaya, Silken Tofu",
+        "fdc_id": 173786
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "MORI-NU, Tofu, silken, extra firm",
+        "fdc_id": 172462
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "MORI-NU, Tofu, silken, lite firm",
+        "fdc_id": 172463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, raw, firm, prepared with calcium sulfate",
+        "fdc_id": 172475
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu, raw, regular, prepared with calcium sulfate",
+        "fdc_id": 172476
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA Azumaya, Extra Firm Tofu",
+        "fdc_id": 175235
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA Nasoya, Lite Silken Tofu",
+        "fdc_id": 173784
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA Organic Nasoya, Soft Tofu",
+        "fdc_id": 173783
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA, Nasoya Lite Firm Tofu",
+        "fdc_id": 172468
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA, Organic Nasoya Firm Tofu",
+        "fdc_id": 173763
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA, Organic Nasoya Silken Tofu",
+        "fdc_id": 173764
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "MORI-NU, Tofu, silken, lite extra firm",
+        "fdc_id": 172464
+      }
+    ],
+    "query": "Tofu"
+  }
+}

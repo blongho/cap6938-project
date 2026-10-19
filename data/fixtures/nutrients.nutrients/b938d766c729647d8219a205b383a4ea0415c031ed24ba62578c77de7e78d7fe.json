@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:26:45+00:00",
+  "request_sha256": "b938d766c729647d8219a205b383a4ea0415c031ed24ba62578c77de7e78d7fe",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tofu, raw, regular, prepared with calcium sulfate",
+    "fdc_id": 172476,
+    "per_100g": {
+      "carb_g": "1.87",
+      "fat_g": "4.78",
+      "kcal": "76.0",
+      "protein_g": "8.08"
+    },
+    "portions": [
+      {
+        "amount": "0.5",
+        "gram_weight": "124.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "0.25",
+        "gram_weight": "116.0",
+        "unit": "block"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:09:33+00:00",
+  "request_sha256": "78d4eda381ced30083a9e93196ef0b570577452f0210b696c36bbb4941c011fd",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, cardamom",
+    "fdc_id": 170919,
+    "per_100g": {
+      "carb_g": "68.47",
+      "fat_g": "6.7",
+      "kcal": "311.0",
+      "protein_g": "10.76"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.0",
+        "unit": "tsp, ground"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "5.8",
+        "unit": "tbsp, ground"
+      }
+    ]
+  }
+}

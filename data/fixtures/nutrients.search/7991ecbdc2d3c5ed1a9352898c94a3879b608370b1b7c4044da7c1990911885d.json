@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:16:33+00:00",
+  "request_sha256": "7991ecbdc2d3c5ed1a9352898c94a3879b608370b1b7c4044da7c1990911885d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, jalapeno, raw",
+        "fdc_id": 168576
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, jalapeno, seeded, raw",
+        "fdc_id": 2747661
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, jalapeno, canned, solids and liquids",
+        "fdc_id": 170080
+      }
+    ],
+    "query": "jalapenos"
+  }
+}

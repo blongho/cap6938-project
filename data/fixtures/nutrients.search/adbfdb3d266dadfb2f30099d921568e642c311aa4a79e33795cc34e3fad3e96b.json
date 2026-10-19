@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:13:13+00:00",
+  "request_sha256": "adbfdb3d266dadfb2f30099d921568e642c311aa4a79e33795cc34e3fad3e96b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cumin seed",
+        "fdc_id": 170923
+      }
+    ],
+    "query": "Cumin"
+  }
+}

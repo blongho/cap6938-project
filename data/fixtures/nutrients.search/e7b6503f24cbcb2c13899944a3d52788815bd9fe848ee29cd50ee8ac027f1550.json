@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:20:29+00:00",
+  "request_sha256": "e7b6503f24cbcb2c13899944a3d52788815bd9fe848ee29cd50ee8ac027f1550",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, enriched",
+        "fdc_id": 169736
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, unenriched",
+        "fdc_id": 168927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, pasta with vegetables",
+        "fdc_id": 172266
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pasta, dry, enriched, spaghetti",
+        "fdc_id": 2758998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta mix, classic beef, unprepared",
+        "fdc_id": 168954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta mix, Italian lasagna, unprepared",
+        "fdc_id": 168955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta with tomato sauce, no meat, canned",
+        "fdc_id": 172100
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, enriched, with added salt",
+        "fdc_id": 169751
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, unenriched, with added salt",
+        "fdc_id": 172014
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pasta, dry, whole grain, spaghetti",
+        "fdc_id": 2759000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, fresh-refrigerated, plain, as purchased",
+        "fdc_id": 169727
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, fresh-refrigerated, plain, cooked",
+        "fdc_id": 169728
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, fresh-refrigerated, spinach, as purchased",
+        "fdc_id": 169729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, fresh-refrigerated, spinach, cooked",
+        "fdc_id": 169730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, corn, cooked",
+        "fdc_id": 168900
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, corn, dry",
+        "fdc_id": 168899
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, homemade, made with egg, cooked",
+        "fdc_id": 168901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "OLIVE GARDEN, chicken parmigiana without pasta",
+        "fdc_id": 169858
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta mix, classic cheeseburger macaroni, unprepared",
+        "fdc_id": 168953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, enriched, without added salt",
+        "fdc_id": 169737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, unenriched, without added salt",
+        "fdc_id": 168928
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, homemade, made without egg, cooked",
+        "fdc_id": 168902
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, chicken parmesan without pasta",
+        "fdc_id": 168062
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+        "fdc_id": 332282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+        "fdc_id": 171192
+      }
+    ],
+    "query": "Pasta"
+  }
+}

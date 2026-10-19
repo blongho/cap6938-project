@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:12+00:00",
+  "request_sha256": "6a4be64a12001c87788f6df1fe5faecd2e40a9d60aa2d699fa06006b0bcf1222",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, halibut, Atlantic and Pacific, raw",
+    "fdc_id": 174200,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "1.33",
+      "kcal": "91.0",
+      "protein_g": "18.56"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "204.0",
+        "unit": "fillet"
+      }
+    ]
+  }
+}

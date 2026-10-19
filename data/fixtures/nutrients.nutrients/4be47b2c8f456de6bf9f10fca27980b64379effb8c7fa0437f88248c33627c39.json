@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:28+00:00",
+  "request_sha256": "4be47b2c8f456de6bf9f10fca27980b64379effb8c7fa0437f88248c33627c39",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cornmeal, whole-grain, yellow",
+    "fdc_id": 169697,
+    "per_100g": {
+      "carb_g": "76.89",
+      "fat_g": "3.59",
+      "kcal": "362.0",
+      "protein_g": "8.12"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "122.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

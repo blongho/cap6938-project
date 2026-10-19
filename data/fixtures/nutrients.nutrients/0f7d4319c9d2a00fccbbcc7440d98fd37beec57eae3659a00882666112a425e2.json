@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:47:34+00:00",
+  "request_sha256": "0f7d4319c9d2a00fccbbcc7440d98fd37beec57eae3659a00882666112a425e2",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+    "fdc_id": 170051,
+    "per_100g": {
+      "carb_g": "3.47",
+      "fat_g": "0.25",
+      "kcal": "16.0",
+      "protein_g": "0.79"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "240.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "111.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "164.0",
+        "unit": "large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "82.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "190.0",
+        "unit": "can"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

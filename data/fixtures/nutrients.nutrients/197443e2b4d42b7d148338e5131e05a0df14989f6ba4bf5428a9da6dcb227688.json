@@ -1,0 +1,58 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:09:09+00:00",
+  "request_sha256": "197443e2b4d42b7d148338e5131e05a0df14989f6ba4bf5428a9da6dcb227688",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cabbage, raw",
+    "fdc_id": 169975,
+    "per_100g": {
+      "carb_g": "5.8",
+      "fat_g": "0.1",
+      "kcal": "25.0",
+      "protein_g": "1.28"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "33.0",
+        "unit": "leaf, large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "908.0",
+        "unit": "head, medium (about 5-3/4\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "89.0",
+        "unit": "cup, chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "70.0",
+        "unit": "cup, shredded"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "23.0",
+        "unit": "leaf, medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "leaf"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "1248.0",
+        "unit": "head, large (about 7\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "714.0",
+        "unit": "head, small (about 4-1/2\" dia)"
+      }
+    ]
+  }
+}

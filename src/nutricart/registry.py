@@ -2,25 +2,33 @@
 # SPDX-License-Identifier: MIT
 """Name to implementation, through Python entry points.
 
-A package adds a provider by declaring an entry point in the ``nutricart.llm_providers``
-group whose value is a factory taking :class:`Settings`. Nothing in this package changes.
+A package adds a provider by declaring an entry point in the ``nutricart.llm_providers`` or
+``nutricart.nutrient_sources`` group whose value is a factory taking :class:`Settings`.
+Nothing in this package changes.
 """
 
 from collections.abc import Callable
 from importlib.metadata import entry_points
-from typing import Final
+from typing import Any, Final
 
 from nutricart.config import Settings
 from nutricart.domain.errors import ConfigError
 from nutricart.ports.llm import LLMProvider
+from nutricart.ports.nutrients import NutrientSource
 
 LLM_PROVIDERS: Final = "nutricart.llm_providers"
+NUTRIENT_SOURCES: Final = "nutricart.nutrient_sources"
 _INVALID = "The configuration is invalid. Each entry in errors names a field or file."
 
 
 def llm_provider_names() -> tuple[str, ...]:
     """Every installed provider name."""
-    return tuple(sorted(point.name for point in entry_points(group=LLM_PROVIDERS)))
+    return _names(LLM_PROVIDERS)
+
+
+def nutrient_source_names() -> tuple[str, ...]:
+    """Every installed nutrient-source name."""
+    return _names(NUTRIENT_SOURCES)
 
 
 def create_llm_provider(settings: Settings) -> LLMProvider:
@@ -29,12 +37,34 @@ def create_llm_provider(settings: Settings) -> LLMProvider:
     Raises:
         ConfigError: No installed provider has that name.
     """
-    points = entry_points(group=LLM_PROVIDERS, name=settings.llm.provider)
-    if not points:
-        installed = ", ".join(llm_provider_names()) or "none"
-        raise ConfigError(
-            _INVALID,
-            errors={"llm.provider": [f"No provider of that name. Installed: {installed}."]},
-        )
-    factory: Callable[[Settings], LLMProvider] = next(iter(points)).load()
+    factory: Callable[[Settings], LLMProvider] = _factory(
+        LLM_PROVIDERS, settings.llm.provider, "llm.provider"
+    )
     return factory(settings)
+
+
+def create_nutrient_source(settings: Settings) -> NutrientSource:
+    """Build the source ``settings.nutrition.source`` names.
+
+    Raises:
+        ConfigError: No installed source has that name.
+    """
+    factory: Callable[[Settings], NutrientSource] = _factory(
+        NUTRIENT_SOURCES, settings.nutrition.source, "nutrition.source"
+    )
+    return factory(settings)
+
+
+def _names(group: str) -> tuple[str, ...]:
+    return tuple(sorted(point.name for point in entry_points(group=group)))
+
+
+def _factory(group: str, name: str, setting: str) -> Callable[[Settings], Any]:
+    points = entry_points(group=group, name=name)
+    if not points:
+        installed = ", ".join(_names(group)) or "none"
+        raise ConfigError(
+            _INVALID, errors={setting: [f"No provider of that name. Installed: {installed}."]}
+        )
+    factory: Callable[[Settings], Any] = next(iter(points)).load()
+    return factory

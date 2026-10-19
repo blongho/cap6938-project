@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:10:57+00:00",
+  "request_sha256": "1b2b5ad1a248c65eeb9960370a7ce3db948f5f6b216c6cc6aad70bccffa9848d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Coriander (cilantro) leaves, raw",
+        "fdc_id": 169997
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander leaf, dried",
+        "fdc_id": 170921
+      }
+    ],
+    "query": "Cilantro"
+  }
+}

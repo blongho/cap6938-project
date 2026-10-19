@@ -1,0 +1,53 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:21+00:00",
+  "request_sha256": "f901b5d010cb54f20e8de59c2ae5567216be6ab8226dbc937b74dfc128cb95cb",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+    "fdc_id": 171688,
+    "per_100g": {
+      "carb_g": "13.81",
+      "fat_g": "0.17",
+      "kcal": "52.0",
+      "protein_g": "0.26"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "109.0",
+        "unit": "cup slices"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "182.0",
+        "unit": "medium (3\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "149.0",
+        "unit": "small (2-3/4\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "242.0",
+        "unit": "NLEA serving"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "125.0",
+        "unit": "cup, quartered or chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "101.0",
+        "unit": "extra small (2-1/2\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "223.0",
+        "unit": "large (3-1/4\" dia)"
+      }
+    ]
+  }
+}

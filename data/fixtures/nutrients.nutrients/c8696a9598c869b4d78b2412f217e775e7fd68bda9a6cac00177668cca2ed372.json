@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:31:58+00:00",
+  "request_sha256": "c8696a9598c869b4d78b2412f217e775e7fd68bda9a6cac00177668cca2ed372",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beans, kidney, all types, mature seeds, raw",
+    "fdc_id": 175193,
+    "per_100g": {
+      "carb_g": "60.01",
+      "fat_g": "0.83",
+      "kcal": "333.0",
+      "protein_g": "23.58"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "184.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

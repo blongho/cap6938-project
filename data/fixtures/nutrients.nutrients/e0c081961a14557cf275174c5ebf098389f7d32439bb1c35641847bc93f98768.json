@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:44:56+00:00",
+  "request_sha256": "e0c081961a14557cf275174c5ebf098389f7d32439bb1c35641847bc93f98768",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+    "fdc_id": 168249,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "2.17",
+      "kcal": "109.0",
+      "protein_g": "20.95"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "505.0",
+        "unit": "roast"
+      },
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "453.6",
+        "unit": "lb"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:08:21+00:00",
+  "request_sha256": "758ba2c20ff8b91a373d95c07f948c9a209ea6bf53a6a54d8e56879bcf419da2",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Broccoli, raw",
+    "fdc_id": 170379,
+    "per_100g": {
+      "carb_g": "6.64",
+      "fat_g": "0.37",
+      "kcal": "34.0",
+      "protein_g": "2.82"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "608.0",
+        "unit": "bunch"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "44.0",
+        "unit": "cup, chopped or diced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "151.0",
+        "unit": "stalk"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "31.0",
+        "unit": "spear (about 5\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "148.0",
+        "unit": "NLEA serving"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "91.0",
+        "unit": "cup chopped"
+      }
+    ]
+  }
+}

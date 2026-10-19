@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:11:37+00:00",
+  "request_sha256": "4a41db6c134ef15ebd5fd4990b15340ddb598925506854188e7108da93d3937e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, coconut",
+        "fdc_id": 171412
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, coconut",
+        "fdc_id": 330458
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, coconut, principal uses candy coatings, oil sprays, roasting nuts",
+        "fdc_id": 173595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, coconut (hydrogenated), used for whipped toppings and coffee whiteners",
+        "fdc_id": 172367
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, coconut, confection fat, typical basis for ice cream coatings",
+        "fdc_id": 172365
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, canola",
+        "fdc_id": 748278
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, canola",
+        "fdc_id": 172336
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut water (liquid from coconuts)",
+        "fdc_id": 170174
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, almond",
+        "fdc_id": 171031
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, avocado",
+        "fdc_id": 173573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, babassu",
+        "fdc_id": 171428
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, corn",
+        "fdc_id": 748323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, grapeseed",
+        "fdc_id": 171028
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, hazelnut",
+        "fdc_id": 171427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, mustard",
+        "fdc_id": 172337
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, oat",
+        "fdc_id": 173576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, palm",
+        "fdc_id": 171015
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, peanut",
+        "fdc_id": 1750348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, poppyseed",
+        "fdc_id": 171423
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, safflower",
+        "fdc_id": 1750350
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, sheanut",
+        "fdc_id": 171429
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, soybean",
+        "fdc_id": 748366
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, sunflower",
+        "fdc_id": 1750349
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, teaseed",
+        "fdc_id": 171425
+      }
+    ],
+    "query": "Coconut oil"
+  }
+}

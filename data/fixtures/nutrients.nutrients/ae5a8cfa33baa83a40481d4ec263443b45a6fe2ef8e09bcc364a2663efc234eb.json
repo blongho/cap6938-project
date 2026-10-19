@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:21:45+00:00",
+  "request_sha256": "ae5a8cfa33baa83a40481d4ec263443b45a6fe2ef8e09bcc364a2663efc234eb",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Potatoes, raw, skin",
+    "fdc_id": 170032,
+    "per_100g": {
+      "carb_g": "12.44",
+      "fat_g": "0.1",
+      "kcal": "58.0",
+      "protein_g": "2.57"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "38.0",
+        "unit": "skin"
+      }
+    ]
+  }
+}

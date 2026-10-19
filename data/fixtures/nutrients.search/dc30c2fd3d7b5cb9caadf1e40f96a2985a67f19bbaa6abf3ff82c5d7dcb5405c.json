@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:16:29+00:00",
+  "request_sha256": "dc30c2fd3d7b5cb9caadf1e40f96a2985a67f19bbaa6abf3ff82c5d7dcb5405c",
+  "response": {
+    "candidates": [],
+    "query": "Jalapeño"
+  }
+}

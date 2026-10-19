@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:31:14+00:00",
+  "request_sha256": "32b1cbfb2aa92d8e0c9a885a8e65bcffe0b11f17ef719d7808f9d50df0354ad8",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bulgur, dry",
+    "fdc_id": 170688,
+    "per_100g": {
+      "carb_g": "75.87",
+      "fat_g": "1.33",
+      "kcal": "342.0",
+      "protein_g": "12.29"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "140.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

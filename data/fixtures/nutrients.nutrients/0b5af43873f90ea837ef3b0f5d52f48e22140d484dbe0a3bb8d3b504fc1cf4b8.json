@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:07:53+00:00",
+  "request_sha256": "0b5af43873f90ea837ef3b0f5d52f48e22140d484dbe0a3bb8d3b504fc1cf4b8",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Blueberries, raw",
+    "fdc_id": 171711,
+    "per_100g": {
+      "carb_g": "14.49",
+      "fat_g": "0.33",
+      "kcal": "57.0",
+      "protein_g": "0.74"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "148.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "50.0",
+        "gram_weight": "68.0",
+        "unit": "berries"
+      }
+    ]
+  }
+}

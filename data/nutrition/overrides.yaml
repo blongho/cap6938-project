@@ -1,0 +1,127 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Reviewed corrections to the nutrient table, each with the reason the automatic choice was
+# wrong. Codegen rebuilds data/nutrition/ingredients.jsonl from the recorded FoodData Central
+# responses, the recipes and this file; record any new food first with
+# `uv run nox -s record -- nutrients`.
+#
+# links:    the FoodData Central food for an ingredient the linker got wrong or missed.
+# portions: the weight of one unit of an ingredient, either by naming one of the food's
+#           FoodData Central portions (portion) or as a cited weight (grams and source).
+#
+# Most link corrections share one cause: FoodData Central's keyword search does not return
+# the plain staple for a one-word name (a search for "Milk" lists crackers and sheep milk, not
+# whole milk), so the naive linker can only choose among near misses.
+links:
+  # The linker chose a near miss.
+  - {kg_id: almond_milk, fdc_id: 174832, reason: "The linker chose chocolate almond milk; recipes use plain unsweetened."}
+  - {kg_id: apple, fdc_id: 171688, reason: "The linker chose apples without skin; recipes use whole apples."}
+  - {kg_id: bacon, fdc_id: 168277, reason: "The linker chose turkey bacon; recipes mean pork bacon."}
+  - {kg_id: beef, fdc_id: 171206, reason: "The linker chose corned beef; recipes use fresh stewing and steak cuts."}
+  - {kg_id: bell_pepper, fdc_id: 170108, reason: "SR Legacy names bell peppers 'sweet', so the linker fell to a Foundation food with no piece weight; recipes mostly use red."}
+  - {kg_id: bread, fdc_id: 172688, reason: "The linker chose cheese bread; recipes use whole-wheat sandwich bread."}
+  - {kg_id: brown_rice, fdc_id: 169703, reason: "The linker chose brown rice flour; recipes use the grain."}
+  - {kg_id: chicken, fdc_id: 171077, reason: "The linker chose ground chicken; recipes mostly use skinless breast."}
+  - {kg_id: chicken_broth, fdc_id: 174536, reason: "The linker chose canned chicken meat; recipes use broth."}
+  - {kg_id: corn_tortilla, fdc_id: 175036, reason: "The linker chose a Hopi blue-corn speciality; recipes use plain corn tortillas."}
+  - {kg_id: cornmeal, fdc_id: 169697, reason: "The linker chose Navajo blue cornmeal; recipes use plain yellow cornmeal."}
+  - {kg_id: cottage_cheese, fdc_id: 172179, reason: "The linker chose cottage cheese with vegetables; recipes use plain."}
+  - {kg_id: cream, fdc_id: 170859, reason: "The linker chose sour cream; recipes use heavy cream."}
+  - {kg_id: flour_tortilla, fdc_id: 175037, reason: "The linker chose a branded taco shell; the generic refrigerated tortilla is preferred."}
+  - {kg_id: greek_yogurt, fdc_id: 171304, reason: "The linker chose strawberry yogurt; recipes use plain."}
+  - {kg_id: ground_beef, fdc_id: 174036, reason: "The linker chose 70% lean; 80% lean is the common default."}
+  - {kg_id: halibut, fdc_id: 174200, reason: "The linker chose Greenland halibut; Atlantic and Pacific halibut is the common fish."}
+  - {kg_id: ham, fdc_id: 173864, reason: "The linker chose minced ham spread; recipes use sliced ham."}
+  - {kg_id: mayonnaise, fdc_id: 171009, reason: "The linker chose tofu mayonnaise; recipes mean regular mayonnaise."}
+  - {kg_id: milk, fdc_id: 171265, reason: "The linker chose sheep milk; whole cow's milk is not among the search hits."}
+  - {kg_id: mozzarella, fdc_id: 170845, reason: "The linker chose nonfat mozzarella; recipes use whole-milk mozzarella."}
+  - {kg_id: mushroom, fdc_id: 169251, reason: "The linker chose enoki; recipes use white mushrooms."}
+  - {kg_id: oats, fdc_id: 173904, reason: "The linker chose oat bran; recipes use rolled oats."}
+  - {kg_id: pork, fdc_id: 168249, reason: "The linker chose backfat; recipes use lean tenderloin and sliced pork."}
+  - {kg_id: pumpkin_seeds, fdc_id: 170556, reason: "The linker chose pumpkin flesh; recipes use the seed kernels."}
+  - {kg_id: raisin, fdc_id: 168165, reason: "The linker chose seeded raisins; seedless are the common kind."}
+  - {kg_id: rice, fdc_id: 168877, reason: "The linker chose wild rice; recipes use white long-grain rice."}
+  - {kg_id: salmon, fdc_id: 175167, reason: "The linker chose canned salmon; recipes use fresh fillets."}
+  - {kg_id: sausage, fdc_id: 171631, reason: "The linker chose turkey sausage; recipes use pork sausage links."}
+  - {kg_id: scallion, fdc_id: 170005, reason: "The linker chose green tops only; recipes use whole scallions."}
+  - {kg_id: sesame_seed, fdc_id: 170150, reason: "The linker chose sesame paste; recipes use whole seeds."}
+  - {kg_id: soy_milk, fdc_id: 175215, reason: "SR Legacy writes 'soymilk' as one word, so the linker fell to a sweetened Foundation food with no portions."}
+  - {kg_id: sunflower_seeds, fdc_id: 170562, reason: "The linker chose sunflower seed butter; recipes use the kernels."}
+  - {kg_id: sweet_potato, fdc_id: 168482, reason: "The linker chose sweet potato leaves; recipes use the root."}
+  - {kg_id: tomato, fdc_id: 170457, reason: "The linker chose green tomatoes; recipes use ripe red tomatoes."}
+  - {kg_id: tuna, fdc_id: 171986, reason: "The linker chose white tuna in oil; light tuna in water is the common can."}
+  - {kg_id: wheat_flour, fdc_id: 168894, reason: "The linker chose unenriched bread flour; all-purpose flour is the default."}
+  - {kg_id: whey, fdc_id: 173177, reason: "The linker chose fluid acid whey; the recipe uses whey protein powder."}
+  - {kg_id: yogurt, fdc_id: 171284, reason: "The linker chose nonfat fruit yogurt; recipes use plain whole-milk yogurt."}
+  - {kg_id: zucchini, fdc_id: 169291, reason: "The linker chose baby zucchini; recipes use regular zucchini."}
+  - {kg_id: dill, fdc_id: 172233, reason: "The linker chose dill seed; recipes use chopped fresh dill."}
+  - {kg_id: ginger, fdc_id: 169231, reason: "The linker chose ground ginger; recipes use grated fresh root."}
+  - {kg_id: mustard, fdc_id: 172234, reason: "The linker chose ground mustard seed; recipes use prepared mustard."}
+  - {kg_id: vinegar, fdc_id: 172237, reason: "The linker chose balsamic vinegar; plain vinegar is meant."}
+  - {kg_id: canned_tomatoes, fdc_id: 170051, reason: "The linker chose tomato sauce with tidbits; recipes use whole or diced tomatoes in juice."}
+  - {kg_id: black_beans, fdc_id: 175188, reason: "Recipes measure black beans in cans; the linker chose dry raw beans."}
+  - {kg_id: chia_seeds, fdc_id: 2707590, reason: "Neither the SR Legacy nor the Foundation chia food lists a volume portion; the survey food has the same energy and a cup portion."}
+  - {kg_id: tomato_paste, fdc_id: 170459, reason: "The linker fell to a Foundation food with no tablespoon portion; SR Legacy has the same paste with one."}
+  # FoodData Central has no food under the ingredient's name, so the closest is used.
+  - {kg_id: baking_powder, fdc_id: 172803, reason: "Only the low-sodium variant scored; double-acting is the standard powder."}
+  - {kg_id: edamame, fdc_id: 168410, reason: "FoodData Central lists edamame only frozen; unprepared frozen is the raw form."}
+  - {kg_id: garam_masala, fdc_id: 170924, reason: "FoodData Central has no garam masala; curry powder is the closest spice blend, used in small amounts."}
+  - {kg_id: gluten_free_oats, fdc_id: 173904, reason: "Gluten-free oats are oats grown and milled apart; their nutrients are those of rolled oats."}
+  - {kg_id: green_lentils, fdc_id: 172420, reason: "FoodData Central lists lentils without a colour; green lentils are the default kind."}
+  - {kg_id: mint, fdc_id: 173475, reason: "FoodData Central has no plain mint; spearmint is the common culinary mint."}
+  - {kg_id: nutritional_yeast, fdc_id: 175043, reason: "SR Legacy has no nutritional yeast; active dry yeast is the closest food per 100 g."}
+  - {kg_id: oregano, fdc_id: 171328, reason: "Only dried oregano exists, and the dried form is penalized; recipes use dried oregano."}
+  - {kg_id: pesto, fdc_id: 171579, reason: "The generic pesto scored just under the threshold because of its long description."}
+  - {kg_id: red_pepper_flakes, fdc_id: 170932, reason: "FoodData Central lists crushed red pepper as red or cayenne pepper."}
+  - {kg_id: rice_vinegar, fdc_id: 172237, reason: "FoodData Central has no rice vinegar; distilled vinegar has nearly the same energy."}
+portions:
+  - kg_id: bread
+    unit: piece
+    grams: 44
+    source: "FDC 172796: 1 hamburger roll = 44 g"
+    reason: "Recipes use a piece of bread only for burger buns."
+  - kg_id: black_beans
+    unit: can
+    grams: 253
+    source: "FDC 173800: 1 can drained = 253 g (a 15-oz can of chickpeas)"
+    reason: "The canned black-bean food lists no can portion; a drained 15-oz can of beans weighs about the same."
+  - kg_id: white_beans
+    unit: can
+    grams: 253
+    source: "FDC 173800: 1 can drained = 253 g (a 15-oz can of chickpeas)"
+    reason: "The canned white-bean food lists no can portion; a drained 15-oz can of beans weighs about the same."
+  - kg_id: flour_tortilla
+    unit: piece
+    portion: "tortilla (approx 7-8"
+    reason: "FoodData Central lists the 12-inch tortilla first; a 7-8 inch tortilla is the standard size."
+  - kg_id: sweet_potato
+    unit: piece
+    portion: sweetpotato
+    reason: "FoodData Central writes the portion as one word, 'sweetpotato, 5\" long'."
+  - kg_id: greek_yogurt
+    unit: tbsp
+    grams: 15.3
+    source: "FDC 171284: 1 cup (8 fl oz) = 245 g of plain whole-milk yogurt, so 1 tbsp = 15.3 g"
+    reason: "The Greek yogurt food lists no portions; plain yogurt has nearly the same density."
+  - kg_id: jalapeno
+    unit: piece
+    portion: pepper
+    reason: "FoodData Central names one jalapeno 'pepper', not 'medium'."
+  - kg_id: canned_tomatoes
+    unit: can
+    grams: 425
+    source: "FDC 170463: 1 can, 15 oz (303 x 406) = 425 g"
+    reason: "The tomatoes-in-juice food weighs its can at 190 g; recipes mean the standard 15-oz can."
+  - kg_id: egg
+    unit: piece
+    portion: large
+    reason: "Recipes assume large eggs; the rule picked medium."
+  - kg_id: potato
+    unit: piece
+    portion: Potato medium
+    reason: "FoodData Central starts each potato portion with the word potato, so the rule picked the small one."
+  - kg_id: rye_bread
+    unit: slice
+    portion: slice, regular
+    reason: "FoodData Central lists a snack-size slice first; recipes mean a regular slice."

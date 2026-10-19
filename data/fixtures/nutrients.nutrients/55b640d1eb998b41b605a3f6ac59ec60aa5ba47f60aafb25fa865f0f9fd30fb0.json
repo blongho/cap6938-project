@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:21:13+00:00",
+  "request_sha256": "55b640d1eb998b41b605a3f6ac59ec60aa5ba47f60aafb25fa865f0f9fd30fb0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beans, pinto, canned, drained solids",
+    "fdc_id": 174286,
+    "per_100g": {
+      "carb_g": "20.22",
+      "fat_g": "0.9",
+      "kcal": "114.0",
+      "protein_g": "6.99"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "277.0",
+        "unit": "can drained solids"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:40+00:00",
+  "request_sha256": "2246b95f55e53c69644c1116a209d888d81dc57490ab7add1159babe7eb400c2",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Seeds, sunflower seed kernels, dried",
+    "fdc_id": 170562,
+    "per_100g": {
+      "carb_g": "20.0",
+      "fat_g": "51.46",
+      "kcal": "584.0",
+      "protein_g": "20.78"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "140.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "46.0",
+        "unit": "cup, with hulls, edible yield"
+      }
+    ]
+  }
+}

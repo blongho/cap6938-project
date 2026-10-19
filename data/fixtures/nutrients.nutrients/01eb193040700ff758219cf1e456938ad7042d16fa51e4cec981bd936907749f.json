@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:45:32+00:00",
+  "request_sha256": "01eb193040700ff758219cf1e456938ad7042d16fa51e4cec981bd936907749f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Seeds, sesame seeds, whole, dried",
+    "fdc_id": 170150,
+    "per_100g": {
+      "carb_g": "23.45",
+      "fat_g": "49.67",
+      "kcal": "573.0",
+      "protein_g": "17.73"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "144.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "9.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:15:33+00:00",
+  "request_sha256": "47ec5bc58bb73af0fc20ab1b3a84686ab3a4da551980e1bb339f2f651068cbb3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beans, snap, green, raw",
+    "fdc_id": 169961,
+    "per_100g": {
+      "carb_g": "6.97",
+      "fat_g": "0.22",
+      "kcal": "31.0",
+      "protein_g": "1.83"
+    },
+    "portions": [
+      {
+        "amount": "10.0",
+        "gram_weight": "55.0",
+        "unit": "beans (4\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "100.0",
+        "unit": "cup 1/2\" pieces"
+      }
+    ]
+  }
+}

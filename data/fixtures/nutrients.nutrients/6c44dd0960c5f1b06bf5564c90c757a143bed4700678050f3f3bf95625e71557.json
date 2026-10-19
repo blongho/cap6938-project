@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-19T10:43:22+00:00",
+  "request_sha256": "6c44dd0960c5f1b06bf5564c90c757a143bed4700678050f3f3bf95625e71557",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate",
+    "fdc_id": 172803,
+    "per_100g": {
+      "carb_g": "27.7",
+      "fat_g": "0.0",
+      "kcal": "53.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "0.5",
+        "gram_weight": "2.3",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.6",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

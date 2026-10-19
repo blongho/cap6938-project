@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-19T10:08:49+00:00",
+  "request_sha256": "95b9f721c9b8afb881f20ff7ea8b9358a5fa0afa59ace48e5d23ade7e3c16a5f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, Clarified butter (ghee)",
+        "fdc_id": 171314
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, salted",
+        "fdc_id": 173410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Croissants, butter",
+        "fdc_id": 174987
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond butter, creamy",
+        "fdc_id": 2262074
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter oil, anhydrous",
+        "fdc_id": 173412
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, salted",
+        "fdc_id": 790508
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, unsalted",
+        "fdc_id": 789828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, whipped, with salt",
+        "fdc_id": 173411
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, without salt",
+        "fdc_id": 173430
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit butters, apple",
+        "fdc_id": 168816
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, cocoa butter",
+        "fdc_id": 171421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, nutmeg butter",
+        "fdc_id": 172335
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, ucuhuba butter",
+        "fdc_id": 173570
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peanut butter, creamy",
+        "fdc_id": 2262072
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peanut butter, Creamy",
+        "fdc_id": 2758989
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sesame butter, creamy",
+        "fdc_id": 2262073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, margarine-butter blend, soybean oil and butter",
+        "fdc_id": 172339
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, light, stick, with salt",
+        "fdc_id": 173581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut butter, reduced sodium",
+        "fdc_id": 169869
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, paste",
+        "fdc_id": 170191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter replacement, without fat, powder",
+        "fdc_id": 169894
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, light, stick, without salt",
+        "fdc_id": 172344
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, confectioner's coating, peanut butter",
+        "fdc_id": 167570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, honey-combed, with peanut butter",
+        "fdc_id": 167546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, REESE'S Peanut Butter Cups",
+        "fdc_id": 168763
+      }
+    ],
+    "query": "Butter"
+  }
+}
