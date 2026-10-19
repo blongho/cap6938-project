@@ -21,6 +21,7 @@ dependencies = [
     "httpx>=0.28.1",
     "jinja2>=3.1.6",
     "networkx>=3.7",
+    "numpy>=2.5.4",
     "opentelemetry-api>=1.45.1",
     "opentelemetry-sdk>=1.45.1",
     "pydantic>=2.14.1",
@@ -56,9 +57,25 @@ dev = [
     "types-networkx>=3.6.1.20261018",
     "types-pyyaml>=6.0.12.20260906",
 ]
+index = [
+    "fastembed>=0.9.0",
+]
 
 [tool.uv]
 required-version = ">=0.11.2"
+# fastembed and its ONNX runtime only build the committed recipe index (`nox -s index`), so
+# they install for development and CI but never into the runtime environment or image.
+default-groups = ["dev", "index"]
+# Platforms the lockfile must install on: Intel and Apple silicon Macs, the Linux CI runners and
+# Docker images, and Windows. uv then picks dependency versions with wheels for every one; the
+# newest onnxruntime, for example, has no Intel Mac wheel.
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
 
 [tool.ruff]
 target-version = "py312"

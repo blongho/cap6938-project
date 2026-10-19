@@ -24,7 +24,7 @@ Companion to `PROJECT_PLAN.md`. This document defines the repository layout, the
 | Containers | Multi-arch Docker image (amd64 + arm64), `compose.yaml`, and a Dev Container for VS Code or Codespaces |
 | Schemas / config | Pydantic v2, pydantic-settings; layered YAML config + environment variables |
 | LLM providers | `groq` (default for evaluation), `ollama` (fully local, no key), `replay` (committed fixtures, offline). Model IDs are pinned in config. |
-| Embeddings | `sentence-transformers` (e.g. `BAAI/bge-small-en-v1.5`), CPU, with the model revision pinned to a commit hash |
+| Embeddings | `fastembed` (ONNX) with `BAAI/bge-small-en-v1.5`, CPU, files pinned to a repository commit. Used only to build the committed index; planning never loads the model (ADR-026) |
 | Reranker | Cross-encoder (e.g. `cross-encoder/ms-marco-MiniLM-L-6-v2`), revision pinned, plus feature scores |
 | Vector index | NumPy (fits in memory at a few thousand recipes); FAISS optional |
 | Knowledge graph | YAML source files → NetworkX `MultiDiGraph`; Turtle export for inspection |
@@ -155,7 +155,7 @@ Quantities use `Decimal`, never `float`. All models reject unknown fields.
 
 ### 5.3 Retrieval and reranking (`retrieval/`) — dense + rerank
 
-- **Offline (`nox -s index`):** embed each recipe's title + ingredients + tags and store the vectors in the SQLite cache and a NumPy matrix.
+- **Offline (`nox -s index`):** embed each recipe's title, meal types, ingredients and tags into a committed NumPy matrix, and embed the query for every diet and meal slot (24 in all) next to it. Planning only reads `data/index/` (ADR-026).
 - **Query:** build one query per meal slot from the profile (diet, cuisine preferences, meal type), retrieve the top 50, and apply the KG hard filter.
 - **Reranker score:**
 
@@ -354,6 +354,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-023** adds a second recipe library for evaluation only: a rule-selected, pinned import from open-recipe-archive (Unlicense, public-domain cookbooks). RecipeNLG is rejected because of its license and the state of its distribution (`docs/adr/023-archive-evaluation-library.md`).
 - **ADR-024** adds a conversational revision agent. The LLM chooses typed actions over the pipeline's tools; tightening applies at once and loosening needs the dietitian's confirmation; rejections feed back into ranking; the dietitian approves the plan once (`docs/adr/024-conversational-revision-agent.md`).
 - **ADR-025** builds nutrition from a committed ingredient table: the linker runs over recorded FDC responses at build time, unit weights come from FDC portions, and gaps are closed by reviewed, counted overrides (`docs/adr/025-committed-nutrient-table.md`).
+- **ADR-026** replaces PyTorch with fastembed (ONNX) for building the index, and embeds every diet and meal-slot query ahead of time, so planning never loads a model (`docs/adr/026-fastembed-precomputed-queries.md`).
 
 ## 12. Open items
 
@@ -397,7 +398,7 @@ docker compose up            # UI on http://localhost:8501, API on :8000
   - UTC timestamp
 
   A result without a manifest is not reported.
-- **Determinism:** seeds for Python, NumPy, and torch are set in one place. LLM temperature is 0. The `replay` provider returns byte-identical responses from fixtures, so `nox -s eval -- --provider replay` reproduces the reported tables exactly.
+- **Determinism:** seeds for Python and NumPy are set in one place. LLM temperature is 0. The `replay` provider returns byte-identical responses from fixtures, so `nox -s eval -- --provider replay` reproduces the reported tables exactly.
 - **CI matrix:** {Ubuntu, macOS, Windows} × Python 3.12, plus the fresh-clone job running in both `amd64` and `arm64` containers.
 - **Local LLM path:** the `ollama` provider runs the same model family locally, for anyone who wants live inference without a Groq key. Results are reported per provider, never mixed.
 

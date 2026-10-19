@@ -20,17 +20,23 @@ from opentelemetry.trace import Span, Status, StatusCode, Tracer
 
 from nutricart.config import Settings
 from nutricart.domain.errors import ErrorCode, NutriCartError
-from nutricart.domain.models import ClientProfile, Readiness, ReadinessCheck
+from nutricart.domain.models import ClientProfile, MealProposal, Readiness, ReadinessCheck
 from nutricart.kg.loader import KnowledgeGraph, load_knowledge_graph
+from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.middleware.llm import ManagedLLM
 from nutricart.middleware.stack import build_cache_store, build_fixture_store, build_invoker
+from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
 from nutricart.observability import semconv
 from nutricart.observability.context import current_run_id, run_scope
 from nutricart.observability.redaction import Redactor
 from nutricart.observability.tracing import create_tracer_provider
 from nutricart.parser.intake import IntakeParser, note_digest
+from nutricart.planner.propose import Planner
 from nutricart.ports.llm import LLMProvider
+from nutricart.recipes.library import RECIPES_FILE, load_recipes
 from nutricart.registry import create_llm_provider
+from nutricart.retrieval.dense import DenseRetriever
+from nutricart.retrieval.index import load_index
 
 _log = logging.getLogger(__name__)
 
@@ -40,6 +46,7 @@ class _Components:
     tracer: Tracer | None
     kg: KnowledgeGraph
     parser: IntakeParser
+    planner: Planner
 
 
 class NutriCartService:
@@ -101,6 +108,30 @@ class NutriCartService:
                 span.set_attribute(semconv.PROMPT_HASH, parts.parser.prompt_hash)
             return parts.parser.parse(note)
 
+    def propose(self, note: str) -> MealProposal:
+        """Parse an intake note and propose a week for it.
+
+        Raises:
+            InvalidInput: The note is empty or too large.
+            ParseError: The note could not be read, or lacks a fact the plan needs.
+            ConstraintConflict: The note leaves questions open; ``errors`` lists them.
+            InfeasiblePlan: Too few safe recipes are left for a meal slot.
+            ExternalServiceError: The language model failed after retries and fallback.
+        """
+        with run_scope(current_run_id() or uuid.uuid4().hex):
+            return self.propose_for(self.parse_intake(note))
+
+    def propose_for(self, profile: ClientProfile) -> MealProposal:
+        """Propose a week for a profile that is already parsed.
+
+        Raises:
+            ConstraintConflict: The profile carries open questions.
+            InfeasiblePlan: Too few safe recipes are left for a meal slot.
+        """
+        parts = self._parts()
+        with run_scope(current_run_id() or uuid.uuid4().hex):
+            return parts.planner.propose(profile)
+
     def readiness(self) -> Readiness:
         """Check what the service needs before it may take traffic.
 
@@ -152,7 +183,19 @@ class NutriCartService:
         )
         llm = ManagedLLM(self._llm or create_llm_provider(settings), invoker)
         parser = IntakeParser(llm, kg, intake=settings.intake, llm_settings=settings.llm)
-        return _Components(tracer=tracer, kg=kg, parser=parser)
+        data_dir = settings.resolve(settings.paths.data_dir)
+        recipes = {recipe.id: recipe for recipe in load_recipes(data_dir / RECIPES_FILE)}
+        index = load_index(settings.resolve(settings.paths.index_dir))
+        planner = Planner(
+            checker=KnowledgeGraphChecker(kg),
+            retriever=DenseRetriever(index, recipes),
+            index=index,
+            recipes=recipes,
+            table=load_nutrition_table(data_dir / NUTRITION_FILE),
+            settings=settings,
+            step=lambda name: _step(tracer, name),
+        )
+        return _Components(tracer=tracer, kg=kg, parser=parser, planner=planner)
 
 
 @contextmanager

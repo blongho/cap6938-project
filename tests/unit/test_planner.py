@@ -1,0 +1,250 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Retrieval, selection and portions produce a safe, varied week, or refuse with a reason."""
+
+from decimal import Decimal
+from pathlib import Path
+
+import numpy as np
+import pytest
+from hypothesis import given
+from hypothesis import strategies as st
+
+from nutricart.config import Settings, load_settings
+from nutricart.domain.errors import ConstraintConflict, InfeasiblePlan
+from nutricart.domain.models import (
+    ClientProfile,
+    IndexManifest,
+    IngredientLine,
+    MealType,
+    NutrientTotals,
+    PlannedMeal,
+    Recipe,
+    RetrievalQuery,
+    ScoredRecipe,
+)
+from nutricart.domain.vocabulary import ALLERGEN_CLASSES, DIETS
+from nutricart.kg.loader import load_knowledge_graph
+from nutricart.kg.reasoner import KnowledgeGraphChecker
+from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
+from nutricart.planner.portions import portion
+from nutricart.planner.propose import Planner
+from nutricart.planner.selector import main_protein, select_week
+from nutricart.recipes.library import RECIPES_FILE, load_recipes
+from nutricart.retrieval.dense import DenseRetriever
+from nutricart.retrieval.index import RecipeIndex, load_index
+from tests.conftest import PROJECT_ROOT
+
+DATA = PROJECT_ROOT / "data"
+RECIPES = {recipe.id: recipe for recipe in load_recipes(DATA / RECIPES_FILE)}
+TABLE = load_nutrition_table(DATA / NUTRITION_FILE)
+INDEX = load_index(DATA / "index")
+
+
+def scored(*items: tuple[str, float]) -> list[ScoredRecipe]:
+    return [ScoredRecipe(recipe_id=recipe_id, score=score) for recipe_id, score in items]
+
+
+def no_similarity(first: str, second: str) -> float:
+    return 0.0
+
+
+def profile(**changes: object) -> ClientProfile:
+    values: dict[str, object] = {
+        "servings": 2,
+        "kcal_per_day": 2000,
+        "diet": "omnivore",
+        "meal_slots": {"breakfast": 7, "lunch": 7, "dinner": 7},
+    }
+    return ClientProfile.model_validate(values | changes)
+
+
+# --- Retrieval --------------------------------------------------------------------------
+
+
+def tiny_index() -> RecipeIndex:
+    vectors = np.asarray([[1, 0], [0.6, 0.8], [0, 1]], dtype=np.float32)
+    manifest = IndexManifest(
+        model="test",
+        repository="test/test",
+        revision="0" * 40,
+        dimension=2,
+        recipes_sha256="0" * 64,
+        vectors_sha256="0" * 64,
+        recipe_ids=("a", "b", "c"),
+    )
+    return RecipeIndex(
+        manifest=manifest, vectors=vectors, queries={"q": np.asarray([1, 0], dtype=np.float32)}
+    )
+
+
+def library(*items: tuple[str, tuple[MealType, ...]]) -> dict[str, Recipe]:
+    return {
+        recipe_id: Recipe(
+            id=recipe_id,
+            title=recipe_id,
+            meal_types=frozenset(meals),
+            servings=1,
+            ingredients=(IngredientLine(raw="x", name="x", quantity=Decimal(1), unit="g"),),
+            source="Test",
+            license="CC-BY-4.0",
+        )
+        for recipe_id, meals in items
+    }
+
+
+def test_retrieval_ranks_by_cosine_within_the_slot() -> None:
+    recipes = library(("a", ("dinner",)), ("b", ("dinner", "lunch")), ("c", ("dinner",)))
+    hits = DenseRetriever(tiny_index(), recipes).retrieve(
+        RetrievalQuery(slot="dinner", text="q", k=2)
+    )
+    assert [(hit.recipe_id, hit.score) for hit in hits] == [("a", 1.0), ("b", 0.6)]
+    lunch = DenseRetriever(tiny_index(), recipes).retrieve(
+        RetrievalQuery(slot="lunch", text="q", k=5)
+    )
+    assert [hit.recipe_id for hit in lunch] == ["b"]
+
+
+# --- Selection --------------------------------------------------------------------------
+
+
+def test_no_recipe_repeats_and_infeasible_weeks_are_refused() -> None:
+    candidates: dict[MealType, list[ScoredRecipe]] = {"dinner": scored(("a", 0.9), ("b", 0.8))}
+    meals = select_week(
+        candidates, {"dinner": 2}, similarity=no_similarity, proteins={}, mmr_lambda=0.7
+    )
+    assert [(meal.day, meal.recipe_id) for meal in meals] == [(1, "a"), (2, "b")]
+    with pytest.raises(InfeasiblePlan) as caught:
+        select_week(
+            candidates, {"dinner": 3}, similarity=no_similarity, proteins={}, mmr_lambda=0.7
+        )
+    assert "dinner" in caught.value.errors
+
+
+def test_variety_outweighs_a_small_relevance_gap() -> None:
+    candidates: dict[MealType, list[ScoredRecipe]] = {
+        "dinner": scored(("a", 0.9), ("a2", 0.88), ("z", 0.8))
+    }
+
+    def similarity(first: str, second: str) -> float:
+        return 0.95 if {first, second} == {"a", "a2"} else 0.1
+
+    meals = select_week(
+        candidates, {"dinner": 2}, similarity=similarity, proteins={}, mmr_lambda=0.7
+    )
+    assert [meal.recipe_id for meal in meals] == ["a", "z"]
+
+
+def test_the_main_protein_does_not_repeat_on_consecutive_days_unless_forced() -> None:
+    candidates: dict[MealType, list[ScoredRecipe]] = {
+        "dinner": scored(("c1", 0.9), ("c2", 0.89), ("f1", 0.5))
+    }
+    proteins = {"c1": "chicken", "c2": "chicken", "f1": "salmon"}
+    meals = select_week(
+        candidates, {"dinner": 3}, similarity=no_similarity, proteins=proteins, mmr_lambda=0.7
+    )
+    assert [meal.recipe_id for meal in meals] == ["c1", "f1", "c2"]
+    forced = select_week(
+        {"dinner": scored(("c1", 0.9), ("c2", 0.8))},
+        {"dinner": 2},
+        similarity=no_similarity,
+        proteins=proteins,
+        mmr_lambda=0.7,
+    )
+    assert [meal.recipe_id for meal in forced] == ["c1", "c2"]
+
+
+def test_the_main_protein_is_the_largest_protein_source() -> None:
+    assert main_protein(RECIPES["black-bean-soup"], TABLE) == "black_beans"
+    low_protein = [recipe for recipe in RECIPES.values() if main_protein(recipe, TABLE) is None]
+    assert low_protein
+
+
+# --- Portions ---------------------------------------------------------------------------
+
+
+def test_portions_hit_the_slot_share_in_quarter_steps_within_bounds(settings: Settings) -> None:
+    per_serving = {
+        "light": NutrientTotals(
+            kcal=Decimal(300), protein_g=Decimal(0), fat_g=Decimal(0), carb_g=Decimal(0)
+        ),
+        "tiny": NutrientTotals(
+            kcal=Decimal(100), protein_g=Decimal(0), fat_g=Decimal(0), carb_g=Decimal(0)
+        ),
+        "huge": NutrientTotals(
+            kcal=Decimal(3000), protein_g=Decimal(0), fat_g=Decimal(0), carb_g=Decimal(0)
+        ),
+    }
+    meals = [
+        PlannedMeal(day=1, slot="dinner", recipe_id=recipe_id, scale=Decimal(1))
+        for recipe_id in ("light", "tiny", "huge")
+    ]
+    scaled = portion(meals, profile(), per_serving, settings.planning, settings.nutrition)
+    # Dinner target: 2,000 x 0.35 = 700 kcal. 700/300 = 2.33 -> 2.0 (the cap).
+    assert [meal.scale for meal in scaled] == [Decimal("2.00"), Decimal("2.0"), Decimal("0.5")]
+    exact = portion(
+        [PlannedMeal(day=1, slot="dinner", recipe_id="x", scale=Decimal(1))],
+        profile(),
+        {"x": per_serving["light"].model_copy(update={"kcal": Decimal(560)})},
+        settings.planning,
+        settings.nutrition,
+    )
+    assert exact[0].scale == Decimal("1.25")
+
+
+# --- The whole planner ------------------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def planner() -> Planner:
+    settings = load_settings(root=PROJECT_ROOT, use_env_file=False, mode="offline")
+    kg = load_knowledge_graph(DATA / "kg")
+    return Planner(
+        checker=KnowledgeGraphChecker(kg),
+        retriever=DenseRetriever(INDEX, RECIPES),
+        index=INDEX,
+        recipes=RECIPES,
+        table=TABLE,
+        settings=settings,
+    )
+
+
+def test_a_typical_week_is_safe_varied_and_portioned(planner: Planner) -> None:
+    proposal = planner.propose(profile(exclusions=frozenset({"spinach"})))
+    meals = proposal.plan.slots
+    assert len(meals) == 21
+    assert len({meal.recipe_id for meal in meals}) == 21
+    assert all(meal.slot in RECIPES[meal.recipe_id].meal_types for meal in meals)
+    assert not proposal.violations
+    assert all(violation.rule == "exclusion" for violation in proposal.rejected)
+    assert proposal.plan.totals.kcal > 0
+
+
+def test_open_questions_stop_planning(planner: Planner) -> None:
+    with pytest.raises(ConstraintConflict) as caught:
+        planner.propose(profile(ambiguities=("Which nuts?",)))
+    assert caught.value.errors == {"ambiguities": ["Which nuts?"]}
+
+
+@given(
+    diet=st.sampled_from(DIETS),
+    allergens=st.frozensets(st.sampled_from(ALLERGEN_CLASSES), max_size=3),
+    days=st.integers(min_value=1, max_value=7),
+)
+def test_no_proposed_week_ever_contains_a_forbidden_ingredient(
+    planner: Planner, diet: str, allergens: frozenset[str], days: int
+) -> None:
+    try:
+        proposal = planner.propose(
+            profile(diet=diet, allergens=allergens, meal_slots={"lunch": days, "dinner": days})
+        )
+    except InfeasiblePlan:
+        return
+    assert not proposal.violations
+    rejected_ids = {violation.recipe_id for violation in proposal.rejected}
+    assert not rejected_ids & {meal.recipe_id for meal in proposal.plan.slots}
+
+
+def test_the_committed_index_lists_every_library_recipe() -> None:
+    assert set(INDEX.manifest.recipe_ids) == set(RECIPES)
+    assert Path(DATA / "index").is_dir()

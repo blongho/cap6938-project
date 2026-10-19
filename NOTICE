@@ -30,9 +30,14 @@ Third-party material in this repository
   is in the U.S. public domain (CC0 1.0). NutriCart keeps only the description, energy,
   macronutrients and household portions of each food it uses.
 
+* data/index/ holds vectors computed with BAAI/bge-small-en-v1.5 (Beijing Academy of Artificial
+  Intelligence, MIT License), in the quantized ONNX export published by Qdrant as
+  Qdrant/bge-small-en-v1.5-onnx-Q. The model itself is not bundled: `nox -s index` downloads it
+  at a pinned commit into the gitignored data/models/.
+
 No other third-party data, models or recipes are bundled yet. An entry is added here in the same
-change that adds such material, including the licenses of downloaded embedding and reranker
-models, and every recipe source.
+change that adds such material, including the license of the reranker model, and every recipe
+source.
 
 Runtime dependencies are installed from PyPI and are not redistributed here. CI restricts them
 to permissive licenses (nox -s security), with one named exception:

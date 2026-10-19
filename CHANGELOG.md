@@ -49,9 +49,20 @@ All notable changes to this project are documented here. The format follows
   - `python -m nutricart.nutrition`, a per-recipe report, and a test that every recipe's
     energy per serving is plausible.
 - `uv run nox -s record -- nutrients` records FoodData Central responses for the table.
+- Planning (build step 5):
+  - A committed recipe index, built by `uv run nox -s index` with fastembed and
+    `BAAI/bge-small-en-v1.5`. It holds a vector for every recipe and for every diet and
+    meal-slot query, so planning never loads a model (ADR-026).
+  - Dense retrieval and the knowledge-graph safety filter.
+  - Greedy MMR selection without repeats or back-to-back main proteins.
+  - Portion scaling, and verification with a final safety re-check.
+  - `NutriCartService.propose` and `python -m nutricart.planner`.
 
 ### Changed
 
+- `numpy` is a runtime dependency. `fastembed` and ONNX Runtime are in a separate `index`
+  dependency group, which never reaches the runtime environment or the image. The lockfile
+  declares the supported platforms, so it resolves wheels for Intel Macs too (ADR-026).
 - Five recipes were corrected after the nutrient check:
   - Lettuce leaves are now weighed in grams, because "piece" weighs a whole head.
   - Butternut squash is measured in cups and shallot in tablespoons.

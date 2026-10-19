@@ -2,9 +2,13 @@
 # SPDX-License-Identifier: MIT
 """Test doubles shared across suites."""
 
+import hashlib
 import json
 from collections.abc import Sequence
 from decimal import Decimal
+
+import numpy as np
+from numpy.typing import NDArray
 
 from nutricart.domain.models import (
     FdcDataType,
@@ -154,3 +158,23 @@ def hits(query: str, *items: tuple[int, str] | tuple[int, str, FdcDataType]) -> 
             for item in items
         ),
     )
+
+
+class HashingEmbedder:
+    """A deterministic embedder: each word adds weight to a few hashed dimensions."""
+
+    def __init__(self, dimension: int = 32, name: str = "hashing-test") -> None:
+        self.dimension = dimension
+        self.name = name
+        self.calls: list[list[str]] = []
+
+    def embed(self, texts: Sequence[str]) -> NDArray[np.float32]:
+        self.calls.append(list(texts))
+        rows = np.zeros((len(texts), self.dimension), dtype=np.float32)
+        for row, text in enumerate(texts):
+            for word in text.lower().replace(".", " ").replace(",", " ").split():
+                digest = hashlib.sha256(word.encode()).digest()
+                rows[row, digest[0] % self.dimension] += 1.0
+                rows[row, digest[1] % self.dimension] += 0.5
+        norms = np.linalg.norm(rows, axis=1, keepdims=True)
+        return (rows / np.where(norms == 0, 1, norms)).astype(np.float32)

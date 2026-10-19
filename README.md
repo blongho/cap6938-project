@@ -8,8 +8,8 @@ CAP 6938: AI Knowledge Systems (UCF).
 > **Research prototype, not a medical device.** NutriCart drafts plans for a registered
 > dietitian to review. It works on synthetic data only and does not give medical advice.
 
-**Status:** build steps 1 to 4 and 6: the skeleton, the recipe library, the knowledge graph,
-the intake parser and nutrient verification against USDA FoodData Central. See [docs/STATUS.md](docs/STATUS.md) for what is built and
+**Status:** build steps 1 to 6: the skeleton, the recipe library, the knowledge graph, the
+intake parser, weekly planning, and nutrient verification against USDA FoodData Central. See [docs/STATUS.md](docs/STATUS.md) for what is built and
 [docs/README.md](docs/README.md) for the documentation map.
 
 ## Quick start
@@ -23,6 +23,7 @@ network access is needed after installation.
 uv sync --frozen                    # install the locked environment (Python 3.12)
 uv run nox -s lint types tests      # the quality gate: ruff, mypy --strict, pytest
 uv run nox -s api                   # serve the API on http://127.0.0.1:8000
+uv run python -m nutricart.planner --note-id dev-001   # print a proposed week for scenario 1
 ```
 
 You can also run it with Docker:

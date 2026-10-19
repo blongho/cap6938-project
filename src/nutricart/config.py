@@ -92,6 +92,8 @@ class PathSettings(Section):
     fixtures_dir: Path
     cache_db: Path
     traces_dir: Path
+    index_dir: Path
+    models_dir: Path
 
 
 class CacheSettings(Section):
@@ -302,6 +304,50 @@ class NutritionSettings(Section):
         return self
 
 
+class EmbeddingSettings(Section):
+    """The sentence-embedding model that builds the committed recipe index.
+
+    Attributes:
+        model: The model's name as fastembed knows it.
+        repository: The Hugging Face repository holding its ONNX files.
+        revision: The repository commit to download, so every build uses the same weights.
+        query_prefix: Text put before each query, followed by a space, as the model's
+            authors recommend for retrieval. Empty means no prefix.
+        batch_size: Texts embedded per batch.
+    """
+
+    model: Annotated[str, Field(min_length=1)]
+    repository: Annotated[str, Field(min_length=1)]
+    revision: Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")]
+    query_prefix: str
+    batch_size: PositiveInt
+
+
+class PlanningSettings(Section):
+    """Choosing and portioning a week of recipes.
+
+    Attributes:
+        retrieval_k: Candidates retrieved per meal slot before the safety filter.
+        mmr_lambda: Weight of relevance against variety when picking recipes (1 ignores
+            variety).
+        scale_min: Smallest portion scale, as a multiple of one serving.
+        scale_max: Largest portion scale.
+        scale_step: Portion scales are rounded to multiples of this.
+    """
+
+    retrieval_k: Annotated[int, Field(ge=1, le=500)]
+    mmr_lambda: Probability
+    scale_min: PositiveFloat
+    scale_max: PositiveFloat
+    scale_step: PositiveFloat
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if self.scale_min >= self.scale_max:
+            raise ValueError("scale_min must be below scale_max")
+        return self
+
+
 @dataclass(frozen=True, slots=True)
 class ModeFallback:
     """Why the process runs offline although another mode was the default."""
@@ -338,6 +384,8 @@ class Settings(BaseSettings):
     intake: IntakeSettings
     fdc: FdcSettings
     nutrition: NutritionSettings
+    embeddings: EmbeddingSettings
+    planning: PlanningSettings
     groq_api_key: SecretStr | None = Field(default=None, validation_alias="GROQ_API_KEY")
     fdc_api_key: SecretStr | None = Field(default=None, validation_alias="FDC_API_KEY")
     kroger_client_id: SecretStr | None = Field(default=None, validation_alias="KROGER_CLIENT_ID")

@@ -20,10 +20,10 @@ ENV UV_COMPILE_BYTECODE=1 \
 WORKDIR /src
 COPY .python-version pyproject.toml uv.lock README.md ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv python install && uv sync --frozen --no-dev --no-install-project
+    uv python install && uv sync --frozen --no-default-groups --no-install-project
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev --no-editable
+    uv sync --frozen --no-default-groups --no-editable
 
 FROM ${RUNTIME_IMAGE} AS runtime
 LABEL org.opencontainers.image.title="NutriCart" \
@@ -40,6 +40,10 @@ COPY config ./config
 COPY data/kg ./data/kg
 # Recorded replies: offline mode replays them, and live mode falls back to them.
 COPY data/fixtures ./data/fixtures
+# What planning reads: the recipes, their committed vectors, and the nutrient table.
+COPY data/recipes/recipes.jsonl ./data/recipes/recipes.jsonl
+COPY data/index ./data/index
+COPY data/nutrition/ingredients.jsonl ./data/nutrition/ingredients.jsonl
 USER nonroot
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

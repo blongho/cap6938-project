@@ -27,3 +27,4 @@ proposal/
 tests/
 **/.DS_Store
 bridge/
+data/models/

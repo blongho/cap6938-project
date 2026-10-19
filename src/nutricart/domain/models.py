@@ -233,6 +233,33 @@ class ScoredRecipe(FrozenModel):
     score: float
 
 
+Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+
+
+class IndexManifest(FrozenModel):
+    """What the committed recipe index was built from, so a stale index is detected.
+
+    ``recipe_ids`` lists the recipe of each row of the vector matrix, in order.
+    """
+
+    model: Label
+    repository: Label
+    revision: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{40}$")]
+    dimension: Annotated[int, Field(ge=1)]
+    recipes_sha256: Sha256
+    vectors_sha256: Sha256
+    recipe_ids: tuple[RecipeId, ...] = Field(min_length=1)
+
+
+class IndexedQuery(FrozenModel):
+    """The precomputed vector of the retrieval query for one diet and meal slot."""
+
+    diet: Diet
+    slot: MealType
+    text: Label
+    vector: tuple[float, ...] = Field(min_length=1)
+
+
 # --- Plans ------------------------------------------------------------------------------
 
 
@@ -270,6 +297,20 @@ class MealPlan(FrozenModel):
     totals: NutrientTotals
     deviations: tuple[Deviation, ...] = ()
     repair_rounds: Annotated[int, Field(ge=0)] = 0
+
+
+class MealProposal(FrozenModel):
+    """A week chosen, portioned and checked for one profile, before the shopping list.
+
+    ``rejected`` explains each retrieved recipe the safety filter removed. ``violations`` is
+    the final re-check of the chosen recipes and is always empty unless something upstream
+    is broken; a :class:`PlanResult` built from a proposal with violations cannot be ``ok``.
+    """
+
+    profile: ClientProfile
+    plan: MealPlan
+    rejected: tuple[Violation, ...] = ()
+    violations: tuple[Violation, ...] = ()
 
 
 class ShoppingItem(FrozenModel):

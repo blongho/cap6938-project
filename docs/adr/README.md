@@ -18,7 +18,7 @@ each have a file here.
 | [014](014-kroger-replaces-instacart.md) | Kroger replaces Instacart behind a store-neutral commerce port (supersedes ADR-004) | Accepted | 2026-10-18 |
 | [015](015-knowledge-graph-v1.md) | Knowledge-graph v1 structure and modelling rules | Proposed | 2026-10-18 |
 | [016](016-certifi-license-exception.md) | Allow certifi (MPL-2.0) as the one named runtime license exception | Accepted | 2026-10-18 |
-| [017](017-offline-embeddings.md) | Offline embeddings from committed recipe vectors and replayed query vectors | Accepted | 2026-10-18 |
+| [017](017-offline-embeddings.md) | Offline embeddings from committed recipe vectors and replayed query vectors | Accepted (PyTorch and per-request query caching superseded by 026) | 2026-10-18 |
 | [018](018-groq-models.md) | Groq models for parsing and explanation: gpt-oss-20b and gpt-oss-120b | Accepted | 2026-10-18 |
 | [019](019-live-default-offline-fallback.md) | Live services by default, with the offline demo as the fallback | Accepted | 2026-10-19 |
 | [020](020-intake-parsing.md) | Intake parsing: the model reads the note's words, the knowledge graph decides | Accepted | 2026-10-19 |
@@ -27,3 +27,4 @@ each have a file here.
 | [023](023-archive-evaluation-library.md) | A second, external recipe library from open-recipe-archive, used only for evaluation | Accepted | 2026-10-19 |
 | [024](024-conversational-revision-agent.md) | A conversational revision agent that edits the plan through typed actions | Accepted | 2026-10-19 |
 | [025](025-committed-nutrient-table.md) | Nutrition from a committed ingredient table, built from recorded FoodData Central data | Accepted | 2026-10-19 |
+| [026](026-fastembed-precomputed-queries.md) | fastembed (ONNX) instead of PyTorch, and every planning query embedded ahead of time | Accepted | 2026-10-19 |

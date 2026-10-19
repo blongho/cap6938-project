@@ -8,6 +8,7 @@
     uv run nox -s api                  # serve the API on the configured host and port
     uv run nox -s record -- --split dev  # record live replies for offline replay (needs keys)
     uv run nox -s record -- nutrients    # record FoodData Central foods for the nutrient table
+    uv run nox -s index                  # embed recipes and planning queries (downloads the model)
 
 Sessions run in the uv-managed project environment rather than building their own, so the
 tools and versions are exactly those pinned in ``uv.lock``.
@@ -107,6 +108,12 @@ def record(session: nox.Session) -> None:
 
 
 @nox.session
+def index(session: nox.Session) -> None:
+    """Embed every recipe and planning query into data/index/. Downloads the pinned model once."""
+    session.run("python", "-m", "nutricart.retrieval.index", *session.posargs)
+
+
+@nox.session
 def security(session: nox.Session) -> None:
     """Secret scan, known vulnerabilities, runtime license allowlist and REUSE compliance."""
     gitleaks = shutil.which("gitleaks")
@@ -135,7 +142,7 @@ def security(session: nox.Session) -> None:
 
         runtime_env = Path(scratch) / "runtime"
         session.run(
-            "uv", "sync", "--frozen", "--no-dev", "--no-install-project", "--quiet",
+            "uv", "sync", "--frozen", "--no-default-groups", "--no-install-project", "--quiet",
             env={"UV_PROJECT_ENVIRONMENT": str(runtime_env)}, external=True,
         )  # fmt: skip
         python = runtime_env / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
