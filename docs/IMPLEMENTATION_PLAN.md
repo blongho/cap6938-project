@@ -318,6 +318,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-008:** `uv` + lockfile + `nox` + Docker for reproducibility. The `replay` and `ollama` providers mean no external key is ever required to run.
 - **ADR-009 to ADR-013** (added during build step 1) are recorded as files in `docs/adr/`: vocabulary codegen, middleware interceptors, layered configuration, documentation licensing and the step-1 dependency set.
 - **ADR-014** replaces Instacart with Kroger behind the store-neutral commerce port (`docs/adr/014-kroger-replaces-instacart.md`).
+- **ADR-015** sets the KG v1 structure and modelling rules, including diet inclusion (vegan includes vegetarian includes pescatarian) (`docs/adr/015-knowledge-graph-v1.md`).
 
 ## 12. Open items
 

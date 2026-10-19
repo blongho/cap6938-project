@@ -5,6 +5,9 @@
 These live apart from ``models.py`` on purpose: codegen reads them to produce
 ``vocabulary.py``, which ``models.py`` imports, so they must load before the generated
 module exists. They import nothing from the rest of the package.
+
+The schemas check each file on its own. Rules that span files, such as an ingredient naming
+an allergen that exists, are checked when the graph is assembled in ``nutricart.kg.loader``.
 """
 
 from typing import Annotated, Self
@@ -13,6 +16,10 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 KgId = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:_[a-z0-9]+)*$", max_length=64)]
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+Citation = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+Alias = Annotated[
+    str, StringConstraints(strip_whitespace=True, to_lower=True, min_length=1, max_length=80)
+]
 
 
 class _Source(BaseModel):
@@ -28,12 +35,44 @@ class AllergenDefinition(_Source):
 
 
 class DietDefinition(_Source):
-    """One diet as declared in ``diets.yaml``."""
+    """One diet as declared in ``diets.yaml``.
+
+    ``includes`` names diets whose rules this one also follows, so a vegan diet inherits
+    every vegetarian violation without repeating it.
+    """
 
     id: KgId
     label: Text
     description: Text
     reference: Text | None = None
+    includes: tuple[KgId, ...] = ()
+
+
+class IngredientDefinition(_Source):
+    """One ingredient node as declared in ``ingredients.yaml``.
+
+    Allergens and diet violations are declared only at the root of a family, such as milk.
+    Everything that ``is_a`` the root or is ``derived_from`` it inherits them, so a new cheese
+    needs no allergen line of its own.
+    """
+
+    id: KgId
+    label: Text
+    aliases: tuple[Alias, ...] = ()
+    is_a: tuple[KgId, ...] = ()
+    derived_from: tuple[KgId, ...] = ()
+    contains_allergen: tuple[KgId, ...] = ()
+    violates_diet: tuple[KgId, ...] = ()
+    refs: tuple[KgId, ...] = ()
+
+    @model_validator(mode="after")
+    def _relations_are_cited(self) -> Self:
+        related = (*self.is_a, *self.derived_from)
+        if self.id in related:
+            raise ValueError(f"{self.id} cannot be related to itself")
+        if (related or self.contains_allergen or self.violates_diet) and not self.refs:
+            raise ValueError(f"{self.id} declares relations, so it must cite at least one ref")
+        return self
 
 
 def _require_unique(ids: list[str], kind: str) -> None:
@@ -61,4 +100,24 @@ class DietCatalog(_Source):
     @model_validator(mode="after")
     def _unique(self) -> Self:
         _require_unique([item.id for item in self.diets], "diet")
+        return self
+
+
+class IngredientCatalog(_Source):
+    """The whole ingredients file: named citations, then the ingredient nodes."""
+
+    references: dict[KgId, Citation] = Field(min_length=1)
+    ingredients: tuple[IngredientDefinition, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _unique_and_cited(self) -> Self:
+        _require_unique([item.id for item in self.ingredients], "ingredient")
+        unknown = sorted(
+            f"{item.id} cites {ref}"
+            for item in self.ingredients
+            for ref in item.refs
+            if ref not in self.references
+        )
+        if unknown:
+            raise ValueError(f"unknown references: {'; '.join(unknown)}")
         return self

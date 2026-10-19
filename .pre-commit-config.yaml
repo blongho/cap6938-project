@@ -27,11 +27,11 @@ repos:
   - repo: local
     hooks:
       - id: codegen
-        name: regenerate vocabulary, OpenAPI and error codes
+        name: regenerate vocabulary, OpenAPI, error codes and the KG Turtle export
         entry: uv run --frozen python -m nutricart.codegen
         language: system
         pass_filenames: false
-        files: ^(data/kg/(allergens|diets)\.yaml|src/nutricart/.*\.py)$
+        files: ^(data/kg/.*\.yaml|src/nutricart/.*\.py)$
       - id: ruff-format
         name: ruff format
         entry: uv run --frozen ruff format

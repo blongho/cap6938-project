@@ -1,0 +1,300 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Ingredient nodes of the knowledge graph.
+#
+#   is_a               a kind of       ghee is_a butter
+#   derived_from       made from       whey derived_from milk
+#   contains_allergen  an allergen class from allergens.yaml that the ingredient itself contains
+#   violates_diet      a diet from diets.yaml that the ingredient itself breaks
+#
+# Allergens and diet violations flow down from a family root to everything that is_a it or is
+# derived_from it, so only the root carries contains_allergen or violates_diet. Every entry
+# with a relation cites at least one key from `references`.
+#
+# Modelling rules. Where the source is ambiguous, the graph fails closed:
+#   * shellfish means crustacean shellfish, as in U.S. law. Molluscs break vegetarian diets
+#     but are not an allergen class here.
+#   * Highly refined oils keep their source allergen, although U.S. law exempts them, because
+#     a recipe line cannot say how refined its oil is.
+#   * Coconut is not a tree nut. The FDA dropped it from its tree nut list in 2025.
+#   * Plain oats break gluten_free because of cross-contact. Certified gluten-free oats do not.
+#   * Bare "lecithin" is treated as soy lecithin.
+#   * Prepared foods (hummus, pesto, mayonnaise) carry their typical ingredients. A recipe whose
+#     version differs lists its ingredients instead of the prepared food.
+
+references:
+  us_allergen_law: "FALCPA 2004 (Pub. L. 108-282) and FASTER Act of 2021 (Pub. L. 117-11), 21 U.S.C. 321(qq)"
+  fda_allergen_guidance: "U.S. FDA, Questions and Answers Regarding Food Allergens (Edition 5), guidance for industry, 2025"
+  fare_avoidance: "Food Allergy Research & Education (FARE), allergen avoidance guides"
+  gluten_free_rule: "21 CFR 101.91, gluten-free labeling of foods"
+  vegetarian_position: "Melina, Craig and Levin, Position of the Academy of Nutrition and Dietetics: Vegetarian Diets, J Acad Nutr Diet 116(12):1970-1980, 2016"
+  composition: "Typical composition of the prepared food (project-authored)"
+  taxonomy: "Common culinary classification (project-authored)"
+
+ingredients:
+  # --- Milk ---------------------------------------------------------------------------------
+  - {id: milk, label: Milk, aliases: ["cow's milk", whole milk, skim milk, "2% milk", low-fat milk, dairy, dairy milk], contains_allergen: [milk], violates_diet: [vegan], refs: [us_allergen_law, vegetarian_position]}
+  - {id: lactose_free_milk, label: Lactose-free milk, aliases: [lactose free milk], is_a: [milk], refs: [fare_avoidance]}
+  - {id: evaporated_milk, label: Evaporated milk, aliases: [condensed milk, sweetened condensed milk], derived_from: [milk], refs: [fare_avoidance]}
+  - {id: buttermilk, label: Buttermilk, derived_from: [milk], refs: [fare_avoidance]}
+  - {id: butter, label: Butter, aliases: [unsalted butter, salted butter], derived_from: [milk], refs: [fare_avoidance]}
+  - {id: ghee, label: Ghee, aliases: [clarified butter], is_a: [butter], refs: [fare_avoidance]}
+  - {id: cream, label: Cream, aliases: [heavy cream, whipping cream, light cream, double cream, half-and-half], derived_from: [milk], refs: [fare_avoidance]}
+  - {id: sour_cream, label: Sour cream, derived_from: [cream], refs: [fare_avoidance]}
+  - {id: yogurt, label: Yogurt, aliases: [yoghurt, plain yogurt], derived_from: [milk], refs: [fare_avoidance]}
+  - {id: greek_yogurt, label: Greek yogurt, aliases: [greek yoghurt], is_a: [yogurt], refs: [taxonomy]}
+  - {id: kefir, label: Kefir, derived_from: [milk], refs: [fare_avoidance]}
+  - {id: cheese, label: Cheese, derived_from: [milk], refs: [fare_avoidance]}
+  - {id: cheddar, label: Cheddar, aliases: [cheddar cheese], is_a: [cheese], refs: [taxonomy]}
+  - {id: mozzarella, label: Mozzarella, aliases: [mozzarella cheese], is_a: [cheese], refs: [taxonomy]}
+  - {id: parmigiano_reggiano, label: Parmigiano-Reggiano, aliases: [parmesan, parmesan cheese, grated parmesan], is_a: [cheese], refs: [taxonomy]}
+  - {id: feta, label: Feta, aliases: [feta cheese], is_a: [cheese], refs: [taxonomy]}
+  - {id: ricotta, label: Ricotta, aliases: [ricotta cheese], is_a: [cheese], refs: [taxonomy]}
+  - {id: cream_cheese, label: Cream cheese, is_a: [cheese], refs: [taxonomy]}
+  - {id: cottage_cheese, label: Cottage cheese, is_a: [cheese], refs: [taxonomy]}
+  - {id: whey, label: Whey, aliases: [whey protein, whey powder], derived_from: [milk], refs: [fare_avoidance]}
+  - {id: casein, label: Casein, aliases: [caseinate, sodium caseinate], derived_from: [milk], refs: [fare_avoidance]}
+
+  # --- Egg ----------------------------------------------------------------------------------
+  - {id: egg, label: Egg, aliases: [eggs, whole egg, large egg, large eggs], contains_allergen: [egg], violates_diet: [vegan], refs: [us_allergen_law, vegetarian_position]}
+  - {id: egg_white, label: Egg white, aliases: [egg whites], derived_from: [egg], refs: [fare_avoidance]}
+  - {id: egg_yolk, label: Egg yolk, aliases: [egg yolks], derived_from: [egg], refs: [fare_avoidance]}
+  - {id: mayonnaise, label: Mayonnaise, aliases: [mayo], derived_from: [egg, vegetable_oil], refs: [fare_avoidance, composition]}
+  - {id: aioli, label: Aioli, derived_from: [egg, garlic, olive_oil], refs: [composition]}
+  - {id: egg_noodles, label: Egg noodles, derived_from: [egg, wheat_flour], refs: [composition]}
+
+  # --- Fish ---------------------------------------------------------------------------------
+  - {id: fish, label: Fish, contains_allergen: [fish], violates_diet: [vegetarian], refs: [us_allergen_law, vegetarian_position]}
+  - {id: salmon, label: Salmon, aliases: [salmon fillet, salmon fillets], is_a: [fish], refs: [fda_allergen_guidance]}
+  - {id: tuna, label: Tuna, aliases: [canned tuna, tuna steak], is_a: [fish], refs: [fda_allergen_guidance]}
+  - {id: cod, label: Cod, aliases: [cod fillet, cod fillets], is_a: [fish], refs: [fda_allergen_guidance]}
+  - {id: tilapia, label: Tilapia, is_a: [fish], refs: [fda_allergen_guidance]}
+  - {id: halibut, label: Halibut, is_a: [fish], refs: [fda_allergen_guidance]}
+  - {id: sardine, label: Sardine, aliases: [sardines], is_a: [fish], refs: [fda_allergen_guidance]}
+  - {id: anchovy, label: Anchovy, aliases: [anchovies, anchovy fillets], is_a: [fish], refs: [fda_allergen_guidance]}
+  - {id: fish_sauce, label: Fish sauce, derived_from: [anchovy], refs: [fare_avoidance]}
+  - {id: worcestershire_sauce, label: Worcestershire sauce, aliases: [worcestershire], derived_from: [anchovy], refs: [fare_avoidance]}
+  - {id: caesar_dressing, label: Caesar dressing, derived_from: [anchovy, egg, parmigiano_reggiano], refs: [composition]}
+  - {id: fish_stock, label: Fish stock, aliases: [fish broth], derived_from: [fish], refs: [composition]}
+
+  # --- Crustacean shellfish -------------------------------------------------------------------
+  - {id: crustacean, label: Crustacean shellfish, aliases: [shellfish, crustaceans], contains_allergen: [shellfish], violates_diet: [vegetarian], refs: [us_allergen_law, vegetarian_position]}
+  - {id: shrimp, label: Shrimp, aliases: [prawn, prawns], is_a: [crustacean], refs: [fda_allergen_guidance]}
+  - {id: crab, label: Crab, aliases: [crab meat], is_a: [crustacean], refs: [fda_allergen_guidance]}
+  - {id: lobster, label: Lobster, is_a: [crustacean], refs: [fda_allergen_guidance]}
+  - {id: crawfish, label: Crawfish, aliases: [crayfish], is_a: [crustacean], refs: [fda_allergen_guidance]}
+
+  # --- Molluscs (vegetarian rule only) --------------------------------------------------------
+  - {id: mollusc, label: Mollusc, aliases: [mollusk, molluscs, mollusks], violates_diet: [vegetarian], refs: [vegetarian_position]}
+  - {id: clam, label: Clam, aliases: [clams], is_a: [mollusc], refs: [taxonomy]}
+  - {id: mussel, label: Mussel, aliases: [mussels], is_a: [mollusc], refs: [taxonomy]}
+  - {id: oyster, label: Oyster, aliases: [oysters], is_a: [mollusc], refs: [taxonomy]}
+  - {id: scallop, label: Scallop, aliases: [scallops], is_a: [mollusc], refs: [taxonomy]}
+  - {id: squid, label: Squid, aliases: [calamari], is_a: [mollusc], refs: [taxonomy]}
+  - {id: oyster_sauce, label: Oyster sauce, derived_from: [oyster], refs: [composition]}
+
+  # --- Tree nuts ----------------------------------------------------------------------------
+  - {id: tree_nut, label: Tree nut, aliases: [tree nuts], contains_allergen: [tree_nut], refs: [us_allergen_law]}
+  - {id: almond, label: Almond, aliases: [almonds, sliced almonds], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: walnut, label: Walnut, aliases: [walnuts], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: cashew, label: Cashew, aliases: [cashews], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: pecan, label: Pecan, aliases: [pecans], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: pistachio, label: Pistachio, aliases: [pistachios], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: hazelnut, label: Hazelnut, aliases: [hazelnuts, filbert, filberts], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: macadamia, label: Macadamia nut, aliases: [macadamia nuts], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: brazil_nut, label: Brazil nut, aliases: [brazil nuts], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: pine_nut, label: Pine nut, aliases: [pine nuts, pignoli], is_a: [tree_nut], refs: [fda_allergen_guidance]}
+  - {id: almond_milk, label: Almond milk, aliases: [almond beverage], derived_from: [almond], refs: [composition]}
+  - {id: almond_flour, label: Almond flour, aliases: [almond meal, ground almonds], derived_from: [almond], refs: [composition]}
+  - {id: almond_butter, label: Almond butter, derived_from: [almond], refs: [composition]}
+  - {id: pesto, label: Pesto, aliases: [basil pesto], derived_from: [basil, pine_nut, parmigiano_reggiano, olive_oil, garlic], refs: [composition]}
+  - {id: marzipan, label: Marzipan, aliases: [almond paste], derived_from: [almond, sugar], refs: [composition]}
+  - {id: coconut, label: Coconut, aliases: [shredded coconut, desiccated coconut]}
+  - {id: coconut_milk, label: Coconut milk, aliases: [coconut cream], derived_from: [coconut], refs: [composition]}
+  - {id: coconut_oil, label: Coconut oil, derived_from: [coconut], refs: [composition]}
+
+  # --- Peanut -------------------------------------------------------------------------------
+  - {id: peanut, label: Peanut, aliases: [peanuts, groundnut, groundnuts], contains_allergen: [peanut], refs: [us_allergen_law]}
+  - {id: peanut_butter, label: Peanut butter, derived_from: [peanut], refs: [fare_avoidance]}
+  - {id: peanut_oil, label: Peanut oil, aliases: [groundnut oil], derived_from: [peanut], refs: [fare_avoidance]}
+
+  # --- Wheat and other gluten grains --------------------------------------------------------
+  - {id: wheat, label: Wheat, contains_allergen: [wheat], violates_diet: [gluten_free], refs: [us_allergen_law, gluten_free_rule]}
+  - {id: wheat_flour, label: Wheat flour, aliases: [flour, all-purpose flour, plain flour, bread flour, whole wheat flour, wholemeal flour], derived_from: [wheat], refs: [fare_avoidance]}
+  - {id: bread, label: Bread, aliases: [whole wheat bread, sandwich bread, sourdough bread], derived_from: [wheat_flour], refs: [composition]}
+  - {id: pita, label: Pita, aliases: [pita bread], derived_from: [wheat_flour], refs: [composition]}
+  - {id: flour_tortilla, label: Flour tortilla, aliases: [flour tortillas, wheat tortilla], derived_from: [wheat_flour], refs: [composition]}
+  - {id: pasta, label: Pasta, aliases: [spaghetti, penne, macaroni, fusilli, linguine, whole wheat pasta], derived_from: [wheat], refs: [composition]}
+  - {id: couscous, label: Couscous, derived_from: [wheat], refs: [fare_avoidance]}
+  - {id: bulgur, label: Bulgur, aliases: [bulgur wheat, bulghur], derived_from: [wheat], refs: [fare_avoidance]}
+  - {id: semolina, label: Semolina, derived_from: [wheat], refs: [fare_avoidance]}
+  - {id: spelt, label: Spelt, is_a: [wheat], refs: [fare_avoidance]}
+  - {id: farro, label: Farro, is_a: [wheat], refs: [fare_avoidance]}
+  - {id: seitan, label: Seitan, aliases: [wheat gluten, vital wheat gluten], derived_from: [wheat], refs: [fare_avoidance]}
+  - {id: breadcrumbs, label: Breadcrumbs, aliases: [bread crumbs], derived_from: [bread], refs: [composition]}
+  - {id: panko, label: Panko, aliases: [panko breadcrumbs], is_a: [breadcrumbs], refs: [taxonomy]}
+  - {id: soy_sauce, label: Soy sauce, aliases: [shoyu], derived_from: [soybean, wheat], refs: [fare_avoidance]}
+  - {id: barley, label: Barley, aliases: [pearl barley], violates_diet: [gluten_free], refs: [gluten_free_rule]}
+  - {id: malt, label: Malt, aliases: [malt extract, malt vinegar], derived_from: [barley], refs: [gluten_free_rule]}
+  - {id: rye, label: Rye, violates_diet: [gluten_free], refs: [gluten_free_rule]}
+  - {id: rye_bread, label: Rye bread, derived_from: [rye, wheat_flour], refs: [composition]}
+  - {id: oats, label: Oats, aliases: [rolled oats, oatmeal, old-fashioned oats, steel-cut oats, quick oats], violates_diet: [gluten_free], refs: [gluten_free_rule]}
+  - {id: gluten_free_oats, label: Certified gluten-free oats, aliases: [gluten-free oats]}
+
+  # --- Soy ----------------------------------------------------------------------------------
+  - {id: soybean, label: Soybean, aliases: [soy, soya, soybeans], contains_allergen: [soy], refs: [us_allergen_law]}
+  - {id: edamame, label: Edamame, is_a: [soybean], refs: [fare_avoidance]}
+  - {id: tofu, label: Tofu, aliases: [firm tofu, extra-firm tofu, silken tofu], derived_from: [soybean], refs: [fare_avoidance]}
+  - {id: tempeh, label: Tempeh, derived_from: [soybean], refs: [fare_avoidance]}
+  - {id: miso, label: Miso, aliases: [miso paste, white miso], derived_from: [soybean], refs: [fare_avoidance]}
+  - {id: soy_milk, label: Soy milk, aliases: [soymilk], derived_from: [soybean], refs: [fare_avoidance]}
+  - {id: soybean_oil, label: Soybean oil, derived_from: [soybean], refs: [fare_avoidance]}
+  - {id: soy_lecithin, label: Soy lecithin, aliases: [lecithin], derived_from: [soybean], refs: [fare_avoidance]}
+
+  # --- Sesame -------------------------------------------------------------------------------
+  - {id: sesame_seed, label: Sesame seed, aliases: [sesame, sesame seeds], contains_allergen: [sesame], refs: [us_allergen_law]}
+  - {id: tahini, label: Tahini, aliases: [sesame paste, tahina], derived_from: [sesame_seed], refs: [fare_avoidance]}
+  - {id: sesame_oil, label: Sesame oil, aliases: [toasted sesame oil], derived_from: [sesame_seed], refs: [fare_avoidance]}
+  - {id: hummus, label: Hummus, aliases: [houmous], derived_from: [chickpea, tahini, lemon, garlic, olive_oil], refs: [composition]}
+
+  # --- Meat and poultry (pescatarian rule; vegetarian and vegan inherit it) -------------------
+  - {id: meat, label: Meat, aliases: [red meat], violates_diet: [pescatarian], refs: [vegetarian_position]}
+  - {id: beef, label: Beef, aliases: [steak, stewing beef], is_a: [meat], refs: [taxonomy]}
+  - {id: ground_beef, label: Ground beef, aliases: [minced beef, beef mince], is_a: [beef], refs: [taxonomy]}
+  - {id: pork, label: Pork, aliases: [pork loin, pork shoulder], is_a: [meat], refs: [taxonomy]}
+  - {id: lamb, label: Lamb, is_a: [meat], refs: [taxonomy]}
+  - {id: sausage, label: Sausage, aliases: [sausages], is_a: [meat], refs: [taxonomy]}
+  - {id: bacon, label: Bacon, derived_from: [pork], refs: [composition]}
+  - {id: ham, label: Ham, derived_from: [pork], refs: [composition]}
+  - {id: lard, label: Lard, derived_from: [pork], refs: [composition]}
+  - {id: beef_broth, label: Beef broth, aliases: [beef stock], derived_from: [beef], refs: [composition]}
+  - {id: poultry, label: Poultry, violates_diet: [pescatarian], refs: [vegetarian_position]}
+  - {id: chicken, label: Chicken, aliases: [chicken breast, chicken breasts, chicken thigh, chicken thighs], is_a: [poultry], refs: [taxonomy]}
+  - {id: turkey, label: Turkey, aliases: [ground turkey, turkey breast], is_a: [poultry], refs: [taxonomy]}
+  - {id: chicken_broth, label: Chicken broth, aliases: [chicken stock], derived_from: [chicken], refs: [composition]}
+  - {id: gelatin, label: Gelatin, aliases: [gelatine], violates_diet: [vegetarian], refs: [vegetarian_position]}
+
+  # --- Other animal products ----------------------------------------------------------------
+  - {id: honey, label: Honey, violates_diet: [vegan], refs: [vegetarian_position]}
+
+  # --- Vegetables ---------------------------------------------------------------------------
+  - {id: onion, label: Onion, aliases: [onions, yellow onion, red onion, white onion]}
+  - {id: garlic, label: Garlic, aliases: [garlic clove, garlic cloves]}
+  - {id: shallot, label: Shallot, aliases: [shallots]}
+  - {id: scallion, label: Scallion, aliases: [scallions, green onion, green onions, spring onion]}
+  - {id: leek, label: Leek, aliases: [leeks]}
+  - {id: carrot, label: Carrot, aliases: [carrots]}
+  - {id: celery, label: Celery, aliases: [celery stalk, celery stalks]}
+  - {id: tomato, label: Tomato, aliases: [tomatoes, cherry tomatoes, roma tomatoes]}
+  - {id: canned_tomatoes, label: Canned tomatoes, aliases: [diced tomatoes, crushed tomatoes, canned diced tomatoes], derived_from: [tomato], refs: [composition]}
+  - {id: tomato_paste, label: Tomato paste, derived_from: [tomato], refs: [composition]}
+  - {id: potato, label: Potato, aliases: [potatoes]}
+  - {id: sweet_potato, label: Sweet potato, aliases: [sweet potatoes]}
+  - {id: spinach, label: Spinach, aliases: [baby spinach]}
+  - {id: kale, label: Kale}
+  - {id: broccoli, label: Broccoli, aliases: [broccoli florets]}
+  - {id: cauliflower, label: Cauliflower}
+  - {id: bell_pepper, label: Bell pepper, aliases: [bell peppers, red bell pepper, green bell pepper]}
+  - {id: zucchini, label: Zucchini, aliases: [courgette]}
+  - {id: eggplant, label: Eggplant, aliases: [aubergine]}
+  - {id: mushroom, label: Mushroom, aliases: [mushrooms, cremini mushrooms, button mushrooms]}
+  - {id: cucumber, label: Cucumber}
+  - {id: lettuce, label: Lettuce, aliases: [romaine lettuce]}
+  - {id: cabbage, label: Cabbage, aliases: [red cabbage]}
+  - {id: green_beans, label: Green beans, aliases: [green bean]}
+  - {id: peas, label: Peas, aliases: [green peas, frozen peas]}
+  - {id: corn, label: Corn, aliases: [sweet corn, corn kernels]}
+  - {id: avocado, label: Avocado, aliases: [avocados]}
+  - {id: asparagus, label: Asparagus}
+  - {id: brussels_sprouts, label: Brussels sprouts}
+  - {id: beet, label: Beet, aliases: [beets, beetroot]}
+  - {id: butternut_squash, label: Butternut squash}
+  - {id: ginger, label: Ginger, aliases: [fresh ginger, ginger root]}
+  - {id: jalapeno, label: Jalapeño, aliases: [jalapenos]}
+  - {id: chili_pepper, label: Chili pepper, aliases: [chili, chile pepper, red chili]}
+  - {id: arugula, label: Arugula, aliases: [rocket]}
+
+  # --- Fruit --------------------------------------------------------------------------------
+  - {id: lemon, label: Lemon, aliases: [lemons, lemon juice]}
+  - {id: lime, label: Lime, aliases: [limes, lime juice]}
+  - {id: orange, label: Orange, aliases: [oranges]}
+  - {id: apple, label: Apple, aliases: [apples]}
+  - {id: banana, label: Banana, aliases: [bananas]}
+  - {id: blueberry, label: Blueberry, aliases: [blueberries]}
+  - {id: strawberry, label: Strawberry, aliases: [strawberries]}
+  - {id: raspberry, label: Raspberry, aliases: [raspberries]}
+  - {id: mango, label: Mango}
+  - {id: pineapple, label: Pineapple}
+  - {id: raisin, label: Raisin, aliases: [raisins]}
+
+  # --- Herbs and spices ---------------------------------------------------------------------
+  - {id: basil, label: Basil, aliases: [fresh basil]}
+  - {id: cilantro, label: Cilantro, aliases: [coriander leaves, fresh cilantro]}
+  - {id: parsley, label: Parsley, aliases: [flat-leaf parsley]}
+  - {id: mint, label: Mint}
+  - {id: dill, label: Dill}
+  - {id: thyme, label: Thyme}
+  - {id: rosemary, label: Rosemary}
+  - {id: oregano, label: Oregano}
+  - {id: bay_leaf, label: Bay leaf, aliases: [bay leaves]}
+  - {id: cumin, label: Cumin, aliases: [ground cumin]}
+  - {id: coriander_seed, label: Coriander seed, aliases: [ground coriander]}
+  - {id: paprika, label: Paprika, aliases: [smoked paprika]}
+  - {id: turmeric, label: Turmeric}
+  - {id: cinnamon, label: Cinnamon}
+  - {id: nutmeg, label: Nutmeg}
+  - {id: cayenne, label: Cayenne, aliases: [cayenne pepper]}
+  - {id: chili_powder, label: Chili powder}
+  - {id: red_pepper_flakes, label: Red pepper flakes, aliases: [chili flakes, crushed red pepper]}
+  - {id: black_pepper, label: Black pepper, aliases: [pepper, ground black pepper]}
+  - {id: salt, label: Salt, aliases: [sea salt, kosher salt]}
+  - {id: curry_powder, label: Curry powder}
+  - {id: garam_masala, label: Garam masala}
+  - {id: vanilla_extract, label: Vanilla extract, aliases: [vanilla]}
+
+  # --- Legumes ------------------------------------------------------------------------------
+  - {id: chickpea, label: Chickpea, aliases: [chickpeas, garbanzo beans, garbanzo]}
+  - {id: black_beans, label: Black beans, aliases: [black bean]}
+  - {id: kidney_beans, label: Kidney beans, aliases: [kidney bean, red kidney beans]}
+  - {id: pinto_beans, label: Pinto beans}
+  - {id: white_beans, label: White beans, aliases: [cannellini beans, navy beans, great northern beans]}
+  - {id: lentil, label: Lentil, aliases: [lentils]}
+  - {id: red_lentils, label: Red lentils, aliases: [red lentil], is_a: [lentil], refs: [taxonomy]}
+  - {id: green_lentils, label: Green lentils, aliases: [green lentil, brown lentils], is_a: [lentil], refs: [taxonomy]}
+
+  # --- Grains (gluten-free unless related above) --------------------------------------------
+  - {id: rice, label: Rice, aliases: [white rice, jasmine rice, basmati rice]}
+  - {id: brown_rice, label: Brown rice, is_a: [rice], refs: [taxonomy]}
+  - {id: quinoa, label: Quinoa}
+  - {id: buckwheat, label: Buckwheat, aliases: [buckwheat groats]}
+  - {id: millet, label: Millet}
+  - {id: cornmeal, label: Cornmeal, aliases: [polenta, corn meal], derived_from: [corn], refs: [composition]}
+  - {id: corn_tortilla, label: Corn tortilla, aliases: [corn tortillas], derived_from: [corn], refs: [composition]}
+  - {id: rice_noodles, label: Rice noodles, derived_from: [rice], refs: [composition]}
+
+  # --- Oils, seeds and pantry ---------------------------------------------------------------
+  - {id: olive_oil, label: Olive oil, aliases: [extra virgin olive oil, extra-virgin olive oil]}
+  - {id: vegetable_oil, label: Vegetable oil, aliases: [canola oil, rapeseed oil, sunflower oil]}
+  - {id: chia_seeds, label: Chia seeds, aliases: [chia]}
+  - {id: flax_seeds, label: Flax seeds, aliases: [flaxseed, ground flaxseed]}
+  - {id: pumpkin_seeds, label: Pumpkin seeds, aliases: [pepitas]}
+  - {id: sunflower_seeds, label: Sunflower seeds}
+  - {id: vinegar, label: Vinegar, aliases: [white vinegar]}
+  - {id: apple_cider_vinegar, label: Apple cider vinegar}
+  - {id: balsamic_vinegar, label: Balsamic vinegar}
+  - {id: rice_vinegar, label: Rice vinegar}
+  - {id: mustard, label: Mustard, aliases: [dijon mustard, yellow mustard]}
+  - {id: ketchup, label: Ketchup}
+  - {id: salsa, label: Salsa, derived_from: [tomato], refs: [composition]}
+  - {id: maple_syrup, label: Maple syrup}
+  - {id: sugar, label: Sugar, aliases: [granulated sugar, white sugar]}
+  - {id: brown_sugar, label: Brown sugar, is_a: [sugar], refs: [taxonomy]}
+  - {id: baking_powder, label: Baking powder}
+  - {id: baking_soda, label: Baking soda, aliases: [bicarbonate of soda]}
+  - {id: yeast, label: Yeast, aliases: [active dry yeast, instant yeast]}
+  - {id: cornstarch, label: Cornstarch, aliases: [corn starch, cornflour], derived_from: [corn], refs: [composition]}
+  - {id: cocoa_powder, label: Cocoa powder, aliases: [cocoa, unsweetened cocoa]}
+  - {id: nutritional_yeast, label: Nutritional yeast}
+  - {id: vegetable_broth, label: Vegetable broth, aliases: [vegetable stock]}
+  - {id: water, label: Water}

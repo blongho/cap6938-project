@@ -11,6 +11,8 @@ from collections.abc import Mapping, Sequence
 from enum import StrEnum
 from typing import ClassVar, Final
 
+from pydantic import ValidationError
+
 
 class ErrorCode(StrEnum):
     """Every error code the system can emit, in one place."""
@@ -200,3 +202,22 @@ class CacheMiss(ExternalServiceError):
     """
 
     code = ErrorCode.CACHE_MISS
+
+
+def validation_messages(
+    exc: ValidationError, *, prefix: str = "", whole: str = "settings"
+) -> dict[str, list[str]]:
+    """Turn a Pydantic error into field-keyed messages without echoing any input value.
+
+    Input values are left out because they can contain secrets or untrusted text.
+
+    Args:
+        exc: The validation error.
+        prefix: Prepended to every key, such as the name of the file that was validated.
+        whole: The key used for errors about the object as a whole.
+    """
+    messages: dict[str, list[str]] = {}
+    for error in exc.errors(include_input=False, include_url=False):
+        key = ".".join(str(part) for part in error["loc"]) or whole
+        messages.setdefault(f"{prefix}{key}", []).append(error["msg"])
+    return messages

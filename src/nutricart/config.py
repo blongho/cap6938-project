@@ -18,7 +18,6 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Annotated, Any, Final, Literal, Self, get_args
 
-import yaml
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -35,8 +34,9 @@ from pydantic_settings import (
     SettingsConfigDict,
 )
 
-from nutricart.domain.errors import ConfigError
+from nutricart.domain.errors import ConfigError, validation_messages
 from nutricart.domain.models import CachePolicy, Mode, ServiceName
+from nutricart.yamlio import read_mapping
 
 ENV_PREFIX: Final = "NUTRICART_"
 ENV_NESTED_DELIMITER: Final = "__"
@@ -304,24 +304,14 @@ def load_settings(
     except ValidationError as exc:
         # Built from loc and msg only: the original error embeds input values, which can
         # include secrets, so it is deliberately not chained.
-        raise ConfigError(_INVALID, errors=_field_errors(exc)) from None
+        raise ConfigError(_INVALID, errors=validation_messages(exc)) from None
     settings._root = project_root
     return settings
 
 
 def _read_yaml(path: Path, root: Path) -> dict[str, Any]:
-    shown = path.relative_to(root) if path.is_relative_to(root) else path.name
-    try:
-        loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        raise ConfigError(_INVALID, errors={str(shown): ["The file does not exist."]}) from None
-    except yaml.YAMLError:
-        raise ConfigError(_INVALID, errors={str(shown): ["The file is not valid YAML."]}) from None
-    if loaded is None:
-        return {}
-    if not isinstance(loaded, dict):
-        raise ConfigError(_INVALID, errors={str(shown): ["The top level must be a mapping."]})
-    return loaded
+    shown = path.relative_to(root).as_posix() if path.is_relative_to(root) else path.name
+    return read_mapping(path, shown=shown, message=_INVALID)
 
 
 def _reject_secrets(layer: Mapping[str, Any]) -> None:
@@ -344,11 +334,3 @@ def _deep_merge(*layers: Mapping[str, Any]) -> dict[str, Any]:
             else:
                 merged[key] = value
     return merged
-
-
-def _field_errors(exc: ValidationError) -> dict[str, list[str]]:
-    errors: dict[str, list[str]] = {}
-    for error in exc.errors(include_input=False, include_url=False):
-        key = ".".join(str(part) for part in error["loc"]) or "settings"
-        errors.setdefault(key, []).append(error["msg"])
-    return errors

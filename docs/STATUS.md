@@ -16,7 +16,7 @@ Last updated: 2026-10-18.
 |---|---|---|---|
 | 1 | Repo skeleton | Partial | Lint, types and tests pass on macOS (`uv run nox -s lint types tests`, 256 tests). After ADR-014 the same checks (ruff format and check, mypy, pytest) pass on Linux with 274 tests; rerun `nox` on macOS to confirm. The secret scan, REUSE, pip-audit and pip-licenses pass locally (`uv run nox -s security`). `docker compose up` serves `/v1/health`. **Missing:** a green CI run on Ubuntu and Windows, which needs the first push. |
 | 2 | Recipe source and 150+ normalized recipes | Not started | The `Recipe` model requires `source` and `license` (`domain/models.py`). |
-| 3 | KG v1 and reasoner | Not started | Allergen and diet vocabularies exist (`data/kg/*.yaml`, ADR-009). There are no ingredients yet. The `Checker` port is defined. |
+| 3 | KG v1 and reasoner | Done | 230 ingredients, 9 allergen classes and 6 diets (`data/kg/*.yaml`, ADR-015). There is a validating loader (`kg/loader.py`), a reasoner implementing `Checker` (`kg/reasoner.py`) and a Turtle export (`data/kg/kg.ttl`). The closure tests pass on macOS (`tests/unit/test_kg_reasoner.py`, `tests/unit/test_kg_loader.py`, 81 tests, including a property test against graph reachability). The reasoner is not yet called by a pipeline; that happens in step 5. |
 | 4 | Parser, MockLLM, Groq adapter, cache | Not started | The `LLMProvider` port, the cache middleware and `SqliteCacheStore` exist. |
 | 5 | Retrieval, KG filter, selector, portions | Not started | `Retriever`, `Reranker` and `Step` ports are defined. |
 | 6 | FDC adapter, naive linker, verifier | Not started | The `NutrientSource` port is defined. |
@@ -36,3 +36,12 @@ Last updated: 2026-10-18.
 | JSON logs, JSONL traces, redaction | `src/nutricart/observability/` | `tests/unit/test_observability.py` |
 | API: envelope, request ids, security headers, body and rate limits, probes | `src/nutricart/interfaces/api/`, `docs/api/openapi.json` | `tests/integration/test_api.py` |
 | Container, Dev Container, CI | `Dockerfile`, `compose.yaml`, `.devcontainer/`, `.github/` | Docker verified locally. The Dev Container and CI are not yet run. |
+
+## Built in step 3
+
+| Area | Where | Tests |
+|---|---|---|
+| KG data: ingredients, allergens, diets, with cited relations | `data/kg/ingredients.yaml`, `data/kg/allergens.yaml`, `data/kg/diets.yaml` | `tests/unit/test_kg_loader.py` |
+| Loader: cross-file checks, DAG and unique-name validation, name resolution | `src/nutricart/kg/loader.py` | `tests/unit/test_kg_loader.py` |
+| Reasoner: closure with explainable paths, fail-closed checking | `src/nutricart/kg/reasoner.py` | `tests/unit/test_kg_reasoner.py` |
+| Turtle export (generated, drift-tested) | `src/nutricart/kg/export.py`, `data/kg/kg.ttl` | `tests/unit/test_codegen.py`, `tests/unit/test_kg_loader.py` |

@@ -153,9 +153,15 @@ class ForbiddenEntry(FrozenModel):
 
 
 class ForbiddenSet(FrozenModel):
-    """The compiled constraints for a profile: forbidden KG node id to its reason."""
+    """The compiled constraints for a profile.
+
+    ``entries`` maps each forbidden KG node to its reason. ``unresolved_exclusions`` holds
+    exclusions the KG cannot name. The checker still enforces them by matching words in
+    ingredient lines, so an unfamiliar exclusion is never silently dropped.
+    """
 
     entries: dict[KgId, ForbiddenEntry] = Field(default_factory=dict)
+    unresolved_exclusions: frozenset[IngredientName] = frozenset()
 
 
 # --- Retrieval --------------------------------------------------------------------------

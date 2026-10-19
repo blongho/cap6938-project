@@ -3,7 +3,7 @@
 """Matches a verified shopping list to store products. Never purchases anything.
 
 The port is store-neutral so the pipeline does not change when the store does. Kroger is the
-only implementation (ADR-014). Offline runs replay hand-written fixtures in the store's
+only implementation. Offline runs replay hand-written fixtures in the store's
 response shape through the cache middleware, so no separate mock adapter exists.
 """
 

@@ -16,3 +16,4 @@ each have a file here.
 | [012](012-documentation-license.md) | License documentation under CC BY 4.0 and generated contracts under MIT | Proposed | 2026-10-17 |
 | [013](013-step-1-dependencies.md) | Dependency set for the repository skeleton | Accepted | 2026-10-17 |
 | [014](014-kroger-replaces-instacart.md) | Kroger replaces Instacart behind a store-neutral commerce port (supersedes ADR-004) | Accepted | 2026-10-18 |
+| [015](015-knowledge-graph-v1.md) | Knowledge-graph v1 structure and modelling rules | Proposed | 2026-10-18 |

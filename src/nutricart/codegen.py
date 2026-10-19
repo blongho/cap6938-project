@@ -8,6 +8,7 @@ Artifact                               Source
 ``src/nutricart/domain/vocabulary.py``  ``data/kg/allergens.yaml``, ``data/kg/diets.yaml``
 ``docs/api/openapi.json``               the FastAPI app (``domain/models.py`` shapes)
 ``docs/api/error-codes.md``             ``domain/errors.py`` and the API status map
+``data/kg/kg.ttl``                      every ``data/kg/*.yaml`` file
 =====================================  ===============================================
 
 Run ``uv run nox -s codegen`` to write them, or ``python -m nutricart.codegen --check`` to
@@ -21,17 +22,17 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Final
 
-import yaml
-
 from nutricart.domain.kg_schema import AllergenCatalog, DietCatalog
+from nutricart.yamlio import read_mapping
 
 VOCABULARY_PATH: Final = Path("src/nutricart/domain/vocabulary.py")
 OPENAPI_PATH: Final = Path("docs/api/openapi.json")
 ERROR_CODES_PATH: Final = Path("docs/api/error-codes.md")
+KG_TURTLE_PATH: Final = Path("data/kg/kg.ttl")
 
 
 def _load_yaml(path: Path) -> object:
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return read_mapping(path, shown=path.name, message="A knowledge-graph file is invalid.")
 
 
 def _literal(name: str, values: tuple[str, ...]) -> str:
@@ -113,12 +114,21 @@ def render_error_codes() -> str:
     )
 
 
+def render_kg_turtle(kg_dir: Path) -> str:
+    """Render the knowledge graph as Turtle for RDF tools."""
+    from nutricart.kg.export import to_turtle
+    from nutricart.kg.loader import load_knowledge_graph
+
+    return to_turtle(load_knowledge_graph(kg_dir))
+
+
 def targets(root: Path) -> Mapping[Path, Callable[[], str]]:
     """Every generated artifact and how to render it."""
     return {
         VOCABULARY_PATH: lambda: render_vocabulary(root / "data" / "kg"),
         OPENAPI_PATH: lambda: render_openapi(root),
         ERROR_CODES_PATH: render_error_codes,
+        KG_TURTLE_PATH: lambda: render_kg_turtle(root / "data" / "kg"),
     }
 
 

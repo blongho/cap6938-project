@@ -13,6 +13,9 @@ Third-party material in this repository
 * The allergen and diet definitions in data/kg/ cite U.S. federal law and regulation (FALCPA
   2004, the FASTER Act of 2021, 21 CFR 101.91). These are works of the U.S. government and are
   in the public domain. The definitions themselves were written for this project.
+* The ingredient relations in data/kg/ingredients.yaml also cite FDA guidance on food
+  allergens, the FARE allergen avoidance guides and the Academy of Nutrition and Dietetics
+  position paper on vegetarian diets. They cite these sources only and copy no text from them.
 
 No third-party data, models or recipes are bundled yet. An entry is added here in the same
 change that adds such material, including USDA FoodData Central responses (U.S. public domain),

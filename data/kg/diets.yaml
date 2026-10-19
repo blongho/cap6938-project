@@ -3,7 +3,9 @@
 #
 # Diets the planner supports. Single source of truth for the Diet vocabulary.
 # After editing it, run `uv run nox -s codegen`; the pre-commit hook does this for you.
-# Ingredient-to-diet `violatesDiet` edges belong in ingredients.yaml.
+# Ingredient-to-diet `violates_diet` edges belong in ingredients.yaml.
+# `includes` lists diets whose rules this diet also follows: a vegan diet breaks on everything
+# a vegetarian one does, and a vegetarian diet on everything a pescatarian one does.
 diets:
   - id: omnivore
     label: Omnivore
@@ -13,9 +15,11 @@ diets:
     description: >-
       Excludes meat, poultry, fish, shellfish and slaughter by-products such as gelatin.
       Allows milk and eggs.
+    includes: [pescatarian]
   - id: vegan
     label: Vegan
     description: Excludes every animal-derived ingredient, including milk, eggs and honey.
+    includes: [vegetarian]
   - id: pescatarian
     label: Pescatarian
     description: Excludes meat and poultry. Allows fish, shellfish, milk and eggs.
