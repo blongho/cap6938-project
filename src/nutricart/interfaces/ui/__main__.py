@@ -5,12 +5,16 @@
 Streamlit's anonymous usage statistics are switched off, the server runs headless, and the
 public address is set, which stops Streamlit from asking a third-party service for this
 machine's address. Nothing leaves the machine except the calls NutriCart itself makes.
+NutriCart's own logs are JSON lines on standard error, as the API writes them.
 """
 
 import sys
 from pathlib import Path
 
+from nutricart import __version__
 from nutricart.config import load_settings
+from nutricart.observability.logging import configure_logging
+from nutricart.observability.redaction import Redactor
 
 _APP = Path(__file__).with_name("streamlit_app.py")
 _MISSING = (
@@ -20,13 +24,18 @@ _MISSING = (
 
 
 def main() -> int:
-    """Load settings (failing fast if invalid) and hand over to Streamlit's server."""
+    """Load settings (failing fast if invalid), configure logging and hand over to Streamlit."""
     settings = load_settings()
     try:
         from streamlit.web import cli
     except ImportError:
         sys.stderr.write(_MISSING)
         return 2
+    configure_logging(
+        settings.logging.level,
+        redactor=Redactor(settings.secret_values()),
+        static_fields={"service": "nutricart-demo", "mode": settings.mode, "version": __version__},
+    )
     sys.argv = [
         "streamlit",
         "run",

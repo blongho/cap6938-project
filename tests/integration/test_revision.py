@@ -7,6 +7,7 @@ what the tools, planner and safety gate make of them.
 """
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -223,6 +224,20 @@ def test_a_swap_never_brings_back_a_rejected_recipe(make: Any) -> None:
     third = recipes_of(service, turn.session)[(5, "dinner")]
     assert len({first, second, third}) == 3
     assert first not in recipes_of(service, turn.session).values()
+
+
+def test_each_turn_logs_its_duration(make: Any, caplog: pytest.LogCaptureFixture) -> None:
+    caplog.set_level(logging.INFO, logger="nutricart.service")
+    service, _ = make()
+    view = start(service)
+    turn = service.apply(view.id, SwapRecipe(day=5, slot="dinner"))
+    [fields] = [
+        getattr(record, "fields", {})
+        for record in caplog.records
+        if record.getMessage() == "turn.completed"
+    ]
+    assert fields["trace_id"] == turn.session.current.result.trace_id
+    assert fields["duration_ms"] > 0
 
 
 def test_a_wished_swap_gets_what_was_asked_for(make: Any) -> None:

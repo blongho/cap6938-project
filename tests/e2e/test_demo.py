@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """The demo runs its scenarios end to end offline, inside the latency budget, without keys."""
 
+import re
 import time
 from collections.abc import Sequence
 from pathlib import Path
@@ -44,6 +45,10 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
     assert elapsed < BUDGET_S
     assert demo.success[0].icon == "✅"
     assert demo.success[0].value.startswith("**Plan ready**")
+    # The headline keeps how long the run took, which the spinner counted while it ran.
+    shown = re.search(r"planned in (\d+\.\d) s", demo.success[0].value)
+    assert shown is not None
+    assert float(shown.group(1)) <= elapsed + 0.1
     assert [tab.label for tab in demo.tabs] == [
         "Review",
         "Profile",
@@ -66,6 +71,12 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
     demo.button(key="approve").click().run()
     assert not demo.exception
     assert "Download the list (CSV)" in downloads(demo.tabs[4].get("download_button"))
+
+
+def headline(app: AppTest) -> str:
+    """The run's headline: the alert that names the trace, whatever the status."""
+    alerts = (*app.success, *app.warning, *app.error)
+    return next(str(alert.value) for alert in alerts if "· trace" in alert.value)
 
 
 def downloads(elements: Sequence[object]) -> list[str]:
@@ -98,8 +109,10 @@ def test_scenario_5_revises_through_the_suggested_requests(demo: AppTest) -> Non
     review = demo.tabs[0]
     assert any("remove the peanut allergy" in w.value.lower() for w in review.warning)
     assert len(review.chat_message) == 12
+    assert re.search(r"answered in \d+\.\d s", headline(demo))
     versions = demo.tabs[5]
     assert any("Version 4" in expander.label for expander in versions.expander)
     demo.button(key="decline-p1").click().run()
     assert not demo.exception
+    assert re.search(r"updated in \d+\.\d s", headline(demo))
     assert not any("remove the peanut allergy" in w.value.lower() for w in demo.tabs[0].warning)

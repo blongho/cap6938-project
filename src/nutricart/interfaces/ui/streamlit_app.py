@@ -13,8 +13,10 @@ approves the plan, which unlocks the export.
 """
 
 import re
+import time
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from functools import partial
 from typing import Final, get_args
 
 import streamlit as st
@@ -124,12 +126,11 @@ def main() -> None:
             )
 
     if generate:
-        for key in ("result", "session", "turn"):
+        for key in ("result", "session", "turn", "elapsed"):
             st.session_state.pop(key, None)
         try:
             chosen = service(mode if mode != default.settings.mode else None)
-            with st.spinner("Planning…"):
-                result, view = chosen.start_session(note)
+            result, view = _timed("Planning", "planned", partial(chosen.start_session, note))
             st.session_state["result"] = (result, mode)
             if view is not None:
                 st.session_state["session"] = view.id
@@ -163,7 +164,9 @@ def _session(svc: NutriCartService) -> SessionView | None:
 def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionView | None) -> None:
     icon, label = _STATUS[result.status]
     version = f" · version {view.current.number}" if view is not None else ""
-    headline = f"{icon} **{label}**{version} · trace `{result.trace_id}`"
+    took = st.session_state.get("elapsed")
+    timing = f" · {took[0]} in {took[1]:.1f} s" if took is not None else ""
+    headline = f"{icon} **{label}**{version}{timing} · trace `{result.trace_id}`"
     if result.status == "ok":
         st.success(headline)
     elif result.status == "needs_clarification":
@@ -213,9 +216,21 @@ def _review(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
             )
             confirm, decline = st.columns(2)
             if confirm.button("Confirm", key=f"confirm-{pending.id}", type="primary"):
-                _remember(svc.resolve(view.id, pending.id, confirm=True))
+                _remember(
+                    _timed(
+                        "Re-planning",
+                        "updated",
+                        partial(svc.resolve, view.id, pending.id, confirm=True),
+                    )
+                )
             if decline.button("Decline", key=f"decline-{pending.id}"):
-                _remember(svc.resolve(view.id, pending.id, confirm=False))
+                _remember(
+                    _timed(
+                        "Re-planning",
+                        "updated",
+                        partial(svc.resolve, view.id, pending.id, confirm=False),
+                    )
+                )
     if (pattern := view.pattern) is not None:
         with st.container(border=True):
             st.info(plain(pattern.question), icon="🔁")
@@ -370,15 +385,29 @@ def _versions(svc: NutriCartService, view: SessionView) -> None:
 
 def _ask(svc: NutriCartService, view: SessionView, message: str) -> None:
     try:
-        with st.spinner("Revising…"):
-            _remember(svc.revise(view.id, message))
+        turn = _timed("Revising", "answered", partial(svc.revise, view.id, message))
     except NutriCartError as exc:
         st.error(plain(exc.message))
+        return
+    _remember(turn)
 
 
 def _act(svc: NutriCartService, view: SessionView, action: PlanAction) -> None:
-    with st.spinner("Re-planning…"):
-        _remember(svc.apply(view.id, action))
+    _remember(_timed("Re-planning", "updated", partial(svc.apply, view.id, action)))
+
+
+def _timed[T](doing: str, done: str, work: Callable[[], T]) -> T:
+    """Run ``work`` under a spinner that counts the seconds, and keep how long it took.
+
+    Live mode waits on the language model and on one store search per list item, so a run
+    can take a minute. The count shows the page is still working, and the headline keeps
+    the final time.
+    """
+    started = time.perf_counter()
+    with st.spinner(f"{doing}…", show_time=True):
+        value = work()
+    st.session_state["elapsed"] = (done, time.perf_counter() - started)
+    return value
 
 
 def _remember(turn: TurnResult) -> None:

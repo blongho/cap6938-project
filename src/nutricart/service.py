@@ -9,6 +9,7 @@ to a call on this class and its result to its own output format.
 import logging
 import tempfile
 import threading
+import time
 import uuid
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
@@ -386,13 +387,16 @@ class NutriCartService:
     def _in_turn[T](self, parts: _Components, work: Callable[[PlanFn], T]) -> T:
         """Run revision work in its own run scope and root span; every version shares it."""
         run_id = current_run_id() or uuid.uuid4().hex
+        started = time.perf_counter()
         with run_scope(run_id), _root(parts.tracer, "turn") as span:
             trace_id = run_id if span is None else format_trace_id(span.get_span_context().trace_id)
-            return work(
+            done = work(
                 lambda profile, edits: parts.pipeline.run_for(
                     profile, trace_id=trace_id, edits=edits
                 )
             )
+            self._completed("turn.completed", started, trace_id)
+            return done
 
     def shopping_csv(self, result: PlanResult) -> str:
         """The result's shopping list as CSV, or an empty string when it has none."""
@@ -444,6 +448,7 @@ class NutriCartService:
     def _run(self, parts: _Components, plan: Callable[[str], PlanResult]) -> PlanResult:
         """Run one planning request in its own run scope and root span."""
         run_id = current_run_id() or uuid.uuid4().hex
+        started = time.perf_counter()
         with run_scope(run_id), _root(parts.tracer) as span:
             trace_id = run_id if span is None else format_trace_id(span.get_span_context().trace_id)
             result = plan(trace_id)
@@ -452,7 +457,22 @@ class NutriCartService:
                 if result.status == "error" and result.error_code is not None:
                     span.set_attribute(semconv.ERROR_CODE, result.error_code.value)
                     span.set_status(Status(StatusCode.ERROR))
+            self._completed("run.completed", started, trace_id, status=result.status)
             return result
+
+    def _completed(self, event: str, started: float, trace_id: str, **fields: JsonValue) -> None:
+        """Log how long a run or turn took, so live latency can be read from the logs."""
+        _log.info(
+            event,
+            extra={
+                "fields": {
+                    "mode": self._settings.mode,
+                    "trace_id": trace_id,
+                    "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+                    **fields,
+                }
+            },
+        )
 
     def _parts(self) -> _Components:
         with self._lock:

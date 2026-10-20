@@ -9,6 +9,7 @@ that fails if it is ever called.
 
 import csv
 import io
+import logging
 from pathlib import Path
 
 import pytest
@@ -87,3 +88,23 @@ def test_an_unrecorded_note_offline_is_an_error_with_a_code(offline: Settings) -
     assert result.status == "error"
     assert result.error_code is not None
     assert result.error_code.value == "CACHE_MISS"
+
+
+def test_each_run_logs_its_duration_without_the_note(
+    offline: Settings, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO, logger="nutricart.service")
+    service = NutriCartService(offline, commerce=Unreachable())
+    result = service.plan(SCENARIO_1)
+    service.close()
+
+    [fields] = [
+        getattr(record, "fields", {})
+        for record in caplog.records
+        if record.getMessage() == "run.completed"
+    ]
+    assert fields["status"] == "ok"
+    assert fields["mode"] == "offline"
+    assert fields["trace_id"] == result.trace_id
+    assert fields["duration_ms"] > 0
+    assert SCENARIO_1 not in str(caplog.records)

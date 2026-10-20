@@ -119,6 +119,10 @@ All notable changes to this project are documented here. The format follows
   - approval before export.
 - Demo scenarios in `data/demo/scenarios.yaml`, with notes of their own for scenarios 2 and 3,
   and the recorded scenario 5 conversation (`nox -s record -- conversations`).
+- The demo counts the seconds while it plans, revises or re-plans, and the headline keeps
+  how long the last one took. Each run and turn logs `run.completed` or `turn.completed`
+  with its duration, mode and trace id, and the demo now writes the same JSON logs as the
+  API.
 
 ### Changed
 
