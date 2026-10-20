@@ -17,6 +17,7 @@ import pytest
 from nutricart.benchmark import load_notes
 from nutricart.config import Settings, load_settings
 from nutricart.domain.models import ProductSearchResult, StoreLocationId, SwapRecipe
+from nutricart.observability.context import step_listener
 from nutricart.service import NutriCartService
 from tests.conftest import PROJECT_ROOT
 
@@ -125,3 +126,17 @@ def test_a_swap_searches_the_store_only_for_items_it_changed(offline: Settings) 
     assert all(match.matched for match in after.commerce.matches)
     searches = [span for span in spans if span["step"] == "commerce.search"]
     assert 0 < len(searches) < len(result.shopping_list.items) // 2
+
+
+def test_each_step_is_reported_as_it_starts(offline: Settings) -> None:
+    service = NutriCartService(offline, commerce=Unreachable())
+    steps: list[str] = []
+    with step_listener(steps.append):
+        service.plan(SCENARIO_1)
+    service.close()
+    service.plan(SCENARIO_1)  # Without a listener nothing is reported, and nothing breaks.
+
+    first = list(dict.fromkeys(steps))
+    assert first[:3] == ["parse", "constraints", "feasibility"]
+    assert first[-2:] == ["list", "commerce"]
+    assert {"retrieve", "filter", "select", "portions", "verify"} <= set(first)

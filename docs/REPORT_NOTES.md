@@ -300,3 +300,24 @@ but the first clause overstates. Step 10's claim check addresses this.
   thousand tokens. Only `cv-001` is recorded now.
 - **Plan for the evaluation.** The other dev conversations are recorded with the simulated
   reviewer in build step 11, and test conversations once, at evaluation time.
+
+## Old cookbooks rarely list amounts: what the archive import showed
+
+- Decision: [ADR-039](adr/039-archive-import-details.md); counts in
+  `data/recipes/archive/DATA_CARD.md`.
+
+The first import read 19,491 recipes from the 12 English collections and kept 48. Three
+recipes in four dropped because an ingredient line had no amount: nineteenth-century books
+list "butter" and "flour", and give the amounts in the method. The finding matters for the
+report in two ways:
+
+- **It explains the archive's size.** A small archive is a property of the source and of a
+  strict, published rule, not of choices made by hand. The drop table belongs next to every
+  archive result.
+- **Safety shapes the parser too.** A name may lose leading words only if none of them is an
+  ingredient: "anchovy butter" stays unknown rather than becoming butter, which would hide a
+  fish allergen. This costs recipes and is the same fail-closed rule as the rest of the
+  system.
+
+If the method is used for amounts (open in ADR-039), report how often the amount found was
+checked as right on a sample, alongside the recipes it added.

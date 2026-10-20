@@ -10,6 +10,7 @@
     uv run nox -s record -- --split dev  # record live replies for offline replay (needs keys)
     uv run nox -s record -- nutrients    # record FoodData Central foods for the nutrient table
     uv run nox -s index                  # embed recipes and planning queries (downloads the model)
+    uv run nox -s archive                # import the archive library (downloads its source files)
 
 Sessions run in the uv-managed project environment rather than building their own, so the
 tools and versions are exactly those pinned in ``uv.lock``.
@@ -96,6 +97,17 @@ def api(session: nox.Session) -> None:
 def demo(session: nox.Session) -> None:
     """Serve the Streamlit demo on the configured host and port."""
     session.run("nutricart-demo")
+
+
+@nox.session
+def archive(session: nox.Session) -> None:
+    """Import the archive evaluation library from open-recipe-archive at the pinned commit.
+
+    Downloads the source files once into data/cache/, checks them against the committed
+    manifest, and writes data/recipes/archive/recipes.jsonl and report.json. Pass ``--pin``
+    to write the manifest instead of checking it.
+    """
+    session.run("python", "-m", "nutricart.recipes.archive", *session.posargs)
 
 
 @nox.session

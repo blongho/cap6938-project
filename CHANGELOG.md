@@ -139,6 +139,14 @@ All notable changes to this project are documented here. The format follows
 - Alternatives (ADR-038): each review card can show the meal's next-best safe recipes with
   the reasons for their rank, and use one; the shopping tab offers each item's runner-up
   products, and choosing one makes a new version with the cost recomputed.
+- Live stages while planning or revising: the page lists each pipeline stage as it starts
+  (reading the note, applying constraints, checking feasibility, ranking, matching the
+  store…) with the elapsed time, from the same step scopes the trace records.
+- The archive evaluation library (build step 10, ADR-023, ADR-039): `nox -s archive` imports
+  open-recipe-archive at its pinned commit by the committed rules, with a checksum manifest,
+  a drop report and a data card. Recipes gain an optional `provenance` field; historical
+  synonyms in `data/kg/synonyms.yaml` resolve only for the import. First import: 48 of
+  19,491 recipes kept.
 
 ### Changed
 

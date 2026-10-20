@@ -21,6 +21,7 @@ from nutricart.recipes.library import (
     build_recipes,
     load_recipes,
     render_recipes,
+    source_files,
 )
 from nutricart.recipes.source import IngredientEntry
 from tests.conftest import PROJECT_ROOT
@@ -48,7 +49,7 @@ recipes:
 """
 
 
-def write_source(tmp_path: Path, content: str, name: str = "test/recipes.yaml") -> Path:
+def write_source(tmp_path: Path, content: str, name: str = "project/recipes.yaml") -> Path:
     path = tmp_path / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(textwrap.dedent(content), encoding="utf-8")
@@ -85,19 +86,19 @@ def test_an_unknown_ingredient_fails_the_build(tmp_path: Path) -> None:
     source = GOOD_SOURCE.replace("[1, tsp, butter]", "[1, tsp, dragonfruit jam]")
     errors = errors_for(write_source(tmp_path, source))
     assert errors == {
-        "test/recipes.yaml: toast": ["'dragonfruit jam' is not in the knowledge graph."]
+        "project/recipes.yaml: toast": ["'dragonfruit jam' is not in the knowledge graph."]
     }
 
 
 def test_a_license_off_the_allowlist_fails_the_build(tmp_path: Path) -> None:
     source = GOOD_SOURCE.replace("CC-BY-4.0", "CC-BY-NC-4.0")
-    assert "test/recipes.yaml" in errors_for(write_source(tmp_path, source))
+    assert "project/recipes.yaml" in errors_for(write_source(tmp_path, source))
 
 
 def test_an_id_used_by_two_files_fails_the_build(tmp_path: Path) -> None:
-    write_source(tmp_path, GOOD_SOURCE, "a/one.yaml")
-    errors = errors_for(write_source(tmp_path, GOOD_SOURCE, "b/two.yaml"))
-    assert "b/two.yaml: toast" in errors
+    write_source(tmp_path, GOOD_SOURCE, "project/one.yaml")
+    errors = errors_for(write_source(tmp_path, GOOD_SOURCE, "project/two.yaml"))
+    assert "project/two.yaml: toast" in errors
 
 
 @pytest.mark.parametrize(
@@ -171,3 +172,9 @@ def test_hidden_allergen_cases_for_the_demo_are_caught(
     violations = CHECKER.check(recipe, forbidden)
     assert violations
     assert any(path_contains in " ".join(v.kg_path) for v in violations)
+
+
+def test_only_the_project_folder_holds_sources(tmp_path: Path) -> None:
+    # The imported archive keeps its rules file beside the library; it is not a source.
+    write_source(tmp_path, "not: [a recipe source]\n", "archive/rules.yaml")
+    assert source_files(tmp_path) == ()

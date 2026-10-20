@@ -57,7 +57,7 @@ from nutricart.middleware.stack import build_cache_store, build_fixture_store, b
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
 from nutricart.nutrition.verifier import recipe_per_serving
 from nutricart.observability import semconv
-from nutricart.observability.context import current_run_id, run_scope
+from nutricart.observability.context import current_run_id, run_scope, step_started
 from nutricart.observability.redaction import Redactor
 from nutricart.observability.tracing import RecentTraces, create_tracer_provider
 from nutricart.parser.intake import IntakeParser, note_digest
@@ -694,6 +694,7 @@ def _root(tracer: Tracer | None, name: str = "run") -> Iterator[Span | None]:
 @contextmanager
 def _step(tracer: Tracer | None, step: str) -> Iterator[Span | None]:
     """A span for one pipeline step, recording the error code of a failure."""
+    step_started(step)
     if tracer is None:
         yield None
         return

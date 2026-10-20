@@ -40,3 +40,4 @@ each have a file here.
 | [036](036-store-prices-and-weekly-cost.md) | Store prices and an estimated weekly cost, at one configured store | Accepted | 2026-10-19 |
 | [037](037-parallel-store-searches-and-match-reuse.md) | Parallel store searches, and reusing a session's matches for unchanged items | Accepted | 2026-10-19 |
 | [038](038-recipe-and-product-alternatives.md) | Recipe and product alternatives the dietitian can pick | Accepted | 2026-10-20 |
+| [039](039-archive-import-details.md) | How the archive library is imported: data-driven rules, historical synonyms only for the import, names that fail closed | Accepted | 2026-10-20 |

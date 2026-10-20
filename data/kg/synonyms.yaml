@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Historical cookbook names for modern ingredients (ADR-023, rule 2). They resolve only when
+# the archive library is imported, never when a client's note is parsed: some are modern
+# words with another meaning, such as "soda", which in a note today is a soft drink.
+#
+# A synonym maps a name to an existing ingredient. It never adds an ingredient or a relation,
+# so allergen and diet rules come from the ingredient it means. A name with no modern
+# equivalent in the graph waits for a new ingredient node instead.
+
+references:
+  merriam_webster: "Merriam-Webster.com Dictionary, the entry for each term"
+
+synonyms:
+  - {term: soda, means: baking_soda, ref: merriam_webster}
+  - {term: saleratus, means: baking_soda, ref: merriam_webster}
+  - {term: carbonate of soda, means: baking_soda, ref: merriam_webster}
+  - {term: sweet milk, means: milk, ref: merriam_webster}
+  - {term: sour milk, means: milk, ref: merriam_webster}
+  - {term: sweet cream, means: cream, ref: merriam_webster}
+  - {term: indian meal, means: cornmeal, ref: merriam_webster}
+  - {term: indian corn meal, means: cornmeal, ref: merriam_webster}
+  - {term: cocoanut, means: coconut, ref: merriam_webster}
+  - {term: sweet oil, means: olive_oil, ref: merriam_webster}
+  - {term: loaf sugar, means: sugar, ref: merriam_webster}
+  - {term: lump sugar, means: sugar, ref: merriam_webster}
+  - {term: irish potato, means: potato, ref: merriam_webster}

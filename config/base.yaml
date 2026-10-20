@@ -160,6 +160,10 @@ commerce:
   size_fit_weight: 0.3
   unknown_size_fit: 0.5
 
+archive:
+  timeout_s: 60.0
+  max_file_mb: 100
+
 kroger:
   base_url: https://api.kroger.com/v1
   scope: product.compact

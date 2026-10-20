@@ -16,6 +16,7 @@ import re
 import time
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor, wait
 from decimal import Decimal
 from functools import partial
 from typing import Final, get_args
@@ -45,6 +46,7 @@ from nutricart.domain.models import (
     TurnResult,
 )
 from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS, RECIPE_TAG_LABELS
+from nutricart.observability.context import step_listener
 from nutricart.service import NutriCartService
 from nutricart.shopping.builder import meal_amounts
 from nutricart.shopping.units import format_quantity
@@ -85,6 +87,22 @@ _ESTIMATE: Final = (
     "An estimate from the store's prices today, promotions included. Whole packages are "
     "counted, though a jar lasts many weeks."
 )
+_TICK_S: Final = 0.1
+_STAGE_NAMES: Final[Mapping[str, str]] = {
+    "parse": "Reading the note",
+    "constraints": "Applying the knowledge graph's constraints",
+    "feasibility": "Checking that enough safe recipes exist",
+    "retrieve": "Finding candidate recipes",
+    "filter": "Removing unsafe recipes",
+    "rerank": "Ranking the safe recipes",
+    "select": "Choosing the week's meals",
+    "portions": "Setting portions to the energy targets",
+    "repair": "Repairing days off target",
+    "verify": "Verifying nutrition and safety",
+    "list": "Building the shopping list",
+    "commerce": "Matching store products and prices",
+}
+_AGENT_STAGE: Final = "Running: {}"
 _PANTRY: Final = (
     "Staples most kitchens keep. The week needs only the amount shown, so buy one only if "
     "it is missing."
@@ -447,17 +465,55 @@ def _act(svc: NutriCartService, view: SessionView, action: PlanAction) -> None:
 
 
 def _timed[T](doing: str, done: str, work: Callable[[], T]) -> T:
-    """Run ``work`` under a spinner that counts the seconds, and keep how long it took.
+    """Run ``work`` under one line that names the stage running now, and keep the time.
 
-    Live mode waits on the language model and on one store search per list item, so a run
-    can take a minute. The count shows the page is still working, and the headline keeps
-    the final time.
+    The service runs on a worker thread and reports each step as it starts; this thread
+    rewrites the line ("Ranking the safe recipes… 2.3 s") until it ends, then leaves the
+    final time, with the stages it went through folded underneath. Errors are raised here,
+    as if ``work`` ran inline.
     """
+    steps: list[str] = []
+
+    def run() -> T:
+        with step_listener(steps.append):
+            return work()
+
     started = time.perf_counter()
-    with st.spinner(f"{doing}…", show_time=True):
-        value = work()
-    st.session_state["elapsed"] = (done, time.perf_counter() - started)
+    with st.status(f"{doing}…", expanded=False) as box, ThreadPoolExecutor(1) as pool:
+        lines = st.empty()
+        future = pool.submit(run)
+        while not wait([future], timeout=_TICK_S).done:
+            now = _stage_name(steps[-1]) if steps else doing
+            box.update(label=f"{now}… {time.perf_counter() - started:.1f} s")
+            lines.markdown(_stages(steps, running=True))
+        elapsed = time.perf_counter() - started
+        try:
+            value = future.result()
+        except Exception:
+            box.update(label=f"{doing} failed after {elapsed:.1f} s", state="error")
+            raise
+        lines.markdown(_stages(steps, running=False))
+        box.update(label=f"{done.capitalize()} in {elapsed:.1f} s", state="complete")
+    st.session_state["elapsed"] = (done, elapsed)
     return value
+
+
+def _stages(steps: Sequence[str], *, running: bool) -> str:
+    """Each stage once, in the order first reached; the one running now is marked pending.
+
+    Retrieval, filtering and ranking repeat for every meal slot, so a stage can come back.
+    """
+    names = [_stage_name(step) for step in steps]
+    if not names:
+        return "Starting…" if running else ""
+    current = names[-1] if running else None
+    return "\n".join(f"- {'…' if name == current else '✓'} {name}" for name in dict.fromkeys(names))
+
+
+def _stage_name(step: str) -> str:
+    return _STAGE_NAMES.get(step) or _AGENT_STAGE.format(
+        step.removeprefix("agent.").replace("_", " ")
+    )
 
 
 def _remember(turn: TurnResult) -> None:

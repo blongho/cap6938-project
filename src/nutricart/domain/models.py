@@ -186,8 +186,27 @@ class IngredientLine(FrozenModel):
     fdc_id: Annotated[int, Field(gt=0)] | None = None
 
 
+class RecipeProvenance(FrozenModel):
+    """Where an imported recipe came from, and which import rules shaped it.
+
+    ``meal_rule`` names the title rule that assigned the meal type. ``servings_estimated`` is
+    true when the source stated no yield and the importer estimated one from energy.
+    """
+
+    collection: Label
+    book: Label
+    author: Label | None = None
+    year: Annotated[int, Field(ge=1500, le=2100)]
+    book_url: HttpsUrl
+    meal_rule: Label
+    servings_estimated: bool
+
+
 class Recipe(FrozenModel):
-    """A recipe in the local library. ``source`` and ``license`` are mandatory."""
+    """A recipe in the local library. ``source`` and ``license`` are mandatory.
+
+    ``provenance`` is set only on recipes imported from another collection.
+    """
 
     id: RecipeId
     title: Label
@@ -198,6 +217,7 @@ class Recipe(FrozenModel):
     steps_url: HttpsUrl | None = None
     source: Label
     license: SpdxExpression
+    provenance: RecipeProvenance | None = None
 
 
 class Violation(FrozenModel):

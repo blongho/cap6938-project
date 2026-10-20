@@ -490,6 +490,18 @@ class ShoppingSettings(Section):
     pantry: frozenset[Annotated[str, Field(min_length=1)]]
 
 
+class ArchiveSettings(Section):
+    """Downloading the archive library's source files for an import (ADR-023).
+
+    Attributes:
+        timeout_s: Seconds to wait for each source file.
+        max_file_mb: Largest source file accepted; a larger one is refused unread.
+    """
+
+    timeout_s: PositiveFloat
+    max_file_mb: Annotated[int, Field(ge=1, le=1000)]
+
+
 class CommerceSettings(Section):
     """Matching the shopping list to a store's products. Nothing is ever purchased.
 
@@ -586,6 +598,7 @@ class Settings(BaseSettings):
     shopping: ShoppingSettings
     commerce: CommerceSettings
     kroger: KrogerSettings
+    archive: ArchiveSettings
     groq_api_key: SecretStr | None = Field(default=None, validation_alias="GROQ_API_KEY")
     fdc_api_key: SecretStr | None = Field(default=None, validation_alias="FDC_API_KEY")
     kroger_client_id: SecretStr | None = Field(default=None, validation_alias="KROGER_CLIENT_ID")

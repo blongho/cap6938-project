@@ -24,13 +24,13 @@ from nutricart.yamlio import read_mapping
 # Relative to the data directory.
 RECIPES_FILE: Final = Path("recipes/recipes.jsonl")
 # Licenses that allow committing and redistributing a recipe with attribution at most.
-ALLOWED_LICENSES: Final = frozenset({"CC-BY-4.0", "CC0-1.0"})
+ALLOWED_LICENSES: Final = frozenset({"CC-BY-4.0", "CC0-1.0", "Unlicense"})
 _INVALID: Final = "A recipe source is invalid. Each entry in errors names a file and recipe."
 
 
 def source_files(recipes_dir: Path) -> tuple[Path, ...]:
-    """Every authored source file, in a stable order."""
-    return tuple(sorted(recipes_dir.glob("*/*.yaml")))
+    """Every authored source file, in a stable order; the imported archive is not one."""
+    return tuple(sorted(recipes_dir.glob("project/*.yaml")))
 
 
 def build_recipes(recipes_dir: Path, kg: KnowledgeGraph) -> tuple[Recipe, ...]:
@@ -107,6 +107,8 @@ def render_recipes(recipes: Iterable[Recipe]) -> str:
         row = recipe.model_dump(mode="json")
         row["meal_types"] = sorted(row["meal_types"])
         row["tags"] = sorted(row["tags"])
+        if row.get("provenance") is None:
+            row.pop("provenance", None)
         lines.append(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
     return "".join(lines)
 

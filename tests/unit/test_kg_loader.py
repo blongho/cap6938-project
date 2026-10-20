@@ -276,3 +276,31 @@ def test_a_buy_as_name_is_what_a_shopper_looks_for(tmp_path: Path) -> None:
     assert kg.buy_name("cinnamon") == "Ground cinnamon"
     assert kg.buy_name("salt") == "Salt"
     assert kg.resolve("ground cinnamon") == "cinnamon"
+
+
+def test_historical_synonyms_must_name_a_known_ingredient_and_a_new_name(
+    tmp_path: Path,
+) -> None:
+    kg_dir = write_kg(
+        tmp_path,
+        """
+        - {id: milk, label: Milk, aliases: [whole milk]}
+        """,
+    )
+    (kg_dir / "synonyms.yaml").write_text(
+        textwrap.dedent(
+            """
+            references: {old_books: "A citation"}
+            synonyms:
+              - {term: sweet milk, means: milk, ref: old_books}
+              - {term: whole milk, means: milk, ref: old_books}
+              - {term: saleratus, means: baking_soda, ref: old_books}
+            """
+        ),
+        encoding="utf-8",
+    )
+    errors = errors_for(kg_dir)
+    assert errors == {
+        "synonyms.yaml: whole milk": ["is already a name of milk"],
+        "synonyms.yaml: saleratus": ["means unknown ingredient: baking_soda"],
+    }

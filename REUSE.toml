@@ -33,3 +33,11 @@ path = [
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Longho Bernard"
 SPDX-License-Identifier = "MIT"
+
+# Recipes imported from open-recipe-archive keep its license (ADR-023). Last, so it wins over
+# the CC BY 4.0 rule for data/**.
+[[annotations]]
+path = "data/recipes/archive/recipes.jsonl"
+precedence = "override"
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "Unlicense"

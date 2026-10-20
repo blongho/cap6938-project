@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# The archive library's selection rule (ADR-023). `nox -s archive` applies it to
+# open-recipe-archive at the pinned commit and writes recipes.jsonl and report.json here.
+# No recipe is picked or edited by hand. This file, the historical synonyms in
+# data/kg/synonyms.yaml and the meal-type rules below are frozen before the first test-split
+# run; changing any of them means re-running every reported configuration on the archive.
+
+source:
+  repository: AdamBouhmad/open-recipe-archive
+  commit: ae3bd2c009a8899dfe63b9166fa98ae3fa8041a8
+  license: Unlicense
+
+# Collections whose every source book is written in English. Bilingual books are left out.
+collections:
+  - australian-table
+  - canadian-kitchen
+  - chinese-kitchen
+  - filipino-kitchen
+  - indian-kitchen
+  - japanese-kitchen
+  - jewish-kitchen
+  - louisiana-creole
+  - ottoman-turkish
+  - victorian-britain
+  - west-indies
+  - ye-old-american
+
+# Rule 4: an estimated yield divides the recipe's energy by its meal type's reference energy,
+# then rounds and clamps to these bounds. The references split the 2,000-calorie day behind
+# U.S. Daily Values (21 CFR 101.9) by the planner's default meal shares: 25, 30, 35 and 10%.
+reference_kcal: {breakfast: 500, lunch: 600, dinner: 700, snack: 200}
+servings: {min: 1, max: 12}
+
+# Rule 1: historical measures, converted into the library's closed unit set. Words match
+# after lower-casing with hyphens read as spaces, and also in the plural or with a trailing
+# full stop. A measure with `only_for` applies only to those ingredients; otherwise its word
+# is read as part of the name ("twelve cloves" are the spice, not garlic).
+measures:
+  - {words: [tablespoonful, tablespoon, table spoonful, table spoon, tbsp, tbs], unit: tbsp, factor: 1}
+  - {words: [dessertspoonful, dessertspoon, dessert spoonful, dessert spoon], unit: tsp, factor: 2}
+  - {words: [saltspoonful, saltspoon, salt spoonful, salt spoon], unit: tsp, factor: 0.25}
+  - {words: [teaspoonful, teaspoon, tea spoonful, tea spoon, tsp], unit: tsp, factor: 1}
+  - {words: [teacupful, teacup, tea cupful, tea cup], unit: cup, factor: 0.75}
+  - {words: [breakfast cupful, breakfast cup, coffee cupful, coffee cup, cupful, cup], unit: cup, factor: 1}
+  - {words: [wineglassful, wineglass, wine glassful, wine glass, glassful, glass], unit: ml, factor: 60}
+  - {words: [gill], unit: ml, factor: 118}
+  - {words: [half pint], unit: ml, factor: 236.5}
+  - {words: [pint, pt], unit: ml, factor: 473}
+  - {words: [quart, qt], unit: ml, factor: 946}
+  - {words: [gallon, gal], unit: ml, factor: 3785}
+  - {words: [pound, lb], unit: g, factor: 453.6}
+  - {words: [ounce, oz], unit: g, factor: 28.35}
+  - {words: [pinch, dash], unit: pinch, factor: 1}
+  - {words: [slice], unit: slice, factor: 1}
+  - {words: [can, tin], unit: can, factor: 1}
+  - {words: [dozen], unit: piece, factor: 12}
+  - {words: [clove], unit: clove, factor: 1, only_for: [garlic]}
+
+# Words of size or manner between a quantity and its measure ("a heaping cup").
+size_words: [heaping, heaped, level, large, small, good, scant, full, rounded, generous,
+  medium, big, little, very, well, small sized, large sized, medium sized, moderate sized]
+
+# Words dropped from a name when the whole name does not resolve ("finely chopped onion").
+descriptors: [large, small, fresh, good, nice, fine, finely, chopped, minced, sliced, grated,
+  pounded, sifted, melted, beaten, well, lightly, light, whole, ripe, young, tender, cold, hot,
+  boiling, stale, cooked, boiled, best, pure, choice, lean, new, mild, strong, rich, thick,
+  thin, common, plain, peeled, pared, shelled, blanched, stoned, seeded, rolled, washed,
+  picked, cut, in, into, pieces, small sized, nicely, freshly, carefully, about, some, few,
+  a, the]
+
+# Lines that may go without a quantity: water is left out, salt and pepper become a pinch.
+without_quantity:
+  omitted: [water]
+  pinch: [salt, black_pepper]
+
+# Rule 3: the first rule whose word appears in the title, as a whole word or its plural,
+# assigns the meal type. A rule with no meal type drops the recipe; so does no match.
+meal_types:
+  - id: not-a-meal
+    meal_type: null
+    words: [sauce, gravy, dressing, pickle, pickled, catsup, ketchup, jelly, jellies, jam,
+      preserve, preserves, preserved, marmalade, syrup, sirup, wine, cordial, punch, beer,
+      vinegar, essence, extract, icing, frosting, filling, stuffing, forcemeat, force meat,
+      glaze, candy, candies, toffee, caramel, relish, chutney, beef tea]
+  - id: breakfast
+    meal_type: breakfast
+    words: [breakfast, porridge, oatmeal, mush, griddle cake, pancake, flapjack, waffle,
+      muffin, omelet, omelette, scrambled eggs, poached eggs, boiled eggs, fried eggs, hominy,
+      grits, johnny cake]
+  - id: lunch
+    meal_type: lunch
+    words: [soup, chowder, bisque, potage, salad, sandwich, croquette, rarebit, welsh rabbit,
+      macaroni]
+  - id: dinner
+    meal_type: dinner
+    words: [roast, roasted, stew, ragout, fricassee, fricasseed, curry, cutlet, chop, steak,
+      beef, veal, mutton, lamb, pork, ham, chicken, fowl, duck, goose, turkey, rabbit, hare,
+      venison, fish, salmon, cod, haddock, halibut, mackerel, trout, shad, oyster, lobster,
+      crab, shrimp, prawn, meat]
+  - id: snack
+    meal_type: snack
+    words: [cake, cookie, biscuit, gingerbread, doughnut, cruller, wafer, macaroon, tart,
+      tartlet, turnover, bun, scone, rusk, cracker, gingersnap, jumble, shortbread, brownie]

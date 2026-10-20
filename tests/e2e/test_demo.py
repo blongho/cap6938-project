@@ -45,7 +45,11 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
     assert elapsed < BUDGET_S
     assert demo.success[0].icon == "✅"
     assert demo.success[0].value.startswith("**Plan ready**")
-    # The headline keeps how long the run took, which the spinner counted while it ran.
+    # The stages the run went through stay listed, ticked, under the final time.
+    stages = "\n".join(md.value for md in demo.markdown)
+    assert "✓ Reading the note" in stages
+    assert "✓ Matching store products and prices" in stages
+    # The headline keeps how long the run took, which the page counted while it ran.
     shown = re.search(r"planned in (\d+\.\d) s", demo.success[0].value)
     assert shown is not None
     assert float(shown.group(1)) <= elapsed + 0.1

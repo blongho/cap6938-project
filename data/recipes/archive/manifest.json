@@ -1,0 +1,18 @@
+{
+  "repository": "AdamBouhmad/open-recipe-archive",
+  "commit": "ae3bd2c009a8899dfe63b9166fa98ae3fa8041a8",
+  "files": {
+    "collections/australian-table/recipes.jsonl": "07242059e1e3f2a1565068518b8fdddaf5a0dac01c5dd488bf78b42ff3c90d35",
+    "collections/canadian-kitchen/recipes.jsonl": "afba1b56f99a7091ec4b26a72100d09be69eeebb1c52208a7dbb688f555a1f26",
+    "collections/chinese-kitchen/recipes.jsonl": "b6e76619c130570923098d128e3b8c6a5494db8ee71b108dd86f25f05fde8ed0",
+    "collections/filipino-kitchen/recipes.jsonl": "f9f223c04560cab4dab2cdd83022725eebda963f5f6a8aa5bd42a4ed3f2a5ed8",
+    "collections/indian-kitchen/recipes.jsonl": "95b22eda0bfa063a3631b138688765c3735d2b127179edf6ca925a4fff0f2d69",
+    "collections/japanese-kitchen/recipes.jsonl": "6b06afc08771aff11d5dc80bb5b5816dcefdb0a6895c06c7638628b863e20dae",
+    "collections/jewish-kitchen/recipes.jsonl": "483abbd08bc68b842a1b38f26dad7c45d02d3b2a69d7ea0691ec03c4f02ed8d9",
+    "collections/louisiana-creole/recipes.jsonl": "31da0d005c9edbd00b426633b87ace4e32124f8a396a7c48e2797b84896f0314",
+    "collections/ottoman-turkish/recipes.jsonl": "6742c9883218358f5359609c606f16b3f102865bfd5d7e97579b932660fd4080",
+    "collections/victorian-britain/recipes.jsonl": "4888f768039720ddd29ac10c6a4bb58853ec30431888d1e3ad97b654ba90ec23",
+    "collections/west-indies/recipes.jsonl": "f6bce022d48cf3ceca8616152665b4e8c099b0643af09cc2caa54811af100a4a",
+    "collections/ye-old-american/recipes.jsonl": "dc50a11d533cf7999aeed66eeb9b63e4f0959395050d6deade39f05496842439"
+  }
+}

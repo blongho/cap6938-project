@@ -12,7 +12,13 @@ from pydantic import JsonValue
 
 from nutricart.determinism import derive_rng, derive_seed
 from nutricart.observability import semconv
-from nutricart.observability.context import current_request_id, request_scope, run_scope
+from nutricart.observability.context import (
+    current_request_id,
+    request_scope,
+    run_scope,
+    step_listener,
+    step_started,
+)
 from nutricart.observability.logging import JsonFormatter, configure_logging
 from nutricart.observability.redaction import PLACEHOLDER, Redactor
 from nutricart.observability.tracing import (
@@ -182,3 +188,13 @@ class TestRecentTraces:
         with provider.get_tracer("test").start_as_current_span("run") as span:
             trace_id = format_trace_id(span.get_span_context().trace_id)
         assert recent.spans(trace_id) == ()
+
+
+def test_a_step_listener_hears_steps_only_inside_its_block() -> None:
+    heard: list[str] = []
+    step_started("before")
+    with step_listener(heard.append):
+        step_started("parse")
+        step_started("list")
+    step_started("after")
+    assert heard == ["parse", "list"]

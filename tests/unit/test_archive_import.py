@@ -1,0 +1,224 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""The archive import reads old measures, fails closed on names, and keeps only what rules allow."""
+
+import json
+from decimal import Decimal
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+from nutricart.domain.errors import ConfigError
+from nutricart.kg.loader import load_knowledge_graph
+from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
+from nutricart.recipes.archive import (
+    MANIFEST_FILE,
+    RECIPES_FILE,
+    REPORT_FILE,
+    RULES_FILE,
+    LineParser,
+    LineProblem,
+    ParsedLine,
+    estimate_servings,
+    import_records,
+    load_rules,
+    meal_rule,
+    parse_quantity,
+    recipe_id,
+    stated_servings,
+    verify,
+)
+from nutricart.recipes.library import load_recipes
+from tests.conftest import PROJECT_ROOT
+
+DATA = PROJECT_ROOT / "data"
+RULES = load_rules(DATA / RULES_FILE)
+KG = load_knowledge_graph(DATA / "kg")
+TABLE = load_nutrition_table(DATA / NUTRITION_FILE)
+PARSER = LineParser(RULES, KG)
+
+
+@pytest.mark.parametrize(
+    ("text", "value", "rest"),
+    [
+        ("1 1/2 lbs. flour", Fraction(3, 2), "lbs. flour"),
+        ("3/4 cup milk", Fraction(3, 4), "cup milk"),
+        ("½ teaspoon salt", Fraction(1, 2), "teaspoon salt"),
+        ("2 to 3 eggs", Fraction(2), "eggs"),
+        ("seven eggs", Fraction(7), "eggs"),
+        ("a quart of milk", Fraction(1), "quart of milk"),
+        ("half a pint of cream", Fraction(1, 2), "pint of cream"),
+        ("a quarter of a pound of sugar", Fraction(1, 4), "pound of sugar"),
+        ("two and a half cups", Fraction(5, 2), "cups"),
+        ("butter", None, "butter"),
+    ],
+)
+def test_quantities_are_read_in_digits_and_words(
+    text: str, value: Fraction | None, rest: str
+) -> None:
+    assert parse_quantity(text) == (value, rest)
+
+
+def line(text: str) -> ParsedLine:
+    parsed = PARSER.parse(text)
+    assert isinstance(parsed, tuple)
+    assert len(parsed) == 1
+    return parsed[0]
+
+
+@pytest.mark.parametrize(
+    ("text", "quantity", "unit", "kg_id"),
+    [
+        ("- three table-spoonfuls of flour", "3", "tbsp", "wheat_flour"),
+        ("- a quart of milk", "946", "ml", "milk"),
+        ("- a quarter of a pound of white sugar", "113.4", "g", "sugar"),
+        ("- seven eggs", "7", "piece", "egg"),
+        ("- 2 cloves of garlic", "2", "clove", "garlic"),
+        ("- one teaspoonful of soda", "1", "tsp", "baking_soda"),
+        ("- a heaping cup of sweet milk", "1", "cup", "milk"),
+        ("- half a dozen eggs", "6", "piece", "egg"),
+    ],
+)
+def test_old_measures_become_library_units(text: str, quantity: str, unit: str, kg_id: str) -> None:
+    parsed = line(text)
+    assert (parsed.quantity, parsed.unit, parsed.kg_id) == (Decimal(quantity), unit, kg_id)
+
+
+def test_water_is_left_out_and_salt_and_pepper_become_pinches() -> None:
+    assert PARSER.parse("- water") == ()
+    both = PARSER.parse("- Salt and Pepper to Taste")
+    assert isinstance(both, tuple)
+    assert [(item.kg_id, item.unit) for item in both] == [
+        ("salt", "pinch"),
+        ("black_pepper", "pinch"),
+    ]
+
+
+def test_a_line_without_a_quantity_or_with_an_unknown_name_is_a_problem() -> None:
+    assert PARSER.parse("- butter") == LineProblem("quantity", "butter")
+    # Cloves without "of garlic" are the spice, which the graph does not know yet.
+    unknown = PARSER.parse("- twelve cloves")
+    assert isinstance(unknown, LineProblem)
+    assert unknown.reason == "unknown"
+
+
+def test_a_name_never_drops_a_word_that_is_an_ingredient_itself() -> None:
+    # Reading "anchovy butter" as butter would hide the fish.
+    problem = PARSER.parse("- 2 ounces of anchovy butter")
+    assert isinstance(problem, LineProblem)
+    assert problem.reason == "unknown"
+    assert line("- nine large pippin apples").kg_id == "apple"
+
+
+def test_historical_names_resolve_only_for_the_import() -> None:
+    assert KG.resolve("soda") is None
+    assert KG.resolve("soda", historical=True) == "baking_soda"
+
+
+@pytest.mark.parametrize(
+    ("title", "meal_type"),
+    [
+        ("Tomato Sauce", None),
+        ("Chicken Salad", "lunch"),
+        ("Fish Cakes", "dinner"),
+        ("Ginger Cakes", "snack"),
+        ("Buckwheat Griddle-Cakes", "breakfast"),
+    ],
+)
+def test_the_first_title_rule_assigns_the_meal_type(title: str, meal_type: str | None) -> None:
+    matched = meal_rule(title, RULES)
+    assert matched is not None
+    assert matched[1] == meal_type
+
+
+def test_a_title_no_rule_matches_has_no_meal_type() -> None:
+    assert meal_rule("Boiled Potatoes", RULES) is None
+
+
+@pytest.mark.parametrize(
+    ("text", "servings"),
+    [("Enough for six persons.", 6), ("Makes 4 servings.", 4), ("Bake an hour.", None)],
+)
+def test_a_stated_yield_is_read(text: str, servings: int | None) -> None:
+    assert stated_servings(text) == servings
+
+
+def test_an_estimated_yield_is_energy_over_the_reference_clamped() -> None:
+    flour = line("- 2 cups flour")
+    estimate = estimate_servings([flour], "snack", TABLE, RULES)
+    assert estimate is not None
+    assert RULES.servings.min <= estimate <= RULES.servings.max
+    huge = line("- 20 pounds of flour")
+    assert estimate_servings([huge], "snack", TABLE, RULES) == RULES.servings.max
+
+
+def record(title: str, *lines: str, body_extra: str = "") -> dict[str, object]:
+    body = "## Ingredients\n\n" + "\n".join(lines) + "\n\n## Directions\n\n1. Bake." + body_extra
+    return {
+        "title": title,
+        "slug": title.lower().replace(" ", "-"),
+        "collection": "ye-old-american",
+        "author": "Test Author",
+        "body": body,
+        "source_title": "A Test Book",
+        "source_url": "https://www.gutenberg.org/ebooks/1",
+        "source_year": "1896",
+    }
+
+
+def test_each_rule_drops_what_it_must_and_the_report_counts_it() -> None:
+    records = [
+        record("Ginger Cakes", "- 2 cups flour", "- 1 cup milk", body_extra=" Serves six persons."),
+        record("Plain Cakes", "- butter"),
+        record("Odd Cakes", "- 2 cups of moonbeams"),
+        record("Boiled Potatoes", "- 6 potatoes"),
+        record("No List", body_extra=""),
+    ]
+    recipes, report = import_records(records, RULES, KG, TABLE)
+    assert [recipe.title for recipe in recipes] == ["Ginger Cakes"]
+    [kept] = recipes
+    assert kept.servings == 6
+    assert kept.license == "Unlicense"
+    assert kept.provenance is not None
+    assert not kept.provenance.servings_estimated
+    assert kept.provenance.meal_rule == "snack:cake"
+    assert str(kept.steps_url).endswith("/collections/ye-old-american/recipes/ginger-cakes.md")
+    assert report.read == 5
+    assert report.dropped == {
+        "a line without a quantity": 1,
+        "an unknown ingredient": 1,
+        "no meal type": 1,
+        "no ingredient list": 1,
+    }
+    assert report.unknown == {"moonbeams": 1}
+
+
+def test_ids_are_readable_unique_and_never_use_the_variant_separator() -> None:
+    first = recipe_id("ye-old-american", "baked-apples-2")
+    assert first.startswith("ar-baked-apples-2-")
+    assert first != recipe_id("jewish-kitchen", "baked-apples-2")
+    assert "_" not in first
+
+
+def test_a_source_file_that_differs_from_the_manifest_is_refused(tmp_path: Path) -> None:
+    source = tmp_path / "recipes.jsonl"
+    source.write_text("{}\n", encoding="utf-8")
+    with pytest.raises(ConfigError):
+        verify({"collections/x/recipes.jsonl": source}, {"files": {}})
+
+
+def test_the_committed_library_matches_its_report_and_the_graph() -> None:
+    recipes = load_recipes(DATA / RECIPES_FILE)
+    report = json.loads((DATA / REPORT_FILE).read_text(encoding="utf-8"))
+    manifest = json.loads((DATA / MANIFEST_FILE).read_text(encoding="utf-8"))
+    assert report["kept"] == len(recipes) > 0
+    assert report["read"] == report["kept"] + sum(report["dropped"].values())
+    assert manifest["commit"] == RULES.source.commit
+    assert len(manifest["files"]) == len(RULES.collections)
+    assert len({recipe.id for recipe in recipes}) == len(recipes)
+    for recipe in recipes:
+        assert recipe.license == "Unlicense"
+        assert recipe.provenance is not None
+        assert recipe.provenance.collection in RULES.collections
+        assert all(item.kg_id in KG.ingredient_ids for item in recipe.ingredients)

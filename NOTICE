@@ -35,6 +35,14 @@ Third-party material in this repository
   Qdrant/bge-small-en-v1.5-onnx-Q. The model itself is not bundled: `nox -s index` downloads it
   at a pinned commit into the gitignored data/models/.
 
+* data/recipes/archive/recipes.jsonl holds recipes imported from open-recipe-archive
+  (https://github.com/AdamBouhmad/open-recipe-archive, by Adam Bouhmad, released under the
+  Unlicense) at commit ae3bd2c009a8899dfe63b9166fa98ae3fa8041a8. The archive transcribes
+  public-domain cookbooks from Project Gutenberg (https://www.gutenberg.org/). Each recipe
+  names its book, author, year and Gutenberg page in its `provenance` field. NutriCart converts
+  the ingredient lines into its own units and knowledge-graph ingredients; the recipes are used
+  only for evaluation.
+
 No other third-party data, models or recipes are bundled yet. An entry is added here in the same
 change that adds such material, including the license of the reranker model, and every recipe
 source.

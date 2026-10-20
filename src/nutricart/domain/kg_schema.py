@@ -152,3 +152,31 @@ class IngredientCatalog(_Source):
         if unknown:
             raise ValueError(f"unknown references: {'; '.join(unknown)}")
         return self
+
+
+class HistoricalSynonym(_Source):
+    """An old cookbook name for a modern ingredient, such as "saleratus" for baking soda."""
+
+    term: Alias
+    means: KgId
+    ref: KgId
+
+
+class SynonymCatalog(_Source):
+    """The historical synonyms file: named citations, then the synonyms.
+
+    These names resolve only when the archive library is imported. Intake parsing never
+    sees them, because some are modern words with another meaning: "soda" in a note today
+    means a soft drink, not baking soda.
+    """
+
+    references: dict[KgId, Citation] = Field(min_length=1)
+    synonyms: tuple[HistoricalSynonym, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _cited_and_unique(self) -> Self:
+        _require_unique([item.term for item in self.synonyms], "synonym")
+        unknown = sorted({item.ref for item in self.synonyms} - set(self.references))
+        if unknown:
+            raise ValueError(f"unknown references: {', '.join(unknown)}")
+        return self

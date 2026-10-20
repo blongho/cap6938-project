@@ -22,12 +22,18 @@ import networkx as nx
 from pydantic import BaseModel, ValidationError
 
 from nutricart.domain.errors import ConfigError, validation_messages
-from nutricart.domain.kg_schema import AllergenCatalog, DietCatalog, IngredientCatalog
+from nutricart.domain.kg_schema import (
+    AllergenCatalog,
+    DietCatalog,
+    IngredientCatalog,
+    SynonymCatalog,
+)
 from nutricart.yamlio import read_mapping
 
 ALLERGENS_FILE: Final = "allergens.yaml"
 DIETS_FILE: Final = "diets.yaml"
 INGREDIENTS_FILE: Final = "ingredients.yaml"
+SYNONYMS_FILE: Final = "synonyms.yaml"
 _INVALID: Final = "The knowledge graph is invalid. Each entry in errors names a file and node."
 _WHITESPACE: Final = re.compile(r"\s+")
 
@@ -91,6 +97,8 @@ class KnowledgeGraph:
         names: Normalized id, label, alias or buy-as name to ingredient id.
         aliases: Declared aliases per ingredient id, for export.
         buy_as: The form to buy, per ingredient that declares one.
+        historical: Normalized historical cookbook name to ingredient id, used only when
+            resolving with ``historical=True``.
         allergen_roots: Allergen id to the ingredient ids that contain it directly.
         diet_roots: Diet id to the ingredient ids that break it directly.
         references: Citation keys to citations.
@@ -105,6 +113,7 @@ class KnowledgeGraph:
     names: Mapping[str, str]
     aliases: Mapping[str, tuple[str, ...]]
     buy_as: Mapping[str, str]
+    historical: Mapping[str, str]
     allergen_roots: Mapping[str, tuple[str, ...]]
     diet_roots: Mapping[str, tuple[str, ...]]
     references: Mapping[str, str]
@@ -152,17 +161,22 @@ class KnowledgeGraph:
             )
         return tuple(sorted(found - {kg_id}))
 
-    def resolve(self, name: str) -> str | None:
+    def resolve(self, name: str, *, historical: bool = False) -> str | None:
         """Map an ingredient name to its id.
 
         Exact names and aliases are tried first, then singular forms, then plural forms, so
-        "anchovies" finds anchovy and "pea" finds peas.
+        "anchovies" finds anchovy and "pea" finds peas. With ``historical``, old cookbook
+        names such as "saleratus" also resolve; only the archive import asks for them.
         """
         normalized = normalize_name(name)
         candidates = (normalized, *singular_forms(normalized), f"{normalized}s", f"{normalized}es")
         for candidate in candidates:
             if (kg_id := self.names.get(candidate)) is not None:
                 return kg_id
+        if historical:
+            for candidate in candidates:
+                if (kg_id := self.historical.get(candidate)) is not None:
+                    return kg_id
         return None
 
 
@@ -183,7 +197,7 @@ def _cycle_message(graph: nx.DiGraph[str], labels: Mapping[str, str]) -> str:
 
 
 def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
-    """Load, cross-check and index the three KG files.
+    """Load, cross-check and index the KG files: three required, the synonyms optional.
 
     Raises:
         ConfigError: A file is missing or malformed, a relation points nowhere, a name is
@@ -193,6 +207,12 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
     allergens = allergen_catalog.allergens
     diets = _validated(DietCatalog, kg_dir / DIETS_FILE).diets
     catalog = _validated(IngredientCatalog, kg_dir / INGREDIENTS_FILE)
+    # Historical synonyms are optional: a graph without them simply resolves no old names.
+    synonyms = (
+        _validated(SynonymCatalog, kg_dir / SYNONYMS_FILE).synonyms
+        if (kg_dir / SYNONYMS_FILE).is_file()
+        else ()
+    )
 
     errors: dict[str, list[str]] = {}
 
@@ -282,6 +302,16 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
                     INGREDIENTS_FILE, ingredient.id, f"the name '{name}' is also used by {owner}"
                 )
 
+    historical: dict[str, str] = {}
+    for synonym in synonyms:
+        term = normalize_name(synonym.term)
+        if synonym.means not in aliases:
+            problem(SYNONYMS_FILE, synonym.term, f"means unknown ingredient: {synonym.means}")
+        elif term in names:
+            problem(SYNONYMS_FILE, synonym.term, f"is already a name of {names[term]}")
+        else:
+            historical[term] = synonym.means
+
     diet_terms: dict[str, str] = {}
     for diet in diets:
         for word in {term_key(n) for n in (diet.id, diet.label, *diet.aliases)}:
@@ -319,6 +349,7 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
         names=names,
         aliases=aliases,
         buy_as=buy_as,
+        historical=historical,
         allergen_roots={key: tuple(value) for key, value in allergen_roots.items()},
         diet_roots={key: tuple(value) for key, value in diet_roots.items()},
         references=dict(catalog.references),
