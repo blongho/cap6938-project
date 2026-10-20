@@ -7,12 +7,14 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Fresh Dill",
+        "price": "3.49",
         "product_id": "demo-b9985b44570f",
         "size": "0.75 oz"
       },
       {
         "brand": "Demo Market",
         "description": "Demo Market Dried Dill Weed",
+        "price": "3.49",
         "product_id": "demo-76547162cc09",
         "size": "0.75 oz"
       }

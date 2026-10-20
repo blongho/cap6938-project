@@ -495,7 +495,9 @@ class CommerceSettings(Section):
         enabled: Whether plans are matched to store products at all.
         provider: Registered store name.
         location_id: The store whose products are searched. Empty searches without a store,
-            so products carry no store-specific availability.
+            so products carry no store-specific availability or price.
+        location_name: How the demo names that store. It is the operator's text, kept with
+            the id, so showing it needs no call to the store.
         search_limit: Products fetched per shopping-list item.
         min_name_score: Lowest score of a product's name against the item's for the product
             to be a candidate. A form the item does not ask for, such as "powder", costs 0.45
@@ -509,6 +511,7 @@ class CommerceSettings(Section):
     enabled: bool
     provider: Annotated[str, Field(min_length=1)]
     location_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9-]{0,32}$")]
+    location_name: Annotated[str, Field(max_length=200)]
     search_limit: Annotated[int, Field(ge=1, le=50)]
     min_name_score: Probability
     size_fit_weight: Probability

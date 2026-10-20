@@ -7,12 +7,14 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Vitamin D Whole Milk",
+        "price": "1.99",
         "product_id": "demo-17ee5cf2aaef",
         "size": "0.5 gal"
       },
       {
         "brand": "Demo Market",
         "description": "Demo Market Nonfat Dry Milk Powder",
+        "price": "2.99",
         "product_id": "demo-691519e1c64a",
         "size": "9.6 oz"
       }

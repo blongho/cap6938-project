@@ -16,6 +16,7 @@ import re
 import time
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
+from decimal import Decimal
 from functools import partial
 from typing import Final, get_args
 
@@ -27,6 +28,7 @@ from nutricart.config import load_settings
 from nutricart.domain.errors import ConfigError, NutriCartError
 from nutricart.domain.models import (
     AddExclusion,
+    CommerceResult,
     LockRecipe,
     MealType,
     Mode,
@@ -73,6 +75,12 @@ _FLAG_TEXT: Final[Mapping[str, str]] = {
     "low_preference": "matches none of the client's preferences",
 }
 _DRAFT: Final = "Draft: approve the plan in the Review tab to export the list."
+_OFFLINE_STORE: Final = "Demo Market (invented products and prices)"
+_NO_STORE: Final = "No store selected"
+_ESTIMATE: Final = (
+    "An estimate from the store's prices today, promotions included. Whole packages are "
+    "counted, though a jar lasts many weeks."
+)
 _PANTRY: Final = (
     "Staples most kitchens keep. The week needs only the amount shown, so buy one only if "
     "it is missing."
@@ -557,10 +565,13 @@ def _shopping(
     if shopping_list is None:
         st.write("A shopping list is made only for a plan that passed every check.")
         return
-    matches = {m.item: m for m in result.commerce.matches} if result.commerce else {}
-    if result.commerce is not None:
-        matched = sum(match.matched for match in result.commerce.matches)
+    commerce = result.commerce
+    matches = {m.item: m for m in commerce.matches} if commerce else {}
+    if commerce is not None:
+        st.write(f"**Store:** {plain(_store_name(svc, mode))}")
+        matched = sum(match.matched for match in commerce.matches)
         st.write(f"{matched} of {len(shopping_list.items)} items matched to a store product.")
+        _cost(commerce)
         if mode == "offline":
             st.info(_OFFLINE_PRODUCTS)
         st.caption(_STORE_NOTICE)
@@ -572,6 +583,9 @@ def _shopping(
                 "Item": item.name,
                 "Needed": f"{format_quantity(item.quantity)} {item.unit}",
                 "Buy": _buy(match),
+                "Price": _money(match.price * match.packages, commerce.currency)
+                if commerce and match and match.price is not None and match.packages
+                else "",
                 "Product": match.description if match and match.matched else "",
                 "Confidence": round(match.confidence, 2) if match and match.matched else None,
             }
@@ -606,6 +620,33 @@ def _shopping(
         mime="text/plain",
         help="NutriCart keeps nothing after the session. Keep this in your own records.",
     )
+
+
+def _store_name(svc: NutriCartService, mode: Mode) -> str:
+    if mode == "offline":
+        return _OFFLINE_STORE
+    commerce = svc.settings.commerce
+    return commerce.location_name or commerce.location_id or _NO_STORE
+
+
+def _cost(commerce: CommerceResult) -> None:
+    """The week's estimated cost, with what it leaves out, from the service's totals."""
+    if commerce.estimated_cost is None:
+        st.write("No prices: the store gives prices only for a search at one of its stores.")
+        return
+    line = f"**Estimated cost:** {_money(commerce.estimated_cost, commerce.currency)} to buy"
+    if commerce.pantry_cost is not None:
+        line += (
+            f", plus up to {_money(commerce.pantry_cost, commerce.currency)} "
+            "for pantry staples not at home"
+        )
+    st.write(f"{line}.")
+    unpriced = f" {commerce.unpriced} item(s) to buy have no price." if commerce.unpriced else ""
+    st.caption(f"{_ESTIMATE}{unpriced}")
+
+
+def _money(amount: Decimal, currency: str) -> str:
+    return f"${amount:,.2f}" if currency == "USD" else f"{amount:,.2f} {currency}"
 
 
 def _buy(match: ProductMatch | None) -> str:

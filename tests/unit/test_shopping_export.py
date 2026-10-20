@@ -65,6 +65,7 @@ def test_matches_add_only_the_product_id_and_packages() -> None:
                 size="16 oz",
                 packages=2,
                 confidence=0.8,
+                price=Decimal("1.89"),
             ),
             ProductMatch(item=ONION, matched=False),
         ),
@@ -76,4 +77,5 @@ def test_matches_add_only_the_product_id_and_packages() -> None:
     first, second = rows(text)
     assert (first["store_product_id"], first["packages"]) == ("0001111041700", "2")
     assert "Store lentils" not in text
+    assert "1.89" not in text
     assert second["store_product_id"] == ""

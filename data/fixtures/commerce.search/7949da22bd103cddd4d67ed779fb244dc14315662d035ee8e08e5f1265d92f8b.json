@@ -7,12 +7,14 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Fresh Blueberries",
+        "price": "2.49",
         "product_id": "demo-531a443374d9",
         "size": "6 oz"
       },
       {
         "brand": "Demo Market",
         "description": "Demo Market Frozen Blueberries",
+        "price": "4.49",
         "product_id": "demo-342ee08c8486",
         "size": "16 oz"
       }

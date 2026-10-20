@@ -371,6 +371,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-033** adds library-wide conflict detection before planning, a legume family node in the graph, and the repair loop, which supersedes ADR-030's no-repair rule (`docs/adr/033-conflict-detection-and-repair.md`).
 - **ADR-034** sets how the revision agent runs: a flat decision schema, tools that re-plan through edits, sessions in memory, and recorded turns for the offline demo (`docs/adr/034-revision-agent-runtime.md`).
 - **ADR-035** gives foods sold in several forms a buy-as name (ground cinnamon, not cinnamon sticks), shows what to buy apart from what the week needs, and lists pantry staples last under "Check the pantry" (`docs/adr/035-buy-as-names-and-pantry.md`).
+- **ADR-036** searches one configured Kroger store, carries each product's price, and shows an estimated weekly cost; prices are never kept (`docs/adr/036-store-prices-and-weekly-cost.md`).
 
 ## 12. Open items
 

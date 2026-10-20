@@ -16,6 +16,7 @@ import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Final
 
 import httpx
@@ -41,6 +42,7 @@ _TOKEN_PATH: Final = "connect/oauth2/token"  # noqa: S105 - an endpoint path, no
 _PRODUCTS_PATH: Final = "products"
 _NO_KEY = "The configuration is invalid. Each entry in errors names a field or file."
 _REFUSED = "Kroger refused the request."
+_CENT: Final = Decimal("0.01")
 
 
 class _Reply(BaseModel):
@@ -54,8 +56,14 @@ class _Token(_Reply):
     expires_in: int = Field(gt=0)
 
 
+class _Price(_Reply):
+    regular: Decimal | None = None
+    promo: Decimal | None = None
+
+
 class _Item(_Reply):
     size: str | None = None
+    price: _Price | None = None
 
 
 class _Product(_Reply):
@@ -157,6 +165,7 @@ class KrogerCommerce:
                     description=product.description.strip()[:_TEXT_MAX],
                     brand=_text(product.brand),
                     size=next((size for item in product.items if (size := _text(item.size))), None),
+                    price=next((price for item in product.items if (price := _price(item))), None),
                 )
                 for product in products
             ),
@@ -217,6 +226,20 @@ def create(settings: Settings) -> KrogerCommerce:
         scope=settings.kroger.scope,
         refresh_margin_s=settings.kroger.token_refresh_margin_s,
     )
+
+
+def _price(item: _Item) -> Decimal | None:
+    """The package's price today: the promotion when it is lower, else the regular price.
+
+    Kroger sends prices only for a search with a store location, and a promotion of 0 means
+    there is none.
+    """
+    if item.price is None or not item.price.regular or item.price.regular <= 0:
+        return None
+    price = item.price.regular
+    if item.price.promo is not None and 0 < item.price.promo < price:
+        price = item.price.promo
+    return price.quantize(_CENT, rounding=ROUND_HALF_UP)
 
 
 def _text(value: str | None) -> str | None:

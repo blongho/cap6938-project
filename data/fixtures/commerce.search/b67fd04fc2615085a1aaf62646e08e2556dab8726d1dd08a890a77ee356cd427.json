@@ -7,6 +7,7 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Italian Pork Sausage",
+        "price": "9.99",
         "product_id": "demo-c3f29115ca96",
         "size": "19 oz"
       }

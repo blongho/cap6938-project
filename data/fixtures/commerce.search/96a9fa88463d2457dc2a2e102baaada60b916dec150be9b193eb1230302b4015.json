@@ -7,12 +7,14 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Extra Virgin Olive Oil",
+        "price": "2.99",
         "product_id": "demo-d45648caa373",
         "size": "16.9 fl oz"
       },
       {
         "brand": "Demo Market",
         "description": "Demo Market Light Tasting Olive Oil",
+        "price": "2.99",
         "product_id": "demo-55d3d9200ed9",
         "size": "16.9 fl oz"
       }

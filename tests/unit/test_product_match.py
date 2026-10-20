@@ -174,3 +174,42 @@ def test_the_idempotency_key_is_the_lists_digest() -> None:
 
 def test_amounts_are_plain_values() -> None:
     assert Amount("weight", Decimal(1)) == Amount("weight", Decimal(1))
+
+
+def test_the_cost_totals_packages_times_price_apart_for_the_pantry(settings: Settings) -> None:
+    class PricedShelf(Shelf):
+        def search(
+            self, term: str, *, location_id: StoreLocationId | None, limit: int
+        ) -> ProductSearchResult:
+            result = super().search(term, location_id=location_id, limit=limit)
+            prices = {"rice": Decimal("2.50"), "salt": Decimal("1.00")}
+            return result.model_copy(
+                update={
+                    "products": tuple(
+                        p.model_copy(update={"price": prices.get(term)}) for p in result.products
+                    )
+                }
+            )
+
+    shelf = PricedShelf(
+        {"rice": [("Rice", "1 lb")], "salt": [("Salt", "26 oz")], "kale": [("Kale", "8 oz")]}
+    )
+    rice = item("rice", "28", "oz")
+    salt = ShoppingItem(name="salt", quantity=Decimal(1), unit="tsp", pantry=True)
+    kale = item("kale", "4", "oz")
+    result = ProductMatcher(shelf, settings.commerce).match(ShoppingList(items=(rice, kale, salt)))
+    assert result.matches[0].packages == 2
+    assert result.estimated_cost == Decimal("5.00")
+    assert result.pantry_cost == Decimal("1.00")
+    assert result.unpriced == 1
+    assert result.currency == "USD"
+
+
+def test_without_any_price_there_is_no_cost(settings: Settings) -> None:
+    shelf = Shelf({"rice": [("Rice", "1 lb")]})
+    result = ProductMatcher(shelf, settings.commerce).match(
+        ShoppingList(items=(item("rice", "8", "oz"),))
+    )
+    assert result.estimated_cost is None
+    assert result.pantry_cost is None
+    assert result.unpriced == 1

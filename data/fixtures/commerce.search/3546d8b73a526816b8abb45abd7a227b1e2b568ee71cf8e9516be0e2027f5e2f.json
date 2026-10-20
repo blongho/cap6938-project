@@ -7,12 +7,14 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Ground Cinnamon",
+        "price": "4.99",
         "product_id": "demo-4756a8ba595e",
         "size": "2.37 oz"
       },
       {
         "brand": "Demo Market",
         "description": "Demo Market Cinnamon Sticks",
+        "price": "3.49",
         "product_id": "demo-2d92dec454e5",
         "size": "0.75 oz"
       }

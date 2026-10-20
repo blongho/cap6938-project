@@ -12,6 +12,7 @@ therefore go through the same adapter-facing code as live ones.
 import datetime
 import hashlib
 from collections.abc import Mapping
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Final
 
@@ -22,6 +23,7 @@ from nutricart.domain.models import (
     FrozenModel,
     IngredientName,
     Label,
+    Price,
     ProductSearchResult,
     StoreProduct,
 )
@@ -39,11 +41,14 @@ Size = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max
 
 
 class Catalogue(FrozenModel):
-    """The authored catalogue: a brand, and products as (name, size) per search term."""
+    """The authored catalogue: a brand, and products as (name, size, price) per search term.
+
+    Prices are invented like the products, in dollars per package.
+    """
 
     written: datetime.date
     brand: Label
-    products: dict[IngredientName, tuple[tuple[Label, Size], ...]] = Field(min_length=1)
+    products: dict[IngredientName, tuple[tuple[Label, Size, Price], ...]] = Field(min_length=1)
 
 
 def load_catalogue(path: Path) -> Catalogue:
@@ -65,8 +70,8 @@ def search_results(catalogue: Catalogue) -> dict[str, ProductSearchResult]:
         term: ProductSearchResult(
             term=term,
             products=tuple(
-                _product(f"{catalogue.brand} {name}", catalogue.brand, size)
-                for name, size in products
+                _product(f"{catalogue.brand} {name}", catalogue.brand, size, price)
+                for name, size, price in products
             ),
         )
         for term, products in catalogue.products.items()
@@ -88,8 +93,12 @@ def render_fixtures(
     return files
 
 
-def _product(description: str, brand: str, size: str) -> StoreProduct:
+def _product(description: str, brand: str, size: str, price: Decimal) -> StoreProduct:
     digest = hashlib.sha256(description.encode("utf-8")).hexdigest()[:_ID_HEX]
     return StoreProduct(
-        product_id=f"{_ID_PREFIX}{digest}", description=description, brand=brand, size=size
+        product_id=f"{_ID_PREFIX}{digest}",
+        description=description,
+        brand=brand,
+        size=size,
+        price=price,
     )

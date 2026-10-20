@@ -7,12 +7,14 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Fresh Garlic Bulbs",
+        "price": "2.99",
         "product_id": "demo-c3af4f2cbf4e",
         "size": "8 oz"
       },
       {
         "brand": "Demo Market",
         "description": "Demo Market Garlic Powder",
+        "price": "5.49",
         "product_id": "demo-1509def4e846",
         "size": "3 oz"
       }

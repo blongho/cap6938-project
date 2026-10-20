@@ -7,12 +7,14 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Fresh Basil",
+        "price": "3.49",
         "product_id": "demo-72359b1d7a18",
         "size": "0.75 oz"
       },
       {
         "brand": "Demo Market",
         "description": "Demo Market Dried Basil Leaves",
+        "price": "3.49",
         "product_id": "demo-ddff1cf55943",
         "size": "0.62 oz"
       }

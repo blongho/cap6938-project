@@ -127,6 +127,10 @@ All notable changes to this project are documented here. The format follows
   cinnamon matches ground cinnamon rather than cinnamon sticks; "Needed" and "Buy" columns in
   the demo; pantry staples (`shopping.pantry`) listed last under "Check the pantry", with a
   `section` column in the CSV.
+- Store prices and an estimated weekly cost (ADR-036): the Kroger adapter reads each
+  package's price, the matcher totals the items to buy and the pantry staples apart, and the
+  demo shows the store's name, a price per item and the estimate. Prices are never kept or
+  exported; offline prices are invented.
 
 ### Changed
 

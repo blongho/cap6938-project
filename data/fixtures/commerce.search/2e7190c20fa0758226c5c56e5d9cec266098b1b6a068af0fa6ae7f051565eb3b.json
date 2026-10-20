@@ -7,6 +7,7 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Hass Avocado",
+        "price": "0.99",
         "product_id": "demo-8cc997c0b220",
         "size": "1 each"
       }

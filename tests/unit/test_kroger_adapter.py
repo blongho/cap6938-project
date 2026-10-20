@@ -8,6 +8,7 @@ committed, as the developer terms require.
 
 import base64
 from collections.abc import Callable
+from decimal import Decimal
 from urllib.parse import parse_qs
 
 import httpx
@@ -33,7 +34,13 @@ PRODUCTS = {
             "productId": "0000000000001",
             "description": "Store Brand Large Eggs",
             "brand": "Store Brand",
-            "items": [{"itemId": "0000000000001", "size": "12 ct"}],
+            "items": [
+                {
+                    "itemId": "0000000000001",
+                    "size": "12 ct",
+                    "price": {"regular": 3.49, "promo": 2.99},
+                }
+            ],
             "images": [],
         },
         {"productId": "0000000000002", "description": "Pasture Eggs", "items": [{}]},
@@ -110,6 +117,8 @@ def test_search_gets_a_token_then_searches_near_the_store(settings: Settings) ->
     first, second = result.products
     assert (first.product_id, first.brand, first.size) == ("0000000000001", "Store Brand", "12 ct")
     assert (second.brand, second.size) == (None, None)
+    assert first.price == Decimal("2.99")
+    assert second.price is None
 
 
 def test_a_search_without_a_location_sends_none(settings: Settings) -> None:
@@ -216,3 +225,22 @@ def test_an_unknown_store_name_is_a_configuration_error(settings: Settings) -> N
     with pytest.raises(errors.ConfigError) as caught:
         create_commerce(changed)
     assert "commerce.provider" in caught.value.errors
+
+
+@pytest.mark.parametrize(
+    ("price", "expected"),
+    [
+        ({"regular": 3.49, "promo": 0}, "3.49"),
+        ({"regular": 3.49, "promo": 3.99}, "3.49"),
+        ({"regular": 3.499, "promo": 0}, "3.50"),
+        ({"regular": 0, "promo": 0}, None),
+        ({}, None),
+    ],
+)
+def test_the_price_is_the_lower_of_regular_and_a_real_promotion(
+    settings: Settings, price: dict[str, float], expected: str | None
+) -> None:
+    body = {"data": [{"productId": "1", "description": "Eggs", "items": [{"price": price}]}]}
+    kroger = Kroger(httpx.Response(200, json=body))
+    [product] = store(settings, kroger).search("eggs", location_id="1", limit=1).products
+    assert product.price == (Decimal(expected) if expected is not None else None)

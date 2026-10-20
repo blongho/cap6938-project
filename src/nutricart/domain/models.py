@@ -72,6 +72,9 @@ IdempotencyKey = Annotated[str, StringConstraints(min_length=16, max_length=128)
 HttpsUrl = Annotated[HttpUrl, UrlConstraints(allowed_schemes=["https"])]
 Quantity = Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
 Amount = Annotated[Decimal, Field(ge=0, allow_inf_nan=False)]
+# Money in a currency's major unit with cents, such as 3.49 dollars; never a float.
+Price = Annotated[Decimal, Field(ge=0, max_digits=9, decimal_places=2, allow_inf_nan=False)]
+CurrencyCode = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
 Percent = Annotated[int, Field(ge=0, le=100)]
 
 
@@ -466,12 +469,17 @@ class ShoppingList(FrozenModel):
 
 
 class StoreProduct(FrozenModel):
-    """One product a store's search returned, in the store-neutral shape."""
+    """One product a store's search returned, in the store-neutral shape.
+
+    ``price`` is one package's price at the searched store today, the promotional one when it
+    is lower, or ``None`` when the store gives none, as without a store location.
+    """
 
     product_id: ProductId
     description: Label
     brand: Label | None = None
     size: Label | None = None
+    price: Price | None = None
 
 
 class ProductSearchResult(FrozenModel):
@@ -487,7 +495,7 @@ class ProductMatch(FrozenModel):
     An item the store cannot match stays on the list as unmatched rather than being dropped,
     so the dietitian always receives the complete list. ``packages`` is how many of the
     product cover the item's quantity; it is 1 when the product's size cannot be compared
-    with the item's unit.
+    with the item's unit. ``price`` is one package's price, when the store gave one.
     """
 
     item: ShoppingItem
@@ -497,6 +505,7 @@ class ProductMatch(FrozenModel):
     size: Label | None = None
     packages: Annotated[int, Field(ge=1)] | None = None
     confidence: Annotated[float, Field(ge=0.0, le=1.0, allow_inf_nan=False)] = 0.0
+    price: Price | None = None
 
     @model_validator(mode="after")
     def _matched_has_a_product(self) -> Self:
@@ -504,6 +513,8 @@ class ProductMatch(FrozenModel):
             raise ValueError("matched must be true exactly when product_id is set")
         if self.matched != (self.packages is not None):
             raise ValueError("packages is set exactly when the item is matched")
+        if self.price is not None and not self.matched:
+            raise ValueError("only a matched item has a price")
         return self
 
 
@@ -511,10 +522,19 @@ class CommerceResult(FrozenModel):
     """Store product matches for the whole list, plus the cart outcome when a cart was filled.
 
     Nothing is ever purchased. ``cart_items_added`` stays 0 unless the optional cart step ran.
+
+    The cost is an estimate from the store's prices today: ``estimated_cost`` covers the items
+    to buy, ``pantry_cost`` what the pantry staples would cost if none were at home, and
+    ``unpriced`` counts the items to buy that have no price, unmatched ones included. A total
+    is ``None`` when none of its items has a price.
     """
 
     provider: Label
     matches: tuple[ProductMatch, ...] = Field(min_length=1)
+    currency: CurrencyCode = "USD"
+    estimated_cost: Price | None = None
+    pantry_cost: Price | None = None
+    unpriced: Annotated[int, Field(ge=0)] = 0
     cart_items_added: Annotated[int, Field(ge=0)] = 0
     cart_url: HttpsUrl | None = None
     idempotency_key: IdempotencyKey

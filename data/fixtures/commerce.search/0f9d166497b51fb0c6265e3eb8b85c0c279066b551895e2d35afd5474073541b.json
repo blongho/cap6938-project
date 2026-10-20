@@ -7,6 +7,7 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Carrots",
+        "price": "4.99",
         "product_id": "demo-4ee7cf915e2f",
         "size": "2 lb"
       }

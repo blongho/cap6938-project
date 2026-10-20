@@ -64,10 +64,13 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
     assert any("items matched to a store product" in md.value for md in shopping.markdown)
     assert any("invented products" in info.value for info in shopping.info)
     assert [header.value for header in shopping.subheader] == ["To buy", "Check the pantry"]
+    assert any("Demo Market" in md.value for md in shopping.markdown)
+    assert any(md.value.startswith("**Estimated cost:** $") for md in shopping.markdown)
     assert list(shopping.dataframe[0].value.columns) == [
         "Item",
         "Needed",
         "Buy",
+        "Price",
         "Product",
         "Confidence",
     ]

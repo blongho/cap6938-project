@@ -157,5 +157,5 @@ flowchart TB
 
 - Saving client profiles, or keeping plan versions after the session ends (this would require real PHI handling). Single-slot editing moved into scope with ADR-024.
 - Clients using NutriCart directly, with role-based edit rights
-- Pricing and budget constraints
+- Budget constraints. An estimated weekly cost from one store's prices moved into scope with ADR-036.
 - Direct sharing to clients, and multi-store comparison

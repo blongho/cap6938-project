@@ -19,10 +19,16 @@ through the item's weight from the nutrient table. A can on the list is one can 
 When no comparison is possible the size fit is a configured neutral value and one package
 is bought. An item without a candidate stays on the list unmatched, so the dietitian still
 has every item.
+
+When the store prices its products, the match carries one package's price, and the result
+totals packages times price: once for the items to buy, once for the pantry staples. The
+totals are estimates from today's prices and count every package bought, although a jar of
+cumin lasts many weeks.
 """
 
 import hashlib
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import ROUND_CEILING, Decimal
 from typing import Final, Literal
@@ -146,9 +152,14 @@ class ProductMatcher:
                 search has no fixture. The caller decides how to degrade.
         """
         matches = tuple(self._match_item(item) for item in shopping_list.items)
+        to_buy = [match for match in matches if not match.item.pantry]
+        pantry = [match for match in matches if match.item.pantry]
         return CommerceResult(
             provider=self._store.name,
             matches=matches,
+            estimated_cost=cost(to_buy),
+            pantry_cost=cost(pantry),
+            unpriced=sum(match.price is None for match in to_buy),
             idempotency_key=idempotency_key(shopping_list),
         )
 
@@ -179,7 +190,18 @@ class ProductMatcher:
             size=product.size,
             packages=packages,
             confidence=confidence,
+            price=product.price,
         )
+
+
+def cost(matches: Sequence[ProductMatch]) -> Decimal | None:
+    """Packages times price over the priced matches, or ``None`` when none has a price."""
+    totals = [
+        match.price * match.packages
+        for match in matches
+        if match.price is not None and match.packages is not None
+    ]
+    return sum(totals, Decimal(0)) if totals else None
 
 
 def name_match(item: ShoppingItem, product: StoreProduct) -> float | None:

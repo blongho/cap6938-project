@@ -7,12 +7,14 @@
       {
         "brand": "Demo Market",
         "description": "Demo Market Whole Almonds",
+        "price": "8.49",
         "product_id": "demo-0f5fba0b54ed",
         "size": "16 oz"
       },
       {
         "brand": "Demo Market",
         "description": "Demo Market Roasted Salted Almonds",
+        "price": "8.49",
         "product_id": "demo-c36fe6a079bd",
         "size": "16 oz"
       }
