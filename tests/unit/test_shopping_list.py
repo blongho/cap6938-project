@@ -15,7 +15,7 @@ from nutricart.kg.loader import load_knowledge_graph, normalize_name
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
 from nutricart.nutrition.verifier import line_grams
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
-from nutricart.shopping.builder import build_shopping_list
+from nutricart.shopping.builder import build_shopping_list, meal_amounts
 from nutricart.shopping.units import (
     GRAMS_PER_OUNCE,
     by_count,
@@ -234,3 +234,12 @@ def test_every_ingredient_is_listed_and_never_rounded_down(
         if item.unit in {"oz", "lb"}:
             per_unit = GRAMS_PER_OUNCE * (16 if item.unit == "lb" else 1)
             assert item.quantity * per_unit >= grams - Decimal("0.05")
+
+
+def test_a_meals_amounts_scale_to_the_household_portion() -> None:
+    recipe = RECIPES["spinach-feta-quiche"]
+    meal = PlannedMeal(day=1, slot="lunch", recipe_id=recipe.id, scale=Decimal("0.5"))
+    amounts = {line.name: amount for line, amount in meal_amounts(meal, recipe, 4)}
+    # Two people's worth of a four-serving quiche: half of each line.
+    assert amounts["wheat flour"] == Decimal(90)
+    assert amounts["egg"] == Decimal("2.5")

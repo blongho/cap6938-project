@@ -60,6 +60,11 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
     ]
     week = demo.tabs[2].dataframe[0].value
     assert len(week) == 21
+    # The first meal's ingredients, for a household of four.
+    ingredients = demo.tabs[2].dataframe[1].value
+    assert list(ingredients.columns) == ["Ingredient", "Amount", "As written"]
+    assert len(ingredients) > 0
+    assert any("For 4 people" in caption.value for caption in demo.tabs[2].caption)
     shopping = demo.tabs[4]
     assert any("items matched to a store product" in md.value for md in shopping.markdown)
     assert any("invented products" in info.value for info in shopping.info)

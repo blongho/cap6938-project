@@ -25,6 +25,7 @@ from nutricart.domain.models import (
     IngredientLine,
     IngredientNutrition,
     MealPlan,
+    PlannedMeal,
     Recipe,
     ShoppingItem,
     ShoppingList,
@@ -53,6 +54,18 @@ class _Need:
     recipe_ids: dict[str, None] = field(default_factory=dict)
 
 
+def meal_amounts(
+    meal: PlannedMeal, recipe: Recipe, servings: int
+) -> tuple[tuple[IngredientLine, Decimal], ...]:
+    """Each line of a planned meal's recipe with the amount the household eats at that meal.
+
+    One person's portion is ``meal.scale`` of a recipe serving, and the household eats
+    ``servings`` of them, so each line is scaled by ``scale * servings / recipe servings``.
+    """
+    factor = meal.scale * servings / recipe.servings
+    return tuple((line, line.quantity * factor) for line in recipe.ingredients)
+
+
 def build_shopping_list(
     plan: MealPlan,
     *,
@@ -78,8 +91,7 @@ def build_shopping_list(
     needs: dict[str, _Need] = {}
     for meal in plan.slots:
         recipe = recipes[meal.recipe_id]
-        factor = meal.scale * servings / recipe.servings
-        for line in recipe.ingredients:
+        for line, amount in meal_amounts(meal, recipe, servings):
             if line.kg_id in settings.not_bought:
                 continue
             key = line.kg_id or f"name:{line.name}"
@@ -87,7 +99,7 @@ def build_shopping_list(
             if need is None:
                 name = name_of(line.kg_id) if line.kg_id else line.name
                 need = needs[key] = _Need(name=name, kg_id=line.kg_id)
-            need.lines.append((line, line.quantity * factor))
+            need.lines.append((line, amount))
             need.recipe_ids[recipe.id] = None
     items = [_item(need, table, settings) for need in needs.values()]
     return ShoppingList(

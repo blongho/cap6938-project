@@ -44,6 +44,7 @@ from nutricart.domain.models import (
 )
 from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS, RECIPE_TAG_LABELS
 from nutricart.service import NutriCartService
+from nutricart.shopping.builder import meal_amounts
 from nutricart.shopping.units import format_quantity
 
 _TITLE: Final = "NutriCart"
@@ -67,6 +68,7 @@ _STATUS: Final[Mapping[str, tuple[str, str]]] = {
 }
 _MARKDOWN: Final = re.compile(r"([\\`*_{}\[\]()#+\-.!|<>~$])")
 _SLOTS: Final[tuple[MealType, ...]] = get_args(MealType)
+_HUNDREDTH: Final = Decimal("0.01")
 _PREVIEW: Final = 70
 _SCENARIO: Final = "scenario:"
 _FLAG_TEXT: Final[Mapping[str, str]] = {
@@ -496,6 +498,7 @@ def _recipes(svc: NutriCartService, result: PlanResult, view: SessionView | None
             hide_index=True,
             width="stretch",
         )
+        _ingredients(result, recipes)
     st.subheader("Rejected by the safety check")
     if not result.rejected:
         st.write("No retrieved recipe was unsafe for this profile.")
@@ -509,6 +512,39 @@ def _recipes(svc: NutriCartService, result: PlanResult, view: SessionView | None
                 "Why (knowledge-graph path)": " → ".join(violation.kg_path),
             }
             for violation in result.rejected
+        ],
+        hide_index=True,
+        width="stretch",
+    )
+
+
+def _ingredients(result: PlanResult, recipes: Mapping[str, Recipe]) -> None:
+    """One meal's ingredients, in the amounts the household eats, as the list counts them."""
+    if result.plan is None or result.profile is None:
+        return
+    servings = result.profile.servings
+    meals = sorted(result.plan.slots, key=lambda m: (m.day, _SLOTS.index(m.slot)))
+    st.subheader("Ingredients")
+    meal = st.selectbox(
+        "Meal",
+        meals,
+        format_func=lambda m: f"{meal_name(m.day, m.slot)}: {recipes[m.recipe_id].title}",
+        key="ingredients-meal",
+    )
+    recipe = recipes[meal.recipe_id]
+    people = "person" if servings == 1 else "people"
+    st.caption(
+        f"For {servings} {people} at {format_quantity(meal.scale)} serving(s) each. "
+        f"The recipe as written serves {recipe.servings}."
+    )
+    st.dataframe(
+        [
+            {
+                "Ingredient": line.name,
+                "Amount": f"{format_quantity(amount.quantize(_HUNDREDTH))} {line.unit}",
+                "As written": f"{format_quantity(line.quantity)} {line.unit}",
+            }
+            for line, amount in meal_amounts(meal, recipe, servings)
         ],
         hide_index=True,
         width="stretch",

@@ -134,6 +134,8 @@ All notable changes to this project are documented here. The format follows
 - Faster live store matching (ADR-037): searches run in parallel at up to 10 per second, and
   a revision reuses the session's matches for unchanged items. Live, a plan takes 8 s instead
   of 79 s, and a swap 1.5 s.
+- The demo's Recipes tab shows a chosen meal's ingredients, scaled to the household's portion
+  the same way the shopping list counts them.
 
 ### Changed
 
