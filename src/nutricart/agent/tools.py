@@ -42,6 +42,7 @@ from nutricart.domain.models import (
     PendingConfirmation,
     PlanAction,
     PlanEdits,
+    PlannedMeal,
     PlanResult,
     PlanVersion,
     RankedRecipe,
@@ -292,9 +293,22 @@ class Toolbox:
             return _outcome(action, "refused", f"No {name} is planned.")
         before = self._title(session, meal.recipe_id)
         wish = self._wish(action) if action.request else None
+        picked: tuple[PlannedMeal, ...] = ()
+        if action.recipe_id is not None:
+            chosen = self._recipes.get(action.recipe_id)
+            if (
+                chosen is None
+                or action.slot not in chosen.meal_types
+                or action.recipe_id in session.edits.rejected
+            ):
+                return _outcome(action, "refused", f"That recipe cannot be used for {name}.")
+            picked = (meal.model_copy(update={"recipe_id": action.recipe_id}),)
         edits = session.edits.model_copy(
             update={
-                "fixed": tuple(m for m in session.edits.fixed if (m.day, m.slot) != key),
+                "fixed": (
+                    *(m for m in session.edits.fixed if (m.day, m.slot) != key),
+                    *picked,
+                ),
                 "locked": session.edits.locked - {MealRef(day=action.day, slot=action.slot)},
                 "rejected": session.edits.rejected | {base_recipe(meal.recipe_id)},
                 "wishes": (wish,) if wish is not None else (),
@@ -312,6 +326,8 @@ class Toolbox:
             )
         after = self._title(session, new.recipe_id)
         message = f"Swapped {name}: {before} for {after}."
+        if action.recipe_id is not None and base_recipe(new.recipe_id) != action.recipe_id:
+            message += " The chosen recipe did not fit the week, so the best-ranked one is used."
         if wish is not None and not self._matches(session, new.recipe_id, wish):
             message += (
                 f" No safe recipe matched '{action.request}', so the best-ranked one is used."

@@ -130,6 +130,7 @@ agent:
 review:
   max_flagged: 5
   edge_fraction: 0.7
+  alternatives: 3
 
 shopping:
   ounce_step: 1.0
@@ -154,6 +155,7 @@ commerce:
   location_name: Kroger Northland Village, 1745 Morse Rd, Columbus OH 43229
   search_limit: 10
   max_concurrent_searches: 8
+  alternatives: 2
   min_name_score: 0.4
   size_fit_weight: 0.3
   unknown_size_fit: 0.5

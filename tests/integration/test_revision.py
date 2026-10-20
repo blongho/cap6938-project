@@ -8,6 +8,7 @@ what the tools, planner and safety gate make of them.
 
 import json
 import logging
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -27,12 +28,15 @@ from nutricart.domain.models import (
     LockRecipe,
     MealType,
     PlanAction,
+    ProductSearchResult,
     Relax,
     RemoveIngredient,
     SessionView,
     SetDiet,
     SetEnergy,
     SkipMeal,
+    StoreLocationId,
+    StoreProduct,
     SwapRecipe,
 )
 from nutricart.kg.loader import load_knowledge_graph
@@ -411,3 +415,86 @@ def test_no_action_sequence_loosens_without_a_click_or_passes_an_unsafe_week(
                     if recipe is not None:
                         assert not CHECKER.check(recipe, forbidden)
     assert forbidden_before
+
+
+def test_alternatives_are_safe_ranked_and_new_to_the_week(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    week = set(recipes_of(service, view).values())
+    options = service.alternatives(view.id, 5, "dinner")
+    assert 0 < len(options) <= 3
+    assert [o.score for o in options] == sorted((o.score for o in options), reverse=True)
+    for option in options:
+        assert option.recipe_id not in week
+        assert not contains(service, view, option.recipe_id, "peanut")
+    assert service.alternatives(view.id, 5, "breakfast") == ()
+
+
+def test_picking_an_alternative_places_that_recipe(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    before = recipes_of(service, view)[(5, "dinner")]
+    pick = service.alternatives(view.id, 5, "dinner")[-1]
+    turn = service.apply(view.id, SwapRecipe(day=5, slot="dinner", recipe_id=pick.recipe_id))
+    assert recipes_of(service, turn.session)[(5, "dinner")] == pick.recipe_id
+    assert turn.session.current.result.status == "ok"
+    # The meal it replaced is rejected, so it is never proposed again.
+    assert before not in {o.recipe_id for o in service.alternatives(view.id, 5, "dinner")}
+
+
+def test_a_recipe_for_another_meal_type_cannot_be_picked(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    breakfast = next(r for r in service.recipes.values() if "dinner" not in r.meal_types)
+    turn = service.apply(view.id, SwapRecipe(day=5, slot="dinner", recipe_id=breakfast.id))
+    assert turn.outcomes[0].status == "refused"
+    assert len(turn.session.versions) == 1
+
+
+class TwoSizes:
+    """A store that sells every item in a small and a large package, priced."""
+
+    @property
+    def name(self) -> str:
+        return "kroger"
+
+    def search(
+        self, term: str, *, location_id: StoreLocationId | None, limit: int
+    ) -> ProductSearchResult:
+        return ProductSearchResult(
+            term=term,
+            products=tuple(
+                StoreProduct(
+                    product_id=f"{size}oz-{index}",
+                    description=term.title(),
+                    size=f"{size} oz",
+                    price=Decimal(price),
+                )
+                for index, (size, price) in enumerate((("16", "3.00"), ("64", "9.00")))
+            ),
+        )
+
+
+def test_choosing_another_product_makes_a_version_with_the_new_cost(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = live_settings(tmp_path, monkeypatch)
+    settings = settings.model_copy(
+        update={"commerce": settings.commerce.model_copy(update={"enabled": True})}
+    )
+    service = NutriCartService(settings, llm=ScriptedLLM(name="groq"), commerce=TwoSizes())
+    view = start(service)
+    commerce = view.current.result.commerce
+    assert commerce is not None
+    match = next(m for m in commerce.matches if m.alternatives)
+    option = match.alternatives[0]
+    after = service.choose_product(view.id, match.item.name, option.product_id)
+
+    assert len(after.versions) == 2
+    current = after.current.result.commerce
+    assert current is not None
+    chosen = next(m for m in current.matches if m.item.name == match.item.name)
+    assert chosen.product_id == option.product_id
+    assert current.estimated_cost != commerce.estimated_cost
+    with pytest.raises(NotFound):
+        service.choose_product(view.id, match.item.name, "no-such-product")

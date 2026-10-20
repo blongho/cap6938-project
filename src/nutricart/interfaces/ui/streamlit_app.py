@@ -33,8 +33,10 @@ from nutricart.domain.models import (
     MealType,
     Mode,
     PlanAction,
+    PlannedMeal,
     PlanResult,
     ProductMatch,
+    RankedRecipe,
     Recipe,
     RemoveIngredient,
     SessionView,
@@ -340,9 +342,13 @@ def _cards(svc: NutriCartService, view: SessionView) -> None:
             st.markdown(f"{mark}**{plain(meal_name(meal.day, meal.slot))}**{lock}: {plain(title)}")
             if flag is not None:
                 st.caption("Flagged: " + "; ".join(_FLAG_TEXT[reason] for reason in flag.reasons))
-            swap, keep, reviewed = st.columns(3)
+            swap, others, keep, reviewed = st.columns(4)
             if swap.button("Swap", key=f"swap-{key}"):
                 _act(svc, view, SwapRecipe(day=meal.day, slot=meal.slot))
+            showing = st.session_state.get("alternatives") == key
+            if others.button("Hide alternatives" if showing else "Alternatives", key=f"alt-{key}"):
+                st.session_state["alternatives"] = None if showing else key
+                st.rerun()
             if keep.button("Lock", key=f"lock-{key}", disabled=(meal.day, meal.slot) in locked):
                 _act(svc, view, LockRecipe(day=meal.day, slot=meal.slot))
             if (
@@ -352,6 +358,8 @@ def _cards(svc: NutriCartService, view: SessionView) -> None:
             ):
                 svc.mark_reviewed(view.id, meal.day, meal.slot)
                 st.rerun()
+            if showing:
+                _alternatives(svc, view, meal)
             recipe = _recipe(svc, view, meal.recipe_id)
             if recipe is not None:
                 names = sorted({line.name for line in recipe.ingredients})
@@ -365,6 +373,33 @@ def _cards(svc: NutriCartService, view: SessionView) -> None:
                         view,
                         RemoveIngredient(day=meal.day, slot=meal.slot, ingredient=chosen),
                     )
+
+
+def _alternatives(svc: NutriCartService, view: SessionView, meal: PlannedMeal) -> None:
+    """The planner's next-best safe recipes for one meal, each with why it ranks there."""
+    options = svc.alternatives(view.id, meal.day, meal.slot)
+    if not options:
+        st.caption("No other safe recipe is ranked for this meal.")
+        return
+    for option in options:
+        left, right = st.columns([5, 1])
+        left.markdown(f"**{plain(_title(svc, view, option.recipe_id))}**  \n{_why(option)}")
+        if right.button("Use", key=f"use-{meal.day}-{meal.slot}-{option.recipe_id}"):
+            st.session_state["alternatives"] = None
+            _act(svc, view, SwapRecipe(day=meal.day, slot=meal.slot, recipe_id=option.recipe_id))
+
+
+def _why(option: RankedRecipe) -> str:
+    """The reranker's signals, in words."""
+    parts = [
+        f"score {option.score:.2f}",
+        f"fits the meal's nutrients {option.nutrient_fit:.2f}",
+        f"relevance {option.cross_encoder:.2f}",
+    ]
+    if option.matched:
+        likes = ", ".join(RECIPE_TAG_LABELS[tag].lower() for tag in sorted(option.matched))
+        parts.append(f"matches: {plain(likes)}")
+    return " · ".join(parts)
 
 
 def _versions(svc: NutriCartService, view: SessionView) -> None:
@@ -632,6 +667,8 @@ def _shopping(
         st.subheader("Check the pantry")
         st.caption(_PANTRY)
         st.dataframe(rows[True], hide_index=True, width="stretch")
+    if view is not None and commerce is not None:
+        _other_products(svc, view, commerce)
     if view is None:
         st.download_button(
             "Download the list (CSV)",
@@ -656,6 +693,35 @@ def _shopping(
         mime="text/plain",
         help="NutriCart keeps nothing after the session. Keep this in your own records.",
     )
+
+
+def _other_products(svc: NutriCartService, view: SessionView, commerce: CommerceResult) -> None:
+    """The runner-up products of the same search, to buy instead of the chosen one."""
+    items = [match for match in commerce.matches if match.alternatives]
+    if not items:
+        return
+    st.subheader("Other products")
+    match = st.selectbox(
+        "Item",
+        items,
+        format_func=lambda m: f"{m.item.name}: {m.description}",
+        key="other-products-item",
+    )
+    for option in match.alternatives:
+        left, right = st.columns([5, 1])
+        price = (
+            f", {_money(option.price * option.packages, commerce.currency)}"
+            if option.price is not None
+            else ""
+        )
+        size = option.size or "package"
+        left.write(
+            f"{plain(option.description)}: {option.packages} x {plain(size)}{price}"
+            f" · confidence {option.confidence:.2f}"
+        )
+        if right.button("Use", key=f"product-{match.item.name}-{option.product_id}"):
+            svc.choose_product(view.id, match.item.name, option.product_id)
+            st.rerun()
 
 
 def _store_name(svc: NutriCartService, mode: Mode) -> str:

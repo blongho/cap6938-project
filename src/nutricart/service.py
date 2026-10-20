@@ -40,6 +40,7 @@ from nutricart.domain.models import (
     MealType,
     PlanAction,
     PlanResult,
+    RankedRecipe,
     Readiness,
     ReadinessCheck,
     Recipe,
@@ -62,7 +63,7 @@ from nutricart.observability.tracing import RecentTraces, create_tracer_provider
 from nutricart.parser.intake import IntakeParser, note_digest
 from nutricart.parser.profile import ProfileBuilder
 from nutricart.pipeline import Pipeline
-from nutricart.planner.propose import Planner, StepScope
+from nutricart.planner.propose import Planner, StepScope, base_recipe
 from nutricart.ports.commerce import CommercePort
 from nutricart.ports.llm import LLMProvider
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
@@ -72,7 +73,7 @@ from nutricart.retrieval.index import RecipeIndex, load_index
 from nutricart.retrieval.rerank import ProfileReranker
 from nutricart.scenarios import load_scenarios
 from nutricart.shopping.export import shopping_csv
-from nutricart.shopping.match import ProductMatcher
+from nutricart.shopping.match import ProductMatcher, choose
 
 _log = logging.getLogger(__name__)
 
@@ -302,6 +303,49 @@ class NutriCartService:
             return TurnResult(
                 session=self._view(session), reply=outcome.message, outcomes=(outcome,)
             )
+
+    def alternatives(self, session_id: str, day: int, slot: MealType) -> tuple[RankedRecipe, ...]:
+        """Safe recipes to offer in place of one meal, best ranked first, with their signals.
+
+        They are the planner's own ranking for the slot, without recipes already in the week or
+        rejected in the session. Picking one is a :class:`SwapRecipe` with its ``recipe_id``.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+        """
+        parts = self._parts()
+        session = self._sessions.get(session_id)
+        with session.lock:
+            if (day, slot) not in session.meals:
+                return ()
+            week = {base_recipe(meal.recipe_id) for meal in session.meals.values()}
+            ranked = parts.planner.ranking(session.profile, slot, session.edits.rejected)
+            offered = (r for r in ranked if r.recipe_id not in week)
+            return tuple(offered)[: self._settings.review.alternatives]
+
+    def choose_product(self, session_id: str, item_name: str, product_id: str) -> SessionView:
+        """Buy one of an item's alternative products instead; this makes a new version.
+
+        Raises:
+            NotFound: No such session, or the item has no such alternative.
+        """
+        session = self._sessions.get(session_id)
+        with session.lock:
+            result = session.current.result
+            commerce = (
+                choose(result.commerce, item_name, product_id)
+                if result.commerce is not None
+                else None
+            )
+            if commerce is None:
+                raise NotFound(errors={"product": ["The item has no such alternative product."]})
+            chosen = next(m for m in commerce.matches if m.item.name == item_name)
+            session.add_version(
+                result.model_copy(update={"commerce": commerce}),
+                f"Chose {chosen.description} for {item_name}.",
+                session.edits,
+            )
+            return self._view(session)
 
     def approve(self, session_id: str) -> SessionView:
         """Approve the current version, which unlocks export.

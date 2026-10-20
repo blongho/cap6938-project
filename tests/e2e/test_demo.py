@@ -132,3 +132,17 @@ def test_scenario_5_revises_through_the_suggested_requests(demo: AppTest) -> Non
     assert not demo.exception
     assert re.search(r"updated in \d+\.\d s", headline(demo))
     assert not any("remove the peanut allergy" in w.value.lower() for w in demo.tabs[0].warning)
+
+
+def test_a_meals_alternatives_can_be_shown_and_used(demo: AppTest) -> None:
+    generate(demo, "dev-001")
+    first = next(b for b in demo.button if (b.key or "").startswith("alt-"))
+    first.click().run()
+    assert not demo.exception
+    uses = [b for b in demo.button if (b.key or "").startswith("use-")]
+    assert 0 < len(uses) <= 3
+    uses[0].click().run()
+    assert not demo.exception
+    assert re.search(r"updated in \d+\.\d s", headline(demo))
+    assert "version 2" in headline(demo)
+    assert not any((b.key or "").startswith("use-") for b in demo.button)

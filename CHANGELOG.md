@@ -136,6 +136,9 @@ All notable changes to this project are documented here. The format follows
   of 79 s, and a swap 1.5 s.
 - The demo's Recipes tab shows a chosen meal's ingredients, scaled to the household's portion
   the same way the shopping list counts them.
+- Alternatives (ADR-038): each review card can show the meal's next-best safe recipes with
+  the reasons for their rank, and use one; the shopping tab offers each item's runner-up
+  products, and choosing one makes a new version with the cost recomputed.
 
 ### Changed
 

@@ -489,6 +489,17 @@ class ProductSearchResult(FrozenModel):
     products: tuple[StoreProduct, ...] = ()
 
 
+class ProductOption(FrozenModel):
+    """A runner-up store product for a list item, offered instead of the chosen one."""
+
+    product_id: ProductId
+    description: Label
+    size: Label | None = None
+    packages: Annotated[int, Field(ge=1)]
+    price: Price | None = None
+    confidence: Annotated[float, Field(ge=0.0, le=1.0, allow_inf_nan=False)]
+
+
 class ProductMatch(FrozenModel):
     """One shopping-list item and the store product chosen for it, if any.
 
@@ -496,6 +507,8 @@ class ProductMatch(FrozenModel):
     so the dietitian always receives the complete list. ``packages`` is how many of the
     product cover the item's quantity; it is 1 when the product's size cannot be compared
     with the item's unit. ``price`` is one package's price, when the store gave one.
+    ``alternatives`` are the next-best candidates of the same search, best first, for the
+    dietitian to choose instead.
     """
 
     item: ShoppingItem
@@ -506,6 +519,7 @@ class ProductMatch(FrozenModel):
     packages: Annotated[int, Field(ge=1)] | None = None
     confidence: Annotated[float, Field(ge=0.0, le=1.0, allow_inf_nan=False)] = 0.0
     price: Price | None = None
+    alternatives: tuple[ProductOption, ...] = ()
 
     @model_validator(mode="after")
     def _matched_has_a_product(self) -> Self:
@@ -513,8 +527,8 @@ class ProductMatch(FrozenModel):
             raise ValueError("matched must be true exactly when product_id is set")
         if self.matched != (self.packages is not None):
             raise ValueError("packages is set exactly when the item is matched")
-        if self.price is not None and not self.matched:
-            raise ValueError("only a matched item has a price")
+        if (self.price is not None or self.alternatives) and not self.matched:
+            raise ValueError("only a matched item has a price or alternatives")
         return self
 
 
@@ -985,12 +999,17 @@ Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, 
 
 
 class SwapRecipe(FrozenModel):
-    """Re-plan one meal with a recipe not rejected so far, matching ``request`` when it can."""
+    """Re-plan one meal with a recipe not rejected so far, matching ``request`` when it can.
+
+    ``recipe_id`` names the recipe when the dietitian picked one from the meal's alternatives;
+    it is checked again like any other meal.
+    """
 
     kind: Literal["swap_recipe"] = "swap_recipe"
     day: DayNumber
     slot: MealType
     request: Label | None = None
+    recipe_id: RecipeId | None = None
 
 
 class RemoveIngredient(FrozenModel):

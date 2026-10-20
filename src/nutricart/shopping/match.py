@@ -45,6 +45,7 @@ from nutricart.config import CommerceSettings
 from nutricart.domain.models import (
     CommerceResult,
     ProductMatch,
+    ProductOption,
     ShoppingItem,
     ShoppingList,
     StoreProduct,
@@ -171,16 +172,12 @@ class ProductMatcher:
             ExternalServiceError: The store's search failed after retries, or, offline, a
                 search has no fixture. The caller decides how to degrade.
         """
-        matches = self._matches(shopping_list.items, reuse)
-        to_buy = [match for match in matches if not match.item.pantry]
-        pantry = [match for match in matches if match.item.pantry]
-        return CommerceResult(
-            provider=self._store.name,
-            matches=matches,
-            estimated_cost=cost(to_buy),
-            pantry_cost=cost(pantry),
-            unpriced=sum(match.price is None for match in to_buy),
-            idempotency_key=idempotency_key(shopping_list),
+        return with_totals(
+            CommerceResult(
+                provider=self._store.name,
+                matches=self._matches(shopping_list.items, reuse),
+                idempotency_key=idempotency_key(shopping_list),
+            )
         )
 
     def _matches(
@@ -211,7 +208,7 @@ class ProductMatcher:
         result = self._store.search(
             item.name, location_id=settings.location_id or None, limit=settings.search_limit
         )
-        best: tuple[float, StoreProduct, int] | None = None
+        options: list[ProductOption] = []
         for product in result.products:
             name_score = name_match(item, product)
             if name_score is None or name_score < settings.min_name_score:
@@ -219,22 +216,78 @@ class ProductMatcher:
             sized = packages_for(item, product.size)
             packages, fit = sized if sized is not None else (1, settings.unknown_size_fit)
             weight = settings.size_fit_weight
-            confidence = round((1 - weight) * name_score + weight * fit, 6)
-            if best is None or confidence > best[0]:
-                best = (confidence, product, packages)
-        if best is None:
+            options.append(
+                ProductOption(
+                    product_id=product.product_id,
+                    description=product.description,
+                    size=product.size,
+                    packages=packages,
+                    price=product.price,
+                    confidence=round((1 - weight) * name_score + weight * fit, 6),
+                )
+            )
+        if not options:
             return ProductMatch(item=item, matched=False)
-        confidence, product, packages = best
-        return ProductMatch(
-            item=item,
-            matched=True,
-            product_id=product.product_id,
-            description=product.description,
-            size=product.size,
-            packages=packages,
-            confidence=confidence,
-            price=product.price,
+        # Best first; a tie keeps the store's relevance order.
+        options.sort(key=lambda option: -option.confidence)
+        best, *rest = options
+        return _matched(item, best, tuple(rest[: settings.alternatives]))
+
+
+def choose(commerce: CommerceResult, item_name: str, product_id: str) -> CommerceResult | None:
+    """The result with one item's alternative chosen instead, or ``None`` when it has none.
+
+    The product chosen before becomes the first alternative, so the choice can be undone, and
+    the totals are recomputed.
+    """
+    matches = list(commerce.matches)
+    for index, match in enumerate(matches):
+        if match.item.name != item_name or match.product_id is None or match.packages is None:
+            continue
+        picked = next((o for o in match.alternatives if o.product_id == product_id), None)
+        if picked is None:
+            return None
+        before = ProductOption(
+            product_id=match.product_id,
+            description=match.description or match.product_id,
+            size=match.size,
+            packages=match.packages,
+            price=match.price,
+            confidence=match.confidence,
         )
+        others = tuple(o for o in match.alternatives if o.product_id != product_id)
+        matches[index] = _matched(match.item, picked, (before, *others))
+        return with_totals(commerce.model_copy(update={"matches": tuple(matches)}))
+    return None
+
+
+def with_totals(commerce: CommerceResult) -> CommerceResult:
+    """The result with its cost totals computed from its matches."""
+    to_buy = [match for match in commerce.matches if not match.item.pantry]
+    pantry = [match for match in commerce.matches if match.item.pantry]
+    return commerce.model_copy(
+        update={
+            "estimated_cost": cost(to_buy),
+            "pantry_cost": cost(pantry),
+            "unpriced": sum(match.price is None for match in to_buy),
+        }
+    )
+
+
+def _matched(
+    item: ShoppingItem, option: ProductOption, alternatives: tuple[ProductOption, ...]
+) -> ProductMatch:
+    return ProductMatch(
+        item=item,
+        matched=True,
+        product_id=option.product_id,
+        description=option.description,
+        size=option.size,
+        packages=option.packages,
+        confidence=option.confidence,
+        price=option.price,
+        alternatives=alternatives,
+    )
 
 
 def _same(item: ShoppingItem) -> tuple[str, Decimal, str, bool]:

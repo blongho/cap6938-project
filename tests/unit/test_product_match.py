@@ -10,6 +10,9 @@ import pytest
 from nutricart.config import Settings
 from nutricart.domain.errors import ExternalUnavailable
 from nutricart.domain.models import (
+    CommerceResult,
+    ProductMatch,
+    ProductOption,
     ProductSearchResult,
     ShoppingItem,
     ShoppingList,
@@ -19,10 +22,12 @@ from nutricart.domain.models import (
 from nutricart.shopping.match import (
     Amount,
     ProductMatcher,
+    choose,
     idempotency_key,
     name_match,
     packages_for,
     parse_size,
+    with_totals,
 )
 
 
@@ -276,3 +281,63 @@ def test_searches_in_flight_never_exceed_the_rate_per_second(settings: Settings)
     fast = ProductMatcher(shelf, settings.commerce, rate_per_s=100.0)
     assert slow._workers == 1
     assert fast._workers == settings.commerce.max_concurrent_searches
+
+
+def test_runner_up_products_are_kept_best_first(settings: Settings) -> None:
+    shelf = Shelf(
+        {
+            "rice": [
+                ("Rice", "10 lb"),
+                ("Rice", "1 lb"),
+                ("Long Grain Rice", "2 lb"),
+                ("Rice", "5 lb"),
+            ]
+        }
+    )
+    [match] = (
+        ProductMatcher(shelf, settings.commerce)
+        .match(ShoppingList(items=(item("rice", "14", "oz"),)))
+        .matches
+    )
+    assert match.size == "1 lb"
+    confidences = [match.confidence, *(o.confidence for o in match.alternatives)]
+    assert confidences == sorted(confidences, reverse=True)
+    assert len(match.alternatives) == settings.commerce.alternatives
+
+
+def test_choosing_an_alternative_swaps_it_in_and_recomputes_the_cost(
+    settings: Settings,
+) -> None:
+    rice = item("rice", "14", "oz")
+    match = ProductMatch(
+        item=rice,
+        matched=True,
+        product_id="small",
+        description="Rice",
+        size="1 lb",
+        packages=1,
+        price=Decimal("2.00"),
+        confidence=0.9,
+        alternatives=(
+            ProductOption(
+                product_id="big",
+                description="Rice",
+                size="5 lb",
+                packages=1,
+                price=Decimal("6.50"),
+                confidence=0.7,
+            ),
+        ),
+    )
+    commerce = with_totals(
+        CommerceResult(provider="shelf", matches=(match,), idempotency_key="a" * 32)
+    )
+    assert commerce.estimated_cost == Decimal("2.00")
+    chosen = choose(commerce, "rice", "big")
+    assert chosen is not None
+    [after] = chosen.matches
+    assert (after.product_id, after.price) == ("big", Decimal("6.50"))
+    assert [o.product_id for o in after.alternatives] == ["small"]
+    assert chosen.estimated_cost == Decimal("6.50")
+    assert choose(commerce, "rice", "nowhere") is None
+    assert choose(commerce, "kale", "big") is None

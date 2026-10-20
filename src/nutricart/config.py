@@ -455,10 +455,12 @@ class ReviewSettings(Section):
         max_flagged: Recipes flagged for a second look at most.
         edge_fraction: A day whose energy is off by more than this share of the tolerance is
             near the edge, and its meals are flagged.
+        alternatives: Safe recipes offered in place of a meal, best ranked first.
     """
 
     max_flagged: Annotated[int, Field(ge=0, le=50)]
     edge_fraction: Probability
+    alternatives: Annotated[int, Field(ge=0, le=10)]
 
 
 class ShoppingSettings(Section):
@@ -501,6 +503,7 @@ class CommerceSettings(Section):
         search_limit: Products fetched per shopping-list item.
         max_concurrent_searches: Store searches in flight at once, capped at the commerce
             rate per second; the rate limit still paces them.
+        alternatives: Runner-up products kept per item, for the dietitian to choose instead.
         min_name_score: Lowest score of a product's name against the item's for the product
             to be a candidate. A form the item does not ask for, such as "powder", costs 0.45
             of the score, which keeps garlic powder out for garlic.
@@ -516,6 +519,7 @@ class CommerceSettings(Section):
     location_name: Annotated[str, Field(max_length=200)]
     search_limit: Annotated[int, Field(ge=1, le=50)]
     max_concurrent_searches: Annotated[int, Field(ge=1, le=32)]
+    alternatives: Annotated[int, Field(ge=0, le=9)]
     min_name_score: Probability
     size_fit_weight: Probability
     unknown_size_fit: Probability
