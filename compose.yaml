@@ -5,6 +5,9 @@
 # http://127.0.0.1:8000. Both use the live services when their keys are set in the shell or in
 # .env, and fall back to the offline demo when they are not. Published ports are bound to
 # localhost only.
+#
+# To publish on other host ports, for example when 8000 is taken, put them in a gitignored
+# compose.override.yaml; CI and the README use the ports below.
 name: nutricart
 
 services:
@@ -24,7 +27,7 @@ services:
       # localhost-bound published port below makes it reachable.
       NUTRICART_API__HOST: 0.0.0.0
     ports:
-      - "127.0.0.1:8001:8000"
+      - "127.0.0.1:8000:8000"
     read_only: true
     tmpfs:
       - /tmp:uid=65532,gid=65532,mode=0700

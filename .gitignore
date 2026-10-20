@@ -45,3 +45,6 @@ bridge/
 
 # Embedding model files downloaded by `nox -s index`.
 data/models/
+
+# Local Docker Compose overrides, such as other host ports
+compose.override.yaml
