@@ -16,7 +16,7 @@ import pytest
 
 from nutricart.benchmark import load_notes
 from nutricart.config import Settings, load_settings
-from nutricart.domain.models import ProductSearchResult, StoreLocationId
+from nutricart.domain.models import ProductSearchResult, StoreLocationId, SwapRecipe
 from nutricart.service import NutriCartService
 from tests.conftest import PROJECT_ROOT
 
@@ -108,3 +108,20 @@ def test_each_run_logs_its_duration_without_the_note(
     assert fields["trace_id"] == result.trace_id
     assert fields["duration_ms"] > 0
     assert SCENARIO_1 not in str(caplog.records)
+
+
+def test_a_swap_searches_the_store_only_for_items_it_changed(offline: Settings) -> None:
+    service = NutriCartService(offline, commerce=Unreachable())
+    result, view = service.start_session(SCENARIO_1)
+    assert view is not None
+    assert result.shopping_list is not None
+    turn = service.apply(view.id, SwapRecipe(day=5, slot="dinner"))
+    after = turn.session.current.result
+    spans = service.trace(after.trace_id)
+    service.close()
+
+    assert after.status == "ok"
+    assert after.commerce is not None
+    assert all(match.matched for match in after.commerce.matches)
+    searches = [span for span in spans if span["step"] == "commerce.search"]
+    assert 0 < len(searches) < len(result.shopping_list.items) // 2

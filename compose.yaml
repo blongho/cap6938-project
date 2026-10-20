@@ -24,7 +24,7 @@ services:
       # localhost-bound published port below makes it reachable.
       NUTRICART_API__HOST: 0.0.0.0
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8001:8000"
     read_only: true
     tmpfs:
       - /tmp:uid=65532,gid=65532,mode=0700

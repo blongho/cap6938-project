@@ -20,15 +20,23 @@ When no comparison is possible the size fit is a configured neutral value and on
 is bought. An item without a candidate stays on the list unmatched, so the dietitian still
 has every item.
 
+Searches run in parallel, up to ``max_concurrent_searches`` at once and never more than the
+store's rate per second, which the middleware's rate limit still enforces. Given the
+previous version's result, an item identical in name, amount, unit and section keeps its
+match without a search, so a revision searches only for what it changed. Those matches are
+the session's own, never a cache.
+
 When the store prices its products, the match carries one package's price, and the result
 totals packages times price: once for the items to buy, once for the pantry staples. The
 totals are estimates from today's prices and count every package bought, although a jar of
 cumin lasts many weeks.
 """
 
+import contextvars
 import hashlib
 import re
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from decimal import ROUND_CEILING, Decimal
 from typing import Final, Literal
@@ -134,24 +142,36 @@ def packages_for(item: ShoppingItem, size: str | None) -> tuple[int, float] | No
 class ProductMatcher:
     """Matches a shopping list against one store's search."""
 
-    def __init__(self, store: CommercePort, settings: CommerceSettings) -> None:
+    def __init__(
+        self, store: CommercePort, settings: CommerceSettings, *, rate_per_s: float | None = None
+    ) -> None:
         """Create the matcher.
 
         Args:
             store: The store's search, usually wrapped in the middleware chain.
-            settings: Location, search size and scoring weights.
+            settings: Location, search size, concurrency and scoring weights.
+            rate_per_s: The store's rate limit. Searches in flight are capped at it, because
+                more would only queue in the limiter until it refuses one.
         """
         self._store = store
         self._settings = settings
+        cap = settings.max_concurrent_searches
+        self._workers = cap if rate_per_s is None else max(1, min(cap, int(rate_per_s)))
 
-    def match(self, shopping_list: ShoppingList) -> CommerceResult:
+    def match(
+        self, shopping_list: ShoppingList, *, reuse: CommerceResult | None = None
+    ) -> CommerceResult:
         """Return one match per item, in list order.
+
+        Args:
+            shopping_list: The list to match.
+            reuse: The previous version's result; unchanged items keep their matches.
 
         Raises:
             ExternalServiceError: The store's search failed after retries, or, offline, a
                 search has no fixture. The caller decides how to degrade.
         """
-        matches = tuple(self._match_item(item) for item in shopping_list.items)
+        matches = self._matches(shopping_list.items, reuse)
         to_buy = [match for match in matches if not match.item.pantry]
         pantry = [match for match in matches if match.item.pantry]
         return CommerceResult(
@@ -162,6 +182,29 @@ class ProductMatcher:
             unpriced=sum(match.price is None for match in to_buy),
             idempotency_key=idempotency_key(shopping_list),
         )
+
+    def _matches(
+        self, items: Sequence[ShoppingItem], reuse: CommerceResult | None
+    ) -> tuple[ProductMatch, ...]:
+        kept: dict[tuple[str, Decimal, str, bool], ProductMatch] = {}
+        if reuse is not None and reuse.provider == self._store.name:
+            kept = {_same(match.item): match for match in reuse.matches}
+        found = {
+            index: kept[_same(item)].model_copy(update={"item": item})
+            for index, item in enumerate(items)
+            if _same(item) in kept
+        }
+        missing = [(index, item) for index, item in enumerate(items) if index not in found]
+        if missing:
+            workers = min(self._workers, len(missing))
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                # Each search runs in a copy of this context, so its spans join the run's trace.
+                futures = {
+                    index: pool.submit(contextvars.copy_context().run, self._match_item, item)
+                    for index, item in missing
+                }
+                found |= {index: future.result() for index, future in futures.items()}
+        return tuple(found[index] for index in range(len(items)))
 
     def _match_item(self, item: ShoppingItem) -> ProductMatch:
         settings = self._settings
@@ -192,6 +235,11 @@ class ProductMatcher:
             confidence=confidence,
             price=product.price,
         )
+
+
+def _same(item: ShoppingItem) -> tuple[str, Decimal, str, bool]:
+    """What decides an item's match: the same name, amount, unit and section match alike."""
+    return item.name, item.quantity, item.unit, item.pantry
 
 
 def cost(matches: Sequence[ProductMatch]) -> Decimal | None:

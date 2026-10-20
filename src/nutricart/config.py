@@ -499,6 +499,8 @@ class CommerceSettings(Section):
         location_name: How the demo names that store. It is the operator's text, kept with
             the id, so showing it needs no call to the store.
         search_limit: Products fetched per shopping-list item.
+        max_concurrent_searches: Store searches in flight at once, capped at the commerce
+            rate per second; the rate limit still paces them.
         min_name_score: Lowest score of a product's name against the item's for the product
             to be a candidate. A form the item does not ask for, such as "powder", costs 0.45
             of the score, which keeps garlic powder out for garlic.
@@ -513,6 +515,7 @@ class CommerceSettings(Section):
     location_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9-]{0,32}$")]
     location_name: Annotated[str, Field(max_length=200)]
     search_limit: Annotated[int, Field(ge=1, le=50)]
+    max_concurrent_searches: Annotated[int, Field(ge=1, le=32)]
     min_name_score: Probability
     size_fit_weight: Probability
     unknown_size_fit: Probability

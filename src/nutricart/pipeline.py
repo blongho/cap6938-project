@@ -82,8 +82,10 @@ class Proposer(Protocol):
 class Matcher(Protocol):
     """Matches a list to a store, as :class:`nutricart.shopping.match.ProductMatcher` does."""
 
-    def match(self, shopping_list: ShoppingList) -> CommerceResult:
-        """Return one match per item or raise the store's errors."""
+    def match(
+        self, shopping_list: ShoppingList, *, reuse: CommerceResult | None = None
+    ) -> CommerceResult:
+        """Return one match per item, reusing ``reuse``'s for unchanged items, or raise."""
         ...
 
 
@@ -147,9 +149,18 @@ class Pipeline:
         return self.run_for(profile, trace_id=trace_id)
 
     def run_for(
-        self, profile: ClientProfile, *, trace_id: str, edits: PlanEdits | None = None
+        self,
+        profile: ClientProfile,
+        *,
+        trace_id: str,
+        edits: PlanEdits | None = None,
+        reuse: CommerceResult | None = None,
     ) -> PlanResult:
-        """Plan for a profile that is already parsed, or re-plan a revised week."""
+        """Plan for a profile that is already parsed, or re-plan a revised week.
+
+        ``reuse`` is the previous version's store matches: an item that has not changed keeps
+        its match instead of searching the store again.
+        """
         try:
             proposal = self._planner.propose(profile, edits)
         except ConstraintConflict as exc:
@@ -198,7 +209,7 @@ class Pipeline:
                 name_of=self._name_of,
                 settings=self._settings.shopping,
             )
-        commerce, warnings = self._match(shopping_list)
+        commerce, warnings = self._match(shopping_list, reuse)
         return PlanResult(
             status="ok",
             trace_id=trace_id,
@@ -210,12 +221,14 @@ class Pipeline:
             warnings=warnings,
         )
 
-    def _match(self, shopping_list: ShoppingList) -> tuple[CommerceResult | None, tuple[str, ...]]:
+    def _match(
+        self, shopping_list: ShoppingList, reuse: CommerceResult | None
+    ) -> tuple[CommerceResult | None, tuple[str, ...]]:
         if self._matcher is None:
             return None, (_STORE_OFF,)
         try:
             with self._step("commerce"):
-                return self._matcher.match(shopping_list), ()
+                return self._matcher.match(shopping_list, reuse=reuse), ()
         except ExternalServiceError as exc:
             return None, (_NO_FIXTURE if exc.code is ErrorCode.CACHE_MISS else _STORE_DOWN,)
         except ConfigError as exc:

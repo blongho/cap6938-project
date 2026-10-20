@@ -131,6 +131,9 @@ All notable changes to this project are documented here. The format follows
   package's price, the matcher totals the items to buy and the pantry staples apart, and the
   demo shows the store's name, a price per item and the estimate. Prices are never kept or
   exported; offline prices are invented.
+- Faster live store matching (ADR-037): searches run in parallel at up to 10 per second, and
+  a revision reuses the session's matches for unchanged items. Live, a plan takes 8 s instead
+  of 79 s, and a swap 1.5 s.
 
 ### Changed
 

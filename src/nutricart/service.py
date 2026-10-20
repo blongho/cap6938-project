@@ -234,7 +234,9 @@ class NutriCartService:
         session = self._sessions.get(session_id)
         with session.lock:
             request = parts.agent.clean(message)
-            turn = self._in_turn(parts, lambda plan: parts.agent.turn(session, request, plan))
+            turn = self._in_turn(
+                parts, session, lambda plan: parts.agent.turn(session, request, plan)
+            )
             if not turn.needs_live:
                 # A request offline mode could not answer leaves no trace in the history, so
                 # the recorded requests that follow still match.
@@ -259,7 +261,9 @@ class NutriCartService:
         parts = self._parts()
         session = self._sessions.get(session_id)
         with session.lock:
-            outcome = self._in_turn(parts, lambda plan: parts.toolbox.apply(session, action, plan))
+            outcome = self._in_turn(
+                parts, session, lambda plan: parts.toolbox.apply(session, action, plan)
+            )
             session.conversation.append(
                 ConversationTurn(
                     message=f"(The dietitian used a button: {button_text(action)}.)",
@@ -282,6 +286,7 @@ class NutriCartService:
         with session.lock:
             outcome = self._in_turn(
                 parts,
+                session,
                 lambda plan: parts.toolbox.resolve(session, pending_id, confirm=confirm, plan=plan),
             )
             if outcome is None:
@@ -384,15 +389,24 @@ class NutriCartService:
         flags = review_flags(session.current.result, recipes, self._settings, session.reviewed)
         return session.view(flags)
 
-    def _in_turn[T](self, parts: _Components, work: Callable[[PlanFn], T]) -> T:
-        """Run revision work in its own run scope and root span; every version shares it."""
+    def _in_turn[T](
+        self, parts: _Components, session: RevisionSession, work: Callable[[PlanFn], T]
+    ) -> T:
+        """Run revision work in its own run scope and root span; every version shares it.
+
+        Each re-plan reuses the store matches of the session's current version for items that
+        did not change, so a swap searches the store only for what the swap changed.
+        """
         run_id = current_run_id() or uuid.uuid4().hex
         started = time.perf_counter()
         with run_scope(run_id), _root(parts.tracer, "turn") as span:
             trace_id = run_id if span is None else format_trace_id(span.get_span_context().trace_id)
             done = work(
                 lambda profile, edits: parts.pipeline.run_for(
-                    profile, trace_id=trace_id, edits=edits
+                    profile,
+                    trace_id=trace_id,
+                    edits=edits,
+                    reuse=session.current.result.commerce,
                 )
             )
             self._completed("turn.completed", started, trace_id)
@@ -567,7 +581,9 @@ class NutriCartService:
             cache_store=build_fixture_store(settings) if settings.mode == "offline" else None,
         )
         store = ManagedCommerce(self._commerce or create_commerce(settings), invoker)
-        return ProductMatcher(store, settings.commerce)
+        return ProductMatcher(
+            store, settings.commerce, rate_per_s=settings.rate_limits.commerce.rate_per_s
+        )
 
 
 def build_planner(

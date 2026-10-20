@@ -38,3 +38,4 @@ each have a file here.
 | [034](034-revision-agent-runtime.md) | How the revision agent runs: a flat decision schema, tools that re-plan, sessions in memory | Accepted | 2026-10-19 |
 | [035](035-buy-as-names-and-pantry.md) | Buy-as names for foods sold in several forms, and a pantry section on the shopping list | Accepted | 2026-10-19 |
 | [036](036-store-prices-and-weekly-cost.md) | Store prices and an estimated weekly cost, at one configured store | Accepted | 2026-10-19 |
+| [037](037-parallel-store-searches-and-match-reuse.md) | Parallel store searches, and reusing a session's matches for unchanged items | Accepted | 2026-10-19 |

@@ -372,6 +372,7 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-034** sets how the revision agent runs: a flat decision schema, tools that re-plan through edits, sessions in memory, and recorded turns for the offline demo (`docs/adr/034-revision-agent-runtime.md`).
 - **ADR-035** gives foods sold in several forms a buy-as name (ground cinnamon, not cinnamon sticks), shows what to buy apart from what the week needs, and lists pantry staples last under "Check the pantry" (`docs/adr/035-buy-as-names-and-pantry.md`).
 - **ADR-036** searches one configured Kroger store, carries each product's price, and shows an estimated weekly cost; prices are never kept (`docs/adr/036-store-prices-and-weekly-cost.md`).
+- **ADR-037** searches the store in parallel at up to 10 searches per second, and lets a revision reuse the session's matches for unchanged items, so a live plan takes about 8 s and a swap under 2 s (`docs/adr/037-parallel-store-searches-and-match-reuse.md`).
 
 ## 12. Open items
 

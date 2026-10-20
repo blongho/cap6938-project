@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 
 from nutricart.config import Settings
+from nutricart.domain.errors import ExternalUnavailable
 from nutricart.domain.models import (
     ProductSearchResult,
     ShoppingItem,
@@ -213,3 +214,65 @@ def test_without_any_price_there_is_no_cost(settings: Settings) -> None:
     assert result.estimated_cost is None
     assert result.pantry_cost is None
     assert result.unpriced == 1
+
+
+def test_unchanged_items_keep_their_match_without_a_search(settings: Settings) -> None:
+    shelf = Shelf({"rice": [("Rice", "1 lb")], "kale": [("Kale", "8 oz")]})
+    matcher = ProductMatcher(shelf, settings.commerce)
+    rice, kale = item("rice", "8", "oz"), item("kale", "4", "oz")
+    first = matcher.match(ShoppingList(items=(rice,)))
+    shelf.searches.clear()
+    second = matcher.match(ShoppingList(items=(rice, kale)), reuse=first)
+    assert [term for term, *_ in shelf.searches] == ["kale"]
+    assert second.matches[0] == first.matches[0]
+    # A changed amount is searched again, since its packages may differ.
+    shelf.searches.clear()
+    matcher.match(ShoppingList(items=(item("rice", "40", "oz"),)), reuse=first)
+    assert [term for term, *_ in shelf.searches] == ["rice"]
+
+
+def test_parallel_searches_keep_list_order_and_raise_the_stores_error(
+    settings: Settings,
+) -> None:
+    names = [
+        "apple",
+        "banana",
+        "carrot",
+        "daikon",
+        "eggplant",
+        "fennel",
+        "grape",
+        "kale",
+        "leek",
+        "mango",
+        "okra",
+        "pear",
+        "quince",
+        "radish",
+        "squash",
+        "tomato",
+        "yam",
+        "zucchini",
+    ]
+    shelf = Shelf({name: [(name.title(), "1 lb")] for name in names})
+    items = tuple(item(name, "8", "oz") for name in names)
+    result = ProductMatcher(shelf, settings.commerce).match(ShoppingList(items=items))
+    assert [match.item.name for match in result.matches] == names
+    assert all(match.matched for match in result.matches)
+
+    class Down(Shelf):
+        def search(
+            self, term: str, *, location_id: StoreLocationId | None, limit: int
+        ) -> ProductSearchResult:
+            raise ExternalUnavailable("kroger")
+
+    with pytest.raises(ExternalUnavailable):
+        ProductMatcher(Down({}), settings.commerce).match(ShoppingList(items=items))
+
+
+def test_searches_in_flight_never_exceed_the_rate_per_second(settings: Settings) -> None:
+    shelf = Shelf({})
+    slow = ProductMatcher(shelf, settings.commerce, rate_per_s=1.0)
+    fast = ProductMatcher(shelf, settings.commerce, rate_per_s=100.0)
+    assert slow._workers == 1
+    assert fast._workers == settings.commerce.max_concurrent_searches

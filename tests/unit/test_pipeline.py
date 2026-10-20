@@ -60,7 +60,9 @@ class Matcher:
     def __init__(self, failure: Exception | None = None) -> None:
         self._failure = failure
 
-    def match(self, shopping_list: ShoppingList) -> CommerceResult:
+    def match(
+        self, shopping_list: ShoppingList, *, reuse: CommerceResult | None = None
+    ) -> CommerceResult:
         if self._failure is not None:
             raise self._failure
         return CommerceResult(
