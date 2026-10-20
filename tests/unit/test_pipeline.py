@@ -16,6 +16,7 @@ from nutricart.domain.models import (
     MealPlan,
     MealProposal,
     NutrientTotals,
+    PlanEdits,
     PlannedMeal,
     ProductMatch,
     ShoppingList,
@@ -49,7 +50,7 @@ class Planner:
     def __init__(self, outcome: MealProposal | Exception) -> None:
         self._outcome = outcome
 
-    def propose(self, profile: ClientProfile) -> MealProposal:
+    def propose(self, profile: ClientProfile, edits: PlanEdits | None = None) -> MealProposal:
         if isinstance(self._outcome, Exception):
             raise self._outcome
         return self._outcome

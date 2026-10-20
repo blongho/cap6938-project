@@ -31,6 +31,7 @@ references:
   vegetarian_position: "Melina, Craig and Levin, Position of the Academy of Nutrition and Dietetics: Vegetarian Diets, J Acad Nutr Diet 116(12):1970-1980, 2016"
   composition: "Typical composition of the prepared food (project-authored)"
   taxonomy: "Common culinary classification (project-authored)"
+  legume_family: "Botanical classification: Fabaceae, the legume family, which includes pulses, soybean, peanut, peas and green beans"
 
 ingredients:
   # --- Milk ---------------------------------------------------------------------------------
@@ -115,7 +116,7 @@ ingredients:
   - {id: coconut_oil, label: Coconut oil, derived_from: [coconut], refs: [composition]}
 
   # --- Peanut -------------------------------------------------------------------------------
-  - {id: peanut, label: Peanut, aliases: [peanuts, groundnut, groundnuts], contains_allergen: [peanut], refs: [us_allergen_law]}
+  - {id: peanut, label: Peanut, aliases: [peanuts, groundnut, groundnuts], is_a: [legume], contains_allergen: [peanut], refs: [us_allergen_law, legume_family]}
   - {id: peanut_butter, label: Peanut butter, derived_from: [peanut], refs: [fare_avoidance]}
   - {id: peanut_oil, label: Peanut oil, aliases: [groundnut oil], derived_from: [peanut], refs: [fare_avoidance]}
 
@@ -143,7 +144,7 @@ ingredients:
   - {id: gluten_free_oats, label: Certified gluten-free oats, aliases: [gluten-free oats]}
 
   # --- Soy ----------------------------------------------------------------------------------
-  - {id: soybean, label: Soybean, aliases: [soy, soya, soybeans], contains_allergen: [soy], refs: [us_allergen_law]}
+  - {id: soybean, label: Soybean, aliases: [soy, soya, soybeans], is_a: [legume], contains_allergen: [soy], refs: [us_allergen_law, legume_family]}
   - {id: edamame, label: Edamame, is_a: [soybean], refs: [fare_avoidance]}
   - {id: tofu, label: Tofu, aliases: [firm tofu, extra-firm tofu, silken tofu], derived_from: [soybean], refs: [fare_avoidance]}
   - {id: tempeh, label: Tempeh, derived_from: [soybean], refs: [fare_avoidance]}
@@ -202,8 +203,8 @@ ingredients:
   - {id: cucumber, label: Cucumber}
   - {id: lettuce, label: Lettuce, aliases: [romaine lettuce]}
   - {id: cabbage, label: Cabbage, aliases: [red cabbage]}
-  - {id: green_beans, label: Green beans, aliases: [green bean]}
-  - {id: peas, label: Peas, aliases: [green peas, frozen peas]}
+  - {id: green_beans, label: Green beans, aliases: [green bean], is_a: [legume], refs: [legume_family]}
+  - {id: peas, label: Peas, aliases: [green peas, frozen peas], is_a: [legume], refs: [legume_family]}
   - {id: corn, label: Corn, aliases: [sweet corn, corn kernels]}
   - {id: avocado, label: Avocado, aliases: [avocados]}
   - {id: asparagus, label: Asparagus}
@@ -255,12 +256,15 @@ ingredients:
   - {id: vanilla_extract, label: Vanilla extract, aliases: [vanilla]}
 
   # --- Legumes ------------------------------------------------------------------------------
-  - {id: chickpea, label: Chickpea, aliases: [chickpeas, garbanzo beans, garbanzo]}
-  - {id: black_beans, label: Black beans, aliases: [black bean]}
-  - {id: kidney_beans, label: Kidney beans, aliases: [kidney bean, red kidney beans]}
-  - {id: pinto_beans, label: Pinto beans}
-  - {id: white_beans, label: White beans, aliases: [cannellini beans, navy beans, great northern beans]}
-  - {id: lentil, label: Lentil, aliases: [lentils]}
+  # Legume is the whole family, as a legume-free diet means it: pulses, soybean, peanut, peas
+  # and green beans. Excluding legumes therefore fails closed on soy and peanut too.
+  - {id: legume, label: Legume, aliases: [legumes, pulse, pulses], refs: [legume_family]}
+  - {id: chickpea, label: Chickpea, aliases: [chickpeas, garbanzo beans, garbanzo], is_a: [legume], refs: [legume_family]}
+  - {id: black_beans, label: Black beans, aliases: [black bean], is_a: [legume], refs: [legume_family]}
+  - {id: kidney_beans, label: Kidney beans, aliases: [kidney bean, red kidney beans], is_a: [legume], refs: [legume_family]}
+  - {id: pinto_beans, label: Pinto beans, is_a: [legume], refs: [legume_family]}
+  - {id: white_beans, label: White beans, aliases: [cannellini beans, navy beans, great northern beans], is_a: [legume], refs: [legume_family]}
+  - {id: lentil, label: Lentil, aliases: [lentils], is_a: [legume], refs: [legume_family]}
   - {id: red_lentils, label: Red lentils, aliases: [red lentil], is_a: [lentil], refs: [taxonomy]}
   - {id: green_lentils, label: Green lentils, aliases: [green lentil, brown lentils], is_a: [lentil], refs: [taxonomy]}
 

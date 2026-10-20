@@ -102,6 +102,33 @@ planning:
   scale_min: 0.5
   scale_max: 2.0
   scale_step: 0.25
+  repair_rounds: 2
+  repair_candidates: 10
+
+rerank:
+  enabled: true
+  model: Xenova/ms-marco-MiniLM-L-6-v2
+  repository: Xenova/ms-marco-MiniLM-L-6-v2
+  revision: a09144355adeed5f58c8ed011d209bf8ee5a1fec
+  batch_size: 64
+  dense_weight: 0.3
+  cross_encoder_weight: 0.3
+  nutrient_fit_weight: 0.1
+  preference_weight: 0.3
+
+agent:
+  max_actions_per_turn: 4
+  max_message_chars: 1000
+  history_turns: 6
+  feedback_weight: 0.3
+  pattern_rejections: 3
+  energy_step_pct: 25.0
+  max_energy_shift_pct: 50.0
+  max_sessions: 50
+
+review:
+  max_flagged: 5
+  edge_fraction: 0.7
 
 shopping:
   ounce_step: 1.0

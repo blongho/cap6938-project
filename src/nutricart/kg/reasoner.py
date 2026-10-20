@@ -59,6 +59,10 @@ class KnowledgeGraphChecker:
         """The diet itself, then every diet it includes, nearest first."""
         return self._kg.diets_in_force(diet)
 
+    def members(self, kg_id: str) -> frozenset[str]:
+        """Every ingredient that is, or is made from, ``kg_id``, itself included."""
+        return frozenset(member for member, _ in self._members(kg_id))
+
     def compile_constraints(self, profile: ClientProfile) -> ForbiddenSet:
         """Close the profile's allergens, diet and exclusions over the knowledge graph."""
         entries: dict[str, ForbiddenEntry] = {}

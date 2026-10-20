@@ -5,8 +5,10 @@
 All arithmetic is ``Decimal``. A recipe's nutrients are computed per serving from the
 committed nutrient table. A plan's day carries the energy of the meals planned for it: the
 day's target is the daily energy times the shares of those meal slots, so a plan of dinners
-only is held to the dinner share, not to the whole day. Macronutrients are checked on the
-average day of the week, because a single day may sensibly run high on one of them.
+only is held to the dinner share, not to the whole day. A revision can shift a meal's share,
+as in "make Tuesday lighter", and the day is then held to the shifted target. Macronutrients
+are checked on the average day of the week, because a single day may sensibly run high on
+one of them.
 """
 
 from collections.abc import Mapping, Sequence
@@ -95,17 +97,21 @@ def check_plan(
     profile: ClientProfile,
     per_serving: Mapping[str, NutrientTotals],
     settings: NutritionSettings,
+    shifts: Mapping[tuple[int, MealType], Decimal] | None = None,
 ) -> PlanCheck:
     """Sum each day's planned meals and compare them with the targets.
 
     A meal's nutrients are one serving of its recipe times its scale, for one person; the
-    household's size changes the shopping list, not each person's intake.
+    household's size changes the shopping list, not each person's intake. ``shifts``
+    multiplies a meal's share of the day's energy, by day and slot.
 
     Raises:
         ConfigError: A meal names a recipe ``per_serving`` lacks.
     """
     days: dict[int, dict[str, Decimal]] = {}
     slots: dict[int, set[MealType]] = {}
+    shares = {slot: Decimal(str(share)) for slot, share in settings.slot_energy_shares.items()}
+    shares_of: dict[int, Decimal] = {}
     for meal in meals:
         nutrients = per_serving.get(meal.recipe_id)
         if nutrients is None:
@@ -113,18 +119,20 @@ def check_plan(
         day = days.setdefault(meal.day, dict.fromkeys(_TOTAL_FIELDS, Decimal(0)))
         for name in _TOTAL_FIELDS:
             day[name] += getattr(nutrients, name) * meal.scale
-        slots.setdefault(meal.day, set()).add(meal.slot)
+        if meal.slot not in slots.setdefault(meal.day, set()):
+            slots[meal.day].add(meal.slot)
+            shift = (shifts or {}).get((meal.day, meal.slot), Decimal(1))
+            shares_of[meal.day] = shares_of.get(meal.day, Decimal(0)) + shares[meal.slot] * shift
     if not days:
         return PlanCheck(average_day=ZERO, deviations=())
 
     tolerance = Decimal(str(settings.energy_tolerance_pct)) / _HUNDRED
-    shares = {slot: Decimal(str(share)) for slot, share in settings.slot_energy_shares.items()}
     kcal_per_day = Decimal(profile.kcal_per_day)
     deviations: list[Deviation] = []
     targets: list[Decimal] = []
     each_day: list[DayNutrition] = []
     for number in sorted(days):
-        target = kcal_per_day * sum((shares[slot] for slot in slots[number]), Decimal(0))
+        target = kcal_per_day * shares_of[number]
         targets.append(target)
         actual = days[number]["kcal"]
         if abs(actual - target) > target * tolerance:

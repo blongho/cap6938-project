@@ -9,7 +9,8 @@ Reply only with JSON that matches the schema. Follow these rules:
 - servings: how many people each meal must feed. Count everyone the note says will eat: "a couple" is 2, "herself and her son" is 2, "family of four" is 4. Use null only when the note mentions no household at all.
 - kcal_per_day: the daily energy target per person in kcal, as a whole number. "2.2k kcal" is 2200.
 - diets: each diet the note names. The planner supports {{ diets | join(", ") }}. Use one of those names when the note clearly means it; otherwise copy the note's words.
-- allergies: each food allergy or intolerance, written as the food the note names. Copy the note's word: if the note says "nuts", write "nuts", not "tree nuts".
+- allergies: each food allergy or intolerance, written as the food the note names. Copy the note's word: if the note says "nuts", write "nuts", not "tree nuts". Keep bracketed detail with its allergy in one entry: "fish allergy (cod, haddock)" is one entry.
 - avoid: foods to leave out for any other reason, such as dislikes, religion or medical advice. One food per entry, as the note names it.
+- likes: cuisines, kinds of dish or ways of cooking the client likes, asks for or needs, such as "Mexican food", "soups for lunch", "high-protein dinners", "simple meals" or "quick weeknight dinners". One per entry, in the note's words. Never a diet, a food to avoid, a calorie target or a macronutrient percentage.
 - meals: days per week to plan each meal. "Dinners Monday to Friday" means dinner 5. Use null for a meal the note does not mention.
 - macros: only when the note states protein, fat and carbohydrate percentages. Otherwise null.

@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Recipe tags. Single source of truth for the RecipeTag vocabulary: every recipe's tags must
+# come from here, and a client's preferences are tags too.
+# After editing it, run `uv run nox -s codegen`; the pre-commit hook does this for you.
+#
+# `words` are what an intake note or a revision request may say for the tag, matched as whole
+# words with hyphens read as spaces. A word may stand for several tags: "asian" means each of
+# the Asian cuisines in the library. A tag without words is never a preference, only a
+# description of the recipe.
+tags:
+  - {id: quick, label: Quick, words: [quick, quicker, fast, faster, easy, easier, simple, simpler, weeknight, busy]}
+  - {id: high-protein, label: High-protein, words: [protein]}
+  - {id: no-cook, label: No-cook, words: [no cook, no cooking]}
+  - {id: make-ahead, label: Make-ahead, words: [make ahead, batch, batch cook, batch cooking, meal prep, prep ahead]}
+  - {id: allergen-friendly, label: Allergen-friendly, words: [allergen friendly, allergy friendly]}
+  - {id: mexican, label: Mexican, words: [mexican, tex mex, taco, burrito]}
+  - {id: low-carb, label: Low-carb, words: [low carb, lower carb, keto]}
+  - {id: soup, label: Soup, words: [soup]}
+  - {id: italian, label: Italian, words: [italian, pasta]}
+  - {id: comfort, label: Comfort food, words: [comfort, hearty, homestyle]}
+  - {id: salad, label: Salad, words: [salad]}
+  - {id: baked, label: Baked, words: [baked, oven]}
+  - {id: bowl, label: Bowl, words: [bowl, grain bowl]}
+  - {id: sheet-pan, label: Sheet-pan, words: [sheet pan, tray bake, traybake]}
+  - {id: chinese, label: Chinese, words: [chinese, asian, stir fry, stir fries, stir fried]}
+  - {id: middle-eastern, label: Middle Eastern, words: [middle eastern, lebanese, levantine, persian, turkish]}
+  - {id: one-pan, label: One-pan, words: [one pan]}
+  - {id: indian, label: Indian, words: [indian]}
+  - {id: curry, label: Curry, words: [curry, curries]}
+  - {id: one-pot, label: One-pot, words: [one pot]}
+  - {id: weekend, label: Weekend cooking, words: []}
+  - {id: mediterranean, label: Mediterranean, words: [mediterranean]}
+  - {id: sandwich, label: Sandwich, words: [sandwich, sandwiches]}
+  - {id: thai, label: Thai, words: [thai, asian]}
+  - {id: japanese, label: Japanese, words: [japanese, asian]}
+  - {id: french, label: French, words: [french]}
+  - {id: chili, label: Chili, words: [chili, chilli]}
+  - {id: stew, label: Stew, words: [stew, casserole]}
+  - {id: american, label: American, words: [american]}
+  - {id: greek, label: Greek, words: [greek, mediterranean]}
+  - {id: wrap, label: Wrap, words: [wrap]}
+  - {id: spanish, label: Spanish, words: [spanish, paella, tapas, mediterranean]}
+  - {id: scandinavian, label: Scandinavian, words: [scandinavian, nordic]}
+  - {id: vietnamese, label: Vietnamese, words: [vietnamese, asian]}

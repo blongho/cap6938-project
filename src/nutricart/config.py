@@ -349,7 +349,7 @@ class EmbeddingSettings(Section):
 
 
 class PlanningSettings(Section):
-    """Choosing and portioning a week of recipes.
+    """Choosing, portioning and repairing a week of recipes.
 
     Attributes:
         retrieval_k: Candidates retrieved per meal slot before the safety filter.
@@ -358,6 +358,9 @@ class PlanningSettings(Section):
         scale_min: Smallest portion scale, as a multiple of one serving.
         scale_max: Largest portion scale.
         scale_step: Portion scales are rounded to multiples of this.
+        repair_rounds: Rounds of swapping meals on days outside tolerance before the week is
+            infeasible; 0 turns repair off.
+        repair_candidates: Next-ranked safe recipes tried for each meal in a repair round.
     """
 
     retrieval_k: Annotated[int, Field(ge=1, le=500)]
@@ -365,12 +368,97 @@ class PlanningSettings(Section):
     scale_min: PositiveFloat
     scale_max: PositiveFloat
     scale_step: PositiveFloat
+    repair_rounds: Annotated[int, Field(ge=0, le=10)]
+    repair_candidates: Annotated[int, Field(ge=1, le=100)]
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
         if self.scale_min >= self.scale_max:
             raise ValueError("scale_min must be below scale_max")
         return self
+
+
+class RerankSettings(Section):
+    """Reordering safe candidates for one client, and the cross-encoder behind it.
+
+    A candidate's score is the weighted mean of four signals, each scaled to [0, 1]: dense
+    similarity to the slot's query, the cross-encoder's relevance, how well one serving fits
+    the meal's energy (and macronutrient) target, and the share of the client's preferences
+    the recipe is tagged with. Weights are tuned on the dev split only.
+
+    Attributes:
+        enabled: Rerank at all; off keeps the dense order (ablation A3).
+        model: The cross-encoder's name as fastembed knows it. Only ``nox -s index`` runs it.
+        repository: The Hugging Face repository holding its ONNX files.
+        revision: The repository commit to download.
+        batch_size: Query and recipe pairs scored per batch while building the index.
+        dense_weight: Weight of dense similarity.
+        cross_encoder_weight: Weight of the cross-encoder's score.
+        nutrient_fit_weight: Weight of the fit to the meal's nutrition targets.
+        preference_weight: Weight of the client's preferences.
+    """
+
+    enabled: bool
+    model: Annotated[str, Field(min_length=1)]
+    repository: Annotated[str, Field(min_length=1)]
+    revision: Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")]
+    batch_size: PositiveInt
+    dense_weight: NonNegativeFloat
+    cross_encoder_weight: NonNegativeFloat
+    nutrient_fit_weight: NonNegativeFloat
+    preference_weight: NonNegativeFloat
+
+    @model_validator(mode="after")
+    def _some_weight(self) -> Self:
+        weights = (
+            self.dense_weight,
+            self.cross_encoder_weight,
+            self.nutrient_fit_weight,
+            self.preference_weight,
+        )
+        if not sum(weights) > 0:
+            raise ValueError("at least one rerank weight must be above 0")
+        return self
+
+
+class AgentSettings(Section):
+    """The revision agent: its turn budget, its memory and how it learns from rejections.
+
+    Attributes:
+        max_actions_per_turn: Actions the model may take before a turn must end.
+        max_message_chars: Longest request a dietitian may send, in characters.
+        history_turns: Earlier turns of the conversation shown to the model.
+        feedback_weight: How far each rejected recipe moves its meal's query away from it;
+            0 turns relevance feedback off (ablation A7).
+        pattern_rejections: Rejected recipes sharing a knowledge-graph ancestor that make the
+            agent ask whether to exclude it.
+        energy_step_pct: How much one "lighter" or "bigger" request moves a meal's energy. It
+            must exceed what the energy tolerance can absorb, or a portion may not change.
+        max_energy_shift_pct: The furthest a meal's energy may move from its share in total.
+        max_sessions: Revision sessions kept in memory; the oldest is dropped beyond this.
+    """
+
+    max_actions_per_turn: Annotated[int, Field(ge=1, le=20)]
+    max_message_chars: Annotated[int, Field(ge=1, le=10_000)]
+    history_turns: Annotated[int, Field(ge=0, le=50)]
+    feedback_weight: Annotated[float, Field(ge=0.0, le=1.0)]
+    pattern_rejections: Annotated[int, Field(ge=2, le=20)]
+    energy_step_pct: Annotated[float, Field(gt=0.0, le=50.0)]
+    max_energy_shift_pct: Annotated[float, Field(gt=0.0, le=90.0)]
+    max_sessions: Annotated[int, Field(ge=1, le=10_000)]
+
+
+class ReviewSettings(Section):
+    """Attention routing: which recipes the dietitian is asked to look at first.
+
+    Attributes:
+        max_flagged: Recipes flagged for a second look at most.
+        edge_fraction: A day whose energy is off by more than this share of the tolerance is
+            near the edge, and its meals are flagged.
+    """
+
+    max_flagged: Annotated[int, Field(ge=0, le=50)]
+    edge_fraction: Probability
 
 
 class ShoppingSettings(Section):
@@ -478,6 +566,9 @@ class Settings(BaseSettings):
     nutrition: NutritionSettings
     embeddings: EmbeddingSettings
     planning: PlanningSettings
+    rerank: RerankSettings
+    agent: AgentSettings
+    review: ReviewSettings
     shopping: ShoppingSettings
     commerce: CommerceSettings
     kroger: KrogerSettings

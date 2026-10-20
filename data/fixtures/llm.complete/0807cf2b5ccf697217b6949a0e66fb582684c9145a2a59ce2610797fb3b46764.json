@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T22:39:29+00:00",
+  "request_sha256": "0807cf2b5ccf697217b6949a0e66fb582684c9145a2a59ce2610797fb3b46764",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"The plan now totals 4488 kcal for the week, which is 2 % above the 4410 kcal target. No further changes are needed.\"}",
+    "usage": {
+      "cost_usd": "0.0001683",
+      "tokens_in": 1724,
+      "tokens_out": 130
+    }
+  }
+}

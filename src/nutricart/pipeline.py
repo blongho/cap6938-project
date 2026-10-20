@@ -12,8 +12,9 @@ becomes the status the system design names for it:
 * a store that cannot be reached: ``ok`` without store matches, plus a warning, because the
   store is not a safety step and the list can still be downloaded.
 
-The week is not repaired yet, so any deviation beyond tolerance makes the result
-``infeasible``: nothing outside the targets is ever called ``ok``.
+The planner repairs a week before it reaches here, so a deviation still beyond tolerance
+makes the result ``infeasible``: nothing outside the targets is ever called ``ok``. A revised
+week runs the same way, with the revision's edits passed to the planner.
 """
 
 from collections.abc import Callable, Mapping
@@ -37,6 +38,7 @@ from nutricart.domain.models import (
     Deviation,
     IngredientNutrition,
     MealProposal,
+    PlanEdits,
     PlanResult,
     Recipe,
     ShoppingList,
@@ -72,8 +74,8 @@ _UNITS: Final = {"kcal": "kcal", "protein_g": "g", "fat_g": "g", "carb_g": "g"}
 class Proposer(Protocol):
     """Proposes a week for a profile, as :class:`nutricart.planner.propose.Planner` does."""
 
-    def propose(self, profile: ClientProfile) -> MealProposal:
-        """Return a checked week or raise the planner's errors."""
+    def propose(self, profile: ClientProfile, edits: PlanEdits | None = None) -> MealProposal:
+        """Return a checked week, revised by ``edits`` when given, or raise the planner's errors."""
         ...
 
 
@@ -144,10 +146,12 @@ class Pipeline:
             return _failed(exc, trace_id)
         return self.run_for(profile, trace_id=trace_id)
 
-    def run_for(self, profile: ClientProfile, *, trace_id: str) -> PlanResult:
-        """Plan for a profile that is already parsed."""
+    def run_for(
+        self, profile: ClientProfile, *, trace_id: str, edits: PlanEdits | None = None
+    ) -> PlanResult:
+        """Plan for a profile that is already parsed, or re-plan a revised week."""
         try:
-            proposal = self._planner.propose(profile)
+            proposal = self._planner.propose(profile, edits)
         except ConstraintConflict as exc:
             return PlanResult(
                 status="needs_clarification",
@@ -184,11 +188,12 @@ class Pipeline:
                 details=(_OFF_TARGET, *(_describe(d) for d in proposal.plan.deviations)),
                 error_code=ErrorCode.INFEASIBLE_PLAN,
             )
+        recipes = {**self._recipes, **{v.id: v for v in edits.variants}} if edits else self._recipes
         with self._step("list"):
             shopping_list = build_shopping_list(
                 proposal.plan,
                 servings=profile.servings,
-                recipes=self._recipes,
+                recipes=recipes,
                 table=self._table,
                 name_of=self._name_of,
                 settings=self._settings.shopping,

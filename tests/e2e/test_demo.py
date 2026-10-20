@@ -1,8 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""The demo runs scenario 1 end to end offline, inside the latency budget, without keys."""
+"""The demo runs its scenarios end to end offline, inside the latency budget, without keys."""
 
 import time
+from collections.abc import Sequence
 from pathlib import Path
 
 import pytest
@@ -28,6 +29,7 @@ def demo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> AppTest:
 
 
 def generate(app: AppTest, note_id: str) -> float:
+    """Pick a note or scenario ("scenario:<id>") and generate its plan; the seconds it took."""
     app.selectbox[0].set_value(note_id).run()
     started = time.perf_counter()
     app.button[0].click().run()
@@ -43,18 +45,32 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
     assert demo.success[0].icon == "✅"
     assert demo.success[0].value.startswith("**Plan ready**")
     assert [tab.label for tab in demo.tabs] == [
+        "Review",
         "Profile",
         "Recipes",
         "Nutrition",
         "Shopping list",
+        "Versions",
         "Trace",
     ]
-    week = demo.dataframe[1].value
+    week = demo.tabs[2].dataframe[0].value
     assert len(week) == 21
-    shopping = demo.tabs[3]
+    shopping = demo.tabs[4]
     assert any("items matched to a store product" in md.value for md in shopping.markdown)
     assert any("invented products" in info.value for info in shopping.info)
-    assert shopping.get("download_button")
+    # Export waits for approval; only the note with its changes can be taken before it.
+    assert any("approve the plan" in info.value for info in shopping.info)
+    assert downloads(shopping.get("download_button")) == [
+        "Add to note: the intake note with the agreed changes"
+    ]
+    demo.button(key="approve").click().run()
+    assert not demo.exception
+    assert "Download the list (CSV)" in downloads(demo.tabs[4].get("download_button"))
+
+
+def downloads(elements: Sequence[object]) -> list[str]:
+    """The labels of download buttons, as AppTest exposes them."""
+    return [str(getattr(element, "label", "")) for element in elements]
 
 
 def test_an_ambiguous_note_asks_instead_of_planning(demo: AppTest) -> None:
@@ -63,3 +79,27 @@ def test_an_ambiguous_note_asks_instead_of_planning(demo: AppTest) -> None:
     assert demo.warning[0].icon == "❓"
     assert demo.warning[0].value.startswith("**Needs clarification**")
     assert any("tree nuts or peanut" in md.value for md in demo.markdown)
+
+
+def test_scenario_3_asks_which_restriction_to_relax(demo: AppTest) -> None:
+    generate(demo, "scenario:conflict")
+
+    assert demo.warning[0].value.startswith("**Needs clarification**")
+    assert any("the exclusion of legume" in md.value for md in demo.markdown)
+
+
+def test_scenario_5_revises_through_the_suggested_requests(demo: AppTest) -> None:
+    generate(demo, "scenario:revision")
+    chips = [button for button in demo.button if (button.key or "").startswith("chip-")]
+    assert len(chips) == 6
+    for index in range(len(chips)):
+        demo.button(key=f"chip-{index}").click().run()
+        assert not demo.exception
+    review = demo.tabs[0]
+    assert any("remove the peanut allergy" in w.value.lower() for w in review.warning)
+    assert len(review.chat_message) == 12
+    versions = demo.tabs[5]
+    assert any("Version 4" in expander.label for expander in versions.expander)
+    demo.button(key="decline-p1").click().run()
+    assert not demo.exception
+    assert not any("remove the peanut allergy" in w.value.lower() for w in demo.tabs[0].warning)

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T22:41:09+00:00",
+  "request_sha256": "778735d7e1de77415d1afc373cd53a58f2c8236bcb812b7d9934e4ff3d7558f9",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Wednesday dinner has been locked as requested.\"}",
+    "usage": {
+      "cost_usd": "0.000153975",
+      "tokens_in": 1765,
+      "tokens_out": 72
+    }
+  }
+}

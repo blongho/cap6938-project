@@ -41,7 +41,6 @@ def spans(settings: Settings) -> list[dict[str, Any]]:
 # The recorded model gets these dev notes wrong. They stay here as regression cases: each
 # fails until the parser improves, and a strict xfail flags the day one starts to pass.
 KNOWN_MISSES = {
-    "dev-030": "The model also lists the household's allergens as foods to avoid.",
     "dev-037": "The model reads drug and latex allergies as food allergies.",
 }
 

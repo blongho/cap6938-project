@@ -1,0 +1,398 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Revision sessions end to end: the agent acts through tools, and safety stays symbolic.
+
+A scripted model stands in for the language model, so each test fixes the actions and checks
+what the tools, planner and safety gate make of them.
+"""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+from hypothesis import HealthCheck, given
+from hypothesis import settings as hypothesis_settings
+from hypothesis import strategies as st
+
+from nutricart.agent.loop import OFFLINE
+from nutricart.config import Settings, load_settings
+from nutricart.domain import errors
+from nutricart.domain.errors import InvalidInput, NotFound
+from nutricart.domain.models import (
+    AddExclusion,
+    ClientProfile,
+    Explain,
+    LockRecipe,
+    MealType,
+    PlanAction,
+    Relax,
+    RemoveIngredient,
+    SessionView,
+    SetDiet,
+    SetEnergy,
+    SkipMeal,
+    SwapRecipe,
+)
+from nutricart.kg.loader import load_knowledge_graph
+from nutricart.kg.reasoner import KnowledgeGraphChecker
+from nutricart.service import NutriCartService
+from tests.conftest import PROJECT_ROOT
+from tests.support import ScriptedLLM
+
+KG = load_knowledge_graph(PROJECT_ROOT / "data" / "kg")
+CHECKER = KnowledgeGraphChecker(KG)
+DINNERS = ClientProfile(
+    servings=1,
+    kcal_per_day=1800,
+    diet="omnivore",
+    allergens=frozenset({"peanut"}),
+    meal_slots={"dinner": 7},
+)
+WEEK = DINNERS.model_copy(update={"meal_slots": {"breakfast": 7, "lunch": 7, "dinner": 7}})
+
+
+def say(action: str, **fields: Any) -> str:
+    values: dict[str, Any] = dict.fromkeys(
+        ("day", "slot", "food", "diet", "direction", "restriction", "text")
+    )
+    return json.dumps({"action": action, **values, **fields})
+
+
+def reply(text: str = "Done.") -> str:
+    return say("reply", text=text)
+
+
+def live_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Settings:
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test_value_not_a_real_key_0001")
+    monkeypatch.setenv("FDC_API_KEY", "fdc-test-value-not-a-real-key-0001")
+    monkeypatch.setenv("NUTRICART_CACHE__POLICY", "off")
+    monkeypatch.setenv("NUTRICART_CACHE__FIXTURE_FALLBACK", "false")
+    monkeypatch.setenv("NUTRICART_RETRY__MAX_ATTEMPTS", "1")
+    monkeypatch.setenv("NUTRICART_COMMERCE__ENABLED", "false")
+    monkeypatch.setenv("NUTRICART_TRACING__ENABLED", "false")
+    monkeypatch.setenv("NUTRICART_PATHS__TRACES_DIR", str(tmp_path / "traces"))
+    return load_settings(root=PROJECT_ROOT, use_env_file=False)
+
+
+@pytest.fixture
+def make(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
+    settings = live_settings(tmp_path, monkeypatch)
+
+    def build(*script: str | Exception) -> tuple[NutriCartService, ScriptedLLM]:
+        llm = ScriptedLLM(*script, name="groq")
+        return NutriCartService(settings, llm=llm), llm
+
+    return build
+
+
+def start(service: NutriCartService, profile: ClientProfile = DINNERS) -> SessionView:
+    result, view = service.start_session_for(profile)
+    assert result.status == "ok"
+    return view
+
+
+def recipes_of(service: NutriCartService, view: SessionView) -> dict[tuple[int, MealType], str]:
+    plan = view.current.result.plan
+    assert plan is not None
+    return {(meal.day, meal.slot): meal.recipe_id for meal in plan.slots}
+
+
+def contains(service: NutriCartService, view: SessionView, recipe_id: str, kg_id: str) -> bool:
+    session = service._sessions.get(view.id)
+    recipe = next((v for v in session.edits.variants if v.id == recipe_id), None)
+    recipe = recipe or service.recipes[recipe_id]
+    family = CHECKER.members(kg_id)
+    return any(line.kg_id in family for line in recipe.ingredients)
+
+
+def test_an_exclusion_applies_at_once_and_replans_only_affected_meals(make: Any) -> None:
+    service, llm = make(say("add_exclusion", food="chicken"), reply("No chicken now."))
+    view = start(service)
+    before = recipes_of(service, view)
+    turn = service.revise(view.id, "She won't eat chicken.")
+    after = recipes_of(service, turn.session)
+    assert turn.reply == "No chicken now."
+    assert "chicken" in turn.session.current.result.profile.exclusions
+    assert turn.session.current.result.status == "ok"
+    assert not any(contains(service, turn.session, rid, "chicken") for rid in after.values())
+    unchanged = [ref for ref in before if not contains(service, view, before[ref], "chicken")]
+    assert all(after[ref] == before[ref] for ref in unchanged if ref in after)
+    assert len(turn.session.versions) == 2
+    # The model saw the tool's result before replying.
+    assert "add_exclusion(food=chicken) -> applied" in llm.requests[1].messages[1].content
+
+
+def test_a_loosening_waits_for_the_dietitian_and_only_a_click_applies_it(make: Any) -> None:
+    service, _ = make(
+        say("relax", restriction="allergen", food="peanuts"),
+        reply("That needs your confirmation."),
+    )
+    view = start(service)
+    turn = service.revise(view.id, "She can have peanuts now.")
+    [pending] = turn.session.pending
+    assert turn.outcomes[0].status == "pending"
+    assert turn.session.current.result.profile.allergens == {"peanut"}
+    declined = service.resolve(view.id, pending.id, confirm=False)
+    assert declined.session.current.result.profile.allergens == {"peanut"}
+    assert not declined.session.pending
+    with pytest.raises(NotFound):
+        service.resolve(view.id, pending.id, confirm=True)
+
+
+def test_a_confirmed_loosening_changes_the_profile_and_checks_the_week_again(make: Any) -> None:
+    service, _ = make(say("relax", restriction="allergen", food="peanut"), reply())
+    view = start(service)
+    pending = service.revise(view.id, "Peanuts are fine now.").session.pending[0]
+    confirmed = service.resolve(view.id, pending.id, confirm=True)
+    assert confirmed.session.current.result.profile.allergens == frozenset()
+    assert confirmed.session.current.result.status == "ok"
+    assert "confirmed by the dietitian" in service.note_with_changes(view.id)
+
+
+def test_the_turn_budget_ends_a_turn_that_never_replies(make: Any, settings: Settings) -> None:
+    budget = settings.agent.max_actions_per_turn
+    script = [say("explain", day=day, slot="dinner") for day in range(1, budget + 2)]
+    service, llm = make(*script)
+    view = start(service)
+    turn = service.revise(view.id, "Explain everything.")
+    assert len(turn.outcomes) == budget
+    assert len(llm.requests) == budget + 1
+    assert "Reply now." in llm.requests[-1].messages[1].content
+
+
+def test_an_unusable_decision_is_reported_back_not_run(make: Any) -> None:
+    service, llm = make(
+        "not json",
+        say("swap_recipe", slot="dinner"),
+        say("lock_recipe", day=1, slot="dinner"),
+        say("lock_recipe", day=1, slot="dinner"),
+        reply(),
+    )
+    view = start(service)
+    turn = service.revise(view.id, "Keep Monday's dinner.")
+    assert [outcome.action.kind for outcome in turn.outcomes] == ["lock_recipe"]
+    last = llm.requests[-1].messages[1].content
+    assert "not run: the reply did not match the schema" in last
+    assert "not run: swap_recipe needs day" in last
+    assert "not run: lock_recipe already ran this turn" in last
+
+
+def test_a_question_ends_the_turn(make: Any) -> None:
+    service, llm = make(say("ask", text="Lighter how: smaller portions or lighter recipes?"))
+    view = start(service)
+    turn = service.revise(view.id, "Make it healthier.")
+    assert turn.asked
+    assert turn.reply.startswith("Lighter how")
+    assert len(llm.requests) == 1
+    assert len(turn.session.versions) == 1
+
+
+def test_offline_mode_answers_unrecorded_requests_without_failing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_PATHS__TRACES_DIR", str(tmp_path / "traces"))
+    service = NutriCartService(load_settings(root=PROJECT_ROOT, mode="offline", use_env_file=False))
+    view = start(service)
+    turn = service.revise(view.id, "Something nobody recorded, just for this test.")
+    assert turn.needs_live
+    assert turn.reply == OFFLINE
+    assert turn.error_code is errors.ErrorCode.CACHE_MISS
+    assert service.session(view.id).conversation == ()
+
+
+def test_a_failed_model_call_keeps_what_was_done_and_says_so(make: Any) -> None:
+    service, _ = make(say("lock_recipe", day=2, slot="dinner"), errors.ExternalUnavailable("llm"))
+    view = start(service)
+    turn = service.revise(view.id, "Keep Tuesday's dinner, then something else.")
+    assert turn.error_code is errors.ErrorCode.EXTERNAL_UNAVAILABLE
+    assert turn.outcomes[0].status == "applied"
+    assert "unavailable" in turn.reply
+
+
+# --- Buttons: the tools without a model -------------------------------------------------
+
+
+def test_a_swap_never_brings_back_a_rejected_recipe(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    first = recipes_of(service, view)[(5, "dinner")]
+    turn = service.apply(view.id, SwapRecipe(day=5, slot="dinner"))
+    second = recipes_of(service, turn.session)[(5, "dinner")]
+    turn = service.apply(view.id, SwapRecipe(day=5, slot="dinner"))
+    third = recipes_of(service, turn.session)[(5, "dinner")]
+    assert len({first, second, third}) == 3
+    assert first not in recipes_of(service, turn.session).values()
+
+
+def test_a_wished_swap_gets_what_was_asked_for(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    turn = service.apply(view.id, SwapRecipe(day=3, slot="dinner", request="something with fish"))
+    new = recipes_of(service, turn.session)[(3, "dinner")]
+    assert contains(service, turn.session, new, "fish")
+
+
+def test_removing_an_ingredient_substitutes_a_safe_sibling_or_drops_it(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    chicken = next(
+        ref
+        for ref, rid in recipes_of(service, view).items()
+        if contains(service, view, rid, "chicken")
+    )
+    turn = service.apply(
+        view.id, RemoveIngredient(day=chicken[0], slot=chicken[1], ingredient="chicken")
+    )
+    variant = recipes_of(service, turn.session)[chicken]
+    assert "_" in variant
+    assert not contains(service, turn.session, variant, "chicken")
+    assert turn.session.current.result.status == "ok"
+    assert any("substitution" in flag.reasons for flag in turn.session.flags)
+
+
+def test_a_locked_meal_survives_changes_unless_it_becomes_unsafe(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    meals = recipes_of(service, view)
+    service.apply(view.id, LockRecipe(day=2, slot="dinner"))
+    survivor = service.apply(view.id, SwapRecipe(day=3, slot="dinner"))
+    assert recipes_of(service, survivor.session)[(2, "dinner")] == meals[(2, "dinner")]
+    locked = service._parts().recipes[meals[(2, "dinner")]]
+    food = next(line.name for line in locked.ingredients if line.kg_id)
+    unsafe = service.apply(view.id, AddExclusion(food=food))
+    assert recipes_of(service, unsafe.session)[(2, "dinner")] != meals[(2, "dinner")]
+    assert "Unlocked" in unsafe.reply
+
+
+def test_lighter_makes_a_day_lighter_and_balance_restores_the_week(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    first = view.current.result.plan
+    assert first is not None
+    days = {day.day: day.totals.kcal for day in first.days}
+    lighter = service.apply(view.id, SetEnergy(day=2, direction="lower"))
+    after = {day.day: day.totals.kcal for day in lighter.session.current.result.plan.days}
+    assert after[2] < days[2]
+    assert lighter.session.current.result.status == "ok"
+    balanced = service.apply(view.id, SetEnergy(direction="balance"))
+    assert balanced.outcomes[0].status == "applied"
+    final = {day.day: day.totals.kcal for day in balanced.session.current.result.plan.days}
+    assert sum(final.values()) > sum(after.values())
+
+
+def test_skipping_a_day_removes_every_meal_of_it(make: Any) -> None:
+    service, _ = make()
+    view = start(service, WEEK)
+    turn = service.apply(view.id, SkipMeal(day=6))
+    assert not [ref for ref in recipes_of(service, turn.session) if ref[0] == 6]
+    assert turn.session.current.result.status == "ok"
+
+
+def test_set_diet_only_tightens(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    stricter = service.apply(view.id, SetDiet(diet="vegetarian"))
+    assert stricter.outcomes[0].status == "applied"
+    assert stricter.session.current.result.profile.diet == "vegetarian"
+    looser = service.apply(view.id, SetDiet(diet="pescatarian"))
+    assert looser.outcomes[0].status == "refused"
+    assert looser.session.current.result.profile.diet == "vegetarian"
+
+
+def test_explanations_are_plan_facts_with_ids(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    meal = service.apply(view.id, Explain(day=4, slot="dinner", food="peanut"))
+    facts = meal.outcomes[0].facts
+    assert {fact.split("]")[0] + "]" for fact in facts} >= {
+        "[P]",
+        "[R]",
+        "[K]",
+        "[N]",
+        "[I]",
+        "[V]",
+        "[F]",
+    }
+    plan = service.apply(view.id, Explain(food="shrimp"))
+    assert any(
+        fact.startswith("[F] No planned meal") or fact.startswith("[F] Meals with")
+        for fact in plan.outcomes[0].facts
+    )
+
+
+def test_export_waits_for_approval_of_a_passing_plan(make: Any) -> None:
+    service, _ = make()
+    view = start(service)
+    with pytest.raises(InvalidInput):
+        service.session_csv(view.id)
+    approved = service.approve(view.id)
+    assert approved.approved
+    assert service.session_csv(view.id).startswith("item")
+    changed = service.apply(view.id, SwapRecipe(day=1, slot="dinner"))
+    assert not changed.session.approved
+
+
+def test_an_unknown_session_is_not_found(make: Any) -> None:
+    service, _ = make()
+    with pytest.raises(NotFound):
+        service.session("f" * 32)
+
+
+# --- The asymmetric-safety property -----------------------------------------------------
+
+DAYS = st.integers(min_value=1, max_value=7)
+ACTIONS: st.SearchStrategy[PlanAction] = st.one_of(
+    st.builds(SwapRecipe, day=DAYS, slot=st.just("dinner")),
+    st.builds(LockRecipe, day=DAYS, slot=st.just("dinner")),
+    st.builds(SkipMeal, day=DAYS, slot=st.just("dinner")),
+    st.builds(AddExclusion, food=st.sampled_from(["chicken", "fish", "tomato", "garlic", "nuts"])),
+    st.builds(SetDiet, diet=st.sampled_from(["vegetarian", "pescatarian", "vegan"])),
+    st.builds(SetEnergy, day=DAYS, direction=st.sampled_from(["lower", "higher"])),
+    st.builds(
+        RemoveIngredient,
+        day=DAYS,
+        slot=st.just("dinner"),
+        ingredient=st.sampled_from(["onion", "chicken", "olive oil"]),
+    ),
+    st.builds(
+        Relax,
+        restriction=st.sampled_from(["allergen", "exclusion", "diet"]),
+        target=st.sampled_from(["peanut", "chicken", "vegetarian", "fish"]),
+    ),
+)
+
+
+@hypothesis_settings(max_examples=25, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(steps=st.lists(st.tuples(ACTIONS, st.booleans()), min_size=1, max_size=6))
+def test_no_action_sequence_loosens_without_a_click_or_passes_an_unsafe_week(
+    make: Any, steps: list[tuple[PlanAction, bool]]
+) -> None:
+    service, _ = make()
+    view = start(service)
+    forbidden_before = CHECKER.compile_constraints(DINNERS).entries.keys()
+    for action, click in steps:
+        before = service.session(view.id).current.result.profile
+        turn = service.apply(view.id, action)
+        after = turn.session.current.result.profile
+        assert before is not None
+        assert after is not None
+        # Without a click, nothing the profile forbade becomes allowed.
+        assert (
+            CHECKER.compile_constraints(before).entries.keys()
+            <= CHECKER.compile_constraints(after).entries.keys()
+        )
+        if click and turn.session.pending:
+            turn = service.resolve(view.id, turn.session.pending[0].id, confirm=True)
+        for version in turn.session.versions:
+            result = version.result
+            if result.status == "ok":
+                assert not result.violations
+                forbidden = CHECKER.compile_constraints(result.profile)
+                session = service._sessions.get(view.id)
+                variants = {v.id: v for v in session.edits.variants}
+                for meal in result.plan.slots:
+                    recipe = variants.get(meal.recipe_id) or service.recipes.get(meal.recipe_id)
+                    if recipe is not None:
+                        assert not CHECKER.check(recipe, forbidden)
+    assert forbidden_before

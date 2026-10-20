@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T21:53:37+00:00",
+  "request_sha256": "2f83ff27cf4a0c57c273197da494998ee39700a3187757cab327bcf1ceca6ceb",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":1,\"kcal_per_day\":2200,\"diets\":[],\"allergies\":[\"milk allergy\"],\"avoid\":[],\"likes\":[\"high-protein breakfasts\"],\"meals\":{\"breakfast\":7,\"lunch\":null,\"dinner\":7,\"snack\":null},\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.0001296",
+      "tokens_in": 1124,
+      "tokens_out": 151
+    }
+  }
+}

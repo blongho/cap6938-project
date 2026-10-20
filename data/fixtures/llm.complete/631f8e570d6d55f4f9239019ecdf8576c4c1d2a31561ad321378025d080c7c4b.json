@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T21:49:14+00:00",
+  "request_sha256": "631f8e570d6d55f4f9239019ecdf8576c4c1d2a31561ad321378025d080c7c4b",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":2200,\"diets\":[],\"allergies\":[\"peanut allergy (EpiPen carrier)\"],\"avoid\":[],\"likes\":[],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":5,\"snack\":null},\"macros\":{\"protein_pct\":30,\"fat_pct\":30,\"carb_pct\":40}}",
+    "usage": {
+      "cost_usd": "0.0001428",
+      "tokens_in": 1124,
+      "tokens_out": 195
+    }
+  }
+}

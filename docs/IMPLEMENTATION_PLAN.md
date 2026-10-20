@@ -84,13 +84,13 @@ nutricart/
 │   ├── observability/           # OTel setup, JSON logging, redaction filter
 │   ├── parser/intake.py
 │   ├── kg/{loader,reasoner}.py
-│   ├── retrieval/{index,retriever,reranker}.py
-│   ├── planner/{selector,portions}.py
+│   ├── retrieval/{index,dense,rerank}.py
+│   ├── planner/{feasibility,selector,portions,repair,propose}.py
 │   ├── nutrition/{linker,verifier}.py
 │   ├── shopping/{units,builder,export}.py
 │   ├── explain/rag.py
 │   ├── baselines/single_prompt.py
-│   ├── agent/{actions,loop,session,feedback}.py   # revision agent (ADR-024)
+│   ├── agent/{actions,loop,tools,session,feedback,attention}.py   # revision agent (ADR-024, ADR-034)
 │   ├── pipeline.py              # orchestrator: runs the step list from config + repair loop
 │   ├── service.py               # application service: the single entry point used by all interfaces
 │   └── interfaces/{cli,api,ui}/ # Typer CLI, FastAPI, Streamlit; thin, no business logic
@@ -137,7 +137,8 @@ Quantities use `Decimal`, never `float`. All models reject unknown fields.
 - Uses JSON-mode / structured output against the `ClientProfile` JSON schema, followed by Pydantic validation.
 - On a validation failure it re-prompts once with the error, then raises `ParseError`.
 - Synonyms are normalized after validation ("dairy" → `milk`, "nuts" → `tree_nut` + `peanut`, flagged as an ambiguity).
-- **Conflict detection** is deterministic, run after parsing: for example, vegan + kcal ≥ 2,600 + no legumes, nuts, or soy → `ambiguities`. The LLM only phrases the clarifying question.
+- The note's likes ("Mexican food", "quick dinners") map to recipe tags and become the profile's preferences, which rank recipes and never filter them (ADR-032).
+- **Conflict detection** is deterministic and runs before planning, over the whole library (`planner/feasibility.py`, ADR-033). A profile whose restrictions leave too few safe recipes, or an unreachable energy target, gets a templated question naming the single restrictions whose relaxation would make room. Vegan + 2,800 kcal + no legumes, nuts or soy is demo scenario 3.
 - **Metric:** field-level P/R/F1 against `gold_profiles.jsonl`.
 
 ### 5.2 Knowledge graph (`kg/`) — symbolic
@@ -156,25 +157,26 @@ Quantities use `Decimal`, never `float`. All models reject unknown fields.
 ### 5.3 Retrieval and reranking (`retrieval/`) — dense + rerank
 
 - **Offline (`nox -s index`):** embed each recipe's title, meal types, ingredients and tags into a committed NumPy matrix, and embed the query for every diet and meal slot (24 in all) next to it. Planning only reads `data/index/` (ADR-026).
-- **Query:** build one query per meal slot from the profile (diet, cuisine preferences, meal type), retrieve the top 50, and apply the KG hard filter.
-- **Reranker score:**
+- **Query:** build one query per meal slot from the profile (diet, cuisine preferences, meal type), retrieve the top 50, and apply the KG hard filter. The query vector is the diet query moved towards the preference queries and away from rejected recipes (Rocchio feedback).
+- **Reranker score** (ADR-032):
 
-  `s = w1·cross_encoder(query, recipe) + w2·nutrient_fit(recipe, slot_target) + w3·preference_match`
+  `s = w1·dense + w2·cross_encoder(query, recipe) + w3·nutrient_fit(recipe, slot_target) + w4·preference_match`
 
-  The weights are tuned on the dev split only.
+  Every query is known in advance, so `nox -s index` runs the cross-encoder over every query and recipe and commits the scores; planning runs no model. The weights are tuned on the dev split only (dense 0.3, cross-encoder 0.3, nutrient fit 0.1, preference 0.3).
 - **Metric:** Recall@20 and nDCG@10 against `relevance.jsonl`, plus the A3 ablation.
 
 ### 5.4 Planner (`planner/`) — recommendation + numeric
 
 - **`selector.py`:** greedy weekly selection with MMR (λ ≈ 0.7) to avoid repeats and the same main protein two days running.
-- **`portions.py`:** per-meal energy target = `kcal_per_day × slot_share × servings` (slot shares in config, e.g. dinner 0.35). A scale factor `s` is clamped to [0.5, 2.0], and each recipe is rounded to practical portion sizes.
+- **`portions.py`:** per-meal energy target = `kcal_per_day × slot_share × servings` (slot shares in config, e.g. dinner 0.35), times a revision's energy shift. A scale factor `s` is clamped to [0.5, 2.0], and each recipe is rounded to practical portion sizes.
+- **`repair.py`:** swaps meals on days outside tolerance, and for missed macronutrient averages, with better-fitting safe candidates, for at most 2 rounds (ADR-033).
 
 ### 5.5 Nutrition (`nutrition/`) — entity linking + verification
 
 - **Nutrient table (ADR-025):** the linker runs when the table is built, not while planning. `nox -s record -- nutrients` records the FDC responses, and codegen replays them into `data/nutrition/ingredients.jsonl`: one row per library ingredient, with nutrients per 100 g and a cited gram weight for each unit the recipes use. Gaps fail the build until a reviewed override in `data/nutrition/overrides.yaml` closes them.
 - **Linker:** the naive linker (step 6) scores FDC search hits by words: the hit must contain the whole name, should lead with it, and should be in raw form (or canned, when recipes measure in cans). The hybrid linker (step 10) adds `α·lexical (rapidfuzz) + β·embedding cosine + data-type prior`. Unit-to-gram conversion uses FDC portion data: the same-named measure, then volume density, then the portion named by the unit's word.
 - **Verifier:** computes plan totals and checks energy and macro targets within ±10%, returning per-slot deviations.
-- **Repair loop** (in `pipeline.py`): swap in the next-ranked safe candidate for the slot with the largest deviation, for at most 2 rounds. If that still fails, return `status="infeasible"` with the reason.
+- **Repair loop** (in `planner/repair.py`, ADR-033): for each day outside tolerance, try the day's unlocked meals against the next-ranked unused safe candidates and keep the swap that brings the week closest to its targets, for at most 2 rounds. If that still fails, return `status="infeasible"` with the reason.
 - **Metric:** accuracy@1/@5 on `gold_fdc.jsonl`, tolerance rate, repair success rate, and the A4 ablation.
 
 ### 5.6 Shopping list (`shopping/`)
@@ -244,8 +246,9 @@ One LLM call takes the note and returns a plan plus a shopping list. Its output 
 
 ### 5.10 Revision agent (`agent/`) — AI agent + recommendation (ADR-024)
 
-- **`actions.py`:** the closed action set as a discriminated union: `swap_recipe`, `remove_ingredient`, `add_exclusion`, `set_diet` (stricter only), `set_energy`, `lock_recipe`, `skip_meal`, `explain`, `ask` and `relax` (ADR-031). The model emits actions through strict structured output, as the parser does, never through provider-native tool calling.
+- **`actions.py`:** the closed action set as a discriminated union: `swap_recipe`, `remove_ingredient`, `add_exclusion`, `set_diet` (stricter only), `set_energy`, `lock_recipe`, `skip_meal`, `explain`, `ask` and `relax` (ADR-031). The model emits a flat decision through strict structured output, as the parser does, never through provider-native tool calling; code turns it into a typed action and validates it (ADR-034).
 - **`loop.py`:** one turn is at most N actions, where N is a setting. After each action, the tool results go back to the model, which picks the next action or replies. Tightening actions apply at once. `relax` creates a pending confirmation that only the UI can resolve. Every plan version passes the fail-closed `PlanResult` gate.
+- **`tools.py`:** each action re-plans the week through the planner with `PlanEdits` (fixed, locked and skipped meals, rejected recipes, energy shifts, a meal's wish, substituted recipes), so every version passes the full safety chain (ADR-034).
 - **`session.py`:** in-memory plan versions with diffs (recipes, list items, nutrition), rejected recipes and pending confirmations. Nothing persists after the session. "Add to note" returns the intake note with the changes appended.
 - **`feedback.py`:** rejected recipes are never re-proposed. Rocchio feedback moves the slot's query vector away from rejected embeddings, with a configured weight. A configured number of rejections under one KG ancestor triggers an `ask` ("Exclude fish?").
 - **Substitution:** the candidates are KG siblings under the same `is_a` parent, ranked by FDC nutrient similarity. The reasoner vetoes them and the verifier re-checks.
@@ -364,6 +367,9 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-029** packages the Streamlit demo in its own dependency group and image target, with usage statistics and the public-address lookup off (`docs/adr/029-streamlit-demo-packaging.md`).
 - **ADR-030** balances portions within each day and makes any remaining deviation `infeasible` until the repair loop exists (`docs/adr/030-plan-outcomes-before-repair.md`).
 - **ADR-031** fixes the revision agent's ten actions from the scripted conversations, adding `skip_meal` and a tighten-only `set_diet` (`docs/adr/031-revision-action-set.md`).
+- **ADR-032** adds client preferences as recipe tags and a reranker whose cross-encoder scores are computed with the index, so planning still runs no model (`docs/adr/032-preferences-and-precomputed-reranker.md`).
+- **ADR-033** adds library-wide conflict detection before planning, a legume family node in the graph, and the repair loop, which supersedes ADR-030's no-repair rule (`docs/adr/033-conflict-detection-and-repair.md`).
+- **ADR-034** sets how the revision agent runs: a flat decision schema, tools that re-plan through edits, sessions in memory, and recorded turns for the offline demo (`docs/adr/034-revision-agent-runtime.md`).
 
 ## 12. Open items
 

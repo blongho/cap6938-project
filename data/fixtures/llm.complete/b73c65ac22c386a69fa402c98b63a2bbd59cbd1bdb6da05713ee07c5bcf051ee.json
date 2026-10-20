@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T22:41:49+00:00",
+  "request_sha256": "b73c65ac22c386a69fa402c98b63a2bbd59cbd1bdb6da05713ee07c5bcf051ee",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"The peanut allergy has been relaxed and is pending confirmation. No changes have been made to the plan yet.\"}",
+    "usage": {
+      "cost_usd": "0.000157425",
+      "tokens_in": 1815,
+      "tokens_out": 71
+    }
+  }
+}

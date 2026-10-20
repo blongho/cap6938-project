@@ -31,5 +31,8 @@ each have a file here.
 | [027](027-store-search-port-and-shared-matcher.md) | Stores only search; one matcher picks products; offline mode replays invented products | Accepted | 2026-10-19 |
 | [028](028-shopping-list-units.md) | Shopping-list units from a small project table, rounded up by how people buy | Accepted | 2026-10-19 |
 | [029](029-streamlit-demo-packaging.md) | The Streamlit demo in its own dependency group and image, with nothing phoning home | Accepted | 2026-10-19 |
-| [030](030-plan-outcomes-before-repair.md) | Day-level portion balancing, and no week outside tolerance is ever `ok` | Accepted | 2026-10-19 |
+| [030](030-plan-outcomes-before-repair.md) | Day-level portion balancing, and no week outside tolerance is ever `ok` | Accepted (the no-repair rule superseded by 033) | 2026-10-19 |
 | [031](031-revision-action-set.md) | The revision agent's action set, fixed by the scripted conversations | Accepted | 2026-10-19 |
+| [032](032-preferences-and-precomputed-reranker.md) | Client preferences, and a reranker whose cross-encoder scores are precomputed | Accepted | 2026-10-19 |
+| [033](033-conflict-detection-and-repair.md) | Conflict detection before planning, and a repair loop before `infeasible` | Accepted | 2026-10-19 |
+| [034](034-revision-agent-runtime.md) | How the revision agent runs: a flat decision schema, tools that re-plan, sessions in memory | Accepted | 2026-10-19 |

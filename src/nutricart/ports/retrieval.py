@@ -5,7 +5,7 @@
 from collections.abc import Sequence
 from typing import Protocol
 
-from nutricart.domain.models import ClientProfile, RetrievalQuery, ScoredRecipe
+from nutricart.domain.models import ClientProfile, RankedRecipe, RetrievalQuery, ScoredRecipe
 
 
 class Retriever(Protocol):
@@ -19,11 +19,11 @@ class Retriever(Protocol):
 class Reranker(Protocol):
     """Reorders KG-safe candidates for one profile. Never adds candidates."""
 
-    def rerank(
+    def ranked(
         self,
         query: RetrievalQuery,
         candidates: Sequence[ScoredRecipe],
         profile: ClientProfile,
-    ) -> tuple[ScoredRecipe, ...]:
-        """Return ``candidates`` rescored and reordered."""
+    ) -> tuple[RankedRecipe, ...]:
+        """Return ``candidates`` rescored and reordered, best first, with their signals."""
         ...

@@ -123,6 +123,29 @@ class KnowledgeGraph:
         reachable = nx.single_source_shortest_path_length(self.diet_includes, diet)
         return tuple(sorted(reachable, key=lambda item: (reachable[item], item)))
 
+    def kinds(self, kg_id: str) -> tuple[str, ...]:
+        """The ingredients ``kg_id`` is a kind of, through direct ``is_a`` edges."""
+        key = node_key(NodeKind.INGREDIENT, kg_id)
+        return tuple(
+            sorted(
+                target.split(":", 1)[1]
+                for _, target, relation in self.graph.out_edges(key, keys=True)
+                if relation == Relation.IS_A.value
+            )
+        )
+
+    def siblings(self, kg_id: str) -> tuple[str, ...]:
+        """Other ingredients of the same kind: every direct ``is_a`` child of its parents."""
+        found: set[str] = set()
+        for parent in self.kinds(kg_id):
+            key = node_key(NodeKind.INGREDIENT, parent)
+            found.update(
+                source.split(":", 1)[1]
+                for source, _, relation in self.graph.in_edges(key, keys=True)
+                if relation == Relation.IS_A.value
+            )
+        return tuple(sorted(found - {kg_id}))
+
     def resolve(self, name: str) -> str | None:
         """Map an ingredient name to its id.
 

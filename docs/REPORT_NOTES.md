@@ -209,3 +209,94 @@ for carrying preferences into the reranker in step 9.
 requests the starting set could not express: skipping a meal, and moving to a stricter diet.
 ADR-031 adds `skip_meal` and a tighten-only `set_diet`. A looser diet still goes through
 `relax` and the dietitian's confirmation.
+
+## Ranking, repair and the revision agent: what building step 9 showed
+
+- Observed: 2026-10-19
+- Decisions: [ADR-032](adr/032-preferences-and-precomputed-reranker.md),
+  [ADR-033](adr/033-conflict-detection-and-repair.md),
+  [ADR-034](adr/034-revision-agent-runtime.md)
+- Report sections: method, results (dev only), limitations
+
+All numbers here are on the dev split, which is the only split used for tuning. The step 8
+baseline of "52 of 109 clear notes plan `ok`" included test notes; it should not be cited
+alongside these. Test results come once per configuration in build step 12.
+
+**Ranking on the 10 dev relevance notes** (gold profiles as input, so parsing errors do not
+count):
+
+| Ranking | nDCG@10 | Recall@20 (grade ≥ 2) |
+|---|---|---|
+| Dense order (ablation A3) | 0.633 | 0.621 |
+| Nutrient fit alone | 0.457 | 0.558 |
+| Preference match alone | 0.886 | 0.727 |
+| Cross-encoder alone | 0.888 | 0.729 |
+| Equal weights | 0.896 | 0.700 |
+| Tuned: dense 0.3, cross-encoder 0.3, nutrient fit 0.1, preference 0.3 | **0.913** | 0.725 |
+
+The weights come from a 0.1-step grid on 10 notes, so they may overfit. Preference match
+scores well partly by construction (see the data card's relevance section).
+
+**Planning outcomes on the 40 dev notes:**
+
+| Status | Before step 9 | After step 9 |
+|---|---|---|
+| `ok` | 18 | 32 |
+| `infeasible` | 15 | 1 |
+| `needs_clarification` | 7 | 7 |
+
+- **Most of the gain is repair.** The worst failure before was a dinner-only day too light
+  even at two servings.
+- **The one remaining failure** is dev-003, a vegan, sesame-free 1,600 kcal week that stays
+  21% short of a 20% protein target. This is a real limit of the library.
+- **Weights affect feasibility too.** With equal rerank weights dev-025, a macro-split note,
+  planned `ok`, but with the tuned weights it did not. It did once repair could make several
+  macronutrient swaps per round.
+
+**A new schema field disturbed unrelated fields.**
+
+- **What happened.** Adding `likes` to the intake schema changed the recorded model's
+  answers elsewhere, at temperature 0:
+  - it split "tree nut allergy (cashew, walnut)" into two foods;
+  - it listed an allergy under foods to avoid as well;
+  - it wrote "Ketogenic diet" with the word "diet".
+- **The effect.** Exact parses fell from 38 to 31 of 40.
+- **The recovery.** Prompt rules and deterministic builder fixes brought it to 39 of 40.
+  Only dev-037 remains, the drug and latex allergies.
+- **Point for the report:** structured output is not stable under schema changes. Every
+  change to the schema has to be measured again, and keeping parse fixes in deterministic
+  code makes them robust to it.
+
+**The live agent's first run of the demo script (cv-001) exposed three design problems,
+before anything was recorded:**
+
+- **"Make Tuesday lighter" changed nothing.**
+  - **Why.** A 15% shift left the dinner within the 10% tolerance of its new target, at
+    the same portion.
+  - **The fix.** The step is now 25%. Above 23%, the old energy always leaves the new
+    tolerance band.
+- **"Spread the difference" changed nothing either.**
+  - **Why.** A 4% spread per meal is smaller than a quarter-serving step.
+  - **The fix.** Balancing now moves whole steps onto the meals with the most room.
+- **The model asked again after a `relax`, and repeated it.** A prompt rule and a guard
+  against repeated actions fixed this.
+- **The recorded run.** It met every gold predicate the agent can see: salmon excluded,
+  Tuesday lighter, Wednesday kept, peanut pending. Only the hidden mushroom dislike, which
+  needs the simulated reviewer, was not tested.
+- **The cost.** Recording took 13 requests in 5 minutes at the free plan's pace.
+- **Point for the report:** the agent loop surfaced numeric problems that a single-step
+  design would have hidden. The model read the week's energy in the results, saw it now ran
+  4% low, and asked about it.
+
+**Wording still slips without a groundedness check.** In the recorded run the agent said
+"the peanut allergy has been relaxed and is pending confirmation". The facts were right,
+but the first clause overstates. Step 10's claim check addresses this.
+
+**Free-plan limits shape what is recorded.**
+
+- **The size.** An agent step sends about 2,500 tokens, and Groq's free plan allows about
+  8,000 a minute.
+- **The consequence.** Recording all 30 conversations would take hours and several hundred
+  thousand tokens. Only `cv-001` is recorded now.
+- **Plan for the evaluation.** The other dev conversations are recorded with the simulated
+  reviewer in build step 11, and test conversations once, at evaluation time.

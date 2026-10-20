@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T22:40:29+00:00",
+  "request_sha256": "4215db6f0dc934cd6421511341084aad91eac3a9612749f48f3b944d24010add",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"I chose Thursday’s dinner because it meets the profile’s energy target (839 kcal per person) and protein goal (86 g), is safe for the peanut allergy and salmon restriction, and fits the omnivore diet. The recipe is ranked 6th among safe dinner options and has a good fit to the meal’s nutrition target (0.61).\"}",
+    "usage": {
+      "cost_usd": "0.000189375",
+      "tokens_in": 1889,
+      "tokens_out": 159
+    }
+  }
+}

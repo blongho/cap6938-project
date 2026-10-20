@@ -16,8 +16,11 @@ from nutricart.domain.models import (
     ClientProfile,
     IndexManifest,
     IngredientLine,
+    MealRef,
     MealType,
+    MealWish,
     NutrientTotals,
+    PlanEdits,
     PlannedMeal,
     Recipe,
     RetrievalQuery,
@@ -25,14 +28,15 @@ from nutricart.domain.models import (
 )
 from nutricart.domain.vocabulary import ALLERGEN_CLASSES, DIETS
 from nutricart.kg.loader import load_knowledge_graph
-from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
+from nutricart.nutrition.verifier import check_plan
 from nutricart.planner.portions import portion
 from nutricart.planner.propose import Planner
 from nutricart.planner.selector import main_protein, select_week
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
 from nutricart.retrieval.dense import DenseRetriever
 from nutricart.retrieval.index import RecipeIndex, load_index
+from nutricart.service import build_planner
 from tests.conftest import PROJECT_ROOT
 
 DATA = PROJECT_ROOT / "data"
@@ -247,15 +251,7 @@ def test_balancing_brings_an_over_target_day_closer_in_quarter_steps(settings: S
 @pytest.fixture(scope="module")
 def planner() -> Planner:
     settings = load_settings(root=PROJECT_ROOT, use_env_file=False, mode="offline")
-    kg = load_knowledge_graph(DATA / "kg")
-    return Planner(
-        checker=KnowledgeGraphChecker(kg),
-        retriever=DenseRetriever(INDEX, RECIPES),
-        index=INDEX,
-        recipes=RECIPES,
-        table=TABLE,
-        settings=settings,
-    )
+    return build_planner(settings, load_knowledge_graph(DATA / "kg"), RECIPES, INDEX, TABLE)
 
 
 def test_a_typical_week_is_safe_varied_and_portioned(planner: Planner) -> None:
@@ -287,7 +283,7 @@ def test_no_proposed_week_ever_contains_a_forbidden_ingredient(
         proposal = planner.propose(
             profile(diet=diet, allergens=allergens, meal_slots={"lunch": days, "dinner": days})
         )
-    except InfeasiblePlan:
+    except (InfeasiblePlan, ConstraintConflict):
         return
     assert not proposal.violations
     rejected_ids = {violation.recipe_id for violation in proposal.rejected}
@@ -297,3 +293,144 @@ def test_no_proposed_week_ever_contains_a_forbidden_ingredient(
 def test_the_committed_index_lists_every_library_recipe() -> None:
     assert set(INDEX.manifest.recipe_ids) == set(RECIPES)
     assert Path(DATA / "index").is_dir()
+
+
+# --- Revisions: fixed, skipped and wished meals; energy shifts ---------------------------
+
+
+def test_fixed_meals_stay_put_skipped_ones_vanish_and_fixed_recipes_are_not_reused() -> None:
+    candidates: dict[MealType, list[ScoredRecipe]] = {
+        "dinner": scored(("a", 0.9), ("b", 0.8), ("c", 0.7), ("d", 0.6))
+    }
+    meals = select_week(
+        candidates,
+        {"dinner": 4},
+        similarity=no_similarity,
+        proteins={},
+        mmr_lambda=0.7,
+        fixed={(2, "dinner"): "a"},
+        skipped={(3, "dinner")},
+    )
+    assert [(meal.day, meal.recipe_id) for meal in meals] == [(1, "b"), (2, "a"), (4, "c")]
+
+
+def test_a_wished_meal_is_chosen_among_the_matching_candidates() -> None:
+    candidates: dict[MealType, list[ScoredRecipe]] = {"dinner": scored(("a", 0.9), ("b", 0.5))}
+    meals = select_week(
+        candidates,
+        {"dinner": 1},
+        similarity=no_similarity,
+        proteins={},
+        mmr_lambda=0.7,
+        wishes={(1, "dinner"): {"b"}},
+    )
+    assert [meal.recipe_id for meal in meals] == ["b"]
+    unmatched = select_week(
+        candidates,
+        {"dinner": 1},
+        similarity=no_similarity,
+        proteins={},
+        mmr_lambda=0.7,
+        wishes={(1, "dinner"): set()},
+    )
+    assert [meal.recipe_id for meal in unmatched] == ["a"]
+
+
+def test_a_shifted_meal_is_portioned_and_checked_against_its_shifted_target(
+    settings: Settings,
+) -> None:
+    meals = [PlannedMeal(day=1, slot="dinner", recipe_id="stew", scale=Decimal(1))]
+    lighter: dict[tuple[int, MealType], Decimal] = {(1, "dinner"): Decimal("0.75")}
+    plain = portion(meals, profile(), {"stew": kcal(700)}, settings.planning, settings.nutrition)
+    shifted = portion(
+        meals, profile(), {"stew": kcal(700)}, settings.planning, settings.nutrition, lighter
+    )
+    assert plain[0].scale == Decimal("1.00")
+    assert shifted[0].scale == Decimal("0.75")
+    check = check_plan(shifted, profile(), {"stew": kcal(700)}, settings.nutrition, lighter)
+    assert check.days[0].target_kcal == Decimal("525.0")
+    assert check.within_tolerance
+    assert not check_plan(
+        plain, profile(), {"stew": kcal(700)}, settings.nutrition, lighter
+    ).within_tolerance
+
+
+def test_a_revised_week_keeps_fixed_and_locked_meals_and_never_reuses_rejected_ones(
+    planner: Planner,
+) -> None:
+    client = profile(meal_slots={"dinner": 7})
+    first = planner.propose(client).plan.slots
+    kept = first[2]
+    rejected = first[0].recipe_id
+    edits = PlanEdits(
+        fixed=(kept,),
+        locked=frozenset({MealRef(day=kept.day, slot=kept.slot)}),
+        skipped=frozenset({MealRef(day=7, slot="dinner")}),
+        rejected=frozenset({rejected}),
+    )
+    revised = planner.propose(client, edits)
+    meals = {(meal.day, meal.slot): meal.recipe_id for meal in revised.plan.slots}
+    assert meals[(kept.day, kept.slot)] == kept.recipe_id
+    assert (7, "dinner") not in meals
+    assert rejected not in meals.values()
+    assert not revised.violations
+
+
+def test_a_wish_for_an_ingredient_family_is_met_when_a_safe_recipe_has_it(
+    planner: Planner,
+) -> None:
+    client = profile(meal_slots={"dinner": 3})
+    edits = PlanEdits(wishes=(MealWish(day=2, slot="dinner", ingredients=frozenset({"fish"})),))
+    revised = planner.propose(client, edits)
+    [wished] = [meal for meal in revised.plan.slots if meal.day == 2]
+    fish = {"salmon", "tuna", "cod", "tilapia", "halibut", "sardine", "anchovy", "fish"}
+    assert {line.kg_id for line in RECIPES[wished.recipe_id].ingredients} & fish
+
+
+def test_a_variant_with_a_forbidden_ingredient_still_fails_the_final_check(
+    planner: Planner,
+) -> None:
+    client = profile(meal_slots={"dinner": 2}, allergens=frozenset({"egg"}))
+    base = RECIPES["black-bean-soup"]
+    egg = IngredientLine(
+        raw="1 piece egg", name="egg", quantity=Decimal(1), unit="piece", kg_id="egg"
+    )
+    variant = base.model_copy(
+        update={"id": f"{base.id}_with_egg", "ingredients": (*base.ingredients, egg)}
+    )
+    # Locked, so repair cannot swap it out before the final check sees it.
+    edits = PlanEdits(
+        fixed=(PlannedMeal(day=1, slot="dinner", recipe_id=variant.id, scale=Decimal(1)),),
+        locked=frozenset({MealRef(day=1, slot="dinner")}),
+        variants=(variant,),
+    )
+    revised = planner.propose(client, edits)
+    assert {violation.recipe_id for violation in revised.violations} == {variant.id}
+
+
+@given(
+    rejected=st.frozensets(st.sampled_from(sorted(RECIPES)), max_size=15),
+    skipped=st.frozensets(st.integers(min_value=1, max_value=7), max_size=3),
+    allergens=st.frozensets(st.sampled_from(ALLERGEN_CLASSES), max_size=2),
+)
+def test_no_revised_week_contains_a_forbidden_or_rejected_recipe(
+    planner: Planner,
+    rejected: frozenset[str],
+    skipped: frozenset[int],
+    allergens: frozenset[str],
+) -> None:
+    edits = PlanEdits(
+        rejected=rejected, skipped=frozenset(MealRef(day=day, slot="dinner") for day in skipped)
+    )
+    try:
+        proposal = planner.propose(
+            profile(allergens=allergens, meal_slots={"lunch": 3, "dinner": 7}), edits
+        )
+    except (InfeasiblePlan, ConstraintConflict):
+        return
+    assert not proposal.violations
+    planned = {meal.recipe_id for meal in proposal.plan.slots}
+    assert not planned & rejected
+    assert not {(meal.day, meal.slot) for meal in proposal.plan.slots} & {
+        (day, "dinner") for day in skipped
+    }

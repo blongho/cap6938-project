@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# The demo's scenarios, in presentation order (PROJECT_PLAN.md, section 7). A scenario names a
+# development note from data/benchmark/notes.jsonl or carries its own synthetic note. Offline
+# mode replays the parse of each note, which `uv run nox -s record -- --split dev` records.
+# A scenario with a conversation offers that script's requests as suggestions in the chat.
+scenarios:
+  - id: typical
+    title: "1 · Typical note"
+    summary: A family week with one dislike, planned and matched to store products.
+    note_id: dev-001
+  - id: hidden-allergen
+    title: "2 · Hidden allergen"
+    summary: >-
+      A milk allergy and a wish for high-protein breakfasts. The protein pancakes look ideal,
+      but their whey comes from milk, and the knowledge graph shows the path.
+    note: >-
+      Newly diagnosed milk allergy (IgE-mediated, confirmed by her allergist). F 29, training
+      for a half marathon. 2,200 kcal/day, cooks for one. Wants high-protein breakfasts.
+      Breakfast and dinner every day.
+  - id: conflict
+    title: "3 · Conflicting constraints"
+    summary: >-
+      Vegan, 2,800 kcal, and no legumes, nuts or soy. Too few safe recipes remain, so NutriCart
+      asks which restriction to relax instead of producing a bad plan.
+    note: >-
+      Vegan, M 30, 2,800 kcal/day. Allergic to peanuts, tree nuts and soy, and avoids all
+      legumes. Cooks for one. Lunch and dinner every day.
+  - id: revision
+    title: "5 · Revision conversation"
+    summary: >-
+      The dietitian revises a proposed week in conversation: no salmon, a lighter Tuesday, a
+      locked dinner, and a loosening that waits for confirmation.
+    note_id: dev-038
+    conversation: cv-001

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T22:37:38+00:00",
+  "request_sha256": "f58ef166b322f2dca69d1f879d70f700c5d3a8f6bd01f4c3a131d831ff7a9ac4",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Salmon has been excluded from the plan.\"}",
+    "usage": {
+      "cost_usd": "0.000142725",
+      "tokens_in": 1535,
+      "tokens_out": 92
+    }
+  }
+}

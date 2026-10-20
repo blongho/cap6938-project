@@ -193,7 +193,8 @@ nc:ingredient_bell_pepper a nc:Ingredient ;
 
 nc:ingredient_black_beans a nc:Ingredient ;
     rdfs:label "Black beans" ;
-    skos:altLabel "black bean" .
+    skos:altLabel "black bean" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_black_pepper a nc:Ingredient ;
     rdfs:label "Black pepper" ;
@@ -336,7 +337,8 @@ nc:ingredient_chickpea a nc:Ingredient ;
     rdfs:label "Chickpea" ;
     skos:altLabel "chickpeas" ;
     skos:altLabel "garbanzo beans" ;
-    skos:altLabel "garbanzo" .
+    skos:altLabel "garbanzo" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_chili_pepper a nc:Ingredient ;
     rdfs:label "Chili pepper" ;
@@ -568,7 +570,8 @@ nc:ingredient_greek_yogurt a nc:Ingredient ;
 
 nc:ingredient_green_beans a nc:Ingredient ;
     rdfs:label "Green beans" ;
-    skos:altLabel "green bean" .
+    skos:altLabel "green bean" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_green_lentils a nc:Ingredient ;
     rdfs:label "Green lentils" ;
@@ -627,7 +630,8 @@ nc:ingredient_ketchup a nc:Ingredient ;
 nc:ingredient_kidney_beans a nc:Ingredient ;
     rdfs:label "Kidney beans" ;
     skos:altLabel "kidney bean" ;
-    skos:altLabel "red kidney beans" .
+    skos:altLabel "red kidney beans" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_lactose_free_milk a nc:Ingredient ;
     rdfs:label "Lactose-free milk" ;
@@ -646,6 +650,12 @@ nc:ingredient_leek a nc:Ingredient ;
     rdfs:label "Leek" ;
     skos:altLabel "leeks" .
 
+nc:ingredient_legume a nc:Ingredient ;
+    rdfs:label "Legume" ;
+    skos:altLabel "legumes" ;
+    skos:altLabel "pulse" ;
+    skos:altLabel "pulses" .
+
 nc:ingredient_lemon a nc:Ingredient ;
     rdfs:label "Lemon" ;
     skos:altLabel "lemons" ;
@@ -653,7 +663,8 @@ nc:ingredient_lemon a nc:Ingredient ;
 
 nc:ingredient_lentil a nc:Ingredient ;
     rdfs:label "Lentil" ;
-    skos:altLabel "lentils" .
+    skos:altLabel "lentils" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_lettuce a nc:Ingredient ;
     rdfs:label "Lettuce" ;
@@ -832,7 +843,8 @@ nc:ingredient_peanut a nc:Ingredient ;
     skos:altLabel "peanuts" ;
     skos:altLabel "groundnut" ;
     skos:altLabel "groundnuts" ;
-    nc:containsAllergen nc:allergen_peanut .
+    nc:containsAllergen nc:allergen_peanut ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_peanut_butter a nc:Ingredient ;
     rdfs:label "Peanut butter" ;
@@ -846,7 +858,8 @@ nc:ingredient_peanut_oil a nc:Ingredient ;
 nc:ingredient_peas a nc:Ingredient ;
     rdfs:label "Peas" ;
     skos:altLabel "green peas" ;
-    skos:altLabel "frozen peas" .
+    skos:altLabel "frozen peas" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_pecan a nc:Ingredient ;
     rdfs:label "Pecan" ;
@@ -872,7 +885,8 @@ nc:ingredient_pineapple a nc:Ingredient ;
     rdfs:label "Pineapple" .
 
 nc:ingredient_pinto_beans a nc:Ingredient ;
-    rdfs:label "Pinto beans" .
+    rdfs:label "Pinto beans" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_pistachio a nc:Ingredient ;
     rdfs:label "Pistachio" ;
@@ -1046,7 +1060,8 @@ nc:ingredient_soybean a nc:Ingredient ;
     skos:altLabel "soy" ;
     skos:altLabel "soya" ;
     skos:altLabel "soybeans" ;
-    nc:containsAllergen nc:allergen_soy .
+    nc:containsAllergen nc:allergen_soy ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_soybean_oil a nc:Ingredient ;
     rdfs:label "Soybean oil" ;
@@ -1186,7 +1201,8 @@ nc:ingredient_white_beans a nc:Ingredient ;
     rdfs:label "White beans" ;
     skos:altLabel "cannellini beans" ;
     skos:altLabel "navy beans" ;
-    skos:altLabel "great northern beans" .
+    skos:altLabel "great northern beans" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_worcestershire_sauce a nc:Ingredient ;
     rdfs:label "Worcestershire sauce" ;

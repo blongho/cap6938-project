@@ -1,16 +1,20 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""The committed recipe index: one vector per recipe, and one per diet and meal-slot query.
+"""The committed recipe index: recipe vectors, planning queries and cross-encoder scores.
 
-A planning query depends only on the client's diet and the meal slot, so every query the
-planner can ask is embedded here, next to the recipes. Planning then never runs the model,
-online or offline, and an offline plan uses exactly the vectors an online one does.
+A planning query depends only on the meal slot and either the client's diet or one of the
+client's preferences, all closed vocabularies. Every query the planner can ask is therefore
+embedded here, next to the recipes, and a cross-encoder scores every query against every
+recipe. Planning never runs a model, online or offline, and an offline plan uses exactly the
+numbers an online one does.
 
-Build it with ``uv run nox -s index``, which downloads the pinned model on first use::
+Build it with ``uv run nox -s index``, which downloads the pinned models on first use::
 
     data/index/recipes.npy      float32 matrix, one L2-normalized row per recipe
-    data/index/queries.jsonl    the query text and vector for each diet and meal slot
-    data/index/manifest.json    model, revision, recipe ids in row order, and hashes
+    data/index/queries.jsonl    each diet and preference query's text and vector, per slot
+    data/index/relevance.npy    float32 matrix, the cross-encoder's score of each query row
+                                against each recipe row, squashed into [0, 1]
+    data/index/manifest.json    models, revisions, recipe ids in row order, and hashes
 
 A test compares the manifest's hash of ``recipes.jsonl`` with the current file, so a recipe
 change without a rebuild fails CI. It compares hashes, not vectors, because floating-point
@@ -23,23 +27,42 @@ import io
 import json
 import sys
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Final, get_args
 
 import numpy as np
 from numpy.typing import NDArray
 
-from nutricart.config import EmbeddingSettings
+from nutricart.config import EmbeddingSettings, RerankSettings
 from nutricart.domain.errors import ConfigError
-from nutricart.domain.models import IndexedQuery, IndexManifest, MealType, Recipe
-from nutricart.domain.vocabulary import DIET_LABELS, DIETS
+from nutricart.domain.models import (
+    CrossEncoderManifest,
+    IndexedQuery,
+    IndexManifest,
+    MealType,
+    Recipe,
+)
+from nutricart.domain.vocabulary import (
+    DIET_LABELS,
+    DIETS,
+    RECIPE_TAG_LABELS,
+    RECIPE_TAG_WORDS,
+    RECIPE_TAGS,
+    Diet,
+    RecipeTag,
+)
 from nutricart.jsonl import read_jsonl
-from nutricart.ports.embeddings import Embedder
+from nutricart.ports.embeddings import Embedder, PairScorer
 
 VECTORS_FILE: Final = "recipes.npy"
 QUERIES_FILE: Final = "queries.jsonl"
+RELEVANCE_FILE: Final = "relevance.npy"
 MANIFEST_FILE: Final = "manifest.json"
+# Tags a note or request can name; a tag without words is never a preference.
+PREFERENCE_TAGS: Final[tuple[RecipeTag, ...]] = tuple(
+    tag for tag in RECIPE_TAGS if any(tag in tags for tags in RECIPE_TAG_WORDS.values())
+)
 _DIGITS: Final = 6
 _STALE: Final = "The recipe index is missing or out of date. Rebuild it with `uv run nox -s index`."
 
@@ -57,19 +80,59 @@ def slot_query(diet_label: str, slot: str) -> str:
     return f"{slot.capitalize()} recipe suited to the {diet_label.lower()} diet"
 
 
+def preference_query(tag_label: str, slot: str) -> str:
+    """The query for one preference and meal slot, such as "Mexican dinner recipe"."""
+    return f"{tag_label} {slot} recipe"
+
+
 def query_text(settings: EmbeddingSettings, diet_label: str, slot: str) -> str:
     """The planning query as embedded, with the model's retrieval prefix."""
-    query = slot_query(diet_label, slot)
+    return _prefixed(settings, slot_query(diet_label, slot))
+
+
+def preference_text(settings: EmbeddingSettings, tag: RecipeTag, slot: str) -> str:
+    """A preference query as embedded, with the model's retrieval prefix."""
+    return _prefixed(settings, preference_query(RECIPE_TAG_LABELS[tag], slot))
+
+
+def planning_queries(
+    settings: EmbeddingSettings,
+) -> tuple[tuple[MealType, Diet | None, RecipeTag | None, str, str], ...]:
+    """Every query planning can ask: slot, diet or tag, the plain text and the embedded text.
+
+    Diet queries come first, then preference queries, each in vocabulary order.
+    """
+    slots: tuple[MealType, ...] = get_args(MealType)
+    by_diet = [
+        (slot, diet, None, slot_query(DIET_LABELS[diet], slot)) for diet in DIETS for slot in slots
+    ]
+    by_tag = [
+        (slot, None, tag, preference_query(RECIPE_TAG_LABELS[tag], slot))
+        for tag in PREFERENCE_TAGS
+        for slot in slots
+    ]
+    return tuple(
+        (slot, diet, tag, plain, _prefixed(settings, plain))
+        for slot, diet, tag, plain in (*by_diet, *by_tag)
+    )
+
+
+def _prefixed(settings: EmbeddingSettings, query: str) -> str:
     return f"{settings.query_prefix} {query}" if settings.query_prefix else query
 
 
 @dataclass(frozen=True, slots=True)
 class RecipeIndex:
-    """The loaded index."""
+    """The loaded index.
+
+    ``relevance`` maps a query's text to the cross-encoder's score of each recipe row; it is
+    empty when the index was built without a cross-encoder.
+    """
 
     manifest: IndexManifest
     vectors: NDArray[np.float32]
     queries: Mapping[str, NDArray[np.float32]]
+    relevance: Mapping[str, NDArray[np.float32]] = field(default_factory=dict)
 
     @property
     def rows(self) -> Mapping[str, int]:
@@ -98,21 +161,46 @@ def build_index(
     recipes_bytes: bytes,
     embedder: Embedder,
     settings: EmbeddingSettings,
-) -> tuple[NDArray[np.float32], tuple[IndexedQuery, ...], IndexManifest]:
-    """Embed every recipe and every diet and meal-slot query."""
-    vectors = embedder.embed([recipe_document(recipe) for recipe in recipes]).astype(np.float32)
-    pairs = [(diet, slot) for diet in DIETS for slot in get_args(MealType)]
-    texts = [query_text(settings, DIET_LABELS[diet], slot) for diet, slot in pairs]
-    query_vectors = embedder.embed(texts)
+    *,
+    scorer: PairScorer | None = None,
+    rerank: RerankSettings | None = None,
+) -> tuple[
+    NDArray[np.float32], tuple[IndexedQuery, ...], IndexManifest, NDArray[np.float32] | None
+]:
+    """Embed every recipe and planning query, and score each pair when given a scorer.
+
+    Returns:
+        The recipe vectors, the queries, the manifest, and the relevance matrix (one row per
+        query, one column per recipe) or ``None`` without a scorer.
+    """
+    documents = [recipe_document(recipe) for recipe in recipes]
+    vectors = embedder.embed(documents).astype(np.float32)
+    planned = planning_queries(settings)
+    query_vectors = embedder.embed([text for *_, text in planned])
     queries = tuple(
         IndexedQuery(
-            diet=diet,
             slot=slot,
+            diet=diet,
+            tag=tag,
             text=text,
             vector=tuple(round(float(value), _DIGITS) for value in vector),
         )
-        for (diet, slot), text, vector in zip(pairs, texts, query_vectors, strict=True)
+        for (slot, diet, tag, _, text), vector in zip(planned, query_vectors, strict=True)
     )
+    relevance: NDArray[np.float32] | None = None
+    cross_encoder: CrossEncoderManifest | None = None
+    if scorer is not None and rerank is not None:
+        # The cross-encoder reads the plain query: the prefix is an instruction to the
+        # embedding model only. Logits become probabilities, so scores share one scale.
+        logits = np.stack([scorer.score(plain, documents) for _, _, _, plain, _ in planned])
+        squashed = 1.0 / (1.0 + np.exp(-logits.astype(np.float64)))
+        relevance = np.round(squashed, _DIGITS).astype(np.float32)
+        cross_encoder = CrossEncoderManifest(
+            model=scorer.name,
+            repository=rerank.repository,
+            revision=rerank.revision,
+            relevance_sha256=sha256(_npy_bytes(relevance)),
+        )
     manifest = IndexManifest(
         model=embedder.name,
         repository=settings.repository,
@@ -121,8 +209,9 @@ def build_index(
         recipes_sha256=sha256(recipes_bytes),
         vectors_sha256=sha256(_npy_bytes(vectors)),
         recipe_ids=tuple(recipe.id for recipe in recipes),
+        cross_encoder=cross_encoder,
     )
-    return vectors, queries, manifest
+    return vectors, queries, manifest, relevance
 
 
 def write_index(
@@ -130,10 +219,13 @@ def write_index(
     vectors: NDArray[np.float32],
     queries: Iterable[IndexedQuery],
     manifest: IndexManifest,
+    relevance: NDArray[np.float32] | None = None,
 ) -> None:
-    """Write the three index files."""
+    """Write the index files; the relevance matrix only when there is one."""
     directory.mkdir(parents=True, exist_ok=True)
     (directory / VECTORS_FILE).write_bytes(_npy_bytes(vectors))
+    if relevance is not None:
+        (directory / RELEVANCE_FILE).write_bytes(_npy_bytes(relevance))
     (directory / QUERIES_FILE).write_text(
         "".join(
             json.dumps(query.model_dump(mode="json"), separators=(",", ":")) + "\n"
@@ -168,11 +260,26 @@ def load_index(directory: Path) -> RecipeIndex:
         manifest.dimension,
     ):
         raise ConfigError(_STALE, errors={"index": ["The vectors do not match the manifest."]})
-    queries = {
-        query.text: np.asarray(query.vector, dtype=np.float32)
-        for query in read_jsonl(directory / QUERIES_FILE, IndexedQuery)
-    }
-    return RecipeIndex(manifest=manifest, vectors=vectors, queries=queries)
+    entries = read_jsonl(directory / QUERIES_FILE, IndexedQuery)
+    queries = {query.text: np.asarray(query.vector, dtype=np.float32) for query in entries}
+    relevance: dict[str, NDArray[np.float32]] = {}
+    if (cross_encoder := manifest.cross_encoder) is not None:
+        try:
+            raw_relevance = (directory / RELEVANCE_FILE).read_bytes()
+        except OSError:
+            raise ConfigError(
+                _STALE, errors={"index": ["The relevance scores are missing."]}
+            ) from None
+        matrix: NDArray[np.float32] = np.load(io.BytesIO(raw_relevance), allow_pickle=False)
+        if sha256(raw_relevance) != cross_encoder.relevance_sha256 or matrix.shape != (
+            len(entries),
+            len(manifest.recipe_ids),
+        ):
+            raise ConfigError(
+                _STALE, errors={"index": ["The relevance scores do not match the manifest."]}
+            )
+        relevance = {query.text: matrix[row] for row, query in enumerate(entries)}
+    return RecipeIndex(manifest=manifest, vectors=vectors, queries=queries, relevance=relevance)
 
 
 def _npy_bytes(vectors: NDArray[np.float32]) -> bytes:
@@ -183,7 +290,7 @@ def _npy_bytes(vectors: NDArray[np.float32]) -> bytes:
 
 def main(argv: Sequence[str] | None = None) -> int:  # pragma: no cover - downloads the model
     """Build and write the index from the normalized recipes."""
-    from nutricart.adapters.embeddings.fastembed import create
+    from nutricart.adapters.embeddings.fastembed import create, create_cross_encoder
     from nutricart.config import load_settings
     from nutricart.recipes.library import RECIPES_FILE, load_recipes
 
@@ -193,11 +300,16 @@ def main(argv: Sequence[str] | None = None) -> int:  # pragma: no cover - downlo
     settings = load_settings(mode="offline")
     recipes_path = settings.resolve(settings.paths.data_dir) / RECIPES_FILE
     recipes = load_recipes(recipes_path)
-    vectors, queries, manifest = build_index(
-        recipes, recipes_path.read_bytes(), create(settings), settings.embeddings
+    vectors, queries, manifest, relevance = build_index(
+        recipes,
+        recipes_path.read_bytes(),
+        create(settings),
+        settings.embeddings,
+        scorer=create_cross_encoder(settings),
+        rerank=settings.rerank,
     )
     directory = settings.resolve(settings.paths.index_dir)
-    write_index(directory, vectors, queries, manifest)
+    write_index(directory, vectors, queries, manifest, relevance)
     sys.stdout.write(
         f"indexed {len(recipes)} recipes and {len(queries)} queries "
         f"({manifest.dimension} dimensions) into {directory}\n"

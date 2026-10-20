@@ -16,16 +16,21 @@ from nutricart.domain.vocabulary import DIET_LABELS, DIETS
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
 from nutricart.retrieval.index import (
     MANIFEST_FILE,
+    PREFERENCE_TAGS,
+    RELEVANCE_FILE,
     VECTORS_FILE,
     build_index,
     load_index,
+    planning_queries,
+    preference_query,
+    preference_text,
     query_text,
     recipe_document,
     sha256,
     slot_query,
     write_index,
 )
-from tests.support import HashingEmbedder
+from tests.support import HashingEmbedder, OverlapScorer
 
 
 def recipe(
@@ -58,17 +63,26 @@ def test_documents_and_queries_are_plain_sentences(settings: Settings) -> None:
     )
     no_prefix = settings.embeddings.model_copy(update={"query_prefix": ""})
     assert query_text(no_prefix, "Vegan", "dinner") == "Dinner recipe suited to the vegan diet"
+    assert preference_query("Mexican", "dinner") == "Mexican dinner recipe"
+    assert preference_text(no_prefix, "high-protein", "lunch") == "High-protein lunch recipe"
+
+
+def test_only_tags_a_note_can_name_get_preference_queries() -> None:
+    assert "mexican" in PREFERENCE_TAGS
+    assert "weekend" not in PREFERENCE_TAGS
 
 
 def test_the_index_covers_every_recipe_and_every_diet_and_slot(
     settings: Settings, tmp_path: Path
 ) -> None:
     recipes = [recipe("a", "Lentil soup", "lentils"), recipe("b", "Steak", "beef")]
-    vectors, queries, manifest = build_index(
+    vectors, queries, manifest, relevance = build_index(
         recipes, b"recipes", HashingEmbedder(), settings.embeddings
     )
     assert vectors.shape == (2, 32)
-    assert len(queries) == len(DIETS) * len(get_args(MealType))
+    assert len(queries) == (len(DIETS) + len(PREFERENCE_TAGS)) * len(get_args(MealType))
+    assert relevance is None
+    assert manifest.cross_encoder is None
     assert manifest.recipe_ids == ("a", "b")
     assert manifest.recipes_sha256 == sha256(b"recipes")
 
@@ -84,7 +98,7 @@ def test_the_index_covers_every_recipe_and_every_diet_and_slot(
 def test_a_damaged_or_missing_index_is_refused(settings: Settings, tmp_path: Path) -> None:
     with pytest.raises(ConfigError):
         load_index(tmp_path)
-    vectors, queries, manifest = build_index(
+    vectors, queries, manifest, _ = build_index(
         [recipe("a", "Soup", "lentils")], b"x", HashingEmbedder(), settings.embeddings
     )
     write_index(tmp_path, vectors, queries, manifest)
@@ -94,7 +108,7 @@ def test_a_damaged_or_missing_index_is_refused(settings: Settings, tmp_path: Pat
 
 
 def test_an_unknown_query_is_an_error(settings: Settings, tmp_path: Path) -> None:
-    vectors, queries, manifest = build_index(
+    vectors, queries, manifest, _ = build_index(
         [recipe("a", "Soup", "lentils")], b"x", HashingEmbedder(), settings.embeddings
     )
     write_index(tmp_path, vectors, queries, manifest)
@@ -117,10 +131,48 @@ def test_the_committed_index_matches_the_recipes_and_settings(
         settings.embeddings.repository,
         settings.embeddings.revision,
     )
-    expected = {
+    expected = {text for *_, text in planning_queries(settings.embeddings)}
+    assert {
         query_text(settings.embeddings, DIET_LABELS[diet], slot)
         for diet in DIETS
         for slot in get_args(MealType)
-    }
+    } <= expected
     assert set(index.queries) == expected
+    assert set(index.relevance) == expected
+    assert manifest.cross_encoder is not None
+    assert (
+        manifest.cross_encoder.model,
+        manifest.cross_encoder.repository,
+        manifest.cross_encoder.revision,
+    ) == (settings.rerank.model, settings.rerank.repository, settings.rerank.revision)
     assert (project_root / "data" / "index" / MANIFEST_FILE).is_file()
+
+
+def test_cross_encoder_scores_are_kept_per_query_and_recipe(
+    settings: Settings, tmp_path: Path
+) -> None:
+    recipes = [recipe("a", "Lentil soup", "lentils"), recipe("b", "Mexican tacos", "beef")]
+    scorer = OverlapScorer()
+    vectors, queries, manifest, relevance = build_index(
+        recipes,
+        b"recipes",
+        HashingEmbedder(),
+        settings.embeddings,
+        scorer=scorer,
+        rerank=settings.rerank,
+    )
+    assert relevance is not None
+    assert relevance.shape == (len(queries), 2)
+    assert float(relevance.min()) >= 0.0
+    assert float(relevance.max()) <= 1.0
+    # The cross-encoder reads the plain query, never the embedding model's prefix.
+    assert all(not call.startswith(settings.embeddings.query_prefix) for call in scorer.calls)
+    write_index(tmp_path, vectors, queries, manifest, relevance)
+    loaded = load_index(tmp_path)
+    mexican = preference_text(settings.embeddings, "mexican", "dinner")
+    scores = loaded.relevance[mexican]
+    assert scores[1] > scores[0]
+
+    (tmp_path / RELEVANCE_FILE).unlink()
+    with pytest.raises(ConfigError):
+        load_index(tmp_path)

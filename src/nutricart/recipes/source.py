@@ -17,13 +17,12 @@ from nutricart.domain.models import (
     Label,
     MealType,
     Quantity,
-    RecipeId,
     SpdxExpression,
 )
+from nutricart.domain.vocabulary import RecipeTag
 
 # Units the shopping-list builder converts. A new unit is added here and there together.
 Unit = Literal["g", "ml", "tsp", "tbsp", "cup", "piece", "clove", "can", "slice", "pinch"]
-Tag = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=40)]
 _LINE_FIELDS: Final = ("quantity", "unit", "name", "note")
 
 
@@ -54,14 +53,19 @@ class IngredientEntry(FrozenModel):
         return f"{text}, {self.note}" if self.note else text
 
 
+# An authored id separates words with hyphens only: an underscore marks a revision's variant
+# of a recipe, such as "chicken-curry_no_onion", so a variant always names its base recipe.
+AuthoredId = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=48)]
+
+
 class RecipeEntry(FrozenModel):
     """One recipe as authored."""
 
-    id: RecipeId
+    id: AuthoredId
     title: Label
     meal_types: frozenset[MealType] = Field(min_length=1)
     servings: Annotated[int, Field(ge=1, le=12)]
-    tags: frozenset[Tag] = frozenset()
+    tags: frozenset[RecipeTag] = frozenset()
     ingredients: tuple[IngredientEntry, ...] = Field(min_length=2)
     steps_url: HttpsUrl | None = None
 

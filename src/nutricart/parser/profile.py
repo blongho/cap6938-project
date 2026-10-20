@@ -13,16 +13,20 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Final, get_args
 
+import networkx as nx
 from pydantic import ValidationError
 
 from nutricart.config import IntakeSettings
 from nutricart.domain.errors import ParseError, validation_messages
 from nutricart.domain.models import ClientProfile, IntakeExtraction, MacroTargets, MealType
 from nutricart.kg.loader import KnowledgeGraph, NodeKind, normalize_name, term_key
+from nutricart.recipes.tags import tags_in
 
 _MISSING_FACTS = "The note is missing facts the plan needs. Add them and try again."
 _OUT_OF_RANGE = "The note gives values NutriCart cannot plan for. Correct them and try again."
 _FREE_SUFFIX = " free"
+# Words a note adds after a diet's name: "ketogenic diet", "low-carb plan".
+_DIET_SUFFIXES: Final = (" diet", " plan")
 # How notes phrase an allergy around the food itself: "peanut allergy", "allergic to sesame".
 _ALLERGY_WORDING: Final = re.compile(
     r"^(?:allergic to|allergy to|allergies to)\s+"
@@ -30,6 +34,11 @@ _ALLERGY_WORDING: Final = re.compile(
 )
 # Detail in brackets, as in "tree nut allergy (cashew, walnut)": the food comes before it.
 _DETAIL: Final = re.compile(r"\s*\([^)]*\)")
+# A quantifier around a food, as in "all legumes", "a little cheese" or "nuts of any kind",
+# adds nothing to which food it is.
+_QUANTIFIER: Final = re.compile(
+    r"^(?:all|any|every|most|some|a little|a bit of|a few)\s+|\s+of (?:any|every|all) kinds?$"
+)
 
 
 @dataclass
@@ -77,8 +86,12 @@ class ProfileBuilder:
             self._read_diet(phrase, reading)
         for phrase in extraction.allergies:
             self._read_allergy(phrase, reading)
+        # A food the model lists both as an allergy and as one to avoid is one statement, read
+        # once as the allergy.
+        allergies = {term_key(phrase) for phrase in extraction.allergies}
         for phrase in extraction.avoid:
-            self._read_avoidance(phrase, reading)
+            if term_key(phrase) not in allergies:
+                self._read_avoidance(phrase, reading)
         diet = self._choose_diet(reading)
         macro_targets = None
         if (macros := extraction.macros) is not None:
@@ -99,6 +112,9 @@ class ProfileBuilder:
                 exclusions=frozenset(reading.exclusions),
                 meal_slots=self._meal_slots(extraction),
                 macro_targets=macro_targets,
+                # A like that names no tag says nothing the planner can rank by, so it is
+                # dropped rather than asked about: preferences never make a plan less safe.
+                preferences=frozenset(tag for like in extraction.likes for tag in tags_in(like)),
                 ambiguities=tuple(reading.ambiguities),
             )
         except ValidationError as exc:
@@ -106,8 +122,38 @@ class ProfileBuilder:
                 _OUT_OF_RANGE, errors=validation_messages(exc, whole="profile")
             ) from None
 
+    def exclusions_for(self, phrase: str) -> frozenset[str]:
+        """The exclusions that avoiding ``phrase`` adds, read as a note's dislike is.
+
+        A diet word adds its diet's root ingredients, so "gluten" excludes wheat, barley, rye
+        and oats. An unknown word is kept as written; the checker matches it in lines.
+        """
+        reading = _Reading()
+        self._read_avoidance(phrase, reading)
+        for diet in reading.diets:
+            reading.exclusions.update(self._name(root) for root in self._roots(diet))
+        return frozenset(reading.exclusions)
+
+    def allergens_named(self, phrase: str) -> frozenset[str]:
+        """Every allergen class a food named in a request belongs to.
+
+        This identifies which allergy a request is about, such as "peanut butter" for the
+        peanut allergy, so it follows the food up the graph to every class it reaches.
+        """
+        bare = _ALLERGY_WORDING.sub("", _DETAIL.sub("", normalize_name(phrase)).strip())
+        food = _QUANTIFIER.sub("", bare) or phrase
+        if (meanings := self._kg.ambiguous_terms.get(term_key(food))) is not None:
+            return frozenset(meanings)
+        if (ingredient := self._kg.resolve(food)) is None:
+            return frozenset()
+        reached = {ingredient, *nx.descendants(self._kg.composition, ingredient)}
+        return frozenset(a for node in reached for a in self._allergens_of.get(node, ()))
+
     def _read_diet(self, phrase: str, reading: _Reading) -> None:
         key = term_key(phrase)
+        for suffix in _DIET_SUFFIXES:
+            if key not in self._kg.diet_terms and key.endswith(suffix):
+                key = key.removesuffix(suffix)
         if (diet := self._kg.diet_terms.get(key)) is not None:
             reading.diets.append(diet)
         elif key.endswith(_FREE_SUFFIX):
@@ -151,6 +197,7 @@ class ProfileBuilder:
             )
 
     def _read_avoidance(self, phrase: str, reading: _Reading) -> None:
+        phrase = _QUANTIFIER.sub("", normalize_name(phrase)) or phrase
         key = term_key(phrase)
         if (meanings := self._kg.ambiguous_terms.get(key)) is not None:
             # A dislike of "nuts" covers every kind, so nothing needs asking.

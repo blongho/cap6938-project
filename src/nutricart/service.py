@@ -19,17 +19,33 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.trace import Span, Status, StatusCode, Tracer, format_trace_id
 from pydantic import JsonValue
 
-from nutricart.benchmark import load_notes
+from nutricart.agent.attention import review_flags
+from nutricart.agent.loop import RevisionAgent
+from nutricart.agent.session import RevisionSession, SessionStore, meal_name, note_with_changes
+from nutricart.agent.tools import PlanFn, Toolbox
+from nutricart.benchmark import load_conversations, load_notes
 from nutricart.config import Settings
-from nutricart.domain.errors import ErrorCode, NutriCartError
+from nutricart.domain.errors import ErrorCode, InvalidInput, NotFound, NutriCartError
 from nutricart.domain.models import (
+    AddExclusion,
     BenchmarkNote,
     ClientProfile,
+    ConversationTurn,
+    DemoScenario,
+    IngredientNutrition,
+    LockRecipe,
     MealProposal,
+    MealRef,
+    MealType,
+    PlanAction,
     PlanResult,
     Readiness,
     ReadinessCheck,
     Recipe,
+    RemoveIngredient,
+    SessionView,
+    SwapRecipe,
+    TurnResult,
 )
 from nutricart.kg.loader import KnowledgeGraph, NodeKind, load_knowledge_graph, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
@@ -37,19 +53,23 @@ from nutricart.middleware.commerce import ManagedCommerce
 from nutricart.middleware.llm import ManagedLLM
 from nutricart.middleware.stack import build_cache_store, build_fixture_store, build_invoker
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
+from nutricart.nutrition.verifier import recipe_per_serving
 from nutricart.observability import semconv
 from nutricart.observability.context import current_run_id, run_scope
 from nutricart.observability.redaction import Redactor
 from nutricart.observability.tracing import RecentTraces, create_tracer_provider
 from nutricart.parser.intake import IntakeParser, note_digest
+from nutricart.parser.profile import ProfileBuilder
 from nutricart.pipeline import Pipeline
-from nutricart.planner.propose import Planner
+from nutricart.planner.propose import Planner, StepScope
 from nutricart.ports.commerce import CommercePort
 from nutricart.ports.llm import LLMProvider
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
 from nutricart.registry import create_commerce, create_llm_provider
 from nutricart.retrieval.dense import DenseRetriever
-from nutricart.retrieval.index import load_index
+from nutricart.retrieval.index import RecipeIndex, load_index
+from nutricart.retrieval.rerank import ProfileReranker
+from nutricart.scenarios import load_scenarios
 from nutricart.shopping.export import shopping_csv
 from nutricart.shopping.match import ProductMatcher
 
@@ -65,6 +85,8 @@ class _Components:
     planner: Planner
     pipeline: Pipeline
     recipes: Mapping[str, Recipe]
+    toolbox: Toolbox
+    agent: RevisionAgent
 
 
 class NutriCartService:
@@ -98,6 +120,7 @@ class NutriCartService:
         self._tracer_provider = tracer_provider
         self._components: _Components | None = None
         self._lock = threading.Lock()
+        self._sessions = SessionStore(settings.agent.max_sessions)
         if (fallback := settings.fallback) is not None:
             _log.warning(
                 "mode.fallback",
@@ -170,6 +193,206 @@ class NutriCartService:
         """Plan a week and its shopping list for a profile that is already parsed."""
         parts = self._parts()
         return self._run(parts, lambda trace_id: parts.pipeline.run_for(profile, trace_id=trace_id))
+
+    def start_session(self, note: str) -> tuple[PlanResult, SessionView | None]:
+        """Plan for a note and open a revision session on the result.
+
+        A result without a profile, such as an unreadable note, opens no session.
+
+        Raises:
+            InvalidInput: The note is empty or too large.
+        """
+        result = self.plan(note)
+        if result.profile is None:
+            return result, None
+        return result, self._view(self._sessions.create(note, result))
+
+    def start_session_for(self, profile: ClientProfile) -> tuple[PlanResult, SessionView]:
+        """Plan for a parsed profile and open a revision session on the result."""
+        result = self.plan_for(profile)
+        return result, self._view(self._sessions.create(None, result))
+
+    def session(self, session_id: str) -> SessionView:
+        """A revision session as it stands.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+        """
+        session = self._sessions.get(session_id)
+        with session.lock:
+            return self._view(session)
+
+    def revise(self, session_id: str, message: str) -> TurnResult:
+        """Answer one revision request in words; the agent chooses the actions.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+            InvalidInput: The request is empty or too long.
+        """
+        parts = self._parts()
+        session = self._sessions.get(session_id)
+        with session.lock:
+            request = parts.agent.clean(message)
+            turn = self._in_turn(parts, lambda plan: parts.agent.turn(session, request, plan))
+            if not turn.needs_live:
+                # A request offline mode could not answer leaves no trace in the history, so
+                # the recorded requests that follow still match.
+                session.conversation.append(
+                    ConversationTurn(message=request, reply=turn.reply, outcomes=turn.outcomes)
+                )
+            return TurnResult(
+                session=self._view(session),
+                reply=turn.reply,
+                outcomes=turn.outcomes,
+                asked=turn.asked,
+                needs_live=turn.needs_live,
+                error_code=turn.error_code,
+            )
+
+    def apply(self, session_id: str, action: PlanAction) -> TurnResult:
+        """Run one action the dietitian chose with a button; no language model is involved.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+        """
+        parts = self._parts()
+        session = self._sessions.get(session_id)
+        with session.lock:
+            outcome = self._in_turn(parts, lambda plan: parts.toolbox.apply(session, action, plan))
+            session.conversation.append(
+                ConversationTurn(
+                    message=f"(The dietitian used a button: {button_text(action)}.)",
+                    reply=outcome.message,
+                    outcomes=(outcome,),
+                )
+            )
+            return TurnResult(
+                session=self._view(session), reply=outcome.message, outcomes=(outcome,)
+            )
+
+    def resolve(self, session_id: str, pending_id: str, *, confirm: bool) -> TurnResult:
+        """Confirm or decline a pending loosening. Only this call can loosen a profile.
+
+        Raises:
+            NotFound: No such session or pending confirmation.
+        """
+        parts = self._parts()
+        session = self._sessions.get(session_id)
+        with session.lock:
+            outcome = self._in_turn(
+                parts,
+                lambda plan: parts.toolbox.resolve(session, pending_id, confirm=confirm, plan=plan),
+            )
+            if outcome is None:
+                raise NotFound(errors={"pending": ["No pending confirmation has this id."]})
+            verb = "confirmed" if confirm else "declined"
+            session.conversation.append(
+                ConversationTurn(
+                    message=f"(The dietitian {verb} a loosening.)",
+                    reply=outcome.message,
+                    outcomes=(outcome,),
+                )
+            )
+            return TurnResult(
+                session=self._view(session), reply=outcome.message, outcomes=(outcome,)
+            )
+
+    def approve(self, session_id: str) -> SessionView:
+        """Approve the current version, which unlocks export.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+            InvalidInput: The current version did not pass every check.
+        """
+        session = self._sessions.get(session_id)
+        with session.lock:
+            if session.current.result.status != "ok":
+                raise InvalidInput(
+                    "Only a plan that passed every check can be approved.",
+                    errors={"plan": [f"The current version is {session.current.result.status}."]},
+                )
+            session.approved = True
+            return self._view(session)
+
+    def mark_reviewed(self, session_id: str, day: int, slot: MealType) -> SessionView:
+        """Record that the dietitian opened a flagged meal.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+        """
+        session = self._sessions.get(session_id)
+        with session.lock:
+            session.reviewed.add(MealRef(day=day, slot=slot))
+            return self._view(session)
+
+    def note_with_changes(self, session_id: str) -> str:
+        """The intake note with the session's agreed changes appended, to keep.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+        """
+        session = self._sessions.get(session_id)
+        with session.lock:
+            return note_with_changes(session)
+
+    def session_csv(self, session_id: str) -> str:
+        """The approved plan's shopping list as CSV.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+            InvalidInput: The plan is not approved yet.
+        """
+        session = self._sessions.get(session_id)
+        with session.lock:
+            if not session.approved:
+                raise InvalidInput(
+                    "Approve the plan before exporting its shopping list.",
+                    errors={"plan": ["The plan is not approved."]},
+                )
+            result = session.current.result
+            if result.shopping_list is None:
+                return ""
+            recipes = {**self._parts().recipes, **{v.id: v for v in session.edits.variants}}
+            return shopping_csv(result.shopping_list, recipes=recipes, commerce=result.commerce)
+
+    def suggestions(self, note: str) -> tuple[str, ...]:
+        """The scripted requests of the demo scenario for this note, offered as chips.
+
+        Only the demo's scripts are recorded for offline mode, so only they are offered.
+        """
+        data_dir = self._settings.resolve(self._settings.paths.data_dir)
+        scripts = {
+            scenario.conversation
+            for scenario in load_scenarios(data_dir)
+            if scenario.note == note and scenario.conversation is not None
+        }
+        return tuple(
+            turn.say
+            for conversation in load_conversations(data_dir)
+            if conversation.id in scripts
+            for turn in conversation.turns
+            if turn.say is not None
+        )
+
+    def scenarios(self) -> tuple[DemoScenario, ...]:
+        """The demo's scripted scenarios, in presentation order."""
+        return load_scenarios(self._settings.resolve(self._settings.paths.data_dir))
+
+    def _view(self, session: RevisionSession) -> SessionView:
+        recipes = {**self._parts().recipes, **{v.id: v for v in session.edits.variants}}
+        flags = review_flags(session.current.result, recipes, self._settings, session.reviewed)
+        return session.view(flags)
+
+    def _in_turn[T](self, parts: _Components, work: Callable[[PlanFn], T]) -> T:
+        """Run revision work in its own run scope and root span; every version shares it."""
+        run_id = current_run_id() or uuid.uuid4().hex
+        with run_scope(run_id), _root(parts.tracer, "turn") as span:
+            trace_id = run_id if span is None else format_trace_id(span.get_span_context().trace_id)
+            return work(
+                lambda profile, edits: parts.pipeline.run_for(
+                    profile, trace_id=trace_id, edits=edits
+                )
+            )
 
     def shopping_csv(self, result: PlanResult) -> str:
         """The result's shopping list as CSV, or an empty string when it has none."""
@@ -264,13 +487,25 @@ class NutriCartService:
         recipes = {recipe.id: recipe for recipe in load_recipes(data_dir / RECIPES_FILE)}
         index = load_index(settings.resolve(settings.paths.index_dir))
         table = load_nutrition_table(data_dir / NUTRITION_FILE)
-        planner = Planner(
+        planner = build_planner(
+            settings, kg, recipes, index, table, step=lambda name: _step(tracer, name)
+        )
+        toolbox = Toolbox(
+            kg=kg,
             checker=KnowledgeGraphChecker(kg),
-            retriever=DenseRetriever(index, recipes),
-            index=index,
+            builder=ProfileBuilder(kg, settings.intake),
             recipes=recipes,
             table=table,
             settings=settings,
+            ranking=planner.ranking,
+            looser_diet=lambda diet: _looser_diet(kg, diet, settings.intake.default_diet),
+        )
+        agent = RevisionAgent(
+            llm,
+            toolbox,
+            recipes,
+            agent=settings.agent,
+            llm_settings=settings.llm,
             step=lambda name: _step(tracer, name),
         )
         pipeline = Pipeline(
@@ -291,6 +526,8 @@ class NutriCartService:
             planner=planner,
             pipeline=pipeline,
             recipes=recipes,
+            toolbox=toolbox,
+            agent=agent,
         )
 
     def _matcher(self, tracer: Tracer | None) -> ProductMatcher | None:
@@ -313,16 +550,62 @@ class NutriCartService:
         return ProductMatcher(store, settings.commerce)
 
 
+def build_planner(
+    settings: Settings,
+    kg: KnowledgeGraph,
+    recipes: Mapping[str, Recipe],
+    index: RecipeIndex,
+    table: Mapping[str, IngredientNutrition],
+    *,
+    step: StepScope | None = None,
+) -> Planner:
+    """The planner with its checker, retriever and reranker, as the service runs it."""
+    checker = KnowledgeGraphChecker(kg)
+    per_serving = {key: recipe_per_serving(value, table) for key, value in recipes.items()}
+    return Planner(
+        checker=checker,
+        retriever=DenseRetriever(index, recipes, feedback_weight=settings.agent.feedback_weight),
+        reranker=ProfileReranker(index, recipes, per_serving, settings),
+        index=index,
+        recipes=recipes,
+        table=table,
+        settings=settings,
+        members=checker.members,
+        looser_diet=lambda diet: _looser_diet(kg, diet, settings.intake.default_diet),
+        **({"step": step} if step is not None else {}),
+    )
+
+
+def button_text(action: PlanAction) -> str:
+    """How a button's action reads in the conversation, such as "swap Tuesday dinner"."""
+    meal = (
+        meal_name(action.day, action.slot)
+        if isinstance(action, SwapRecipe | RemoveIngredient | LockRecipe)
+        else ""
+    )
+    match action:
+        case SwapRecipe():
+            return f"swap {meal}"
+        case RemoveIngredient():
+            return f"remove {action.ingredient} from {meal}"
+        case LockRecipe():
+            return f"lock {meal}"
+        case AddExclusion():
+            return f"exclude {action.food}"
+        case _:
+            return action.kind.replace("_", " ")
+
+
 @contextmanager
-def _root(tracer: Tracer | None) -> Iterator[Span | None]:
-    """The span every step of one planning run hangs from, so the run shares one trace id."""
+def _root(tracer: Tracer | None, name: str = "run") -> Iterator[Span | None]:
+    """The span every step of one run or turn hangs from, so it shares one trace id."""
     if tracer is None:
         yield None
         return
     with tracer.start_as_current_span(
-        "run", record_exception=False, set_status_on_exception=False
+        name, record_exception=False, set_status_on_exception=False
     ) as span:
-        span.set_attribute(semconv.STEP, "run")
+        span.set_attribute(semconv.STEP, name)
         if (run_id := current_run_id()) is not None:
             span.set_attribute(semconv.RUN_ID, run_id)
         yield span
@@ -348,6 +631,12 @@ def _step(tracer: Tracer | None, step: str) -> Iterator[Span | None]:
             span.set_status(Status(StatusCode.ERROR))
             raise
         span.set_status(Status(StatusCode.OK))
+
+
+def _looser_diet(kg: KnowledgeGraph, diet: str, default: str) -> str:
+    """The diet one step looser: the nearest one it includes, else the default diet."""
+    included = kg.diets_in_force(diet)
+    return included[1] if len(included) > 1 else default
 
 
 def _is_writable(directory: Path) -> bool:

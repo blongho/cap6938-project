@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T21:50:54+00:00",
+  "request_sha256": "cf740681075b0e7aaee1dc732475041d5519baf193a0027834d48ca853e1ff27",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":3,\"kcal_per_day\":2100,\"diets\":[],\"allergies\":[\"fish\",\"shellfish\"],\"avoid\":[],\"likes\":[\"Middle Eastern dishes\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":7,\"snack\":null},\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000123375",
+      "tokens_in": 1109,
+      "tokens_out": 134
+    }
+  }
+}

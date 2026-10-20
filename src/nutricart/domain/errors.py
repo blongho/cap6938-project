@@ -137,6 +137,12 @@ class InfeasiblePlan(NutriCartError):
     code = ErrorCode.INFEASIBLE_PLAN
 
 
+class NotFound(NutriCartError):
+    """The requested resource does not exist, or no longer does, such as an expired session."""
+
+    code = ErrorCode.NOT_FOUND
+
+
 class ServiceNotReady(NutriCartError):
     """A readiness check failed; the process is alive but must not receive traffic."""
 

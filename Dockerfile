@@ -45,12 +45,14 @@ COPY data/kg ./data/kg
 # Recorded replies and invented store products: offline mode replays them, and live mode falls
 # back to the recorded LLM and FoodData Central replies (never to the store's).
 COPY data/fixtures ./data/fixtures
-# What planning reads: the recipes, their committed vectors, and the nutrient table. The
-# benchmark notes are the demo's example notes.
+# What planning reads: the recipes, their committed vectors and cross-encoder scores, and the
+# nutrient table. The benchmark notes are the demo's example notes, and the demo's scenarios
+# name the scripted conversation whose requests the chat offers.
 COPY data/recipes/recipes.jsonl ./data/recipes/recipes.jsonl
 COPY data/index ./data/index
 COPY data/nutrition/ingredients.jsonl ./data/nutrition/ingredients.jsonl
-COPY data/benchmark/notes.jsonl ./data/benchmark/notes.jsonl
+COPY data/benchmark/notes.jsonl data/benchmark/conversations.jsonl ./data/benchmark/
+COPY data/demo/scenarios.yaml ./data/demo/scenarios.yaml
 USER nonroot
 
 # `docker build --target demo`: the Streamlit demo on port 8501.

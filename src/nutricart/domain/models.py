@@ -28,7 +28,7 @@ from pydantic import (
 
 from nutricart.domain.errors import ErrorCode
 from nutricart.domain.kg_schema import KgId
-from nutricart.domain.vocabulary import AllergenClass, Diet
+from nutricart.domain.vocabulary import AllergenClass, Diet, RecipeTag
 
 
 class FrozenModel(BaseModel):
@@ -93,7 +93,11 @@ class MacroTargets(FrozenModel):
 
 
 class ClientProfile(FrozenModel):
-    """What the parser extracts from an intake note; the planner's only input."""
+    """What the parser extracts from an intake note; the planner's only input.
+
+    ``preferences`` are recipe tags the client likes. They rank recipes and never filter
+    them, so a preference can make a plan more pleasing but never less safe.
+    """
 
     servings: Annotated[int, Field(ge=1, le=8)]
     kcal_per_day: Annotated[int, Field(ge=1000, le=4000)]
@@ -102,6 +106,7 @@ class ClientProfile(FrozenModel):
     exclusions: frozenset[IngredientName] = frozenset()
     meal_slots: dict[MealType, Annotated[int, Field(ge=0, le=7)]]
     macro_targets: MacroTargets | None = None
+    preferences: frozenset[RecipeTag] = frozenset()
     ambiguities: tuple[Label, ...] = ()
 
     @model_validator(mode="after")
@@ -151,6 +156,12 @@ class IntakeExtraction(FrozenModel):
     )
     avoid: tuple[NotePhrase, ...] = Field(
         description="Foods to leave out for any other reason, one food per entry."
+    )
+    likes: tuple[NotePhrase, ...] = Field(
+        description=(
+            "Cuisines, kinds of dish or ways of cooking the client likes or asks for, in the "
+            "note's words, one per entry. Empty if none."
+        )
     )
     meals: MealDays
     macros: MacroSplit | None = Field(
@@ -219,11 +230,18 @@ class ForbiddenSet(FrozenModel):
 
 
 class RetrievalQuery(FrozenModel):
-    """One dense-retrieval query for one meal slot."""
+    """One dense-retrieval query for one meal slot.
+
+    ``text`` is the slot's diet query. ``preference_texts`` are the client's preference
+    queries for the slot, which pull the query towards them. ``rejected`` holds recipes the
+    dietitian turned down, which push it away (relevance feedback) and are never returned.
+    """
 
     slot: MealType
     text: Label
     k: Annotated[int, Field(ge=1, le=500)]
+    preference_texts: tuple[Label, ...] = ()
+    rejected: frozenset[RecipeId] = frozenset()
 
 
 class ScoredRecipe(FrozenModel):
@@ -233,13 +251,39 @@ class ScoredRecipe(FrozenModel):
     score: float
 
 
+class RankedRecipe(FrozenModel):
+    """A reranked candidate, with each signal behind its score, so a rank can be explained.
+
+    Every signal is in [0, 1]. ``matched`` holds the client's preferences the recipe is tagged
+    with.
+    """
+
+    recipe_id: RecipeId
+    score: float
+    dense: float
+    cross_encoder: float
+    nutrient_fit: float
+    preference: float
+    matched: frozenset[RecipeTag] = frozenset()
+
+
 Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+
+
+class CrossEncoderManifest(FrozenModel):
+    """The cross-encoder that scored every query against every recipe, and those scores."""
+
+    model: Label
+    repository: Label
+    revision: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{40}$")]
+    relevance_sha256: Sha256
 
 
 class IndexManifest(FrozenModel):
     """What the committed recipe index was built from, so a stale index is detected.
 
     ``recipe_ids`` lists the recipe of each row of the vector matrix, in order.
+    ``cross_encoder`` is set when the index also holds cross-encoder relevance scores.
     """
 
     model: Label
@@ -249,15 +293,27 @@ class IndexManifest(FrozenModel):
     recipes_sha256: Sha256
     vectors_sha256: Sha256
     recipe_ids: tuple[RecipeId, ...] = Field(min_length=1)
+    cross_encoder: CrossEncoderManifest | None = None
 
 
 class IndexedQuery(FrozenModel):
-    """The precomputed vector of the retrieval query for one diet and meal slot."""
+    """The precomputed vector of one planning query.
 
-    diet: Diet
+    A query is about one meal slot and either one diet, as in "Dinner recipe suited to the
+    vegan diet", or one preference tag, as in "Mexican dinner recipe".
+    """
+
     slot: MealType
+    diet: Diet | None = None
+    tag: RecipeTag | None = None
     text: Label
     vector: tuple[float, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _one_subject(self) -> Self:
+        if (self.diet is None) == (self.tag is None):
+            raise ValueError("a query is about exactly one diet or one preference tag")
+        return self
 
 
 # --- Plans ------------------------------------------------------------------------------
@@ -270,6 +326,13 @@ class NutrientTotals(FrozenModel):
     protein_g: Amount
     fat_g: Amount
     carb_g: Amount
+
+
+class MealRef(FrozenModel):
+    """A place in the week: a day and a meal slot."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    slot: MealType
 
 
 class PlannedMeal(FrozenModel):
@@ -309,6 +372,57 @@ class MealPlan(FrozenModel):
     days: tuple[DayNutrition, ...] = ()
     deviations: tuple[Deviation, ...] = ()
     repair_rounds: Annotated[int, Field(ge=0)] = 0
+
+
+class EnergyShift(FrozenModel):
+    """A meal made lighter or bigger: its share of the day's energy times ``factor``."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    slot: MealType
+    factor: Annotated[Decimal, Field(gt=0, le=2, allow_inf_nan=False)]
+
+
+class MealWish(FrozenModel):
+    """What the dietitian asked a re-planned meal to be: tagged with, or containing, these."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    slot: MealType
+    tags: frozenset[RecipeTag] = frozenset()
+    ingredients: frozenset[KgId] = frozenset()
+
+
+class PlanEdits(FrozenModel):
+    """What revisions have settled about a week, beyond the profile; the planner fills the rest.
+
+    * ``fixed``: meals that keep their recipe. Their scales are set again.
+    * ``locked``: fixed meals that repair may not swap either.
+    * ``skipped``: meals taken out of the week.
+    * ``rejected``: recipes never to propose again in the session.
+    * ``shifts``: meals whose energy share moved.
+    * ``wishes``: what a re-planned meal should be, when the dietitian said.
+    * ``variants``: recipes changed by a substitution, which fixed meals may use.
+
+    Edits never make a recipe safe: every meal, fixed or new, is checked again.
+    """
+
+    fixed: tuple[PlannedMeal, ...] = ()
+    locked: frozenset[MealRef] = frozenset()
+    skipped: frozenset[MealRef] = frozenset()
+    rejected: frozenset[RecipeId] = frozenset()
+    shifts: tuple[EnergyShift, ...] = ()
+    wishes: tuple[MealWish, ...] = ()
+    variants: tuple[Recipe, ...] = ()
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        fixed = {MealRef(day=meal.day, slot=meal.slot) for meal in self.fixed}
+        if len(fixed) != len(self.fixed):
+            raise ValueError("a meal is fixed at most once")
+        if not self.locked <= fixed:
+            raise ValueError("only a fixed meal can be locked")
+        if fixed & self.skipped:
+            raise ValueError("a skipped meal cannot also be fixed")
+        return self
 
 
 class MealProposal(FrozenModel):
@@ -715,13 +829,6 @@ Expectation = Literal["act", "ask", "explain", "confirm"]
 EditScope = Literal["meal", "day", "plan", "none"]
 
 
-class MealRef(FrozenModel):
-    """A place in the week: a day and a meal slot."""
-
-    day: Annotated[int, Field(ge=1, le=7)]
-    slot: MealType
-
-
 class ScriptedTurn(FrozenModel):
     """One step of a scripted revision: what the dietitian says, or a confirmation click.
 
@@ -838,6 +945,334 @@ class ScriptedConversation(FrozenModel):
         asks = sum(turn.expect == "ask" for turn in self.turns)
         if self.gold.asks != asks:
             raise ValueError("gold asks must count the turns that expect a question")
+        return self
+
+
+# --- Revision sessions ------------------------------------------------------------------
+#
+# A revision changes a proposed week through typed actions (ADR-024, ADR-031). The model picks
+# actions through ``AgentDecision``, a flat schema that strict decoding handles reliably; code
+# turns each decision into one of the typed actions below and validates it before it runs.
+
+DayNumber = Annotated[int, Field(ge=1, le=7)]
+EnergyDirection = Literal["lower", "higher", "balance"]
+Restriction = Literal["allergen", "exclusion", "diet"]
+SessionId = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{32}$")]
+Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
+
+
+class SwapRecipe(FrozenModel):
+    """Re-plan one meal with a recipe not rejected so far, matching ``request`` when it can."""
+
+    kind: Literal["swap_recipe"] = "swap_recipe"
+    day: DayNumber
+    slot: MealType
+    request: Label | None = None
+
+
+class RemoveIngredient(FrozenModel):
+    """Take one ingredient out of one meal's recipe, using a safe sibling when there is one."""
+
+    kind: Literal["remove_ingredient"] = "remove_ingredient"
+    day: DayNumber
+    slot: MealType
+    ingredient: IngredientName
+
+
+class AddExclusion(FrozenModel):
+    """Exclude a food, and everything under it in the graph, from the whole plan."""
+
+    kind: Literal["add_exclusion"] = "add_exclusion"
+    food: IngredientName
+
+
+class SetDiet(FrozenModel):
+    """Move to a stricter diet; a looser one goes through :class:`Relax`."""
+
+    kind: Literal["set_diet"] = "set_diet"
+    diet: Diet
+
+
+class SetEnergy(FrozenModel):
+    """Make a day, a slot or one meal lighter or bigger, or spread the difference over the week.
+
+    ``balance`` takes no day or slot: it moves the energy the week lost or gained onto the
+    meals that were not shifted, so the week averages the daily target again.
+    """
+
+    kind: Literal["set_energy"] = "set_energy"
+    day: DayNumber | None = None
+    slot: MealType | None = None
+    direction: EnergyDirection
+
+    @model_validator(mode="after")
+    def _scope(self) -> Self:
+        if (self.direction == "balance") != (self.day is None and self.slot is None):
+            raise ValueError("balance takes no day or slot, and lower or higher needs one")
+        return self
+
+
+class LockRecipe(FrozenModel):
+    """Keep one meal's recipe through later re-plans."""
+
+    kind: Literal["lock_recipe"] = "lock_recipe"
+    day: DayNumber
+    slot: MealType
+
+
+class SkipMeal(FrozenModel):
+    """Take a meal out of the week, or every meal of a day when ``slot`` is ``None``."""
+
+    kind: Literal["skip_meal"] = "skip_meal"
+    day: DayNumber
+    slot: MealType | None = None
+
+
+class Explain(FrozenModel):
+    """Gather plan facts about one meal, or the whole plan, optionally about one food."""
+
+    kind: Literal["explain"] = "explain"
+    day: DayNumber | None = None
+    slot: MealType | None = None
+    food: IngredientName | None = None
+
+    @model_validator(mode="after")
+    def _meal(self) -> Self:
+        if (self.day is None) != (self.slot is None):
+            raise ValueError("a meal is named by both its day and its slot")
+        return self
+
+
+class Ask(FrozenModel):
+    """Ask the dietitian a question, which ends the turn."""
+
+    kind: Literal["ask"] = "ask"
+    question: Label
+
+
+class Relax(FrozenModel):
+    """Ask to loosen the profile. Nothing changes until the dietitian confirms in the UI."""
+
+    kind: Literal["relax"] = "relax"
+    restriction: Restriction
+    target: Label
+    diet: Diet | None = None
+
+    @model_validator(mode="after")
+    def _diet_only_for_diets(self) -> Self:
+        if self.diet is not None and self.restriction != "diet":
+            raise ValueError("only a diet loosening names the diet to move to")
+        return self
+
+
+PlanAction = Annotated[
+    SwapRecipe
+    | RemoveIngredient
+    | AddExclusion
+    | SetDiet
+    | SetEnergy
+    | LockRecipe
+    | SkipMeal
+    | Explain
+    | Ask
+    | Relax,
+    Field(discriminator="kind"),
+]
+AgentStep = Literal[
+    "swap_recipe",
+    "remove_ingredient",
+    "add_exclusion",
+    "set_diet",
+    "set_energy",
+    "lock_recipe",
+    "skip_meal",
+    "explain",
+    "ask",
+    "relax",
+    "reply",
+]
+
+
+class AgentDecision(FrozenModel):
+    """The model's next step in a revision turn: one action, or the reply that ends the turn.
+
+    This is the model's structured-output schema. Every field is required; ``null`` means the
+    step does not use it. Code checks that each action has the fields it needs.
+    """
+
+    action: AgentStep = Field(description="The next action, or reply to end the turn.")
+    day: int | None = Field(description="Day 1 (Monday) to 7 (Sunday), or null.")
+    slot: MealType | None = Field(description="The meal: breakfast, lunch, dinner or snack.")
+    food: str | None = Field(
+        description=(
+            "The food or ingredient in the dietitian's words, for remove_ingredient, "
+            "add_exclusion, explain and relax. Otherwise null."
+        )
+    )
+    diet: Diet | None = Field(
+        description="The diet for set_diet, or the looser diet for relax of a diet."
+    )
+    direction: EnergyDirection | None = Field(description="For set_energy only.")
+    restriction: Restriction | None = Field(
+        description="For relax only: an allergen, an exclusion or the diet."
+    )
+    text: str | None = Field(
+        description=(
+            "For ask: the question. For swap_recipe: what the new recipe should be, when the "
+            "dietitian said. For reply: the message to the dietitian. Otherwise null."
+        )
+    )
+
+
+ToolStatus = Literal["applied", "unchanged", "refused", "pending", "asked", "explained"]
+Fact = Annotated[str, StringConstraints(min_length=1, max_length=400)]
+
+
+class ToolOutcome(FrozenModel):
+    """What one action did, as the model and the dietitian are told.
+
+    ``facts`` are plan facts, each with an id in brackets such as ``[R3]``, that a reply may
+    cite. ``version`` is the plan version the action produced, when it produced one.
+    """
+
+    action: PlanAction
+    status: ToolStatus
+    message: Annotated[str, StringConstraints(min_length=1, max_length=1000)]
+    facts: tuple[Fact, ...] = ()
+    version: Annotated[int, Field(ge=1)] | None = None
+
+
+class MealChange(FrozenModel):
+    """One meal whose recipe changed between versions; ``None`` where there was no meal."""
+
+    day: DayNumber
+    slot: MealType
+    before: RecipeId | None = None
+    after: RecipeId | None = None
+
+
+class PlanDiff(FrozenModel):
+    """How one version differs from the one before: meals, list items and nutrition."""
+
+    meals: tuple[MealChange, ...] = ()
+    items_added: tuple[IngredientName, ...] = ()
+    items_removed: tuple[IngredientName, ...] = ()
+    before: NutrientTotals | None = None
+    after: NutrientTotals | None = None
+
+
+class PlanVersion(FrozenModel):
+    """One version of the plan in a revision session, and what made it."""
+
+    number: Annotated[int, Field(ge=1)]
+    cause: Label
+    result: PlanResult
+    diff: PlanDiff | None = None
+
+
+class PendingConfirmation(FrozenModel):
+    """A loosening the agent asked for, waiting for the dietitian's click."""
+
+    id: Annotated[str, StringConstraints(pattern=r"^p[0-9]+$")]
+    restriction: Restriction
+    target: Label
+    diet: Diet | None = None
+    summary: Label
+
+
+FlagReason = Literal["substitution", "near_tolerance", "low_preference"]
+
+
+class ReviewFlag(FrozenModel):
+    """A meal worth a second look, and why; ``reviewed`` once the dietitian has opened it."""
+
+    day: DayNumber
+    slot: MealType
+    recipe_id: RecipeId
+    reasons: tuple[FlagReason, ...] = Field(min_length=1)
+    reviewed: bool = False
+
+
+class PatternQuestion(FrozenModel):
+    """Rejections that share a knowledge-graph ancestor, and the question they raise."""
+
+    food: IngredientName
+    question: Label
+    recipes: tuple[RecipeId, ...] = Field(min_length=1)
+
+
+class ConversationTurn(FrozenModel):
+    """One request in a session and the agent's answer."""
+
+    message: Message
+    reply: Annotated[str, StringConstraints(min_length=1, max_length=4000)]
+    outcomes: tuple[ToolOutcome, ...] = ()
+
+
+class SessionView(FrozenModel):
+    """Everything the dietitian sees of a revision session, as of now.
+
+    ``variants`` holds every recipe a substitution made in the session, so any version's
+    meals can be named. ``note`` is the intake note the session started from, if any.
+    """
+
+    id: SessionId
+    note: Annotated[str, Field(max_length=4096)] | None = None
+    versions: tuple[PlanVersion, ...] = Field(min_length=1)
+    pending: tuple[PendingConfirmation, ...] = ()
+    flags: tuple[ReviewFlag, ...] = ()
+    locked: frozenset[MealRef] = frozenset()
+    variants: tuple[Recipe, ...] = ()
+    conversation: tuple[ConversationTurn, ...] = ()
+    pattern: PatternQuestion | None = None
+    approved: bool = False
+
+    @property
+    def current(self) -> PlanVersion:
+        """The latest version."""
+        return self.versions[-1]
+
+
+class TurnResult(FrozenModel):
+    """The session after one request, with the reply and every action's outcome.
+
+    ``asked`` is set when the turn ended with a question. ``needs_live`` is set when offline
+    mode had no recorded answer for the request. ``error_code`` is set when a model call
+    failed, so the reply may cover only part of the request.
+    """
+
+    session: SessionView
+    reply: Annotated[str, StringConstraints(min_length=1, max_length=4000)]
+    outcomes: tuple[ToolOutcome, ...] = ()
+    asked: bool = False
+    needs_live: bool = False
+    error_code: ErrorCode | None = None
+
+
+# --- Demo scenarios ---------------------------------------------------------------------
+
+ScenarioId = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=40)]
+
+
+class DemoScenario(FrozenModel):
+    """One scenario of the demo: a note to plan and, for a revision, the script to offer.
+
+    A scenario either names a benchmark note or carries its own synthetic note; once loaded,
+    ``note`` always holds the text. ``conversation`` names a scripted revision whose requests
+    the chat offers as suggestions.
+    """
+
+    id: ScenarioId
+    title: Label
+    summary: Label
+    note_id: NoteId | None = None
+    note: Annotated[str, Field(min_length=1, max_length=4096)] | None = None
+    conversation: CaseId | None = None
+
+    @model_validator(mode="after")
+    def _has_a_note(self) -> Self:
+        if self.note_id is None and self.note is None:
+            raise ValueError("a scenario names a benchmark note or carries its own")
         return self
 
 

@@ -92,9 +92,49 @@ All notable changes to this project are documented here. The format follows
     check that recomputes every gold list from the recipes.
 - Recorded model replies for all 40 dev notes, so offline mode and the demo parse every dev
   note. Test notes stay unrecorded until the evaluation runs.
+- Ranking, conflict detection and repair (build step 9):
+  - Client preferences: the note's likes map to recipe tags through a word list in
+    `data/recipes/tags.yaml`, rendered by codegen into `RecipeTag`. Preferences rank recipes
+    and never filter them (ADR-032).
+  - A reranker over four signals: dense similarity, a cross-encoder, nutrient fit and
+    preferences. The cross-encoder's scores for every planning query are computed by
+    `nox -s index` and committed, so planning still runs no model (ADR-032).
+  - Conflict detection before planning. A profile that leaves too few safe recipes, or an
+    unreachable energy target, gets a question naming the restrictions whose relaxation
+    would make room (ADR-033).
+  - A repair loop that swaps meals on days outside tolerance, and for missed macronutrient
+    averages, for at most two rounds (ADR-033).
+- The revision agent (build step 9, ADR-034):
+  - the ten typed actions;
+  - an agent loop with a turn budget;
+  - tools that re-plan through `PlanEdits`;
+  - in-memory sessions with plan versions and diffs, pending confirmations, approval and
+    "add to note";
+  - relevance feedback from rejections, and a question when rejections share a food;
+  - attention routing that flags meals for a second look.
+- The demo's Review and Versions tabs:
+  - recipe cards with swap, lock and remove-ingredient;
+  - a chat with suggestion chips;
+  - confirmation cards for loosenings;
+  - approval before export.
+- Demo scenarios in `data/demo/scenarios.yaml`, with notes of their own for scenarios 2 and 3,
+  and the recorded scenario 5 conversation (`nox -s record -- conversations`).
 
 ### Changed
 
+- The intake schema gains `likes`, so every recorded parse was recorded again. The profile
+  builder reads "Ketogenic diet" as the keto diet, reads "all legumes" and "nuts of any kind"
+  without their quantifiers, and reads a food the model lists both as an allergy and as one to
+  avoid only once. 39 of the 40 dev notes now parse correctly.
+- The knowledge graph gains a `legume` family node over pulses, soybean, peanut, peas and
+  green beans (ADR-033).
+- A week outside tolerance is repaired before it is called `infeasible`. On the dev notes,
+  `ok` plans rose from 18 to 32 of 40 (ADR-033, superseding part of ADR-030).
+- The recipe index holds 156 planning queries and the cross-encoder's scores
+  (`data/index/relevance.npy`). Recipe ids written by authors may no longer contain an
+  underscore, which marks a revision's variant.
+- Recording for Groq's free plan is paced at one request every 20 seconds, with up to five
+  attempts.
 - The revision agent's action set is fixed at ten actions, adding `skip_meal` and a
   tighten-only `set_diet` (ADR-031).
 - A gold profile may be empty when no valid profile can come from a note, in which case it

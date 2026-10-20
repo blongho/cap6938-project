@@ -5,7 +5,9 @@
 Run it through nox, which selects cached mode, points writes at the committed fixtures and
 paces calls for the providers' free plans::
 
-    uv run nox -s record -- --split dev     # model replies for the benchmark notes
+    uv run nox -s record -- --split dev     # model replies for the dev notes and demo notes
+    uv run nox -s record -- conversations   # the agent's replies for the dev conversations
+    uv run nox -s record -- conversations --only cv-001
     uv run nox -s record -- nutrients       # FoodData Central foods for the nutrient table
 
 Each note's outcome is printed by note id only. The fixtures it writes contain responses,
@@ -18,7 +20,7 @@ import sys
 from collections.abc import Sequence
 from typing import get_args
 
-from nutricart.benchmark import load_notes
+from nutricart.benchmark import load_conversations, load_notes
 from nutricart.config import IntakeSettings, LlmSettings, NutritionSettings, Settings, load_settings
 from nutricart.domain.errors import ConfigError, ExternalServiceError, NutriCartError
 from nutricart.domain.models import Split
@@ -30,6 +32,7 @@ from nutricart.observability.logging import configure_logging
 from nutricart.observability.redaction import Redactor
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
 from nutricart.registry import create_nutrient_source
+from nutricart.scenarios import load_scenarios
 from nutricart.service import NutriCartService
 from nutricart.yamlio import read_mapping
 
@@ -44,8 +47,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         has gaps, 2 when the process was not started for recording.
     """
     parser = argparse.ArgumentParser(prog="nutricart.record", description=__doc__)
-    parser.add_argument("target", nargs="?", choices=("intake", "nutrients"), default="intake")
+    parser.add_argument(
+        "target", nargs="?", choices=("intake", "conversations", "nutrients"), default="intake"
+    )
     parser.add_argument("--split", choices=[*get_args(Split), "all"], default="dev")
+    parser.add_argument("--only", action="append", default=[], help="a conversation id")
     args = parser.parse_args(argv)
 
     settings = load_settings()
@@ -77,12 +83,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             "only replays replies recorded with the committed defaults.\n"
         )
     split = None if args.split == "all" else args.split
+    if args.target == "conversations":
+        return _record_conversations(settings, split, frozenset(args.only))
+    data_dir = settings.resolve(settings.paths.data_dir)
+    notes = [(note.id, note.note) for note in load_notes(data_dir, split)]
+    if split != "test":
+        # The demo's own notes are planned offline like the dev notes, so they are recorded
+        # with them; scenarios that name a benchmark note are already in the list.
+        notes += [
+            (f"scenario {scenario.id}", scenario.note or "")
+            for scenario in load_scenarios(data_dir)
+            if scenario.note_id is None
+        ]
     service = NutriCartService(settings)
     failures = 0
     try:
-        for note in load_notes(settings.resolve(settings.paths.data_dir), split):
+        for name, text in notes:
             try:
-                profile = service.parse_intake(note.note)
+                profile = service.parse_intake(text)
             except ExternalServiceError as exc:
                 failures += 1
                 outcome = f"failed ({exc.code})"
@@ -91,8 +109,52 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 questions = len(profile.ambiguities)
                 outcome = f"recorded, {questions} question(s)" if questions else "recorded"
-            sys.stdout.write(f"{note.id}: {outcome}\n")
+            sys.stdout.write(f"{name}: {outcome}\n")
             sys.stdout.flush()
+    finally:
+        service.close()
+    return 1 if failures else 0
+
+
+def _record_conversations(settings: Settings, split: Split | None, only: frozenset[str]) -> int:
+    """Replay each scripted conversation against the live agent, recording every reply.
+
+    A conversation stops at the first turn whose model call failed: a turn answered only in
+    part would change every later request, and offline replay could never match them. Run
+    the command again to resume; recorded replies are reused.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    notes = {note.id: note.note for note in load_notes(data_dir)}
+    service = NutriCartService(settings)
+    failures = 0
+    try:
+        for conversation in load_conversations(data_dir):
+            if (split and conversation.split != split) or (only and conversation.id not in only):
+                continue
+            result, view = service.start_session(notes[conversation.note_id])
+            if view is None:
+                sys.stdout.write(f"{conversation.id}: no session ({result.status})\n")
+                failures += 1
+                continue
+            for number, turn in enumerate(conversation.turns, start=1):
+                if turn.say is not None:
+                    reply = service.revise(view.id, turn.say)
+                    if reply.error_code is not None:
+                        sys.stdout.write(
+                            f"{conversation.id}: turn {number} failed ({reply.error_code})\n"
+                        )
+                        failures += 1
+                        break
+                    view = reply.session
+                    kinds = ", ".join(outcome.action.kind for outcome in reply.outcomes)
+                    sys.stdout.write(f"{conversation.id}: turn {number} recorded ({kinds})\n")
+                elif view.pending:
+                    confirm = turn.event == "confirm"
+                    view = service.resolve(view.id, view.pending[-1].id, confirm=confirm).session
+                    sys.stdout.write(f"{conversation.id}: turn {number} {turn.event}ed\n")
+                else:
+                    sys.stdout.write(f"{conversation.id}: turn {number} had nothing to confirm\n")
+                sys.stdout.flush()
     finally:
         service.close()
     return 1 if failures else 0

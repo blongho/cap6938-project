@@ -8,9 +8,11 @@ CAP 6938: AI Knowledge Systems (UCF).
 > **Research prototype, not a medical device.** NutriCart drafts plans for a registered
 > dietitian to review. It works on synthetic data only and does not give medical advice.
 
-**Status:** build steps 1 to 8. The thin end-to-end demo works: from an intake note to a
-checked week, a shopping list matched to store products and a CSV export, offline or live.
-The benchmark and its gold annotations are complete ([data card](data/benchmark/DATA_CARD.md)).
+**Status:** build steps 1 to 9. From an intake note, NutriCart proposes a checked, reranked
+and repaired week, or asks a clarifying question when the constraints conflict. The
+dietitian revises the week with recipe buttons or in conversation with the revision agent,
+confirms any loosening, and approves it before exporting the shopping list. The benchmark
+and its gold annotations are complete ([data card](data/benchmark/DATA_CARD.md)).
 See [docs/STATUS.md](docs/STATUS.md) for what is built and [docs/README.md](docs/README.md)
 for the documentation map.
 
@@ -29,10 +31,25 @@ uv run nox -s api                   # serve the API on http://127.0.0.1:8000
 uv run python -m nutricart.planner --note-id dev-001   # print a proposed week for scenario 1
 ```
 
-In the demo, pick an example note (dev-001 is scenario 1) and choose **Generate plan**. The
-tabs show the parsed profile, the week and the recipes the safety check rejected, the
-nutrition against its targets, the shopping list with its store matches and CSV download, and
-the trace of every step.
+In the demo, pick a scenario or an example note and choose **Generate plan**:
+
+- **1 · Typical note:** a family week, matched to store products.
+- **2 · Hidden allergen:** the safety check rejects whey pancakes for a milk allergy.
+- **3 · Conflicting constraints:** a clarifying question instead of a bad plan.
+- **5 · Revision conversation:** use the suggestion chips in the Review tab.
+
+The **Review** tab holds the recipe cards (swap, lock, remove an ingredient), the chat,
+confirmation cards for any loosening, and **Approve plan**. The other tabs show:
+
+- the parsed profile;
+- the week, and the recipes the safety check rejected;
+- the nutrition against its targets;
+- the shopping list, with its store matches and, after approval, its CSV;
+- every plan version and what changed;
+- the trace of every step.
+
+Offline, the chat answers the scenario's suggested requests from recordings. Other free
+text needs live mode.
 
 You can also run it with Docker:
 

@@ -13,10 +13,14 @@ The rules:
 * when a slot runs out of unused safe candidates, planning stops with ``InfeasiblePlan``
   rather than repeating a recipe or relaxing safety.
 
+A revised week keeps its fixed meals where they are and leaves skipped meals out. A meal the
+dietitian described ("something with chicken") is chosen among the candidates that match the
+description, when any does.
+
 Ties are broken by recipe id, so the same inputs always give the same week.
 """
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from decimal import Decimal
 from typing import Final, get_args
 
@@ -53,6 +57,9 @@ def select_week(
     similarity: Callable[[str, str], float],
     proteins: Mapping[str, str | None],
     mmr_lambda: float,
+    fixed: Mapping[tuple[int, MealType], str] | None = None,
+    skipped: Collection[tuple[int, MealType]] = frozenset(),
+    wishes: Mapping[tuple[int, MealType], Collection[str]] | None = None,
 ) -> tuple[PlannedMeal, ...]:
     """Choose one recipe per planned day of each slot, at scale 1.
 
@@ -62,22 +69,36 @@ def select_week(
         similarity: Cosine similarity of two recipes.
         proteins: Main protein of each candidate recipe.
         mmr_lambda: Weight of relevance against variety.
+        fixed: Meals that keep their recipe, by day and slot.
+        skipped: Meals left out of the week.
+        wishes: For a meal to fill, the candidates that match what the dietitian asked for.
 
     Raises:
         InfeasiblePlan: A slot has fewer unused safe candidates than days to fill.
     """
-    used: set[str] = set()
+    fixed = fixed or {}
+    wishes = wishes or {}
+    used: set[str] = set(fixed.values())
     meals: list[PlannedMeal] = []
     for slot in get_args(MealType):
         chosen: list[str] = []
         for day in range(1, meal_slots.get(slot, 0) + 1):
+            if (day, slot) in skipped:
+                continue
+            if (kept := fixed.get((day, slot))) is not None:
+                chosen.append(kept)
+                meals.append(PlannedMeal(day=day, slot=slot, recipe_id=kept, scale=Decimal(1)))
+                continue
             pool = [item for item in candidates.get(slot, ()) if item.recipe_id not in used]
+            wanted = wishes.get((day, slot), ())
+            pool = [item for item in pool if item.recipe_id in wanted] or pool
             if not pool:
                 raise InfeasiblePlan(
                     _TOO_FEW,
                     errors={
                         slot: [
-                            f"Only {len(chosen)} safe {slot} recipes for {meal_slots[slot]} days."
+                            f"Only {len(set(chosen))} safe {slot} recipes for "
+                            f"{meal_slots[slot]} days."
                         ]
                     },
                 )

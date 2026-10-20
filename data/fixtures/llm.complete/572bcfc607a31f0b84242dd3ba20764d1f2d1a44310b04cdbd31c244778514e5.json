@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T21:47:22+00:00",
+  "request_sha256": "572bcfc607a31f0b84242dd3ba20764d1f2d1a44310b04cdbd31c244778514e5",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":2000,\"diets\":[],\"allergies\":[],\"avoid\":[],\"likes\":[\"Mexican food\",\"quick weeknight dinners\"],\"meals\":{\"breakfast\":7,\"lunch\":7,\"dinner\":7,\"snack\":null},\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.0001275",
+      "tokens_in": 1116,
+      "tokens_out": 146
+    }
+  }
+}

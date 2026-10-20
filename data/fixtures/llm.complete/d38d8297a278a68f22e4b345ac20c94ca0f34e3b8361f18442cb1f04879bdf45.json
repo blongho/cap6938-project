@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T21:48:24+00:00",
+  "request_sha256": "d38d8297a278a68f22e4b345ac20c94ca0f34e3b8361f18442cb1f04879bdf45",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":1,\"kcal_per_day\":1800,\"diets\":[\"Ketogenic diet\"],\"allergies\":[\"fish (finned fish only; shellfish tolerated)\"],\"avoid\":[],\"likes\":[],\"meals\":{\"breakfast\":null,\"lunch\":7,\"dinner\":7,\"snack\":null},\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.00013455",
+      "tokens_in": 1110,
+      "tokens_out": 171
+    }
+  }
+}

@@ -49,14 +49,15 @@ ALLOWED_RUNTIME_LICENSES = ";".join(
 # license, or any other copyleft package, still fails the build. certifi is Mozilla's CA bundle:
 # MPL-2.0 is file-level copyleft and the package is used unmodified, so the MIT code is unaffected.
 RUNTIME_LICENSE_EXCEPTIONS = {"certifi": "Mozilla Public License 2.0 (MPL 2.0)"}
-# Recording pace for Groq's free plan (8,000 tokens a minute, about 1,300 per parse), and a
-# retry ceiling long enough to honour its Retry-After. Each can be overridden with the same
-# variable in the environment.
+# Recording pace for Groq's free plan (8,000 tokens a minute; a parse takes about 1,300 and an
+# agent step about 2,500), and retries long enough to honour its Retry-After. Each can be
+# overridden with the same variable in the environment.
 RECORD_PACING = {
-    "NUTRICART_RATE_LIMITS__LLM__RATE_PER_S": "0.08",
+    "NUTRICART_RATE_LIMITS__LLM__RATE_PER_S": "0.05",
     "NUTRICART_RATE_LIMITS__LLM__BURST": "1",
     "NUTRICART_RATE_LIMITS__LLM__MAX_WAIT_S": "120",
-    "NUTRICART_RETRY__MAX_DELAY_S": "30",
+    "NUTRICART_RETRY__MAX_ATTEMPTS": "5",
+    "NUTRICART_RETRY__MAX_DELAY_S": "60",
 }
 
 

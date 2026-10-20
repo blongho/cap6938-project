@@ -1,11 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""The demo: an intake note in, a checked week and its shopping list out.
+"""The demo: an intake note in, a checked week out, then revised and approved.
 
 Run it with ``uv run nox -s demo`` or ``nutricart-demo``. It calls the application service
-and only presents what comes back: every number, match and status is the service's. Text
-that came from a note or a model is shown escaped, never as markdown, so a note cannot
-inject links or formatting into the page.
+and only presents what comes back: every number, match, status and action is the
+service's. Text that came from a note or a model is shown escaped, never as markdown, so a
+note or a reply cannot inject links or formatting into the page.
+
+A generated plan opens a revision session. The dietitian revises it with recipe buttons,
+which need no model, or in the chat; confirms or declines any loosening on its card; and
+approves the plan, which unlocks the export.
 """
 
 import re
@@ -16,10 +20,24 @@ from typing import Final, get_args
 import streamlit as st
 from pydantic import JsonValue
 
+from nutricart.agent.session import meal_name
 from nutricart.config import load_settings
 from nutricart.domain.errors import ConfigError, NutriCartError
-from nutricart.domain.models import MealType, Mode, PlanResult
-from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS
+from nutricart.domain.models import (
+    AddExclusion,
+    LockRecipe,
+    MealType,
+    Mode,
+    PlanAction,
+    PlanResult,
+    Recipe,
+    RemoveIngredient,
+    SessionView,
+    SwapRecipe,
+    ToolOutcome,
+    TurnResult,
+)
+from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS, RECIPE_TAG_LABELS
 from nutricart.service import NutriCartService
 from nutricart.shopping.units import format_quantity
 
@@ -45,6 +63,13 @@ _STATUS: Final[Mapping[str, tuple[str, str]]] = {
 _MARKDOWN: Final = re.compile(r"([\\`*_{}\[\]()#+\-.!|<>~$])")
 _SLOTS: Final[tuple[MealType, ...]] = get_args(MealType)
 _PREVIEW: Final = 70
+_SCENARIO: Final = "scenario:"
+_FLAG_TEXT: Final[Mapping[str, str]] = {
+    "substitution": "changed by a substitution",
+    "near_tolerance": "its day is near the energy tolerance",
+    "low_preference": "matches none of the client's preferences",
+}
+_DRAFT: Final = "Draft: approve the plan in the Review tab to export the list."
 
 
 def plain(text: str) -> str:
@@ -68,15 +93,20 @@ def main() -> None:
     modes: tuple[Mode, ...] = get_args(Mode)
     with st.sidebar:
         st.header("Intake note")
-        notes = {note.id: note.note for note in default.example_notes()}
+        notes = {
+            f"{_SCENARIO}{item.id}": (item.title, item.note or "") for item in default.scenarios()
+        }
+        notes |= {item.id: (item.id, item.note) for item in default.example_notes()}
         scenario = st.selectbox(
-            "Example note",
+            "Scenario or example note",
             options=list(notes),
-            format_func=lambda key: f"{key}: {_preview(notes[key])}",
-            help="Development notes from the benchmark. Offline mode replays their parses.",
+            format_func=lambda key: (
+                notes[key][0] if key.startswith(_SCENARIO) else f"{key}: {_preview(notes[key][1])}"
+            ),
+            help="The demo's scenarios, then the development notes. Offline mode replays them.",
         )
         if st.session_state.get("loaded_scenario") != scenario:
-            st.session_state["note"] = notes[scenario]
+            st.session_state["note"] = notes[scenario][1]
             st.session_state["loaded_scenario"] = scenario
         note = st.text_area("Note", key="note", height=220)
         mode = st.radio(
@@ -94,11 +124,15 @@ def main() -> None:
             )
 
     if generate:
-        st.session_state.pop("result", None)
+        for key in ("result", "session", "turn"):
+            st.session_state.pop(key, None)
         try:
             chosen = service(mode if mode != default.settings.mode else None)
             with st.spinner("Planning…"):
-                st.session_state["result"] = (chosen.plan(note), mode)
+                result, view = chosen.start_session(note)
+            st.session_state["result"] = (result, mode)
+            if view is not None:
+                st.session_state["session"] = view.id
         except ConfigError as exc:
             st.error(f"{plain(exc.message)} Missing or invalid: {', '.join(sorted(exc.errors))}.")
         except NutriCartError as exc:
@@ -106,15 +140,30 @@ def main() -> None:
 
     stored = st.session_state.get("result")
     if stored is None:
-        st.info("Pick an example note or write one, then choose **Generate plan**.")
+        st.info("Pick a scenario or write a note, then choose **Generate plan**.")
         return
     result, used_mode = stored
-    _show(service(used_mode if used_mode != default.settings.mode else None), result, used_mode)
+    svc = service(used_mode if used_mode != default.settings.mode else None)
+    view = _session(svc)
+    _show(svc, view.current.result if view is not None else result, used_mode, view)
 
 
-def _show(svc: NutriCartService, result: PlanResult, mode: Mode) -> None:
+def _session(svc: NutriCartService) -> SessionView | None:
+    session_id = st.session_state.get("session")
+    if session_id is None:
+        return None
+    try:
+        return svc.session(session_id)
+    except NutriCartError as exc:
+        st.warning(plain(exc.message))
+        st.session_state.pop("session", None)
+        return None
+
+
+def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionView | None) -> None:
     icon, label = _STATUS[result.status]
-    headline = f"{icon} **{label}** · trace `{result.trace_id}`"
+    version = f" · version {view.current.number}" if view is not None else ""
+    headline = f"{icon} **{label}**{version} · trace `{result.trace_id}`"
     if result.status == "ok":
         st.success(headline)
     elif result.status == "needs_clarification":
@@ -130,17 +179,221 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode) -> None:
     if result.error_code is not None and result.status == "error":
         st.caption(f"Error code `{result.error_code.value}`. Quote the trace id if you report it.")
 
-    tabs = st.tabs(["Profile", "Recipes", "Nutrition", "Shopping list", "Trace"])
-    with tabs[0]:
+    names = ["Review", "Profile", "Recipes", "Nutrition", "Shopping list", "Versions", "Trace"]
+    if view is None:
+        names = [name for name in names if name not in ("Review", "Versions")]
+    tabs = dict(zip(names, st.tabs(names), strict=True))
+    if view is not None:
+        with tabs["Review"]:
+            _review(svc, view, mode)
+        with tabs["Versions"]:
+            _versions(svc, view)
+    with tabs["Profile"]:
         _profile(result)
-    with tabs[1]:
-        _recipes(svc, result)
-    with tabs[2]:
+    with tabs["Recipes"]:
+        _recipes(svc, result, view)
+    with tabs["Nutrition"]:
         _nutrition(result)
-    with tabs[3]:
-        _shopping(svc, result, mode)
-    with tabs[4]:
+    with tabs["Shopping list"]:
+        _shopping(svc, result, mode, view)
+    with tabs["Trace"]:
         _trace(svc.trace(result.trace_id))
+
+
+# --- Review and revise ------------------------------------------------------------------
+
+
+def _review(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
+    _approval(svc, view)
+    for pending in view.pending:
+        with st.container(border=True):
+            st.warning(f"Waiting for your confirmation: {plain(pending.summary)}.", icon="🔓")
+            st.caption(
+                "The agent cannot loosen the profile itself. Nothing changes until you click."
+            )
+            confirm, decline = st.columns(2)
+            if confirm.button("Confirm", key=f"confirm-{pending.id}", type="primary"):
+                _remember(svc.resolve(view.id, pending.id, confirm=True))
+            if decline.button("Decline", key=f"decline-{pending.id}"):
+                _remember(svc.resolve(view.id, pending.id, confirm=False))
+    if (pattern := view.pattern) is not None:
+        with st.container(border=True):
+            st.info(plain(pattern.question), icon="🔁")
+            if st.button(f"Exclude {pattern.food}", key=f"pattern-{pattern.food}"):
+                _act(svc, view, AddExclusion(food=pattern.food))
+    _chat(svc, view, mode)
+    _cards(svc, view)
+
+
+def _approval(svc: NutriCartService, view: SessionView) -> None:
+    unopened = sum(not flag.reviewed for flag in view.flags)
+    if view.approved:
+        st.success("Approved. The shopping list can be exported.", icon="✅")
+        return
+    left, right = st.columns([3, 1])
+    left.write(
+        f"{len(view.flags)} recipe(s) flagged for a second look, {unopened} not yet reviewed."
+        if view.flags
+        else "No recipe is flagged for a second look."
+    )
+    ready = view.current.result.status == "ok"
+    if right.button(
+        "Approve plan", key="approve", type="primary", disabled=not ready, width="stretch"
+    ):
+        try:
+            svc.approve(view.id)
+            st.rerun()
+        except NutriCartError as exc:
+            st.error(plain(exc.message))
+
+
+def _chat(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
+    st.subheader("Revise in conversation")
+    for turn in view.conversation:
+        with st.chat_message("user"):
+            st.write(plain(turn.message))
+        with st.chat_message("assistant"):
+            _answer(turn.reply, turn.outcomes)
+    if (last := st.session_state.get("turn")) is not None and last.needs_live:
+        with st.chat_message("assistant"):
+            st.write(plain(last.reply))
+    suggestions = svc.suggestions(view.note or "")
+    if suggestions:
+        st.caption(
+            "Suggestions from the scenario script"
+            + (" (recorded for offline mode)" if mode == "offline" else "")
+        )
+        columns = st.columns(min(3, len(suggestions)))
+        for index, text in enumerate(suggestions):
+            if columns[index % len(columns)].button(text, key=f"chip-{index}"):
+                _ask(svc, view, text)
+    if message := st.chat_input("Ask for a change, or why a recipe was chosen"):
+        _ask(svc, view, message)
+
+
+def _answer(reply: str, outcomes: Sequence[ToolOutcome]) -> None:
+    st.write(plain(reply))
+    actions = [outcome for outcome in outcomes if outcome.status != "explained"]
+    if actions:
+        st.caption(
+            "Actions: "
+            + "; ".join(
+                f"{plain(outcome.action.kind.replace('_', ' '))}, {outcome.status}"
+                for outcome in actions
+            )
+        )
+    facts = [fact for outcome in outcomes for fact in outcome.facts]
+    if facts:
+        with st.expander("Plan facts behind this answer"):
+            for fact in facts:
+                st.write(f"- {plain(fact)}")
+
+
+def _cards(svc: NutriCartService, view: SessionView) -> None:
+    plan = view.current.result.plan
+    if plan is None:
+        return
+    st.subheader("Recipes, flagged first")
+    flags = {(flag.day, flag.slot): flag for flag in view.flags}
+    locked = {(ref.day, ref.slot) for ref in view.locked}
+    meals = sorted(
+        plan.slots,
+        key=lambda m: ((m.day, m.slot) not in flags, m.day, _SLOTS.index(m.slot)),
+    )
+    for meal in meals:
+        key = f"{meal.day}-{meal.slot}"
+        flag = flags.get((meal.day, meal.slot))
+        title = _title(svc, view, meal.recipe_id)
+        with st.container(border=True):
+            mark = "🚩 " if flag is not None and not flag.reviewed else ""
+            lock = " 🔒" if (meal.day, meal.slot) in locked else ""
+            st.markdown(f"{mark}**{plain(meal_name(meal.day, meal.slot))}**{lock}: {plain(title)}")
+            if flag is not None:
+                st.caption("Flagged: " + "; ".join(_FLAG_TEXT[reason] for reason in flag.reasons))
+            swap, keep, reviewed = st.columns(3)
+            if swap.button("Swap", key=f"swap-{key}"):
+                _act(svc, view, SwapRecipe(day=meal.day, slot=meal.slot))
+            if keep.button("Lock", key=f"lock-{key}", disabled=(meal.day, meal.slot) in locked):
+                _act(svc, view, LockRecipe(day=meal.day, slot=meal.slot))
+            if (
+                flag is not None
+                and not flag.reviewed
+                and reviewed.button("Mark reviewed", key=f"seen-{key}")
+            ):
+                svc.mark_reviewed(view.id, meal.day, meal.slot)
+                st.rerun()
+            recipe = _recipe(svc, view, meal.recipe_id)
+            if recipe is not None:
+                names = sorted({line.name for line in recipe.ingredients})
+                pick, remove = st.columns([3, 1])
+                chosen = pick.selectbox(
+                    "Ingredient", names, key=f"pick-{key}", label_visibility="collapsed"
+                )
+                if remove.button("Remove ingredient", key=f"remove-{key}") and chosen:
+                    _act(
+                        svc,
+                        view,
+                        RemoveIngredient(day=meal.day, slot=meal.slot, ingredient=chosen),
+                    )
+
+
+def _versions(svc: NutriCartService, view: SessionView) -> None:
+    for version in reversed(view.versions):
+        result = version.result
+        with st.expander(
+            f"Version {version.number}: {version.cause} ({result.status})",
+            expanded=version.number == view.current.number,
+        ):
+            diff = version.diff
+            if diff is None:
+                st.write("The first proposal.")
+                continue
+            for change in diff.meals:
+                before = _title(svc, view, change.before) if change.before else "nothing"
+                after = _title(svc, view, change.after) if change.after else "nothing (skipped)"
+                st.write(
+                    f"- {plain(meal_name(change.day, change.slot))}: "
+                    f"{plain(before)} → {plain(after)}"
+                )
+            if diff.items_added:
+                st.write("List adds: " + plain(", ".join(diff.items_added)))
+            if diff.items_removed:
+                st.write("List drops: " + plain(", ".join(diff.items_removed)))
+            if diff.before is not None and diff.after is not None:
+                st.write(
+                    f"Average day: {diff.before.kcal} → {diff.after.kcal} kcal, "
+                    f"protein {diff.before.protein_g} → {diff.after.protein_g} g."
+                )
+            if not (diff.meals or diff.items_added or diff.items_removed):
+                st.write("No meal or list item changed.")
+
+
+def _ask(svc: NutriCartService, view: SessionView, message: str) -> None:
+    try:
+        with st.spinner("Revising…"):
+            _remember(svc.revise(view.id, message))
+    except NutriCartError as exc:
+        st.error(plain(exc.message))
+
+
+def _act(svc: NutriCartService, view: SessionView, action: PlanAction) -> None:
+    with st.spinner("Re-planning…"):
+        _remember(svc.apply(view.id, action))
+
+
+def _remember(turn: TurnResult) -> None:
+    st.session_state["turn"] = turn
+    st.rerun()
+
+
+def _recipe(svc: NutriCartService, view: SessionView, recipe_id: str) -> Recipe | None:
+    variants = {variant.id: variant for variant in view.variants}
+    return variants.get(recipe_id) or svc.recipes.get(recipe_id)
+
+
+def _title(svc: NutriCartService, view: SessionView, recipe_id: str) -> str:
+    recipe = _recipe(svc, view, recipe_id)
+    return recipe.title if recipe is not None else recipe_id
 
 
 def _profile(result: PlanResult) -> None:
@@ -156,6 +409,10 @@ def _profile(result: PlanResult) -> None:
         ("Diet", DIET_LABELS[profile.diet]),
         ("Allergens", allergens),
         ("Also excluded", ", ".join(sorted(profile.exclusions)) or "none"),
+        (
+            "Preferences (rank only)",
+            ", ".join(RECIPE_TAG_LABELS[tag] for tag in sorted(profile.preferences)) or "none",
+        ),
         (
             "Meals",
             ", ".join(
@@ -180,8 +437,8 @@ def _profile(result: PlanResult) -> None:
         st.warning(plain(question))
 
 
-def _recipes(svc: NutriCartService, result: PlanResult) -> None:
-    recipes = svc.recipes
+def _recipes(svc: NutriCartService, result: PlanResult, view: SessionView | None) -> None:
+    recipes = {**svc.recipes, **({v.id: v for v in view.variants} if view else {})}
     if result.plan is not None:
         st.subheader("The week")
         st.dataframe(
@@ -259,7 +516,9 @@ def _nutrition(result: PlanResult) -> None:
     st.caption(f"Repair rounds: {plan.repair_rounds}.")
 
 
-def _shopping(svc: NutriCartService, result: PlanResult, mode: Mode) -> None:
+def _shopping(
+    svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionView | None
+) -> None:
     shopping_list = result.shopping_list
     if shopping_list is None:
         st.write("A shopping list is made only for a plan that passed every check.")
@@ -286,11 +545,29 @@ def _shopping(svc: NutriCartService, result: PlanResult, mode: Mode) -> None:
             }
         )
     st.dataframe(rows, hide_index=True, width="stretch")
+    if view is None:
+        st.download_button(
+            "Download the list (CSV)",
+            data=svc.shopping_csv(result),
+            file_name="nutricart-shopping-list.csv",
+            mime="text/csv",
+        )
+        return
+    if not view.approved:
+        st.info(_DRAFT)
+    else:
+        st.download_button(
+            "Download the list (CSV)",
+            data=svc.session_csv(view.id),
+            file_name="nutricart-shopping-list.csv",
+            mime="text/csv",
+        )
     st.download_button(
-        "Download the list (CSV)",
-        data=svc.shopping_csv(result),
-        file_name="nutricart-shopping-list.csv",
-        mime="text/csv",
+        "Add to note: the intake note with the agreed changes",
+        data=svc.note_with_changes(view.id),
+        file_name="nutricart-note.txt",
+        mime="text/plain",
+        help="NutriCart keeps nothing after the session. Keep this in your own records.",
     )
 
 
@@ -298,7 +575,7 @@ def _trace(spans: Sequence[Mapping[str, JsonValue]]) -> None:
     if not spans:
         st.write("No trace is held for this run: tracing is off or the run is too old.")
         return
-    steps = [span for span in spans if span.get("step") == "run" or _is_step(span)]
+    steps = [span for span in spans if span.get("step") in ("run", "turn") or _is_step(span)]
     st.subheader("Steps")
     st.dataframe(
         [
@@ -313,7 +590,7 @@ def _trace(spans: Sequence[Mapping[str, JsonValue]]) -> None:
         hide_index=True,
         width="stretch",
     )
-    calls = [span for span in spans if not (span.get("step") == "run" or _is_step(span))]
+    calls = [span for span in spans if not (span.get("step") in ("run", "turn") or _is_step(span))]
     if calls:
         st.subheader("External calls")
         counts = Counter(str(span.get("step")) for span in calls)

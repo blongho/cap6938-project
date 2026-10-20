@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T21:51:44+00:00",
+  "request_sha256": "8678f93b38abdf9f5ce9b8b63b9c9fabeedd5c3a9a506fe69d039ede10e425da",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":2200,\"diets\":[],\"allergies\":[\"seafood\"],\"avoid\":[],\"likes\":[],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":7,\"snack\":null},\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.0001188",
+      "tokens_in": 1100,
+      "tokens_out": 121
+    }
+  }
+}

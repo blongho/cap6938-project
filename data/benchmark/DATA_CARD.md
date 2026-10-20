@@ -52,7 +52,14 @@ drift.
 - **Writing.** Each note was written in a dietitian's shorthand: abbreviations, synonyms
   ("plant-based", "coeliac", "pesco-vegetarian") and different orders of facts.
 - **Annotation.** Each note's facts were annotated in the note's own words: servings, energy,
-  diets, allergies, foods to avoid, meals and macronutrients.
+  diets, allergies, foods to avoid, likes, meals and macronutrients.
+- **Preferences** (added 2026-10-19, build step 9). A like is a cuisine, kind of dish or way of
+  cooking the note says the client likes, asks for or needs. Likes were mapped to recipe tags
+  with the word list in `data/recipes/tags.yaml`, so "Asian stir-fries" is Chinese, Japanese,
+  Thai and Vietnamese, and "a Mediterranean style" is Mediterranean, Greek and Spanish. Diets,
+  calorie targets and macronutrient percentages are not likes. 38 notes carry preferences: all
+  33 tagged `preference` and five others that state one in passing, such as "busy weeks, so
+  meals must be simple".
 - **Mapping.** The annotation was mapped through the knowledge graph by the same deterministic
   rules the parser uses (ADR-020). These rules cover synonyms, ambiguous words and several
   diets in one note.
@@ -133,9 +140,10 @@ drift.
   objective and computed.
 - **Completeness.** Every library recipe of the judged meal type is graded, so no system's
   ranking is favoured by the pool.
-- **Limitation.** NutriCart's profile does not yet carry preferences, and retrieval queries
-  depend only on diet and meal slot. These judgments therefore measure how much a ranking
-  ignores the note's preferences, until a later step uses them.
+- **Limitation.** The profile carries preferences as recipe tags since build step 9, and one
+  reranker signal is the share of preferences a recipe is tagged with. The fit grades were
+  judged recipe by recipe, not from the tags, but the two agree often, so the preference
+  signal's score on these judgments is partly by construction. The report must say so.
 
 ### Scripted conversations
 

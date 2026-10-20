@@ -31,6 +31,7 @@ def extraction(**changes: Any) -> IntakeExtraction:
         "diets": [],
         "allergies": [],
         "avoid": [],
+        "likes": [],
         "meals": NO_MEALS,
         "macros": None,
     }
@@ -242,3 +243,88 @@ def test_no_allergy_word_is_ever_silently_dropped(phrase: str) -> None:
         or profile.diet != "omnivore"
         or (profile.ambiguities)
     )
+
+
+@pytest.mark.parametrize(
+    ("like", "tags"),
+    [
+        ("Mexican food", {"mexican"}),
+        ("quick weeknight dinners", {"quick"}),
+        ("soups and salads for lunch", {"soup", "salad"}),
+        ("Asian stir-fries and noodle dishes", {"chinese", "japanese", "thai", "vietnamese"}),
+        ("higher-protein lunches", {"high-protein"}),
+        ("a Mediterranean style of eating", {"mediterranean", "greek", "spanish"}),
+        ("hearty comfort food", {"comfort"}),
+        ("Middle Eastern dishes", {"middle-eastern"}),
+    ],
+)
+def test_likes_map_to_recipe_tags(builder: ProfileBuilder, like: str, tags: set[str]) -> None:
+    profile = build(builder, likes=[like])
+    assert profile.preferences == tags
+    assert profile.ambiguities == ()
+
+
+def test_a_like_without_a_tag_is_dropped_without_a_question(builder: ProfileBuilder) -> None:
+    profile = build(builder, likes=["food her grandmother made", "anything colourful"])
+    assert profile.preferences == frozenset()
+    assert profile.ambiguities == ()
+
+
+def test_a_preference_never_changes_what_is_forbidden(builder: ProfileBuilder) -> None:
+    plain = build(builder, allergies=["peanuts"], avoid=["mushrooms"])
+    liked = build(builder, allergies=["peanuts"], avoid=["mushrooms"], likes=["Thai curries"])
+    assert liked.preferences == {"thai", "curry"}
+    assert liked.model_copy(update={"preferences": frozenset()}) == plain
+
+
+@pytest.mark.parametrize(
+    ("phrase", "exclusion"), [("all legumes", "legume"), ("any mushrooms", "mushroom")]
+)
+def test_a_quantifier_before_a_food_does_not_hide_it(
+    builder: ProfileBuilder, phrase: str, exclusion: str
+) -> None:
+    assert build(builder, avoid=[phrase]).exclusions == {exclusion}
+
+
+def test_a_food_listed_as_allergy_and_avoidance_is_read_once(builder: ProfileBuilder) -> None:
+    profile = build(builder, allergies=["seafood"], avoid=["seafood"])
+    assert profile.allergens == {"fish", "shellfish"}
+    assert profile.exclusions == frozenset()
+
+
+@pytest.mark.parametrize("phrase", ["Ketogenic diet", "low-carb plan"])
+def test_a_diet_named_with_diet_or_plan_is_recognised(builder: ProfileBuilder, phrase: str) -> None:
+    profile = build(builder, diets=[phrase])
+    assert profile.diet == "low_carb"
+    assert profile.ambiguities == ()
+
+
+@pytest.mark.parametrize(
+    ("request_words", "exclusions"),
+    [
+        ("nuts of any kind", {"tree nut", "peanut"}),
+        ("red meat", {"meat"}),
+        ("gluten", {"wheat", "barley", "rye", "oats"}),
+        ("all legumes", {"legume"}),
+    ],
+)
+def test_a_revision_request_to_avoid_maps_like_a_dislike(
+    builder: ProfileBuilder, request_words: str, exclusions: set[str]
+) -> None:
+    assert builder.exclusions_for(request_words) == exclusions
+
+
+@pytest.mark.parametrize(
+    ("food", "allergens"),
+    [
+        ("peanut butter", {"peanut"}),
+        ("a little cheese", {"milk"}),
+        ("tree nuts", {"tree_nut"}),
+        ("seafood", {"fish", "shellfish"}),
+        ("kiwi", set()),
+    ],
+)
+def test_a_loosening_names_the_allergy_its_food_belongs_to(
+    builder: ProfileBuilder, food: str, allergens: set[str]
+) -> None:
+    assert builder.allergens_named(food) == allergens

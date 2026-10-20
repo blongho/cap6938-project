@@ -1,0 +1,24 @@
+{# SPDX-FileCopyrightText: 2026 Longho Bernard #}
+{# SPDX-License-Identifier: MIT #}
+<plan>
+{{ plan }}
+</plan>
+<conversation>
+{% for turn in history %}
+Dietitian: {{ turn.message }}
+NutriCart: {{ turn.reply }}
+{% else %}
+(none yet)
+{% endfor %}
+</conversation>
+<request>
+{{ request }}
+</request>
+<results>
+{% for result in results %}
+{{ loop.index }}. {{ result }}
+{% else %}
+(no actions yet this turn)
+{% endfor %}
+</results>
+Actions left this turn: {{ left }}.{% if left == 0 %} Reply now.{% endif %}

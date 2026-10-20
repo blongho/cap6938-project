@@ -28,6 +28,7 @@ VALID_EXTRACTION: dict[str, object] = {
     "diets": ["vegetarian"],
     "allergies": ["dairy"],
     "avoid": ["mushrooms"],
+    "likes": [],
     "meals": {"breakfast": None, "lunch": None, "dinner": 5, "snack": None},
     "macros": None,
 }
@@ -178,3 +179,22 @@ class HashingEmbedder:
                 rows[row, digest[1] % self.dimension] += 0.5
         norms = np.linalg.norm(rows, axis=1, keepdims=True)
         return (rows / np.where(norms == 0, 1, norms)).astype(np.float32)
+
+
+class OverlapScorer:
+    """A deterministic cross-encoder double: the logit is the count of shared words."""
+
+    def __init__(self, name: str = "overlap-test") -> None:
+        self.name = name
+        self.calls: list[str] = []
+
+    def score(self, query: str, documents: Sequence[str]) -> NDArray[np.float32]:
+        self.calls.append(query)
+        words = set(query.lower().replace(".", " ").replace(",", " ").split())
+        return np.asarray(
+            [
+                len(words & set(doc.lower().replace(".", " ").replace(",", " ").split()))
+                for doc in documents
+            ],
+            dtype=np.float32,
+        )

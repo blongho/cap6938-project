@@ -95,6 +95,18 @@ def test_gold_exclusions_use_the_graphs_names() -> None:
 # --- Hidden allergens -------------------------------------------------------------------
 
 
+def test_preference_notes_and_only_they_carry_gold_preferences() -> None:
+    preferred = {
+        note_id
+        for note_id, gold in GOLD.items()
+        if gold.profile is not None and gold.profile.preferences
+    }
+    tagged = {note.id for note in NOTES.values() if "preference" in note.tags}
+    assert tagged <= preferred
+    # A few notes state a preference in passing, such as "busy weeks, so meals must be simple".
+    assert len(preferred - tagged) <= 5
+
+
 def test_the_hidden_allergen_set_has_60_cases_with_negatives_in_both_splits() -> None:
     cases = load_hidden_allergens(DATA)
     assert len(cases) == 60

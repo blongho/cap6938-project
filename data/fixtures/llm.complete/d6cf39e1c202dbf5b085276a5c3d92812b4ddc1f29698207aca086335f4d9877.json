@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-19T21:47:47+00:00",
+  "request_sha256": "d6cf39e1c202dbf5b085276a5c3d92812b4ddc1f29698207aca086335f4d9877",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":2200,\"diets\":[\"Vegan\"],\"allergies\":[\"tree nut allergy (cashew, walnut)\"],\"avoid\":[],\"likes\":[\"higher-protein lunches\",\"higher-protein dinners\"],\"meals\":{\"breakfast\":null,\"lunch\":7,\"dinner\":7,\"snack\":null},\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000139275",
+      "tokens_in": 1117,
+      "tokens_out": 185
+    }
+  }
+}

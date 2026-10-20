@@ -169,5 +169,11 @@
     "yogurt-honey-walnuts",
     "yogurt-mango-lassi-bowl",
     "zucchini-noodles-pesto-chicken"
-  ]
+  ],
+  "cross_encoder": {
+    "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "repository": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "revision": "a09144355adeed5f58c8ed011d209bf8ee5a1fec",
+    "relevance_sha256": "7d9b12ce17c0cafffe01e3d85448d51b460fdea2e63fffbe0e056fa2b9f9cae9"
+  }
 }
