@@ -32,6 +32,7 @@ from nutricart.domain.models import (
     Mode,
     PlanAction,
     PlanResult,
+    ProductMatch,
     Recipe,
     RemoveIngredient,
     SessionView,
@@ -72,6 +73,10 @@ _FLAG_TEXT: Final[Mapping[str, str]] = {
     "low_preference": "matches none of the client's preferences",
 }
 _DRAFT: Final = "Draft: approve the plan in the Review tab to export the list."
+_PANTRY: Final = (
+    "Staples most kitchens keep. The week needs only the amount shown, so buy one only if "
+    "it is missing."
+)
 
 
 def plain(text: str) -> str:
@@ -559,21 +564,24 @@ def _shopping(
         if mode == "offline":
             st.info(_OFFLINE_PRODUCTS)
         st.caption(_STORE_NOTICE)
-    rows = []
+    rows: dict[bool, list[dict[str, str | float | None]]] = {False: [], True: []}
     for item in shopping_list.items:
         match = matches.get(item)
-        rows.append(
+        rows[item.pantry].append(
             {
                 "Item": item.name,
-                "Quantity": format_quantity(item.quantity),
-                "Unit": item.unit,
+                "Needed": f"{format_quantity(item.quantity)} {item.unit}",
+                "Buy": _buy(match),
                 "Product": match.description if match and match.matched else "",
-                "Size": match.size if match and match.size else "",
-                "Packages": match.packages if match and match.packages else None,
                 "Confidence": round(match.confidence, 2) if match and match.matched else None,
             }
         )
-    st.dataframe(rows, hide_index=True, width="stretch")
+    st.subheader("To buy")
+    st.dataframe(rows[False], hide_index=True, width="stretch")
+    if rows[True]:
+        st.subheader("Check the pantry")
+        st.caption(_PANTRY)
+        st.dataframe(rows[True], hide_index=True, width="stretch")
     if view is None:
         st.download_button(
             "Download the list (CSV)",
@@ -598,6 +606,14 @@ def _shopping(
         mime="text/plain",
         help="NutriCart keeps nothing after the session. Keep this in your own records.",
     )
+
+
+def _buy(match: ProductMatch | None) -> str:
+    """Whole packages of the matched product: a store sells a jar, not the recipes' teaspoon."""
+    if match is None or match.packages is None:
+        return ""
+    count = match.packages
+    return f"{count} x {match.size}" if match.size else f"{count} package{'s' * (count > 1)}"
 
 
 def _trace(spans: Sequence[Mapping[str, JsonValue]]) -> None:

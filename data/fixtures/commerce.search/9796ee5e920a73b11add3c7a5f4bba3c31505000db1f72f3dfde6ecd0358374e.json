@@ -1,7 +1,7 @@
 {
   "namespace": "commerce.search",
   "recorded_at": "2026-10-19T00:00:00+00:00",
-  "request_sha256": "1749604c943c80082acae05817468a9dac9aec684c2217fb38a2189ee2c5d213",
+  "request_sha256": "9796ee5e920a73b11add3c7a5f4bba3c31505000db1f72f3dfde6ecd0358374e",
   "response": {
     "products": [
       {
@@ -11,6 +11,6 @@
         "size": "1.37 oz"
       }
     ],
-    "term": "turmeric"
+    "term": "ground turmeric"
   }
 }

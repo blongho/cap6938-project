@@ -473,6 +473,9 @@ class ShoppingSettings(Section):
         spoon_limit_tbsp: Spoon measures above this many tablespoons are bought by the fluid
             ounce instead, so a week's olive oil reads 25 fl oz rather than 49 tbsp.
         not_bought: Knowledge-graph ingredients left off the list, such as tap water.
+        pantry: Knowledge-graph ingredients most kitchens keep, such as salt and spices. They
+            stay on the list, matched like any item, under "check the pantry" rather than
+            "to buy", because one jar lasts many weeks.
     """
 
     ounce_step: PositiveFloat
@@ -482,6 +485,7 @@ class ShoppingSettings(Section):
     tablespoon_step: PositiveFloat
     spoon_limit_tbsp: PositiveFloat
     not_bought: frozenset[Annotated[str, Field(min_length=1)]]
+    pantry: frozenset[Annotated[str, Field(min_length=1)]]
 
 
 class CommerceSettings(Section):

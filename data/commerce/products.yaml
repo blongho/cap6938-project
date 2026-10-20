@@ -6,11 +6,11 @@
 # adapter returns. None of this comes from Kroger or any other store: Kroger's terms forbid
 # keeping its responses, so offline mode shows these placeholders, labelled as such.
 #
-# Each term is a shopping-list item name (the knowledge graph's label, lower case). Each
-# product is [name, size]; its description is the brand followed by the name, as stores
-# write them, and its id is derived from the description. Some terms carry a product in a
-# form the item does not ask for, such as garlic powder, so offline runs show the matcher
-# passing over it.
+# Each term is a shopping-list item name: the knowledge graph's buy-as name, else its label,
+# in lower case. Each product is [name, size]; its description is the brand followed by the
+# name, as stores write them, and its id is derived from the description. Some terms carry a
+# product in a form the item does not ask for, such as garlic powder or cinnamon sticks, so
+# offline runs show the matcher passing over it.
 
 written: 2026-10-19
 brand: Demo Market
@@ -36,7 +36,6 @@ products:
   beef broth: [[Beef Broth, 32 fl oz]]
   bell pepper: [[Red Bell Pepper, 1 each]]
   black beans: [[Black Beans, 15 oz]]
-  black pepper: [[Ground Black Pepper, 3 oz]]
   blueberry:
     - [Fresh Blueberries, 6 oz]
     - [Frozen Blueberries, 16 oz]
@@ -51,11 +50,11 @@ products:
   cabbage: [[Green Cabbage, 2 lb]]
   caesar dressing: [[Caesar Dressing, 16 fl oz]]
   canned tomatoes: [[Canned Diced Tomatoes, 14.5 oz]]
-  cardamom: [[Ground Cardamom, 1.75 oz]]
   carrot: [[Carrots, 2 lb]]
   cashew: [[Whole Cashews, 16 oz]]
   cauliflower: [[Cauliflower, 1 each]]
   celery: [[Celery Bunch, 2 lb]]
+  certified gluten-free oats: [[Certified Gluten-Free Rolled Oats, 32 oz]]
   cheddar: [[Sharp Cheddar Cheese, 8 oz]]
   chia seeds: [[Chia Seeds, 12 oz]]
   chicken: [[Boneless Skinless Chicken Breasts, 2 lb]]
@@ -63,13 +62,11 @@ products:
   chickpea: [[Chickpeas Garbanzo Beans, 15.5 oz]]
   chili powder: [[Chili Powder, 2.5 oz]]
   cilantro: [[Fresh Cilantro Bunch, 2 oz]]
-  cinnamon: [[Ground Cinnamon, 2.37 oz]]
   cocoa powder: [[Unsweetened Cocoa Powder, 8 oz]]
   coconut: [[Shredded Coconut, 7 oz]]
   coconut milk: [[Coconut Milk, 13.5 fl oz]]
   coconut oil: [[Virgin Coconut Oil, 14 fl oz]]
   cod: [[Atlantic Cod Fillets, 1 lb]]
-  coriander seed: [[Whole Coriander Seed, 1.25 oz]]
   corn: [[Sweet Corn Kernels, 12 oz]]
   corn tortilla: [[Yellow Corn Tortillas, 30 ct]]
   cornmeal: [[Yellow Cornmeal, 24 oz]]
@@ -80,7 +77,6 @@ products:
   cream: [[Heavy Whipping Cream, 16 fl oz]]
   cream cheese: [[Cream Cheese, 8 oz]]
   cucumber: [[Cucumber, 1 each]]
-  cumin: [[Ground Cumin, 1.5 oz]]
   curry powder: [[Curry Powder, 1.75 oz]]
   dill:
     - [Fresh Dill, 0.75 oz]
@@ -98,12 +94,24 @@ products:
   garlic:
     - [Fresh Garlic Bulbs, 8 oz]
     - [Garlic Powder, 3 oz]
-  ginger: [[Fresh Ginger Root, 4 oz]]
-  certified gluten-free oats: [[Certified Gluten-Free Rolled Oats, 32 oz]]
+  ginger root:
+    - [Fresh Ginger Root, 4 oz]
+    - [Ground Ginger, 1.5 oz]
   greek yogurt: [[Plain Nonfat Greek Yogurt, 32 oz]]
   green beans: [[Fresh Green Beans, 1 lb]]
   green lentils: [[Green Lentils, 16 oz]]
   ground beef: [[Lean Ground Beef 93/7, 1 lb]]
+  ground black pepper: [[Ground Black Pepper, 3 oz]]
+  ground cardamom: [[Ground Cardamom, 1.75 oz]]
+  ground cinnamon:
+    - [Ground Cinnamon, 2.37 oz]
+    - [Cinnamon Sticks, 0.75 oz]
+  ground coriander:
+    - [Ground Coriander, 1.25 oz]
+    - [Whole Coriander Seed, 1.25 oz]
+  ground cumin: [[Ground Cumin, 1.5 oz]]
+  ground nutmeg: [[Ground Nutmeg, 1.1 oz]]
+  ground turmeric: [[Ground Turmeric, 1.37 oz]]
   halibut: [[Pacific Halibut Fillets, 1 lb]]
   ham: [[Sliced Deli Ham, 9 oz]]
   honey: [[Pure Clover Honey, 12 oz]]
@@ -130,7 +138,6 @@ products:
   mushroom: [[White Mushrooms, 8 oz]]
   mussel: [[Live Mussels, 2 lb]]
   mustard: [[Dijon Mustard, 12 oz]]
-  nutmeg: [[Ground Nutmeg, 1.1 oz]]
   nutritional yeast: [[Nutritional Yeast Flakes, 4.5 oz]]
   oats: [[Old Fashioned Rolled Oats, 42 oz]]
   olive oil:
@@ -192,14 +199,13 @@ products:
   tomato paste: [[Tomato Paste, 6 oz]]
   tuna: [[Skipjack Tuna in Water, 5 oz]]
   turkey: [[Lean Ground Turkey, 1 lb]]
-  turmeric: [[Ground Turmeric, 1.37 oz]]
   vanilla extract: [[Pure Vanilla Extract, 2 fl oz]]
   vegetable broth: [[Vegetable Broth, 32 fl oz]]
   vegetable oil: [[Vegetable Oil, 48 fl oz]]
   vinegar: [[Distilled White Vinegar, 32 fl oz]]
   walnut: [[Walnut Halves, 16 oz]]
-  white beans: [[Great Northern White Beans, 15.5 oz]]
   wheat flour: [[All Purpose Wheat Flour, 5 lb]]
   whey: [[Unflavored Whey Protein, 2 lb]]
+  white beans: [[Great Northern White Beans, 15.5 oz]]
   yogurt: [[Plain Whole Milk Yogurt, 32 oz]]
   zucchini: [[Zucchini, 1 each]]

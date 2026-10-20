@@ -4,11 +4,15 @@
 
 Each planned meal contributes its recipe's lines times ``scale * servings / recipe servings``:
 the scale is one person's portion and the household eats ``servings`` of them. Lines are
-merged by knowledge-graph ingredient, so "whole milk" and "milk" become one item named by
-the graph's label. Each item is then put in the unit a shopper buys it by and rounded up
-(:mod:`nutricart.shopping.units`). Where an ingredient's lines use units of different kinds,
-they are converted through the committed nutrient table's gram weights, the same weights
-the verifier used, so the list and the nutrition check agree on every quantity.
+merged by knowledge-graph ingredient, so "whole milk" and "milk" become one item, named for
+what a shopper looks for: the graph's buy-as name, else its label. Each item is then put in
+the unit a shopper buys it by and rounded up (:mod:`nutricart.shopping.units`). Where an
+ingredient's lines use units of different kinds, they are converted through the committed
+nutrient table's gram weights, the same weights the verifier used, so the list and the
+nutrition check agree on every quantity.
+
+Pantry staples, such as salt, spices and oil, stay on the list but come last, marked to check
+before buying: the week needs a teaspoon, and the jar a kitchen already has usually covers it.
 """
 
 from collections.abc import Callable, Mapping
@@ -58,7 +62,7 @@ def build_shopping_list(
     name_of: Callable[[str], str],
     settings: ShoppingSettings,
 ) -> ShoppingList:
-    """Merge, scale and round the week's ingredients, sorted by name.
+    """Merge, scale and round the week's ingredients, sorted by name with the pantry last.
 
     Args:
         plan: The verified week.
@@ -66,7 +70,7 @@ def build_shopping_list(
         recipes: Every recipe, by id.
         table: The nutrient table, for gram weights when units must be converted.
         name_of: The display name of a knowledge-graph ingredient.
-        settings: Rounding steps and ingredients that are never bought.
+        settings: Rounding steps, ingredients never bought and pantry staples.
 
     Raises:
         ConfigError: A line needs a gram weight the nutrient table lacks.
@@ -86,7 +90,9 @@ def build_shopping_list(
             need.lines.append((line, line.quantity * factor))
             need.recipe_ids[recipe.id] = None
     items = [_item(need, table, settings) for need in needs.values()]
-    return ShoppingList(items=tuple(sorted(items, key=lambda item: (item.name, item.unit))))
+    return ShoppingList(
+        items=tuple(sorted(items, key=lambda item: (item.pantry, item.name, item.unit)))
+    )
 
 
 def _item(
@@ -119,6 +125,7 @@ def _item(
         kg_id=need.kg_id,
         grams=grams.quantize(_GRAM, rounding=ROUND_HALF_EVEN),
         recipe_ids=tuple(need.recipe_ids),
+        pantry=need.kg_id in settings.pantry,
     )
 
 

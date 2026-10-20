@@ -123,6 +123,10 @@ All notable changes to this project are documented here. The format follows
   how long the last one took. Each run and turn logs `run.completed` or `turn.completed`
   with its duration, mode and trace id, and the demo now writes the same JSON logs as the
   API.
+- Shopping list (ADR-035): a `buy_as` name for spices sold in several forms, so a teaspoon of
+  cinnamon matches ground cinnamon rather than cinnamon sticks; "Needed" and "Buy" columns in
+  the demo; pantry staples (`shopping.pantry`) listed last under "Check the pantry", with a
+  `section` column in the CSV.
 
 ### Changed
 

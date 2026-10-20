@@ -44,6 +44,13 @@ def test_the_list_without_a_store() -> None:
     assert (first["item"], first["quantity"], first["unit"]) == ("lentils", "1.5", "lb")
     assert first["recipes"] == "'=HYPERLINK(evil) lentil soup"
     assert (second["store_product_id"], second["packages"]) == ("", "")
+    assert first["section"] == "to buy"
+
+
+def test_pantry_staples_are_marked_in_the_section_column() -> None:
+    salt = ShoppingItem(name="salt", quantity=Decimal("0.25"), unit="tsp", pantry=True)
+    text = shopping_csv(ShoppingList(items=(ONION, salt)), recipes={}, commerce=None)
+    assert [row["section"] for row in rows(text)] == ["to buy", "pantry"]
 
 
 def test_matches_add_only_the_product_id_and_packages() -> None:

@@ -1,7 +1,7 @@
 {
   "namespace": "commerce.search",
   "recorded_at": "2026-10-19T00:00:00+00:00",
-  "request_sha256": "350c764c08a1636319a3c0b08bdb2324f487c1adae27756ee3dce44b1b495af6",
+  "request_sha256": "0990ccc13eea2214e9f74c7e37322ee751683d58470b3d90927658c937975d78",
   "response": {
     "products": [
       {
@@ -11,6 +11,6 @@
         "size": "3 oz"
       }
     ],
-    "term": "black pepper"
+    "term": "ground black pepper"
   }
 }

@@ -130,6 +130,21 @@ def test_the_matcher_prefers_the_food_over_another_form(settings: Settings) -> N
     assert shelf.searches == [("garlic", None, settings.commerce.search_limit)]
 
 
+def test_a_buy_as_name_passes_over_a_smaller_package_in_another_form(
+    settings: Settings,
+) -> None:
+    # Sticks fit a teaspoon better by size, but the list asks for ground cinnamon.
+    products = [("Ground Cinnamon", "2.37 oz"), ("Cinnamon Sticks", "0.75 oz")]
+    shelf = Shelf({"ground cinnamon": products, "cinnamon": products})
+    plain = item("cinnamon", "1", "tsp", grams="2.6")
+    ground = item("ground cinnamon", "1", "tsp", grams="2.6")
+    matcher = ProductMatcher(shelf, settings.commerce)
+    assert matcher.match(ShoppingList(items=(plain,))).matches[0].size == "0.75 oz"
+    [match] = matcher.match(ShoppingList(items=(ground,))).matches
+    assert match.description == "Acme Ground Cinnamon"
+    assert match.packages == 1
+
+
 def test_an_item_with_only_wrong_products_stays_unmatched(settings: Settings) -> None:
     shelf = Shelf({"garlic": [("Garlic Powder", "3 oz")], "milk": [("Oat Drink", "64 fl oz")]})
     items = (item("garlic", "3", "clove"), item("milk", "20", "fl oz"))

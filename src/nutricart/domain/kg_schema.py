@@ -68,11 +68,15 @@ class IngredientDefinition(_Source):
     Allergens and diet violations are declared only at the root of a family, such as milk.
     Everything that ``is_a`` the root or is ``derived_from`` it inherits them, so a new cheese
     needs no allergen line of its own.
+
+    ``buy_as`` names the form to buy when stores sell the food in several forms and the
+    recipes use one, such as ground cinnamon rather than cinnamon sticks.
     """
 
     id: KgId
     label: Text
     aliases: tuple[Alias, ...] = ()
+    buy_as: Text | None = None
     is_a: tuple[KgId, ...] = ()
     derived_from: tuple[KgId, ...] = ()
     contains_allergen: tuple[KgId, ...] = ()
@@ -86,6 +90,8 @@ class IngredientDefinition(_Source):
             raise ValueError(f"{self.id} cannot be related to itself")
         if (related or self.contains_allergen or self.violates_diet) and not self.refs:
             raise ValueError(f"{self.id} declares relations, so it must cite at least one ref")
+        if self.buy_as is not None and self.buy_as.casefold() == self.label.casefold():
+            raise ValueError(f"{self.id} buy_as repeats the label; leave it out")
         return self
 
 

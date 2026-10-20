@@ -88,8 +88,9 @@ class KnowledgeGraph:
         composition: ``is_a`` and ``derived_from`` edges only, pointing child to parent.
         diet_includes: Diet inclusion edges, pointing a diet to the diets it includes.
         labels: Display label of every node key.
-        names: Normalized id, label or alias to ingredient id.
+        names: Normalized id, label, alias or buy-as name to ingredient id.
         aliases: Declared aliases per ingredient id, for export.
+        buy_as: The form to buy, per ingredient that declares one.
         allergen_roots: Allergen id to the ingredient ids that contain it directly.
         diet_roots: Diet id to the ingredient ids that break it directly.
         references: Citation keys to citations.
@@ -103,6 +104,7 @@ class KnowledgeGraph:
     labels: Mapping[str, str]
     names: Mapping[str, str]
     aliases: Mapping[str, tuple[str, ...]]
+    buy_as: Mapping[str, str]
     allergen_roots: Mapping[str, tuple[str, ...]]
     diet_roots: Mapping[str, tuple[str, ...]]
     references: Mapping[str, str]
@@ -117,6 +119,10 @@ class KnowledgeGraph:
     def label(self, kind: NodeKind, kg_id: str) -> str:
         """Display label of a node."""
         return self.labels[node_key(kind, kg_id)]
+
+    def buy_name(self, kg_id: str) -> str:
+        """What a shopper looks for: the ingredient's buy-as name, else its label."""
+        return self.buy_as.get(kg_id) or self.label(NodeKind.INGREDIENT, kg_id)
 
     def diets_in_force(self, diet: str) -> tuple[str, ...]:
         """The diet itself, then every diet it includes, nearest first."""
@@ -232,6 +238,7 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
     diet_roots: dict[str, list[str]] = {item: [] for item in diet_ids}
     names: dict[str, str] = {}
     aliases: dict[str, tuple[str, ...]] = {}
+    buy_as: dict[str, str] = {}
 
     for ingredient in catalog.ingredients:
         source = node_key(NodeKind.INGREDIENT, ingredient.id)
@@ -264,9 +271,11 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
                     diet_roots[target].append(ingredient.id)
 
         aliases[ingredient.id] = ingredient.aliases
-        for name in {
-            normalize_name(n) for n in (ingredient.id, ingredient.label, *ingredient.aliases)
-        }:
+        own = (ingredient.id, ingredient.label, *ingredient.aliases)
+        if ingredient.buy_as is not None:
+            buy_as[ingredient.id] = ingredient.buy_as
+            own = (*own, ingredient.buy_as)
+        for name in {normalize_name(n) for n in own}:
             owner = names.setdefault(name, ingredient.id)
             if owner != ingredient.id:
                 problem(
@@ -309,6 +318,7 @@ def load_knowledge_graph(kg_dir: Path) -> KnowledgeGraph:
         labels=labels,
         names=names,
         aliases=aliases,
+        buy_as=buy_as,
         allergen_roots={key: tuple(value) for key, value in allergen_roots.items()},
         diet_roots={key: tuple(value) for key, value in diet_roots.items()},
         references=dict(catalog.references),

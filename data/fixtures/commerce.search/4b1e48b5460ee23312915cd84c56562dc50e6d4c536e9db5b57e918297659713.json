@@ -1,7 +1,7 @@
 {
   "namespace": "commerce.search",
   "recorded_at": "2026-10-19T00:00:00+00:00",
-  "request_sha256": "01305f3f197e1231c2ae17403a10ea42684995c0f33549d9cd7f747362972ce4",
+  "request_sha256": "4b1e48b5460ee23312915cd84c56562dc50e6d4c536e9db5b57e918297659713",
   "response": {
     "products": [
       {
@@ -11,6 +11,6 @@
         "size": "1.75 oz"
       }
     ],
-    "term": "cardamom"
+    "term": "ground cardamom"
   }
 }

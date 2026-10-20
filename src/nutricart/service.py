@@ -48,7 +48,7 @@ from nutricart.domain.models import (
     SwapRecipe,
     TurnResult,
 )
-from nutricart.kg.loader import KnowledgeGraph, NodeKind, load_knowledge_graph, normalize_name
+from nutricart.kg.loader import KnowledgeGraph, load_knowledge_graph, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.middleware.commerce import ManagedCommerce
 from nutricart.middleware.llm import ManagedLLM
@@ -533,7 +533,7 @@ class NutriCartService:
             planner=planner,
             recipes=recipes,
             table=table,
-            name_of=lambda kg_id: normalize_name(kg.label(NodeKind.INGREDIENT, kg_id)),
+            name_of=lambda kg_id: normalize_name(kg.buy_name(kg_id)),
             matcher=self._matcher(tracer),
             settings=settings,
             step=lambda name: _step(tracer, name),

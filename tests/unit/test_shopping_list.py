@@ -11,7 +11,7 @@ from hypothesis import strategies as st
 
 from nutricart.config import Settings, load_settings
 from nutricart.domain.models import MealPlan, NutrientTotals, PlannedMeal
-from nutricart.kg.loader import NodeKind, load_knowledge_graph, normalize_name
+from nutricart.kg.loader import load_knowledge_graph, normalize_name
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
 from nutricart.nutrition.verifier import line_grams
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
@@ -37,7 +37,7 @@ ZERO = NutrientTotals(kcal=Decimal(0), protein_g=Decimal(0), fat_g=Decimal(0), c
 
 
 def name_of(kg_id: str) -> str:
-    return normalize_name(KG.label(NodeKind.INGREDIENT, kg_id))
+    return normalize_name(KG.buy_name(kg_id))
 
 
 def week(*meals: tuple[str, str]) -> MealPlan:
@@ -167,7 +167,32 @@ def test_tap_water_is_never_bought(settings: Settings) -> None:
         settings=settings.shopping,
     )
     assert "water" not in {item.kg_id for item in listed.items}
-    assert [item.name for item in listed.items] == sorted(item.name for item in listed.items)
+    order = [(item.pantry, item.name) for item in listed.items]
+    assert order == sorted(order)
+
+
+def test_pantry_staples_stay_on_the_list_last_under_their_buy_name(settings: Settings) -> None:
+    recipe = next(
+        r for r in RECIPES.values() if any(line.kg_id == "cinnamon" for line in r.ingredients)
+    )
+    listed = build_shopping_list(
+        week((recipe.id, "1")),
+        servings=1,
+        recipes=RECIPES,
+        table=TABLE,
+        name_of=name_of,
+        settings=settings.shopping,
+    )
+    flags = [item.pantry for item in listed.items]
+    assert flags == sorted(flags)
+    assert not all(flags)
+    [cinnamon] = [item for item in listed.items if item.kg_id == "cinnamon"]
+    assert cinnamon.pantry
+    assert cinnamon.name == "ground cinnamon"
+
+
+def test_every_pantry_staple_is_a_graph_ingredient(settings: Settings) -> None:
+    assert settings.shopping.pantry <= KG.ingredient_ids
 
 
 @given(

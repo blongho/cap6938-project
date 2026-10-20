@@ -442,10 +442,12 @@ class MealProposal(FrozenModel):
 class ShoppingItem(FrozenModel):
     """One merged, purchasable line of the shopping list.
 
-    ``quantity`` is rounded up to an amount a shopper can buy. ``grams`` is the week's need
-    before rounding, so a store match can compare it with a package sized in another unit.
+    ``quantity`` is what the week's recipes need, rounded up to an amount a shopper can
+    measure; what to buy is the store match's packages. ``grams`` is the week's need before
+    rounding, so a store match can compare it with a package sized in another unit.
     ``recipe_ids`` lists the planned recipes that use the item, so a reviewer can trace every
-    line back to the meals that need it.
+    line back to the meals that need it. ``pantry`` marks a staple most kitchens keep, to
+    check before buying.
     """
 
     name: IngredientName
@@ -454,6 +456,7 @@ class ShoppingItem(FrozenModel):
     kg_id: KgId | None = None
     grams: Amount | None = None
     recipe_ids: tuple[RecipeId, ...] = ()
+    pantry: bool = False
 
 
 class ShoppingList(FrozenModel):

@@ -1,7 +1,7 @@
 {
   "namespace": "commerce.search",
   "recorded_at": "2026-10-19T00:00:00+00:00",
-  "request_sha256": "327006be08baf939fdcc9b2be88b058469e763445506c2e39945b1cec48d9fe9",
+  "request_sha256": "0cec074aaa2d69fd9e5ed9892a6429b5330308e668af3ef0a928eb601a0d3db5",
   "response": {
     "products": [
       {
@@ -11,6 +11,6 @@
         "size": "1.5 oz"
       }
     ],
-    "term": "cumin"
+    "term": "ground cumin"
   }
 }

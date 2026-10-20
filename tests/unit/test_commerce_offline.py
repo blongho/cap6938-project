@@ -11,7 +11,7 @@ from nutricart.codegen import COMMERCE_FIXTURES_PATH, render_commerce_fixtures
 from nutricart.config import Settings, load_settings
 from nutricart.domain.errors import CacheMiss
 from nutricart.domain.models import ProductSearchResult, StoreLocationId
-from nutricart.kg.loader import NodeKind, load_knowledge_graph, normalize_name
+from nutricart.kg.loader import load_knowledge_graph, normalize_name
 from nutricart.middleware.commerce import ManagedCommerce, search_key
 from nutricart.middleware.stack import build_fixture_store, build_invoker
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
@@ -69,7 +69,7 @@ def test_the_key_covers_every_argument() -> None:
 def test_the_catalogue_stocks_every_ingredient_the_library_buys(offline: Settings) -> None:
     kg = load_knowledge_graph(PROJECT_ROOT / "data" / "kg")
     bought = {
-        normalize_name(kg.label(NodeKind.INGREDIENT, line.kg_id))
+        normalize_name(kg.buy_name(line.kg_id))
         for recipe in load_recipes(PROJECT_ROOT / "data" / RECIPES_FILE)
         for line in recipe.ingredients
         if line.kg_id and line.kg_id not in offline.shopping.not_bought

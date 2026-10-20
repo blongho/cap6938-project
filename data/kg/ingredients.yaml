@@ -8,6 +8,10 @@
 #   contains_allergen  an allergen class from allergens.yaml that the ingredient itself contains
 #   violates_diet      a diet from diets.yaml that the ingredient itself breaks
 #
+# buy_as names the form a shopper should buy when stores sell the food in several forms and
+# the recipes use one: a teaspoon of cinnamon is ground cinnamon, not cinnamon sticks. The
+# shopping list and store search use it in place of the label.
+#
 # Allergens and diet violations flow down from a family root to everything that is_a it or is
 # derived_from it, so only the root carries contains_allergen or violates_diet. Every entry
 # with a relation cites at least one key from `references`.
@@ -211,7 +215,7 @@ ingredients:
   - {id: brussels_sprouts, label: Brussels sprouts}
   - {id: beet, label: Beet, aliases: [beets, beetroot]}
   - {id: butternut_squash, label: Butternut squash}
-  - {id: ginger, label: Ginger, aliases: [fresh ginger, ginger root]}
+  - {id: ginger, label: Ginger, aliases: [fresh ginger, ginger root], buy_as: Ginger root}
   - {id: jalapeno, label: Jalapeño, aliases: [jalapenos]}
   - {id: chili_pepper, label: Chili pepper, aliases: [chili, chile pepper, red chili]}
   - {id: arugula, label: Arugula, aliases: [rocket]}
@@ -239,17 +243,17 @@ ingredients:
   - {id: rosemary, label: Rosemary}
   - {id: oregano, label: Oregano}
   - {id: bay_leaf, label: Bay leaf, aliases: [bay leaves]}
-  - {id: cumin, label: Cumin, aliases: [ground cumin]}
-  - {id: coriander_seed, label: Coriander seed, aliases: [ground coriander]}
+  - {id: cumin, label: Cumin, aliases: [ground cumin], buy_as: Ground cumin}
+  - {id: coriander_seed, label: Coriander seed, aliases: [ground coriander], buy_as: Ground coriander}
   - {id: paprika, label: Paprika, aliases: [smoked paprika]}
-  - {id: turmeric, label: Turmeric}
-  - {id: cinnamon, label: Cinnamon}
-  - {id: cardamom, label: Cardamom}
-  - {id: nutmeg, label: Nutmeg}
+  - {id: turmeric, label: Turmeric, buy_as: Ground turmeric}
+  - {id: cinnamon, label: Cinnamon, buy_as: Ground cinnamon}
+  - {id: cardamom, label: Cardamom, buy_as: Ground cardamom}
+  - {id: nutmeg, label: Nutmeg, buy_as: Ground nutmeg}
   - {id: cayenne, label: Cayenne, aliases: [cayenne pepper]}
   - {id: chili_powder, label: Chili powder}
   - {id: red_pepper_flakes, label: Red pepper flakes, aliases: [chili flakes, crushed red pepper]}
-  - {id: black_pepper, label: Black pepper, aliases: [pepper, ground black pepper]}
+  - {id: black_pepper, label: Black pepper, aliases: [pepper, ground black pepper], buy_as: Ground black pepper}
   - {id: salt, label: Salt, aliases: [sea salt, kosher salt]}
   - {id: curry_powder, label: Curry powder}
   - {id: garam_masala, label: Garam masala}

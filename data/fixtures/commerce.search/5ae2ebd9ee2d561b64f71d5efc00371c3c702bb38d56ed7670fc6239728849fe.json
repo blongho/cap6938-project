@@ -1,7 +1,7 @@
 {
   "namespace": "commerce.search",
   "recorded_at": "2026-10-19T00:00:00+00:00",
-  "request_sha256": "8aac0eeb307b2d8e77d736d8928282b822d85e751bea3b6438af5efd5761516d",
+  "request_sha256": "5ae2ebd9ee2d561b64f71d5efc00371c3c702bb38d56ed7670fc6239728849fe",
   "response": {
     "products": [
       {
@@ -11,6 +11,6 @@
         "size": "1.1 oz"
       }
     ],
-    "term": "nutmeg"
+    "term": "ground nutmeg"
   }
 }

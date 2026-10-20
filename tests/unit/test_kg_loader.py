@@ -123,6 +123,7 @@ def test_a_name_must_resolve_to_one_ingredient(tmp_path: Path) -> None:
             "unknown references: whey cites nowhere",
         ),
         ("{id: whey, label: Whey, colour: white}", "Extra inputs are not permitted"),
+        ("{id: cinnamon, label: Cinnamon, buy_as: cinnamon}", "buy_as repeats the label"),
     ],
 )
 def test_schema_errors_name_the_file(tmp_path: Path, entry: str, fragment: str) -> None:
@@ -260,3 +261,18 @@ def test_diet_and_ambiguous_words_are_indexed() -> None:
 def test_turtle_export_carries_diet_aliases() -> None:
     turtle = to_turtle(load_knowledge_graph(REAL_KG))
     assert 'skos:altLabel "plant based"' in turtle
+
+
+def test_a_buy_as_name_is_what_a_shopper_looks_for(tmp_path: Path) -> None:
+    kg = load_knowledge_graph(
+        write_kg(
+            tmp_path,
+            """
+            - {id: cinnamon, label: Cinnamon, buy_as: Ground cinnamon}
+            - {id: salt, label: Salt}
+            """,
+        )
+    )
+    assert kg.buy_name("cinnamon") == "Ground cinnamon"
+    assert kg.buy_name("salt") == "Salt"
+    assert kg.resolve("ground cinnamon") == "cinnamon"

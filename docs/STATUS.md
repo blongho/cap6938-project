@@ -30,6 +30,7 @@ Last updated: 2026-10-19.
 | Area | Where | Tests |
 |---|---|---|
 | Elapsed time on the demo's spinners and the final time in the headline; a log line per run and turn with its duration | `src/nutricart/interfaces/ui/streamlit_app.py`, `src/nutricart/service.py`, `src/nutricart/interfaces/ui/__main__.py` | `tests/e2e/test_demo.py`, `tests/integration/test_scenario_1_end_to_end.py`, `tests/integration/test_revision.py` |
+| Buy-as names for foods sold in several forms, Needed and Buy columns, and a pantry section in the list and CSV (ADR-035) | `data/kg/ingredients.yaml`, `src/nutricart/kg/loader.py`, `src/nutricart/shopping/builder.py`, `src/nutricart/shopping/export.py`, `data/commerce/products.yaml`, `config/base.yaml` | `tests/unit/test_kg_loader.py`, `tests/unit/test_product_match.py`, `tests/unit/test_shopping_list.py`, `tests/unit/test_shopping_export.py`, `tests/e2e/test_demo.py` |
 
 ## Built in step 9
 

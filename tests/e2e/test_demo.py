@@ -63,6 +63,14 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
     shopping = demo.tabs[4]
     assert any("items matched to a store product" in md.value for md in shopping.markdown)
     assert any("invented products" in info.value for info in shopping.info)
+    assert [header.value for header in shopping.subheader] == ["To buy", "Check the pantry"]
+    assert list(shopping.dataframe[0].value.columns) == [
+        "Item",
+        "Needed",
+        "Buy",
+        "Product",
+        "Confidence",
+    ]
     # Export waits for approval; only the note with its changes can be taken before it.
     assert any("approve the plan" in info.value for info in shopping.info)
     assert downloads(shopping.get("download_button")) == [
