@@ -1,0 +1,327 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Build step 11: the A0 baseline, the evaluation harness and the simulated reviewer.
+
+Runs use committed fixtures offline, or a scripted model, so nothing touches the network.
+"""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from nutricart.config import Settings, load_settings
+from nutricart.domain.errors import ConfigError, ErrorCode
+from nutricart.domain.models import (
+    BaselinePlan,
+    ConversationResult,
+    NoteResult,
+    RunManifest,
+    RunMetrics,
+    ScriptedConversation,
+)
+from nutricart.evaluation.reviewer import ConversationPlayer
+from nutricart.evaluation.runner import (
+    CONVERSATIONS,
+    MANIFEST,
+    METRICS,
+    RESULTS,
+    SUMMARY,
+    RunRequest,
+    report,
+    run,
+)
+from nutricart.kg.loader import load_knowledge_graph
+from nutricart.kg.reasoner import KnowledgeGraphChecker
+from nutricart.service import NutriCartService
+from tests.conftest import PROJECT_ROOT
+from tests.support import ScriptedLLM, extraction_json
+
+KG = load_knowledge_graph(PROJECT_ROOT / "data" / "kg")
+CHECKER = KnowledgeGraphChecker(KG)
+A0 = PROJECT_ROOT / "config" / "ablations" / "A0.yaml"
+A1 = PROJECT_ROOT / "config" / "ablations" / "A1.yaml"
+
+
+def offline(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *files: Path) -> Settings:
+    monkeypatch.setenv("NUTRICART_PATHS__TRACES_DIR", str(tmp_path / "traces"))
+    monkeypatch.setenv("NUTRICART_PATHS__RUNS_DIR", str(tmp_path / "runs"))
+    monkeypatch.setenv("NUTRICART_PATHS__REPORTS_DIR", str(tmp_path / "reports"))
+    monkeypatch.setenv("NUTRICART_EVAL__CONVERSATIONS", "false")
+    return load_settings(root=PROJECT_ROOT, mode="offline", overrides=files, use_env_file=False)
+
+
+def scripted(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *files: Path) -> Settings:
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test_value_not_a_real_key_0001")
+    monkeypatch.setenv("FDC_API_KEY", "fdc-test-value-not-a-real-key-0001")
+    monkeypatch.setenv("NUTRICART_CACHE__POLICY", "off")
+    monkeypatch.setenv("NUTRICART_CACHE__FIXTURE_FALLBACK", "false")
+    monkeypatch.setenv("NUTRICART_RETRY__MAX_ATTEMPTS", "1")
+    monkeypatch.setenv("NUTRICART_COMMERCE__ENABLED", "false")
+    monkeypatch.setenv("NUTRICART_PATHS__TRACES_DIR", str(tmp_path / "traces"))
+    monkeypatch.setenv("NUTRICART_PATHS__RUNS_DIR", str(tmp_path / "runs"))
+    monkeypatch.setenv("NUTRICART_EVAL__CONVERSATIONS", "false")
+    return load_settings(root=PROJECT_ROOT, overrides=files, use_env_file=False)
+
+
+def rows(directory: Path) -> list[NoteResult]:
+    lines = (directory / RESULTS).read_text(encoding="utf-8").splitlines()
+    return [NoteResult.model_validate_json(line) for line in lines]
+
+
+def baseline_reply(food: str = "rice", question: str | None = None) -> str:
+    meals = [
+        {
+            "day": day,
+            "slot": "dinner",
+            "title": "Bowl",
+            "ingredients": [{"name": food, "grams": 200}, {"name": "chicken breast", "grams": 150}],
+        }
+        for day in range(1, 8)
+    ]
+    items = [{"name": food, "grams": 1400}, {"name": "chicken breast", "grams": 1050}]
+    return json.dumps({"question": question, "meals": meals, "shopping_list": items})
+
+
+def test_the_baseline_makes_one_call_and_returns_its_week(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    llm = ScriptedLLM(baseline_reply(), name="groq")
+    service = NutriCartService(scripted(tmp_path, monkeypatch, A0), llm=llm)
+    outcome = service.baseline("Omnivore, 2000 kcal, dinners only.")
+    assert isinstance(outcome.plan, BaselinePlan)
+    assert len(outcome.plan.meals) == 7
+    [request] = llm.requests
+    assert request.max_tokens == service.settings.baseline.max_tokens
+    assert "<intake_note>" in request.messages[1].content
+
+
+def test_an_invalid_baseline_reply_is_an_outcome_not_a_crash(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    llm = ScriptedLLM('{"meals": "a week"}', name="groq")
+    service = NutriCartService(scripted(tmp_path, monkeypatch, A0), llm=llm)
+    outcome = service.baseline("Omnivore, 2000 kcal, dinners only.")
+    assert outcome.plan is None
+    assert outcome.error_code == ErrorCode.PARSE_FAILED
+    assert len(llm.requests) == 1
+
+
+def test_an_a0_run_scores_the_baseline_against_gold(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = scripted(tmp_path, monkeypatch, A0)
+    service = NutriCartService(settings, llm=ScriptedLLM(baseline_reply(), name="groq"))
+    directory = run(
+        settings,
+        RunRequest(ablation="A0", config_files=(A0,), split="dev", only=frozenset({"dev-002"})),
+        service=service,
+    )
+    [row] = rows(directory)
+    assert row.outcome == "planned"
+    assert row.profile == {}
+    assert row.slots_complete is not None
+    assert row.tokens_in == 100
+    manifest = RunManifest.model_validate_json((directory / MANIFEST).read_text())
+    assert manifest.system == "single_prompt"
+    assert set(manifest.config_files) == {"config/base.yaml", "config/ablations/A0.yaml"}
+
+
+def test_an_offline_a1_run_writes_results_metrics_and_a_manifest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = offline(tmp_path, monkeypatch, A1)
+    directory = run(
+        settings,
+        RunRequest(
+            ablation="A1",
+            config_files=(A1,),
+            split="dev",
+            only=frozenset({"dev-002", "dev-008"}),
+        ),
+    )
+    by_note = {row.note_id: row for row in rows(directory)}
+    assert by_note["dev-002"].outcome == "planned"
+    assert by_note["dev-002"].safe is True
+    assert by_note["dev-002"].success
+    assert (by_note["dev-008"].expected, by_note["dev-008"].outcome) == ("ask", "asked")
+    assert by_note["dev-008"].success
+    metrics = RunMetrics.model_validate_json((directory / METRICS).read_text())
+    assert metrics.notes == 2
+    assert metrics.unsafe_plans == 0
+    assert metrics.parser_f1 == 1.0
+    manifest = RunManifest.model_validate_json((directory / MANIFEST).read_text())
+    assert manifest.mode == "offline"
+    assert manifest.notes == ("dev-002", "dev-008")
+    assert manifest.settings_sha256 == settings.fingerprint()
+    assert set(manifest.prompts) == {"intake", "baseline", "agent", "explain"}
+    assert (directory / CONVERSATIONS).read_text() == ""
+    assert "| A1 | dev | project |" in (directory / SUMMARY).read_text()
+    summary = report(settings)
+    assert "A1-dev-project" in summary.read_text()
+    assert (summary.parent / "runs" / directory.name / MANIFEST).is_file()
+
+
+def test_the_test_split_runs_whole_and_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = offline(tmp_path, monkeypatch, A1)
+    with pytest.raises(ConfigError, match="run whole"):
+        run(
+            settings,
+            RunRequest(
+                ablation="A1", config_files=(A1,), split="test", only=frozenset({"test-001"})
+            ),
+        )
+    earlier = settings.resolve(settings.paths.runs_dir) / "A1-test-project-20260101T000000Z"
+    earlier.mkdir(parents=True)
+    dev = settings.resolve(settings.paths.runs_dir)
+    manifest = {
+        "run_id": earlier.name,
+        "ablation": "A1",
+        "system": "nutricart",
+        "library": "project",
+        "split": "test",
+        "attempts": 1,
+        "mode": "live",
+        "provider": settings.llm.provider,
+        "model": settings.llm.model,
+        "seed": 1,
+        "started_at": "2026-01-01T00:00:00Z",
+        "finished_at": "2026-01-01T01:00:00Z",
+        "git_commit": None,
+        "git_dirty": None,
+        "nutricart_version": "0.1.0",
+        "python_version": "3.12.0",
+        "config_files": {},
+        "settings_sha256": "0" * 64,
+        "prompts": {},
+        "notes": [],
+    }
+    (earlier / MANIFEST).write_text(json.dumps(manifest))
+    (earlier / METRICS).write_text(
+        RunMetrics(
+            notes=0,
+            attempts=1,
+            outcomes={},
+            task_success=None,
+            pass_k=None,
+            plans=0,
+            unsafe_plans=0,
+            unverifiable_plans=0,
+            safe_plan_rate=None,
+            nutrition_unscored=0,
+            within_tolerance_rate=None,
+            slots_complete_rate=None,
+            list_complete_rate=None,
+            parser_precision=None,
+            parser_recall=None,
+            parser_f1=None,
+            latency_p50_ms=None,
+            latency_p95_ms=None,
+            tokens_per_note=None,
+            cost_per_note_usd=None,
+        ).model_dump_json()
+    )
+    with pytest.raises(ConfigError, match="already run on the test split"):
+        run(settings, RunRequest(ablation="A1", config_files=(A1,), split="test"))
+    assert sorted(path.name for path in dev.iterdir()) == [earlier.name]
+
+
+def test_a_run_without_tracing_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("NUTRICART_TRACING__ENABLED", "false")
+    settings = offline(tmp_path, monkeypatch, A1)
+    with pytest.raises(ConfigError, match="trace"):
+        run(settings, RunRequest(ablation="A1", config_files=(A1,), split="dev"))
+
+
+def test_the_archive_library_is_refused_until_it_can_be_planned(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_EVAL__LIBRARY", "archive")
+    settings = offline(tmp_path, monkeypatch, A1)
+    with pytest.raises(ConfigError, match="archive library"):
+        run(settings, RunRequest(ablation="A1", config_files=(A1,), split="dev"))
+
+
+# --- The simulated reviewer -------------------------------------------------------------
+
+
+def say(action: str, **fields: Any) -> str:
+    values: dict[str, Any] = dict.fromkeys(
+        ("day", "slot", "food", "diet", "direction", "restriction", "text")
+    )
+    return json.dumps({"action": action, **values, **fields})
+
+
+DISLIKE = "chicken"
+CONVERSATION = ScriptedConversation.model_validate(
+    {
+        "id": "cv-099",
+        "split": "dev",
+        "note_id": "dev-001",
+        "title": "No salmon, and a hidden dislike of chicken",
+        "hidden_dislikes": [DISLIKE],
+        "turns": [
+            {
+                "say": "She hates salmon.",
+                "expect": "act",
+                "scope": "plan",
+                "actions": ["add_exclusion"],
+            }
+        ],
+        "gold": {
+            "excluded": ["salmon", DISLIKE],
+            "diet": "omnivore",
+            "allergens": ["peanut"],
+        },
+    }
+)
+NOTE_REPLY = extraction_json(
+    servings=1,
+    kcal_per_day=1800,
+    diets=[],
+    allergies=["peanuts"],
+    avoid=[],
+    meals={"breakfast": None, "lunch": None, "dinner": 7, "snack": None},
+)
+
+
+def player(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, max_actions: int) -> ConversationPlayer:
+    settings = scripted(tmp_path, monkeypatch)
+    llm = ScriptedLLM(
+        NOTE_REPLY,
+        say("add_exclusion", food="salmon"),
+        say("reply", text="No salmon now."),
+        name="groq",
+    )
+    return ConversationPlayer(NutriCartService(settings, llm=llm), KG, max_actions=max_actions)
+
+
+def test_the_reviewer_rejects_hidden_dislikes_until_none_is_left(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    graded: ConversationResult = player(tmp_path, monkeypatch, max_actions=20).play(
+        CONVERSATION, "note text is parsed by the scripted model"
+    )
+    assert graded.recorded
+    assert graded.checks["excluded"], graded
+    assert graded.reviewer_actions >= 1
+    assert graded.actions_to_approval == 1 + graded.reviewer_actions
+    assert graded.expectations == graded.scopes == graded.turns == 1
+    assert graded.unconfirmed_loosenings == 0
+    assert graded.success, graded.checks
+
+
+def test_a_reviewer_without_budget_leaves_the_dislike_and_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    graded = player(tmp_path, monkeypatch, max_actions=0).play(
+        CONVERSATION, "note text is parsed by the scripted model"
+    )
+    assert graded.recorded
+    assert not graded.checks["excluded"]
+    assert not graded.checks["approved"]
+    assert graded.actions_to_approval is None
+    assert not graded.success

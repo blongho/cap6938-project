@@ -157,8 +157,44 @@ All notable changes to this project are documented here. The format follows
   Each sentence cites its facts, and a post-check drops any sentence that cites nothing,
   cites too much, or states a number its facts lack. `nox -s record -- explanations` records
   the demo scenarios' explanations for offline mode.
+- Meals a client does not eat (ADR-042): a note that says how many meals a day the client eats
+  plans the meals it names as the whole day ("eats once a day: dinner" puts the day's energy
+  in dinner), and asks which meals when it names none. A target below 1200 kcal is planned
+  with a warning to check it.
+- Answers to NutriCart's questions are a chat under the note: each answer is added after the
+  note, which stays as written, and the note is read again with every answer.
+- A meal that carries the client's whole day may be a portion of up to three servings
+  (`planning.whole_day_scale_max`), with a warning and a review flag (ADR-042).
+- The archive import reads a missing amount from the method under a strict rule, checked by
+  hand on a held-out sample: 28 of 30 right (ADR-043).
+- The Explanation tab labels each citation ("nutrition N1"), and hovering a sentence shows the
+  facts it cites.
+- Demo scenario 4, the fault toggle (build step 11, ADR-045): the model and the store first
+  answer with an HTTP 429, then a malformed reply, and the retries recover. It runs offline:
+  with faults on, the committed fixtures stand behind the injector. `faults.script` makes the
+  sequence the same on every run, and the Trace tab lists each fault and retry.
+- `load_settings(forced=...)` merges files above the environment, for explicit run-time
+  choices such as the fault toggle.
+- The evaluation harness (build step 11, ADR-046): `nox -s eval -- run --config
+  config/ablations/A1.yaml --split dev` writes per-note results, conversation grades,
+  metrics and a run manifest; `nox -s eval -- report` gathers the newest run of each
+  configuration into `eval/reports/`. Plans are judged against the gold profile by the
+  knowledge-graph checker and the verifier.
+- The single-prompt baseline A0 (`baselines/single_prompt.py`, `config/ablations/A0.yaml`):
+  one call writes a week in grams and its shopping list, scored like NutriCart's plans.
+- The simulated reviewer: after a scripted conversation, it rejects meals holding the client's
+  hidden dislikes, answers NutriCart's pattern question, approves, and the final state is
+  graded field by field.
 
 ### Changed
+
+- Vegetable oil is soybean oil; canola and sunflower oil are their own ingredients (ADR-044).
+  Twenty relevance grades on three notes became 0, as the benchmark defines unsafe recipes.
+
+- The intake schema gains `meals_per_day`, and the prompt reads answers after the note, so the
+  dev notes' parses were recorded again.
+- When every meal type is planned, the profile no longer marks the meals as covering the
+  whole day, since the flag would change nothing (ADR-042).
 
 - After an `explain` action, the agent's answer loses any sentence stating a number that the
   turn's facts do not contain, and says so.

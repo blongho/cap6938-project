@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T17:10:36+00:00",
+  "request_sha256": "5abaf36d575f4e135afec6e38dd6ebfd834ebc0ac2562bbe44d99e4ae93ce12a",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":1,\"kcal_per_day\":1900,\"diets\":[],\"allergies\":[\"tree nut allergy\"],\"avoid\":[],\"likes\":[],\"meals\":{\"breakfast\":null,\"lunch\":7,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000144",
+      "tokens_in": 1356,
+      "tokens_out": 141
+    }
+  }
+}

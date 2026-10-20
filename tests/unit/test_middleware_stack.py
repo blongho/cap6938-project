@@ -41,9 +41,8 @@ def with_faults(settings: Settings, **changes: object) -> Settings:
 
 def test_layers_follow_the_documented_order(settings: Settings, tmp_path: Path) -> None:
     tracer = create_tracer_provider(tmp_path, Redactor()).get_tracer("t")
-    invoker = build_invoker(
-        with_faults(settings), "llm", tracer=tracer, cache_store=MemoryCacheStore()
-    )
+    cached = with_faults(settings).model_copy(update={"mode": "cached"})
+    invoker = build_invoker(cached, "llm", tracer=tracer, cache_store=MemoryCacheStore())
     assert [type(layer) for layer in invoker.layers] == [
         Tracing,
         Cache,
@@ -51,6 +50,26 @@ def test_layers_follow_the_documented_order(settings: Settings, tmp_path: Path) 
         Retry,
         FaultInjector,
     ]
+
+
+def test_offline_faults_stand_in_front_of_the_fixtures(settings: Settings) -> None:
+    offline = with_faults(settings).model_copy(update={"mode": "offline"})
+    invoker = build_invoker(offline, "llm", tracer=None, cache_store=MemoryCacheStore())
+    assert [type(layer) for layer in invoker.layers] == [RateLimit, Retry, FaultInjector, Cache]
+
+
+def test_offline_replay_recovers_from_scripted_faults(settings: Settings, clock: FakeClock) -> None:
+    store = MemoryCacheStore()
+    store.put("llm.complete", "abc", RESPONSE.model_dump_json())
+    offline = with_faults(settings, script=("rate_limit", "malformed")).model_copy(
+        update={"mode": "offline"}
+    )
+    invoker = build_invoker(
+        offline, "llm", tracer=None, cache_store=store, sleep=clock.sleep, clock=clock
+    )
+    with run_scope("run-1"):
+        assert invoker(CALL, lambda: pytest.fail("offline never reaches the adapter")) == RESPONSE
+    assert len(clock.sleeps) == 2
 
 
 def test_optional_layers_are_left_out(settings: Settings) -> None:

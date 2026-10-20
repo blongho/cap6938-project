@@ -71,6 +71,16 @@ descriptors: [large, small, fresh, good, nice, fine, finely, chopped, minced, sl
   a, the]
 
 # Lines that may go without a quantity: water is left out, salt and pepper become a pinch.
+# A line without an amount takes it from the method where the method states it for that
+# ingredient ("three table-spoonfuls of flour"), clause by clause (ADR-043).
+quantities_from_method: true
+# An amount from the method is refused when the word after it is vague ("a little sugar",
+# "a layer of sugar", "2 of wine" with its measure left out), or when its clause states
+# amounts as a ratio ("to each quart of juice allow a pound of sugar").
+vague_words: [little, few, some, layer, paste, piece, pieces, slice, slices, bit, sufficient,
+  quantity, handful, lump, part, portion, bunch, sprinkling, of]
+relative_words: [to each, to every, for each, for every, each, every, per, to a, to one]
+
 without_quantity:
   omitted: [water]
   pinch: [salt, black_pepper]

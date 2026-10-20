@@ -71,6 +71,11 @@ _NAME_MAX: Final = 80
 _TEXT_MAX: Final = 200
 _THOUSANDTH: Final = Decimal("0.001")
 _TOP: Final = 100
+# A method is read clause by clause, so an amount is never taken from a neighbouring clause.
+_SENTENCE: Final = re.compile(r"\.(?!\d)|[;!?]")
+_CLAUSE: Final = re.compile(r"[:,()]")
+# Words before an ingredient's name that may hold its amount and measure.
+_WINDOW: Final = 8
 _VOLUME: Final = frozenset(MILLILITRES)
 
 DropReason = Literal[
@@ -137,6 +142,9 @@ class ArchiveRules(FrozenModel):
     size_words: tuple[Word, ...] = ()
     descriptors: frozenset[Word] = frozenset()
     without_quantity: WithoutQuantity
+    quantities_from_method: bool = False
+    vague_words: frozenset[Word] = frozenset()
+    relative_words: tuple[Annotated[str, StringConstraints(min_length=1)], ...] = ()
     meal_types: tuple[MealRule, ...] = Field(min_length=1)
 
 
@@ -184,6 +192,11 @@ _PARTS: Final[tuple[tuple[re.Pattern[str], Fraction], ...]] = tuple(
         (r"^(?:a |one )?third of an?\s+", Fraction(1, 3)),
     )
 )
+_FRACTION_WORDS: Final = {
+    "half": Fraction(1, 2),
+    "quarter": Fraction(1, 4),
+    "third": Fraction(1, 3),
+}
 _MIXED: Final = re.compile(r"^(\d+)\s+(\d+)/(\d+)\s*")
 _SLASH: Final = re.compile(r"^(\d+)/(\d+)\s*")
 _RANGE: Final = re.compile(r"^(\d+(?:\.\d+)?)\s*(?:-|to|or)\s*\d+(?:\.\d+)?\s+")
@@ -191,7 +204,7 @@ _DECIMAL: Final = re.compile(r"^(\d+(?:\.\d+)?)\s*")
 _WORD_NUMBER: Final = re.compile(
     r"^("
     + "|".join(_NUMBER_WORDS)
-    + r")(\s+and a half)?\s+(?:or (?:"
+    + r")(?:\s+and (?:a|one) (half|quarter|third))?\s+(?:or (?:"
     + "|".join(_NUMBER_WORDS)
     + r")\s+)?"
 )
@@ -224,7 +237,7 @@ def parse_quantity(text: str) -> tuple[Fraction | None, str]:
         if match := pattern.match(text):
             return value, text[match.end() :]
     if match := _WORD_NUMBER.match(text):
-        value = Fraction(_NUMBER_WORDS[match[1]]) + (Fraction(1, 2) if match[2] else 0)
+        value = Fraction(_NUMBER_WORDS[match[1]]) + _FRACTION_WORDS.get(match[2] or "", 0)
         return value, text[match.end() :]
     return None, text
 
@@ -246,15 +259,23 @@ class LineProblem:
 
     reason: Literal["quantity", "unknown"]
     name: str
+    kg_id: str | None = None
 
 
 class LineParser:
     """Reads archive ingredient lines with the committed measures and the knowledge graph."""
 
-    def __init__(self, rules: ArchiveRules, kg: KnowledgeGraph) -> None:
-        """Compile the rules' word lists into patterns, longest words first."""
+    def __init__(
+        self, rules: ArchiveRules, kg: KnowledgeGraph, countable: frozenset[str] = frozenset()
+    ) -> None:
+        """Compile the rules' word lists into patterns, longest words first.
+
+        ``countable`` names the ingredients the nutrient table weighs by the piece: only they
+        may take a bare count from a method ("an onion", not "a good beef stock").
+        """
         self._kg = kg
         self._rules = rules
+        self._countable = countable
         entries = sorted(
             ((word, measure) for measure in rules.measures for word in measure.words),
             key=lambda entry: -len(entry[0]),
@@ -303,6 +324,111 @@ class LineParser:
             ),
         )
 
+    def from_method(self, problem: LineProblem, raw_line: str, method: str) -> ParsedLine | None:
+        """The amount of a line without one, read from where the method states it, if it does.
+
+        Both the line and the method must name the ingredient itself, with no other word
+        dropped, so "yolks of two eggs" never becomes two eggs. The method is read clause by
+        clause. Where it names the ingredient, the longest phrase ending with it that starts
+        with an explicit amount ("half a dozen cloves") must parse to the same ingredient.
+        A vague amount ("a little sugar", "a layer of sugar") or a relative one ("a pint of
+        wine to each pint") gives none, and so does an ingredient the method names without
+        an amount.
+        """
+        if problem.reason != "quantity" or problem.kg_id is None:
+            return None
+        line = " ".join(raw_line.strip().lstrip("-*• ").lower().replace("-", " ").split())
+        # A line that names a use ("butter for greasing") may share its ingredient with an
+        # amount the method gives for another use.
+        if " for " in f" {line} " or not self._names_only(problem.name, self._name_text(line)):
+            return None
+        target = problem.name.split()
+        clauses = (
+            clause
+            for sentence in _SENTENCE.split(method.lower().replace("-", " "))
+            if not self._relative(sentence.split())
+            for clause in _CLAUSE.split(sentence)
+        )
+        for clause in clauses:
+            words = clause.split()
+            for end in range(len(target), len(words) + 1):
+                if words[end - len(target) : end] != target:
+                    continue
+                if (found := self._amount_before(words, end, len(target), problem)) is not None:
+                    raw = raw_line.strip().lstrip("-*• ").strip()
+                    return ParsedLine(
+                        raw=f"{raw} [amount from the method: {found[0]}]"[:_TEXT_MAX],
+                        name=found[1].name,
+                        kg_id=problem.kg_id,
+                        quantity=found[1].quantity,
+                        unit=found[1].unit,
+                    )
+        return None
+
+    def _amount_before(
+        self, words: Sequence[str], end: int, size: int, problem: LineProblem
+    ) -> tuple[str, ParsedLine] | None:
+        """The longest phrase ending at ``end`` that states an amount of the ingredient."""
+        for start in range(max(end - size - _WINDOW, 0), end - size):
+            phrase = " ".join(words[start:end])
+            quantity, rest = parse_quantity(phrase)
+            if quantity is not None and start and words[start - 1] == "of":
+                # A part of the food ("the juice of half a lemon"), so no shorter amount
+                # ("a lemon") may stand in for it either.
+                return None
+            first = rest.split()[:1]
+            if quantity is None or (first and first[0] in self._rules.vague_words):
+                continue
+            parsed = self.parse(f"- {phrase}")
+            if (
+                isinstance(parsed, tuple)
+                and [item.kg_id for item in parsed] == [problem.kg_id]
+                and self._names_only(parsed[0].name, self._name_text(phrase))
+                and (
+                    self._has_measure(rest)
+                    or (problem.kg_id in self._countable and self._bare(parsed[0].name, rest))
+                )
+            ):
+                return phrase, parsed[0]
+        return None
+
+    def _has_measure(self, rest: str) -> bool:
+        return self._measure.match(self._size.sub("", _OR_MORE.sub("", rest))) is not None
+
+    def _bare(self, name: str, rest: str) -> bool:
+        """Whether a bare count counts the food itself ("a large onion"), not a dish of it."""
+        return self._size.sub("", rest).split() == name.split()
+
+    def _name_text(self, text: str) -> str:
+        """What follows a line's amount, size words and measure: where its name is read."""
+        _, rest = parse_quantity(text)
+        rest = self._size.sub("", _OR_MORE.sub("", rest))
+        if match := self._measure.match(rest):
+            index = next(int(key[1:]) for key, value in match.groupdict().items() if value)
+            after = _OR_MORE.sub("", rest[match.end() :])
+            # A measure for some foods only, such as a clove of garlic, is no measure of others.
+            only = self._measures[index].only_for
+            if not only or self._name(after)[1] in only:
+                return after
+        return rest
+
+    def _names_only(self, name: str, text: str) -> bool:
+        """Whether ``text`` is the name and nothing more, size words and descriptors aside."""
+        ignored = self._rules.descriptors | set(self._rules.size_words)
+        return [w for w in _clean(text).split() if w not in ignored] == [
+            w for w in name.split() if w not in ignored
+        ]
+
+    def _relative(self, sentence: Sequence[str]) -> bool:
+        """Whether a sentence states amounts as a ratio ("3/4 pound sugar to 1 pound citron")."""
+        text = f" {' '.join(sentence)} "
+        if any(f" {words} " in text for words in self._rules.relative_words):
+            return True
+        return any(
+            word == "to" and parse_quantity(" ".join(sentence[i + 1 : i + 4]))[0] is not None
+            for i, word in enumerate(sentence)
+        )
+
     def _without_quantity(
         self, raw: str, cleaned: str, name: str, kg_id: str | None
     ) -> tuple[ParsedLine, ...] | LineProblem:
@@ -313,7 +439,7 @@ class LineParser:
         if _SALT_AND_PEPPER.match(cleaned):
             pinch = ["salt", "black_pepper"]
         if not pinch or not all(item in allowed.pinch for item in pinch):
-            return LineProblem("quantity", name or raw.lower())
+            return LineProblem("quantity", name or raw.lower(), kg_id)
         return tuple(
             ParsedLine(
                 raw=raw[:_TEXT_MAX],
@@ -454,6 +580,8 @@ class ImportReport:
     kept_by_meal_type: Counter[str] = field(default_factory=Counter)
     unknown: Counter[str] = field(default_factory=Counter)
     without_quantity: Counter[str] = field(default_factory=Counter)
+    from_method: int = 0
+    recipes_with_method_amounts: int = 0
 
     def render(self, rules: ArchiveRules) -> str:
         """The report as stable, indented JSON."""
@@ -465,6 +593,8 @@ class ImportReport:
             "kept_by_collection": dict(sorted(self.kept_by_collection.items())),
             "kept_by_meal_type": dict(sorted(self.kept_by_meal_type.items())),
             "servings_estimated": self.estimated,
+            "amounts_from_method": self.from_method,
+            "kept_recipes_with_amounts_from_method": self.recipes_with_method_amounts,
             "top_unknown_names": _top(self.unknown),
             "top_lines_without_quantity": _top(self.without_quantity),
         }
@@ -484,7 +614,8 @@ def import_records(
     table: Mapping[str, IngredientNutrition],
 ) -> tuple[tuple[Recipe, ...], ImportReport]:
     """Apply the rules to archive records; the kept recipes sorted by id, and the report."""
-    parser = LineParser(rules, kg)
+    countable = frozenset(kg_id for kg_id, row in table.items() if "piece" in row.unit_weights)
+    parser = LineParser(rules, kg, countable)
     report = ImportReport()
     kept: dict[str, Recipe] = {}
     for record in records:
@@ -513,10 +644,19 @@ def _import_one(
     raw_lines = [line for line in section.splitlines() if line.strip().startswith("- ")]
     if not raw_lines:
         return "no ingredient list"
+    method = body.split("## Directions", 1)[1] if "## Directions" in body else ""
     lines: list[ParsedLine] = []
     problems: list[LineProblem] = []
+    from_method = 0
     for raw_line in raw_lines:
         parsed = parser.parse(raw_line)
+        if (
+            isinstance(parsed, LineProblem)
+            and rules.quantities_from_method
+            and (found := parser.from_method(parsed, raw_line, method)) is not None
+        ):
+            parsed = (found,)
+            from_method += 1
         if isinstance(parsed, LineProblem):
             problems.append(parsed)
         else:
@@ -546,9 +686,14 @@ def _import_one(
     if servings is None:
         return "no yield, and its energy cannot be computed"
     try:
-        return _recipe(record, title, meal_type, servings, estimated, rule_id, lines, rules)
+        recipe = _recipe(
+            record, title, meal_type, servings, estimated, rule_id, lines, rules, from_method
+        )
     except (ValidationError, ValueError):
         return "an invalid record"
+    report.from_method += from_method
+    report.recipes_with_method_amounts += bool(from_method)
+    return recipe
 
 
 def _recipe(
@@ -560,6 +705,7 @@ def _recipe(
     rule_id: str,
     lines: Sequence[ParsedLine],
     rules: ArchiveRules,
+    from_method: int,
 ) -> Recipe:
     collection = str(record["collection"])
     slug = str(record["slug"])
@@ -595,6 +741,7 @@ def _recipe(
             book_url=HttpUrl(str(record["source_url"])),
             meal_rule=rule_id,
             servings_estimated=estimated,
+            amounts_from_method=from_method,
         ),
     )
 

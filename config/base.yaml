@@ -17,6 +17,8 @@ paths:
   traces_dir: eval/traces
   index_dir: data/index
   models_dir: data/models
+  runs_dir: eval/runs
+  reports_dir: eval/reports
 
 cache:
   policy: read_only
@@ -47,6 +49,7 @@ rate_limits:
 faults:
   enabled: false
   services: [llm, nutrients, commerce]
+  script: []
   p_timeout: 0.0
   p_rate_limit: 0.0
   p_server_error: 0.0
@@ -83,6 +86,7 @@ nutrition:
   piece_portions: [medium, whole, fruit, head, stalk, large]
   energy_tolerance_pct: 10.0
   macro_tolerance_pct: 10.0
+  low_energy_kcal: 1200
   slot_energy_shares: {breakfast: 0.25, lunch: 0.30, dinner: 0.35, snack: 0.10}
   serving_kcal:
     breakfast: [150, 900]
@@ -102,6 +106,7 @@ planning:
   mmr_lambda: 0.7
   scale_min: 0.5
   scale_max: 2.0
+  whole_day_scale_max: 3.0
   scale_step: 0.25
   repair_rounds: 2
   repair_candidates: 10
@@ -137,6 +142,17 @@ explain:
   max_rejections: 6
   max_ingredients: 12
   max_citations: 3
+
+baseline:
+  max_tokens: 8192
+
+eval:
+  system: nutricart
+  library: project
+  attempts: 1
+  conversations: true
+  reviewer_max_actions: 10
+  git_timeout_s: 5.0
 
 shopping:
   ounce_step: 1.0
@@ -206,3 +222,4 @@ ui:
   port: 8501
   public_address: localhost
   healthcheck_timeout_s: 3.0
+  fault_config: config/faults/demo.yaml

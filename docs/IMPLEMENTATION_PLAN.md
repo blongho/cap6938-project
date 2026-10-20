@@ -377,6 +377,11 @@ The commands are `nox -s lint types tests` (ruff, mypy, pytest). These run in Gi
 - **ADR-039** sets how the archive library is imported: rules as data, old measures converted by fixed factors, historical synonyms that resolve only for the import, names that fail closed, estimated yields from the nutrient table, and `nox -s archive` with a checksum manifest (`docs/adr/039-archive-import-details.md`).
 - **ADR-040** sets knowledge graph v2: 472 ingredients chosen from the archive's unknown names and from prepared foods that hide allergens, fail-closed modelling rules for ambiguous foods, and no embedding fallback for unresolved names (`docs/adr/040-knowledge-graph-v2.md`).
 - **ADR-041** sets the grounded plan explanation: written on demand for a session's current version, from facts code builds with every comparison already made, with a post-check on citations, citation count and numbers; the agent's answers get the number check too (`docs/adr/041-grounded-plan-explanations.md`).
+- **ADR-042** reads how many meals a day a client eats: meals that are all the client eats share the whole day, a count without its meals is asked about, a target below 1200 kcal carries a warning, and answers to questions are added after the note, never edited into it. A meal carrying the whole day may be a larger portion, up to three servings, flagged for review (`docs/adr/042-meals-per-day-and-answers.md`).
+- **ADR-043** reads a missing archive amount from the method under a strict rule, with its accuracy measured by hand on a held-out sample (`docs/adr/043-amounts-from-the-method.md`).
+- **ADR-044** makes vegetable oil soybean oil, and canola and sunflower oil separate ingredients (`docs/adr/044-vegetable-oil-is-soybean-oil.md`).
+- **ADR-045** makes demo scenario 4 deterministic: scripted faults, offline faults in front of the fixtures, and a fault toggle that outranks the environment (`docs/adr/045-fault-scenario-and-forced-settings.md`).
+- **ADR-046** places the harness in `nutricart.evaluation`, scores A0 and A1 with the same checker and verifier against the gold profile, defines the simulated reviewer, and keeps the test split to one run per configuration (`docs/adr/046-evaluation-harness.md`).
 
 ## 12. Open items
 

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T16:16:06+00:00",
+  "request_sha256": "519c7c16943ab27723d019de685b2d727713f452e364f8b9803e4b0251e22556",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":1,\"kcal_per_day\":1600,\"diets\":[\"Vegan\"],\"allergies\":[],\"avoid\":[],\"likes\":[\"Asian stir-fries\",\"noodle dishes\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.0001476",
+      "tokens_in": 1352,
+      "tokens_out": 154
+    }
+  }
+}

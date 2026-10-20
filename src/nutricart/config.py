@@ -5,7 +5,7 @@
 Precedence, lowest to highest::
 
     config/base.yaml → config/profiles/<mode>.yaml → override files (ablations)
-    → .env file → process environment → explicit arguments
+    → .env file → process environment → explicit arguments (the mode, forced files)
 
 ``base.yaml`` holds every default, so it is the one place a tunable is defined. Any value can
 be overridden with ``NUTRICART_<SECTION>__<FIELD>`` without a code change. Secrets are read
@@ -16,6 +16,8 @@ explicitly, loading falls back to offline mode, so a fresh clone still runs with
 explicitly requested mode never falls back: a missing key then stops startup.
 """
 
+import hashlib
+import json
 import math
 import os
 from collections.abc import Mapping, Sequence
@@ -44,11 +46,14 @@ from pydantic_settings import (
 from nutricart.domain.errors import ConfigError, validation_messages
 from nutricart.domain.models import (
     CachePolicy,
+    FaultKind,
     FdcDataType,
     HttpsUrl,
+    LibraryName,
     MealType,
     Mode,
     ServiceName,
+    SystemName,
 )
 from nutricart.domain.vocabulary import Diet
 from nutricart.yamlio import read_mapping
@@ -94,6 +99,8 @@ class PathSettings(Section):
     traces_dir: Path
     index_dir: Path
     models_dir: Path
+    runs_dir: Path
+    reports_dir: Path
 
 
 class CacheSettings(Section):
@@ -152,10 +159,16 @@ class RateLimits(Section):
 
 
 class FaultPolicy(Section):
-    """Fault injection for evaluation and the demo's fault toggle."""
+    """Fault injection for evaluation and the demo's fault toggle.
+
+    ``script`` lists faults raised by the first calls of every run to each targeted port, in
+    order, before the probabilities apply. It makes the demo's fault scenario show the same
+    recovery every time; evaluation runs use the probabilities.
+    """
 
     enabled: bool
     services: frozenset[ServiceName]
+    script: Annotated[tuple[FaultKind, ...], Field(max_length=10)]
     p_timeout: Probability
     p_rate_limit: Probability
     p_server_error: Probability
@@ -213,12 +226,14 @@ class UiSettings(Section):
             and setting it stops Streamlit from looking up the machine's public address with
             a third-party service at startup.
         healthcheck_timeout_s: How long the container health check waits.
+        fault_config: The override file the fault toggle loads, relative to the root.
     """
 
     host: Annotated[str, Field(min_length=1)]
     port: Annotated[int, Field(ge=1, le=65535)]
     public_address: Annotated[str, Field(min_length=1)]
     healthcheck_timeout_s: PositiveFloat
+    fault_config: Path
 
 
 class HttpSettings(Section):
@@ -295,6 +310,7 @@ class NutritionSettings(Section):
             "1 leek", are tried after them.
         energy_tolerance_pct: Allowed deviation of a day's energy from its target.
         macro_tolerance_pct: Allowed deviation of each macronutrient from its target grams.
+        low_energy_kcal: A daily target below this is planned, with a warning to check it.
         slot_energy_shares: Share of a day's energy each meal slot carries.
         serving_kcal: Plausible energy of one serving per meal type, as [low, high].
     """
@@ -307,6 +323,7 @@ class NutritionSettings(Section):
     piece_portions: tuple[Annotated[str, Field(min_length=1)], ...] = Field(min_length=1)
     energy_tolerance_pct: Annotated[float, Field(gt=0.0, le=50.0)]
     macro_tolerance_pct: Annotated[float, Field(gt=0.0, le=50.0)]
+    low_energy_kcal: Annotated[int, Field(ge=0, le=4000)]
     slot_energy_shares: dict[MealType, Probability]
     serving_kcal: dict[MealType, tuple[PositiveInt, PositiveInt]]
 
@@ -357,6 +374,8 @@ class PlanningSettings(Section):
             variety).
         scale_min: Smallest portion scale, as a multiple of one serving.
         scale_max: Largest portion scale.
+        whole_day_scale_max: Largest portion scale when the planned meals are all the client
+            eats, so one meal may carry a whole day; a portion above ``scale_max`` is flagged.
         scale_step: Portion scales are rounded to multiples of this.
         repair_rounds: Rounds of swapping meals on days outside tolerance before the week is
             infeasible; 0 turns repair off.
@@ -367,6 +386,7 @@ class PlanningSettings(Section):
     mmr_lambda: Probability
     scale_min: PositiveFloat
     scale_max: PositiveFloat
+    whole_day_scale_max: PositiveFloat
     scale_step: PositiveFloat
     repair_rounds: Annotated[int, Field(ge=0, le=10)]
     repair_candidates: Annotated[int, Field(ge=1, le=100)]
@@ -375,7 +395,13 @@ class PlanningSettings(Section):
     def _ordered(self) -> Self:
         if self.scale_min >= self.scale_max:
             raise ValueError("scale_min must be below scale_max")
+        if self.whole_day_scale_max < self.scale_max:
+            raise ValueError("whole_day_scale_max must be at least scale_max")
         return self
+
+    def largest_scale(self, *, whole_day: bool) -> float:
+        """The largest portion allowed; meals that are all the client eats may be larger."""
+        return self.whole_day_scale_max if whole_day else self.scale_max
 
 
 class RerankSettings(Section):
@@ -506,6 +532,39 @@ class ExplainSettings(Section):
     max_citations: Annotated[int, Field(ge=1, le=10)]
 
 
+class BaselineSettings(Section):
+    """The single-prompt baseline, A0 (ADR-046).
+
+    Attributes:
+        max_tokens: Output budget of its one call; a week and its list need far more than a
+            parse does.
+    """
+
+    max_tokens: Annotated[int, Field(ge=256, le=32768)]
+
+
+class EvalSettings(Section):
+    """Evaluation runs (ADR-046). An ablation file overrides these and nothing else it need not.
+
+    Attributes:
+        system: ``nutricart`` runs the full pipeline; ``single_prompt`` runs the A0 baseline.
+        library: The recipe library planned from; every reported number names it.
+        attempts: Runs of each note, for pass^k. Offline replay is deterministic, so more
+            than one attempt only means something in live mode.
+        conversations: Whether to run the split's scripted conversations too.
+        reviewer_max_actions: Rejections the simulated reviewer makes at most before it gives
+            up on a conversation.
+        git_timeout_s: How long the manifest waits for git to name the commit.
+    """
+
+    system: SystemName
+    library: LibraryName
+    attempts: Annotated[int, Field(ge=1, le=20)]
+    conversations: bool
+    reviewer_max_actions: Annotated[int, Field(ge=0, le=50)]
+    git_timeout_s: PositiveFloat
+
+
 class ArchiveSettings(Section):
     """Downloading the archive library's source files for an import (ADR-023).
 
@@ -612,6 +671,8 @@ class Settings(BaseSettings):
     agent: AgentSettings
     review: ReviewSettings
     explain: ExplainSettings
+    baseline: BaselineSettings
+    eval: EvalSettings
     shopping: ShoppingSettings
     commerce: CommerceSettings
     kroger: KrogerSettings
@@ -671,6 +732,12 @@ class Settings(BaseSettings):
             return None
         return value
 
+    def fingerprint(self) -> str:
+        """SHA-256 of every resolved setting except the secrets, for run manifests."""
+        public = self.model_dump(mode="json", exclude=set(_SECRET_FIELDS.values()))
+        encoded = json.dumps(public, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        return hashlib.sha256(encoded).hexdigest()
+
     def secret_values(self) -> tuple[str, ...]:
         """Every configured secret value, for the log and trace redactor only."""
         return tuple(
@@ -703,6 +770,7 @@ def load_settings(
     root: Path | None = None,
     mode: Mode | None = None,
     overrides: Sequence[Path] = (),
+    forced: Sequence[Path] = (),
     use_env_file: bool = True,
 ) -> Settings:
     """Load, merge and validate configuration, failing fast with a safe message.
@@ -711,6 +779,8 @@ def load_settings(
         root: Project root. Defaults to ``$NUTRICART_ROOT``, then the working directory.
         mode: Forces a mode, overriding ``NUTRICART_MODE`` and ``base.yaml``.
         overrides: Extra YAML files merged after the profile, such as an ablation config.
+        forced: YAML files merged above the environment, for a choice made explicitly at run
+            time, such as the demo's fault toggle.
         use_env_file: Whether to read ``<root>/.env``. Tests turn this off.
 
     Returns:
@@ -743,9 +813,10 @@ def load_settings(
     def merged_for(chosen: str) -> dict[str, Any]:
         profile = _read_yaml(config_dir / "profiles" / f"{chosen}.yaml", project_root)
         yaml_layers = [base, profile, *(_read_yaml(path, project_root) for path in overrides)]
-        for layer in yaml_layers:
+        forced_layers = [_read_yaml(path, project_root) for path in forced]
+        for layer in (*yaml_layers, *forced_layers):
             _reject_secrets(layer)
-        return _deep_merge(*yaml_layers, dotenv_layer, env_layer, {"mode": chosen})
+        return _deep_merge(*yaml_layers, dotenv_layer, env_layer, *forced_layers, {"mode": chosen})
 
     merged = merged_for(selected)
     fallback: ModeFallback | None = None

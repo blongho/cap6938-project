@@ -16,8 +16,15 @@ DATA = PROJECT_ROOT / "data"
 
 def test_the_scenarios_follow_the_presentation_order_with_their_notes() -> None:
     scenarios = load_scenarios(DATA)
-    assert [item.id for item in scenarios] == ["typical", "hidden-allergen", "conflict", "revision"]
+    assert [item.id for item in scenarios] == [
+        "typical",
+        "hidden-allergen",
+        "conflict",
+        "faults",
+        "revision",
+    ]
     assert all(item.note for item in scenarios)
+    assert [item.id for item in scenarios if item.faults] == ["faults"]
     revision = scenarios[-1]
     assert (revision.note_id, revision.conversation) == ("dev-038", "cv-001")
 

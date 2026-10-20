@@ -5,12 +5,12 @@
     "license": "Unlicense"
   },
   "read": 19491,
-  "kept": 49,
+  "kept": 50,
   "dropped": {
-    "a line without a quantity": 14949,
-    "an unknown ingredient": 1721,
-    "no meal type": 1812,
-    "no yield, and its energy cannot be computed": 960
+    "a line without a quantity": 14874,
+    "an unknown ingredient": 1754,
+    "no meal type": 1843,
+    "no yield, and its energy cannot be computed": 970
   },
   "kept_by_collection": {
     "australian-table": 4,
@@ -20,19 +20,21 @@
     "jewish-kitchen": 1,
     "louisiana-creole": 10,
     "victorian-britain": 5,
-    "ye-old-american": 12
+    "ye-old-american": 13
   },
   "kept_by_meal_type": {
     "breakfast": 22,
-    "dinner": 8,
+    "dinner": 9,
     "lunch": 8,
     "snack": 11
   },
-  "servings_estimated": 46,
+  "servings_estimated": 47,
+  "amounts_from_method": 1,
+  "kept_recipes_with_amounts_from_method": 1,
   "top_unknown_names": [
     [
       "syou",
-      26
+      27
     ],
     [
       "",
@@ -59,11 +61,11 @@
       15
     ],
     [
-      "hops",
-      13
+      "salad oil",
+      14
     ],
     [
-      "salad oil",
+      "hops",
       13
     ],
     [
@@ -91,6 +93,10 @@
       11
     ],
     [
+      "yeast cake dissolved in 1/4 cup lukewarm water",
+      11
+    ],
+    [
       "chinese sauce",
       9
     ],
@@ -100,10 +106,6 @@
     ],
     [
       "soda dissolved in hot water",
-      9
-    ],
-    [
-      "yeast cake dissolved in 1/4 cup lukewarm water",
       9
     ],
     [
@@ -319,6 +321,10 @@
       4
     ],
     [
+      "sprigs each of thyme and bay leaf",
+      4
+    ],
+    [
       "suet crust",
       4
     ],
@@ -332,6 +338,10 @@
     ],
     [
       "white stock ii",
+      4
+    ],
+    [
+      "yolks",
       4
     ],
     [
@@ -421,148 +431,140 @@
     [
       "gum arabic",
       3
-    ],
-    [
-      "gum tragacanth",
-      3
-    ],
-    [
-      "lard and butter mixed",
-      3
     ]
   ],
   "top_lines_without_quantity": [
     [
       "butter",
-      2882
+      2589
     ],
     [
       "eggs",
-      2454
+      2392
     ],
     [
       "flour",
-      1736
+      1571
     ],
     [
       "sugar",
-      1427
+      1324
     ],
     [
       "lemon",
-      1224
+      1198
     ],
     [
       "parsley",
-      1159
+      1125
     ],
     [
       "egg",
-      913
+      849
     ],
     [
       "nutmeg",
-      744
+      735
     ],
     [
       "milk",
-      743
+      626
     ],
     [
       "vinegar",
-      638
-    ],
-    [
-      "onion",
-      523
+      545
     ],
     [
       "bread crumbs",
-      517
-    ],
-    [
-      "potatoes",
-      451
-    ],
-    [
-      "cream",
-      444
-    ],
-    [
-      "onions",
-      431
+      500
     ],
     [
       "bread",
-      430
+      426
     ],
     [
-      "cayenne",
-      413
+      "potatoes",
+      426
     ],
     [
       "lemon juice",
-      413
+      402
+    ],
+    [
+      "cayenne",
+      394
+    ],
+    [
+      "onions",
+      384
     ],
     [
       "cinnamon",
-      387
+      379
     ],
     [
       "mace",
-      384
+      374
+    ],
+    [
+      "cream",
+      362
     ],
     [
       "pepper and salt",
       351
     ],
     [
-      "lemons",
-      345
+      "onion",
+      338
     ],
     [
-      "cloves",
-      303
+      "lemons",
+      336
     ],
     [
       "lard",
-      294
+      285
+    ],
+    [
+      "cloves",
+      271
     ],
     [
       "powdered sugar",
-      235
+      226
     ],
     [
       "celery",
-      230
-    ],
-    [
-      "gravy",
-      222
+      225
     ],
     [
       "ginger",
-      220
+      218
+    ],
+    [
+      "gravy",
+      214
     ],
     [
       "vanilla",
-      209
+      205
     ],
     [
       "fish",
-      202
+      201
     ],
     [
       "bacon",
-      198
+      195
     ],
     [
       "almonds",
-      197
+      192
     ],
     [
       "beef",
-      197
+      190
     ],
     [
       "ghee",
@@ -570,14 +572,6 @@
     ],
     [
       "apples",
-      182
-    ],
-    [
-      "mustard",
-      181
-    ],
-    [
-      "loaf sugar",
       180
     ],
     [
@@ -585,127 +579,131 @@
       179
     ],
     [
+      "mustard",
+      175
+    ],
+    [
       "meat",
-      175
-    ],
-    [
-      "tomatoes",
-      175
-    ],
-    [
-      "lemon peel",
-      174
-    ],
-    [
-      "white sugar",
       172
     ],
     [
-      "thyme",
+      "lemon peel",
+      171
+    ],
+    [
+      "loaf sugar",
       169
     ],
     [
-      "cayenne pepper",
-      160
+      "thyme",
+      163
     ],
     [
-      "garlic",
-      159
-    ],
-    [
-      "rice",
-      157
+      "white sugar",
+      154
     ],
     [
       "puff paste",
       152
     ],
     [
-      "wine",
-      150
+      "tomatoes",
+      152
     ],
     [
-      "mutton",
-      149
-    ],
-    [
-      "ham",
+      "rice",
       148
     ],
     [
-      "marjoram",
-      141
+      "cayenne pepper",
+      147
     ],
     [
-      "mushrooms",
+      "mutton",
+      144
+    ],
+    [
+      "ham",
+      142
+    ],
+    [
+      "marjoram",
       140
     ],
     [
-      "oysters",
-      138
-    ],
-    [
-      "allspice",
-      132
-    ],
-    [
-      "cheese",
-      131
-    ],
-    [
       "sweet herbs",
-      131
-    ],
-    [
-      "chicken",
       130
     ],
     [
-      "carrots",
+      "chicken",
+      129
+    ],
+    [
+      "garlic",
       128
     ],
     [
       "oranges",
-      128
+      127
+    ],
+    [
+      "allspice",
+      125
+    ],
+    [
+      "oysters",
+      125
+    ],
+    [
+      "mushrooms",
+      124
+    ],
+    [
+      "cheese",
+      122
     ],
     [
       "veal",
-      123
+      120
     ],
     [
-      "stock",
-      119
-    ],
-    [
-      "turmeric",
+      "carrots",
       118
     ],
     [
-      "brown sugar",
-      114
+      "wine",
+      117
+    ],
+    [
+      "turmeric",
+      115
+    ],
+    [
+      "stock",
+      110
     ],
     [
       "white pepper",
-      109
+      108
+    ],
+    [
+      "brown sugar",
+      102
     ],
     [
       "raisins",
-      105
-    ],
-    [
-      "toast",
-      104
-    ],
-    [
-      "turnips",
-      103
+      102
     ],
     [
       "paste",
       101
     ],
     [
-      "pork",
+      "toast",
+      101
+    ],
+    [
+      "turnips",
       101
     ],
     [
@@ -713,12 +711,8 @@
       100
     ],
     [
-      "brandy",
-      98
-    ],
-    [
-      "orange",
-      98
+      "pork",
+      100
     ],
     [
       "peaches",
@@ -729,27 +723,23 @@
       97
     ],
     [
-      "lettuce leaves",
-      95
+      "orange",
+      97
     ],
     [
-      "whipped cream",
-      90
+      "lettuce leaves",
+      95
     ],
     [
       "bay leaf",
       88
     ],
     [
-      "sage",
+      "brandy",
       88
     ],
     [
-      "olive oil",
-      87
-    ],
-    [
-      "rose water",
+      "whipped cream",
       86
     ],
     [
@@ -757,60 +747,52 @@
       85
     ],
     [
-      "currants",
-      83
+      "sage",
+      85
     ],
     [
       "onion juice",
       83
     ],
     [
-      "carrot",
-      79
+      "rose water",
+      82
+    ],
+    [
+      "currants",
+      80
     ],
     [
       "cucumbers",
-      79
-    ],
-    [
-      "mayonnaise",
       75
     ],
     [
-      "currant jelly",
+      "mayonnaise",
       74
-    ],
-    [
-      "broth",
-      72
     ],
     [
       "french dressing",
       71
     ],
     [
-      "saffron",
-      71
-    ],
-    [
-      "cauliflower",
+      "currant jelly",
       69
-    ],
-    [
-      "cumin",
-      68
     ],
     [
       "mint",
       68
     ],
     [
-      "cracker crumbs",
+      "cumin",
       67
     ],
     [
-      "paprika",
-      67
+      "cauliflower",
+      66
+    ],
+    [
+      "cracker crumbs",
+      66
     ],
     [
       "salt and cayenne",
@@ -821,16 +803,36 @@
       65
     ],
     [
-      "capers",
-      64
+      "paprika",
+      65
     ],
     [
       "dripping",
       63
     ],
     [
+      "olive oil",
+      62
+    ],
+    [
+      "saffron",
+      62
+    ],
+    [
       "fowl",
       60
+    ],
+    [
+      "broth",
+      59
+    ],
+    [
+      "flavoring",
+      59
+    ],
+    [
+      "cassia leaves",
+      58
     ]
   ]
 }

@@ -103,6 +103,7 @@ class ProfileBuilder:
                     f"The macronutrient split adds up to {total}%, not 100%. "
                     "It is ignored until the note corrects it."
                 )
+        meal_slots, meals_cover_day = self._meal_slots(extraction, reading)
         try:
             return ClientProfile(
                 servings=extraction.servings or self._settings.default_servings,
@@ -110,7 +111,8 @@ class ProfileBuilder:
                 diet=diet,  # type: ignore[arg-type]  # a diet id from the graph
                 allergens=frozenset(reading.allergens),  # type: ignore[arg-type]
                 exclusions=frozenset(reading.exclusions),
-                meal_slots=self._meal_slots(extraction),
+                meal_slots=meal_slots,
+                meals_cover_day=meals_cover_day,
                 macro_targets=macro_targets,
                 # A like that names no tag says nothing the planner can rank by, so it is
                 # dropped rather than asked about: preferences never make a plan less safe.
@@ -249,11 +251,38 @@ class ProfileBuilder:
                 reading.exclusions.update(self._name(root) for root in self._roots(diet))
         return primary
 
-    def _meal_slots(self, extraction: IntakeExtraction) -> dict[MealType, int]:
+    def _meal_slots(
+        self, extraction: IntakeExtraction, reading: _Reading
+    ) -> tuple[dict[MealType, int], bool]:
+        """The meals to plan, and whether they are all the client eats in a day.
+
+        A note that names no meal gets the default meals, which leave the rest of the day to
+        meals eaten elsewhere. A note that says how many meals a day the client eats, and names
+        that many, plans those meals for the whole day. One that names none, or more than it
+        counts, is asked about rather than guessed. When every meal type is planned, no meal
+        is eaten elsewhere and the flag changes nothing, so it is left false: one profile, one
+        form.
+        """
         stated = {slot: getattr(extraction.meals, slot) for slot in get_args(MealType)}
-        if all(days is None for days in stated.values()):
-            return dict(self._settings.default_meal_slots)
-        return {slot: days for slot, days in stated.items() if days}
+        named = {slot: days for slot, days in stated.items() if days}
+        defaults = dict(self._settings.default_meal_slots)
+        count = extraction.meals_per_day
+        if count is None or count < 1:
+            return named or defaults, False
+        meals = f"{count} meal{'' if count == 1 else 's'} a day"
+        if not named:
+            which = "Which meal" if count == 1 else "Which meals"
+            reading.ambiguities.append(
+                f"The note says the client eats {meals} but not which. {which} should be planned?"
+            )
+            return defaults, False
+        if len(named) > count:
+            reading.ambiguities.append(
+                f"The note says the client eats {meals} but names {_and(list(named))}. "
+                "Which should be planned?"
+            )
+            return named, False
+        return named, len(named) == count and len(named) < len(stated)
 
     def _roots(self, diet: str) -> frozenset[str]:
         """Root ingredients the diet and every diet it includes forbid."""
@@ -273,3 +302,7 @@ class ProfileBuilder:
 def _join(labels: Iterable[str]) -> str:
     items = list(labels)
     return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} or {items[-1]}"
+
+
+def _and(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"

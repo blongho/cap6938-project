@@ -459,6 +459,10 @@ nc:ingredient_canned_tomatoes a nc:Ingredient ;
     skos:altLabel "canned diced tomatoes" ;
     nc:derivedFrom nc:ingredient_tomato .
 
+nc:ingredient_canola_oil a nc:Ingredient ;
+    rdfs:label "Canola oil" ;
+    skos:altLabel "rapeseed oil" .
+
 nc:ingredient_capers a nc:Ingredient ;
     rdfs:label "Capers" ;
     skos:altLabel "caper" .
@@ -2275,6 +2279,9 @@ nc:ingredient_sugar a nc:Ingredient ;
 nc:ingredient_sumac a nc:Ingredient ;
     rdfs:label "Sumac" .
 
+nc:ingredient_sunflower_oil a nc:Ingredient ;
+    rdfs:label "Sunflower oil" .
+
 nc:ingredient_sunflower_seeds a nc:Ingredient ;
     rdfs:label "Sunflower seeds" .
 
@@ -2470,9 +2477,7 @@ nc:ingredient_vegetable_broth a nc:Ingredient ;
 
 nc:ingredient_vegetable_oil a nc:Ingredient ;
     rdfs:label "Vegetable oil" ;
-    skos:altLabel "canola oil" ;
-    skos:altLabel "rapeseed oil" ;
-    skos:altLabel "sunflower oil" .
+    nc:derivedFrom nc:ingredient_soybean_oil .
 
 nc:ingredient_venison a nc:Ingredient ;
     rdfs:label "Venison" ;

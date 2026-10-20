@@ -26,6 +26,7 @@ from nutricart.config import Settings
 from nutricart.domain.errors import ConstraintConflict
 from nutricart.domain.models import ClientProfile, MealType, NutrientTotals, Recipe
 from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS
+from nutricart.nutrition.shares import energy_shares
 from nutricart.ports.checker import Checker
 
 _SLOTS: Final[tuple[MealType, ...]] = get_args(MealType)
@@ -171,11 +172,13 @@ class FeasibilityCheck:
         slots = [slot for slot, count in needed.items() if count and safe[slot]]
         if not slots:
             return []
-        shares = sum(Decimal(str(nutrition.slot_energy_shares[slot])) for slot in slots)
+        each = energy_shares(profile, nutrition)
+        shares = sum((each[slot] for slot in slots), Decimal(0))
         target = Decimal(profile.kcal_per_day) * shares
         tolerance = target * Decimal(str(nutrition.energy_tolerance_pct)) / _HUNDRED
         kcal = {slot: [self._per_serving[item].kcal for item in safe[slot]] for slot in slots}
-        most = sum(max(kcal[slot]) for slot in slots) * Decimal(str(planning.scale_max))
+        largest = planning.largest_scale(whole_day=profile.meals_cover_day)
+        most = sum(max(kcal[slot]) for slot in slots) * Decimal(str(largest))
         least = sum(min(kcal[slot]) for slot in slots) * Decimal(str(planning.scale_min))
         if most < target - tolerance:
             return [

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# The demo's fault toggle (scenario 4, ADR-045). Overrides only. The first two calls of every
+# run to the model and to the store fail, first with an HTTP 429 and then with a malformed
+# reply, and the third attempt succeeds, so the trace shows each retry and the recovery.
+# Offline, the committed fixtures stand behind the faults, so no network is needed.
+faults:
+  enabled: true
+  services: [llm, commerce]
+  script: [rate_limit, malformed]

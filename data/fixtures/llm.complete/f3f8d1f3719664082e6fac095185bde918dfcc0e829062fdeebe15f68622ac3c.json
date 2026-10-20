@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T19:07:56+00:00",
+  "request_sha256": "f3f8d1f3719664082e6fac095185bde918dfcc0e829062fdeebe15f68622ac3c",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":4,\"kcal_per_day\":1900,\"diets\":[],\"allergies\":[],\"avoid\":[\"eggplant\",\"zucchini\"],\"likes\":[\"hearty comfort food\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000148875",
+      "tokens_in": 1361,
+      "tokens_out": 156
+    }
+  }
+}

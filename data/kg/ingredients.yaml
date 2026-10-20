@@ -34,6 +34,8 @@
 #   * Bare "stock" or "broth" is meat and poultry stock. Vegetable broth and fish stock are
 #     always named, and dripping is fat from any roast meat.
 #   * Bare "noodles" are egg noodles and vermicelli is wheat pasta, the forms that restrict most.
+#   * Vegetable oil is soybean oil, as it usually is in the U.S. Canola and sunflower oil are
+#     named, and keep no allergen.
 #   * Cochineal (carmine) is made from insects, so it breaks vegetarian diets.
 
 references:
@@ -516,7 +518,9 @@ ingredients:
 
   # --- Oils, seeds and pantry ---------------------------------------------------------------
   - {id: olive_oil, label: Olive oil, aliases: [extra virgin olive oil, extra-virgin olive oil]}
-  - {id: vegetable_oil, label: Vegetable oil, aliases: [canola oil, rapeseed oil, sunflower oil]}
+  - {id: vegetable_oil, label: Vegetable oil, derived_from: [soybean_oil], refs: [composition]}
+  - {id: canola_oil, label: Canola oil, aliases: [rapeseed oil]}
+  - {id: sunflower_oil, label: Sunflower oil}
   - {id: chia_seeds, label: Chia seeds, aliases: [chia]}
   - {id: flax_seeds, label: Flax seeds, aliases: [flaxseed, ground flaxseed]}
   - {id: pumpkin_seeds, label: Pumpkin seeds, aliases: [pepitas]}

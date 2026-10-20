@@ -9,6 +9,7 @@ paces calls for the providers' free plans::
     uv run nox -s record -- conversations   # the agent's replies for the dev conversations
     uv run nox -s record -- conversations --only cv-001
     uv run nox -s record -- explanations    # explanations of the demo scenarios' first plans
+    uv run nox -s record -- baseline --split dev   # the A0 baseline's week for each note
     uv run nox -s record -- nutrients       # FoodData Central foods for the nutrient table
 
 Each note's outcome is printed by note id only. The fixtures it writes contain responses,
@@ -51,7 +52,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "target",
         nargs="?",
-        choices=("intake", "conversations", "explanations", "nutrients"),
+        choices=("intake", "conversations", "explanations", "baseline", "nutrients"),
         default="intake",
     )
     parser.add_argument("--split", choices=[*get_args(Split), "all"], default="dev")
@@ -91,6 +92,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _record_conversations(settings, split, frozenset(args.only))
     if args.target == "explanations":
         return _record_explanations(settings)
+    if args.target == "baseline":
+        return _record_baseline(settings, split)
     data_dir = settings.resolve(settings.paths.data_dir)
     notes = [(note.id, note.note) for note in load_notes(data_dir, split)]
     if split != "test":
@@ -161,6 +164,32 @@ def _record_conversations(settings: Settings, split: Split | None, only: frozens
                 else:
                     sys.stdout.write(f"{conversation.id}: turn {number} had nothing to confirm\n")
                 sys.stdout.flush()
+    finally:
+        service.close()
+    return 1 if failures else 0
+
+
+def _record_baseline(settings: Settings, split: Split | None) -> int:
+    """Ask the A0 baseline for each note's week, recording the model's reply.
+
+    A reply that does not validate is recorded too: it is the baseline's answer, and the
+    evaluation scores it as an error.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    service = NutriCartService(settings)
+    failures = 0
+    try:
+        for note in load_notes(data_dir, split):
+            outcome = service.baseline(note.note)
+            if outcome.error_code is not None and outcome.error_code.value.startswith("EXTERNAL"):
+                failures += 1
+                result = f"failed ({outcome.error_code.value})"
+            elif outcome.error_code is not None:
+                result = f"recorded, reply invalid ({outcome.error_code.value})"
+            else:
+                result = "recorded"
+            sys.stdout.write(f"{note.id}: {result}\n")
+            sys.stdout.flush()
     finally:
         service.close()
     return 1 if failures else 0

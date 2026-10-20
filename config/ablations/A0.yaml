@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# A0: a single prompt, no tools (PROJECT_PLAN.md, section 6; ADR-046). One model call turns
+# the note into a week and a shopping list. Scored by the same checker and verifier as A1.
+eval:
+  system: single_prompt

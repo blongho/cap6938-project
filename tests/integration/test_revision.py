@@ -23,6 +23,7 @@ from nutricart.domain import errors
 from nutricart.domain.errors import InvalidInput, NotFound
 from nutricart.domain.models import (
     AddExclusion,
+    ClarifyingAnswer,
     ClientProfile,
     Explain,
     LockRecipe,
@@ -564,3 +565,64 @@ def test_note_text_in_the_facts_cannot_close_their_tags(make: Any) -> None:
     session = service._sessions.get(view.id)
     context = service._parts().explainer.context(session.current.result, service.recipes)
     assert all("<" not in item.text and ">" not in item.text for item in context)
+
+
+def test_one_meal_that_is_all_the_client_eats_carries_the_whole_day(make: Any) -> None:
+    service, _ = make()
+    once = DINNERS.model_copy(update={"kcal_per_day": 1000, "meals_cover_day": True})
+    view = start(service, once)
+    plan = view.current.result.plan
+    assert plan is not None
+    assert {day.target_kcal for day in plan.days} == {Decimal(1000)}
+
+
+def test_answers_follow_the_note_which_stays_as_written(make: Any) -> None:
+    extracted = {
+        "servings": 1,
+        "kcal_per_day": 1000,
+        "diets": [],
+        "allergies": ["peanuts"],
+        "avoid": [],
+        "likes": [],
+        "meals": {"breakfast": None, "lunch": None, "dinner": 7, "snack": None},
+        "meals_per_day": 1,
+        "macros": None,
+    }
+    service, llm = make(json.dumps(extracted))
+    note = "One man, eats once a day. Peanut allergy. 1,000 kcal."
+    answer = ClarifyingAnswer(question="Which meal should be planned?", answer="Dinner.")
+    result, view = service.start_session(note, [answer])
+    assert result.status == "ok"
+    assert view is not None
+    sent = llm.requests[0].messages[-1].content
+    # The answer follows the note in its own block; the note is sent as written.
+    assert f"<intake_note>\n{note}\n</intake_note>" in sent
+    assert "<answers>\nNutriCart asked: Which meal should be planned?" in sent
+    assert "The dietitian answered: Dinner.\n</answers>" in sent
+    assert view.note is not None
+    assert view.note.startswith(note)
+    assert result.profile is not None
+    assert result.profile.meals_cover_day
+
+
+def test_a_whole_day_in_one_meal_may_be_a_larger_portion_but_is_flagged(make: Any) -> None:
+    service, _ = make()
+    once = DINNERS.model_copy(update={"kcal_per_day": 1500, "meals_cover_day": True})
+    result, view = service.start_session_for(once)
+    assert result.status == "ok"
+    plan = result.plan
+    assert plan is not None
+    large = [meal for meal in plan.slots if meal.scale > Decimal(2)]
+    assert large
+    assert any("portions above 2 servings" in warning for warning in result.warnings)
+    flagged = {(f.day, f.slot) for f in view.flags if "large_portion" in f.reasons}
+    assert flagged
+    assert flagged <= {(meal.day, meal.slot) for meal in large}
+
+
+def test_meals_eaten_elsewhere_keep_the_usual_largest_portion(make: Any) -> None:
+    service, _ = make()
+    result, view = service.start_session_for(DINNERS)
+    assert result.plan is not None
+    assert all(meal.scale <= Decimal(2) for meal in result.plan.slots)
+    assert not any("large_portion" in flag.reasons for flag in view.flags)

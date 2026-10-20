@@ -5,6 +5,10 @@
 ``tracing → cache → fallback → rate limit → retry → faults → adapter``: tracing sees
 everything, a cache hit costs nothing, the fixture fallback acts only after retries have
 given up, and injected faults go through the real retry path.
+
+Offline with faults on, the cache moves below the faults (``… → retry → faults → cache``):
+the committed fixtures are then what the faults stand in front of, as a live service would
+be, so the demo's fault scenario retries and recovers without a network (ADR-045).
 """
 
 import time
@@ -80,8 +84,15 @@ def build_invoker(
     layers: list[Middleware] = []
     if tracer is not None:
         layers.append(Tracing(tracer))
-    if cache_store is not None and settings.cache.policy != "off":
-        layers.append(Cache(cache_store, settings.cache.policy))
+    faults = settings.faults.enabled and service in settings.faults.services
+    cache = (
+        Cache(cache_store, settings.cache.policy)
+        if cache_store is not None and settings.cache.policy != "off"
+        else None
+    )
+    cache_below_faults = faults and settings.mode == "offline"
+    if cache is not None and not cache_below_faults:
+        layers.append(cache)
     if (
         fallback_store is not None
         and settings.cache.fixture_fallback
@@ -99,8 +110,10 @@ def build_invoker(
     layers.append(
         Retry(settings.retry, rng=derive_rng(settings.seed, f"retry.{service}"), sleep=sleep)
     )
-    if settings.faults.enabled and service in settings.faults.services:
+    if faults:
         layers.append(
             FaultInjector(settings.faults, rng=derive_rng(settings.seed, f"faults.{service}"))
         )
+    if cache is not None and cache_below_faults:
+        layers.append(cache)
     return Invoker(layers)

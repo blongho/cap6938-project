@@ -8,7 +8,7 @@ CAP 6938: AI Knowledge Systems (UCF).
 > **Research prototype, not a medical device.** NutriCart drafts plans for a registered
 > dietitian to review. It works on synthetic data only and does not give medical advice.
 
-**Status:** build steps 1 to 9. From an intake note, NutriCart proposes a checked, reranked
+**Status:** build steps 1 to 9, with parts of steps 10 and 11. From an intake note, NutriCart proposes a checked, reranked
 and repaired week, or asks a clarifying question when the constraints conflict. The
 dietitian revises the week with recipe buttons or in conversation with the revision agent,
 confirms any loosening, and approves it before exporting the shopping list. The benchmark
@@ -36,6 +36,8 @@ In the demo, pick a scenario or an example note and choose **Generate plan**:
 - **1 · Typical note:** a family week, matched to store products.
 - **2 · Hidden allergen:** the safety check rejects whey pancakes for a milk allergy.
 - **3 · Conflicting constraints:** a clarifying question instead of a bad plan.
+- **4 · Fault toggle:** injected rate limits and malformed replies, retried and recovered,
+  shown in the Trace tab. The **Inject faults** toggle does the same for any note.
 - **5 · Revision conversation:** use the suggestion chips in the Review tab.
 
 The **Review** tab holds the recipe cards (swap, lock, remove an ingredient), the chat,
@@ -45,6 +47,7 @@ confirmation cards for any loosening, and **Approve plan**. The other tabs show:
 - the week, and the recipes the safety check rejected;
 - the nutrition against its targets;
 - the shopping list, with its store matches and, after approval, its CSV;
+- NutriCart's questions about the note, answered in a chat while the note stays as written;
 - an explanation of the plan on request, each sentence citing the plan's facts;
 - every plan version and what changed;
 - the trace of every step.
@@ -76,6 +79,8 @@ The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
 | `uv run nox -s codegen` | Regenerates every derived artifact (vocabulary, API contract docs, KG export, recipes, nutrient table, offline store products) from its source. |
 | `uv run nox -s demo` | Serves the Streamlit demo. Streamlit's usage statistics and public-address lookup are off. |
 | `uv run nox -s record -- --split dev` | Records live LLM replies for the benchmark notes into `data/fixtures/`, for offline replay. Needs the keys. |
+| `uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev` | Runs an ablation over a split (A0 is the single-prompt baseline, A1 full NutriCart) and writes its results, metrics and manifest to `eval/runs/`. Set `NUTRICART_MODE=offline` to replay fixtures. |
+| `uv run nox -s eval -- report` | Gathers the newest run of each configuration into `eval/reports/summary.md`, with their manifests. |
 | `uv run nox -s record -- explanations` | Records the explanations of the demo scenarios' first plans, so the Explanation tab works offline. Needs the keys. |
 | `uv run pre-commit install` | Installs the hooks: ruff, mypy, gitleaks, REUSE and codegen. |
 

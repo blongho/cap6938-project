@@ -1,0 +1,85 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Command line for the evaluation harness.
+
+    uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev
+    uv run nox -s eval -- run --config config/ablations/A0.yaml --split dev --only dev-001
+    uv run nox -s eval -- report
+
+``run`` names the ablation after its config file (``A1.yaml`` is A1) and prints the run's
+directory. Progress goes to standard error by note id only, never note text.
+"""
+
+import argparse
+import re
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Final, get_args
+
+from nutricart.config import load_settings
+from nutricart.domain.errors import ConfigError
+from nutricart.domain.models import Split
+from nutricart.evaluation.runner import RunRequest, report, run
+from nutricart.observability.logging import configure_logging
+from nutricart.observability.redaction import Redactor
+
+_ABLATION: Final = re.compile(r"^A[0-9]{1,2}$")
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run an evaluation or build the report; 0 on success, 2 on a configuration error."""
+    parser = argparse.ArgumentParser(prog="nutricart.evaluation", description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    run_parser = commands.add_parser("run", help="run one configuration over one split")
+    run_parser.add_argument("--config", type=Path, required=True, help="an ablation file")
+    run_parser.add_argument("--split", choices=get_args(Split), default="dev")
+    run_parser.add_argument(
+        "--only", action="append", default=[], help="a note or conversation id (dev only)"
+    )
+    commands.add_parser("report", help="gather the newest run of each configuration")
+    args = parser.parse_args(argv)
+
+    try:
+        if args.command == "report":
+            settings = load_settings()
+            sys.stdout.write(f"{report(settings)}\n")
+            return 0
+        ablation = args.config.stem
+        if not _ABLATION.match(ablation):
+            raise ConfigError(
+                "An ablation file is named after its ablation.",
+                errors={"config": ["Name it like A1.yaml."]},
+            )
+        settings = load_settings(overrides=(args.config,))
+        configure_logging(
+            settings.logging.level,
+            redactor=Redactor(settings.secret_values()),
+            static_fields={"service": "nutricart-eval", "mode": settings.mode},
+        )
+        directory = run(
+            settings,
+            RunRequest(
+                ablation=ablation,
+                config_files=(args.config,),
+                split=args.split,
+                only=frozenset(args.only),
+            ),
+            progress=_progress,
+        )
+    except ConfigError as exc:
+        sys.stderr.write(f"{exc.message}\n")
+        for name, messages in exc.errors.items():
+            sys.stderr.write(f"  {name}: {'; '.join(messages)}\n")
+        return 2
+    sys.stdout.write(f"{directory}\n")
+    return 0
+
+
+def _progress(step: str) -> None:
+    sys.stderr.write(f"{step}\n")
+    sys.stderr.flush()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

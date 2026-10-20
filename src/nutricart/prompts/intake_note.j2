@@ -3,3 +3,11 @@
 <intake_note>
 {{ note }}
 </intake_note>
+{% if answers %}
+<answers>
+{% for item in answers %}
+NutriCart asked: {{ item.question }}
+The dietitian answered: {{ item.answer }}
+{% endfor %}
+</answers>
+{% endif %}

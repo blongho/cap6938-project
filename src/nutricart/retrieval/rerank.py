@@ -35,6 +35,7 @@ from nutricart.domain.models import (
     RetrievalQuery,
     ScoredRecipe,
 )
+from nutricart.nutrition.shares import energy_shares
 from nutricart.retrieval.index import RecipeIndex
 
 _DIGITS: Final = 6
@@ -126,9 +127,10 @@ class ProfileReranker:
         if kcal <= 0:
             return 0.0
         planning = self._settings.planning
-        share = self._settings.nutrition.slot_energy_shares[query.slot]
+        share = float(energy_shares(profile, self._settings.nutrition)[query.slot])
         needed = profile.kcal_per_day * share / kcal
-        bound = planning.scale_max if needed >= 1 else 1 / planning.scale_min
+        largest = planning.largest_scale(whole_day=profile.meals_cover_day)
+        bound = largest if needed >= 1 else 1 / planning.scale_min
         energy = max(0.0, 1 - abs(math.log(needed)) / math.log(bound))
         if profile.macro_targets is None:
             return energy

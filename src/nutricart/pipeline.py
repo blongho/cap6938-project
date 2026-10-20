@@ -17,7 +17,7 @@ makes the result ``infeasible``: nothing outside the targets is ever called ``ok
 week runs the same way, with the revision's edits passed to the planner.
 """
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import AbstractContextManager, nullcontext
 from decimal import ROUND_HALF_EVEN, Decimal
 from typing import Final, Protocol
@@ -33,6 +33,7 @@ from nutricart.domain.errors import (
     ParseError,
 )
 from nutricart.domain.models import (
+    ClarifyingAnswer,
     ClientProfile,
     CommerceResult,
     Deviation,
@@ -59,6 +60,14 @@ _NO_FIXTURE: Final = (
 _STORE_DOWN: Final = (
     "Store matching is unavailable right now, so the list has no store products. "
     "It is ready to download."
+)
+_LOW_ENERGY: Final = (
+    "The target of {kcal} kcal a day is below {low} kcal. Diets this low usually need medical "
+    "supervision, so check that the target is intended before using the plan."
+)
+_LARGE_PORTION: Final = (
+    "{count} meal(s) are portions above {usual} servings, because the planned meals carry the "
+    "client's whole day. Check that the portions are realistic; they are flagged for review."
 )
 _STORE_OFF: Final = "Store matching is turned off, so the list has no store products."
 _NOT_CONFIGURED: Final = "Store matching needs these settings, so the list has no store products:"
@@ -99,7 +108,7 @@ class Pipeline:
     def __init__(
         self,
         *,
-        parse: Callable[[str], ClientProfile],
+        parse: Callable[[str, Sequence[ClarifyingAnswer]], ClientProfile],
         planner: Proposer,
         recipes: Mapping[str, Recipe],
         table: Mapping[str, IngredientNutrition],
@@ -129,14 +138,16 @@ class Pipeline:
         self._settings = settings
         self._step = step
 
-    def run(self, note: str, *, trace_id: str) -> PlanResult:
-        """Plan for a note.
+    def run(
+        self, note: str, *, trace_id: str, answers: Sequence[ClarifyingAnswer] = ()
+    ) -> PlanResult:
+        """Plan for a note and the dietitian's answers to questions asked about it.
 
         Raises:
             InvalidInput: The note is empty or too large; the caller must fix the request.
         """
         try:
-            profile = self._parse(note)
+            profile = self._parse(note, answers)
         except ParseError as exc:
             return PlanResult(
                 status="needs_clarification",
@@ -210,6 +221,12 @@ class Pipeline:
                 settings=self._settings.shopping,
             )
         commerce, warnings = self._match(shopping_list, reuse)
+        low = self._settings.nutrition.low_energy_kcal
+        if profile.kcal_per_day < low:
+            warnings = (_LOW_ENERGY.format(kcal=profile.kcal_per_day, low=low), *warnings)
+        usual = Decimal(str(self._settings.planning.scale_max))
+        if large := sum(meal.scale > usual for meal in proposal.plan.slots):
+            warnings = (_LARGE_PORTION.format(count=large, usual=usual.normalize()), *warnings)
         return PlanResult(
             status="ok",
             trace_id=trace_id,

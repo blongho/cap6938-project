@@ -30,6 +30,7 @@ VALID_EXTRACTION: dict[str, object] = {
     "avoid": ["mushrooms"],
     "likes": [],
     "meals": {"breakfast": None, "lunch": None, "dinner": 5, "snack": None},
+    "meals_per_day": None,
     "macros": None,
 }
 

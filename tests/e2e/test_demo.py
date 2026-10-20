@@ -120,6 +120,27 @@ def test_scenario_3_asks_which_restriction_to_relax(demo: AppTest) -> None:
     assert any("the exclusion of legume" in md.value for md in demo.markdown)
 
 
+def test_scenario_4_turns_on_faults_and_shows_the_recovery(demo: AppTest) -> None:
+    assert demo.toggle(key="faults").value is False
+    elapsed = generate(demo, "scenario:faults")
+
+    assert demo.toggle(key="faults").value is True
+    assert elapsed < BUDGET_S
+    assert demo.success[0].value.startswith("**Plan ready**")
+    trace = demo.tabs[-1]
+    assert "Faults and retries" in [header.value for header in trace.subheader]
+    recoveries = trace.dataframe[-1].value
+    assert set(recoveries["Event"]) == {"injected fault", "retry"}
+    assert set(recoveries["Error code"]) == {"EXTERNAL_RATE_LIMITED", "EXTERNAL_MALFORMED_RESPONSE"}
+    assert recoveries["Call recovered"].all()
+
+
+def test_without_faults_the_trace_shows_no_recovery(demo: AppTest) -> None:
+    generate(demo, "dev-001")
+    trace = demo.tabs[-1]
+    assert "Faults and retries" not in [header.value for header in trace.subheader]
+
+
 def test_scenario_5_revises_through_the_suggested_requests(demo: AppTest) -> None:
     generate(demo, "scenario:revision")
     chips = [button for button in demo.button if (button.key or "").startswith("chip-")]
@@ -160,9 +181,28 @@ def test_a_demo_plan_is_explained_offline_with_citations(demo: AppTest) -> None:
     demo.button(key="explain-1").click().run()
     assert not demo.exception
     explanation = demo.tabs[5]
-    sentences = [md.value for md in explanation.markdown if re.search(r"`[A-Z]\d+`$", md.value)]
+    sentences = [
+        md
+        for md in explanation.markdown
+        if re.search(r":gray-badge\[[a-z ]+ [A-Z]\d+\]$", md.value)
+    ]
     assert sentences
+    # Hovering a sentence shows the facts it cites, by id.
+    assert all(re.match(r"\*\*[A-Z]\d+\*\* ", md.help or "") for md in sentences)
     assert explanation.expander[0].label.startswith("The ")
     # Facts are listed with their ids, so every citation can be checked by the reader.
     facts = [md.value for md in explanation.expander[0].markdown]
-    assert any(fact.startswith("`S1`") for fact in facts)
+    assert any(fact.startswith(":gray-badge[safety check S1]") for fact in facts)
+
+
+def test_a_question_is_answered_in_a_chat_below_the_note(demo: AppTest) -> None:
+    generate(demo, "dev-008")
+    note = demo.text_area(key="note").value
+    assert demo.get("chat_message")
+    assert any("needs live mode" in caption.value for caption in demo.caption)
+    demo.text_area[1].set_value("Tree nuts only.")
+    demo.button[1].click().run()
+    assert not demo.exception
+    # The answer joins the conversation; the note itself is unchanged.
+    assert any("Tree nuts only" in md.value for md in demo.markdown)
+    assert demo.text_area(key="note").value == note

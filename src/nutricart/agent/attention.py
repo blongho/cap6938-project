@@ -6,6 +6,8 @@ Reviewing every recipe invites rubber-stamping, so a few are flagged instead, mo
 first:
 
 * **substitution**: a revision changed the recipe's ingredients;
+* **large portion**: the portion is above the usual largest, which only a meal carrying the
+  client's whole day may be;
 * **near the tolerance edge**: the meal's day is within its energy target, but only just;
 * **low preference match**: the client has preferences and the recipe matches none.
 
@@ -22,7 +24,12 @@ from nutricart.domain.models import FlagReason, MealRef, PlanResult, Recipe, Rev
 from nutricart.planner.propose import VARIANT_SEPARATOR
 
 _HUNDRED: Final = Decimal(100)
-_ORDER: Final[tuple[FlagReason, ...]] = ("substitution", "near_tolerance", "low_preference")
+_ORDER: Final[tuple[FlagReason, ...]] = (
+    "substitution",
+    "large_portion",
+    "near_tolerance",
+    "low_preference",
+)
 
 
 def review_flags(
@@ -37,6 +44,7 @@ def review_flags(
         return ()
     tolerance = Decimal(str(settings.nutrition.energy_tolerance_pct)) / _HUNDRED
     edge = tolerance * Decimal(str(settings.review.edge_fraction))
+    largest = Decimal(str(settings.planning.scale_max))
     near: dict[int, Decimal] = {}
     for day in plan.days:
         if day.target_kcal:
@@ -49,6 +57,8 @@ def review_flags(
         reasons: list[FlagReason] = []
         if VARIANT_SEPARATOR in meal.recipe_id:
             reasons.append("substitution")
+        if meal.scale > largest:
+            reasons.append("large_portion")
         if meal.day in near:
             reasons.append("near_tolerance")
         if profile.preferences and recipe is not None and not profile.preferences & recipe.tags:

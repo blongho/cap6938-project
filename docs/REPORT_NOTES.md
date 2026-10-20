@@ -347,3 +347,14 @@ kcal target": every number was real, and the comparison was the model's own.
   labels measure whether a claim is true.
 - **The same lesson as the planner.** Wherever a claim can be computed, code computes it and
   the language model only words it. This is ADR-001's split, applied to explanations.
+
+## Reading amounts from the method: accuracy before yield
+
+- Decision: [ADR-043](adr/043-amounts-from-the-method.md).
+
+A loose first version took 12,481 amounts from methods and let 3,614 recipes past rules 1 and
+2, but only 13 of 30 sampled amounts were right. Typical errors were ratios ("a pint of wine to
+each pint"), parts of a food ("the yolks of two eggs" read as two eggs) and vague amounts ("a
+little sugar"). After four rounds of tightening, a held-out sample scored 28 of 30, but only
+42 more recipes pass rules 1 and 2. Report both numbers: the precision of the rule, and how
+little it adds while the nutrient table cannot weigh archive ingredients.

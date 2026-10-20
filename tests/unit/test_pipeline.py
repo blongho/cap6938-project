@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Every way a planning request can end is a status, and only a checked week is ``ok``."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from decimal import Decimal
 
 import pytest
@@ -10,6 +10,7 @@ import pytest
 from nutricart.config import Settings
 from nutricart.domain import errors
 from nutricart.domain.models import (
+    ClarifyingAnswer,
     ClientProfile,
     CommerceResult,
     Deviation,
@@ -42,7 +43,7 @@ WEEK = MealPlan(
 CHECKED = MealProposal(profile=PROFILE, plan=WEEK)
 
 
-def known_profile(_: str) -> ClientProfile:
+def known_profile(_: str, __: Sequence[ClarifyingAnswer] = ()) -> ClientProfile:
     return PROFILE
 
 
@@ -77,7 +78,7 @@ def pipeline(
     *,
     planned: MealProposal | Exception = CHECKED,
     matcher: Matcher | None = None,
-    parse: Callable[[str], ClientProfile] = known_profile,
+    parse: Callable[[str, Sequence[ClarifyingAnswer]], ClientProfile] = known_profile,
 ) -> Pipeline:
     return Pipeline(
         parse=parse,
@@ -90,8 +91,8 @@ def pipeline(
     )
 
 
-def raising(error: Exception) -> Callable[[str], ClientProfile]:
-    def parse(_: str) -> ClientProfile:
+def raising(error: Exception) -> Callable[[str, Sequence[ClarifyingAnswer]], ClientProfile]:
+    def parse(_: str, __: Sequence[ClarifyingAnswer] = ()) -> ClientProfile:
         raise error
 
     return parse
@@ -203,3 +204,17 @@ def test_store_matching_turned_off_says_so(settings: Settings) -> None:
     assert result.status == "ok"
     assert result.commerce is None
     assert result.warnings == ("Store matching is turned off, so the list has no store products.",)
+
+
+def test_a_very_low_energy_target_is_planned_with_a_warning(settings: Settings) -> None:
+    low = PROFILE.model_copy(update={"kcal_per_day": 1000})
+    planned = MealProposal(profile=low, plan=WEEK)
+    result = pipeline(settings, planned=planned, matcher=Matcher()).run_for(low, trace_id=TRACE_ID)
+    assert result.status == "ok"
+    [warning] = result.warnings
+    assert "1000 kcal a day is below 1200 kcal" in warning
+
+
+def test_a_usual_energy_target_has_no_energy_warning(settings: Settings) -> None:
+    result = pipeline(settings, matcher=Matcher()).run("note", trace_id=TRACE_ID)
+    assert not any("kcal a day is below" in warning for warning in result.warnings)

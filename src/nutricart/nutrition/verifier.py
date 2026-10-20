@@ -29,6 +29,7 @@ from nutricart.domain.models import (
     PlannedMeal,
     Recipe,
 )
+from nutricart.nutrition.shares import energy_shares
 
 _HUNDRED: Final = Decimal(100)
 _STEP: Final = Decimal("0.1")
@@ -110,7 +111,7 @@ def check_plan(
     """
     days: dict[int, dict[str, Decimal]] = {}
     slots: dict[int, set[MealType]] = {}
-    shares = {slot: Decimal(str(share)) for slot, share in settings.slot_energy_shares.items()}
+    shares = energy_shares(profile, settings)
     shares_of: dict[int, Decimal] = {}
     for meal in meals:
         nutrients = per_serving.get(meal.recipe_id)

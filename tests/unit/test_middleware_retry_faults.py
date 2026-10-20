@@ -7,10 +7,11 @@ import pytest
 from nutricart.config import FaultPolicy, RetryPolicy
 from nutricart.determinism import derive_rng
 from nutricart.domain import errors
-from nutricart.domain.models import HealthData
+from nutricart.domain.models import FaultKind, HealthData
 from nutricart.middleware.base import Call, Invoker
 from nutricart.middleware.faults import FaultInjector
 from nutricart.middleware.retry import Retry
+from nutricart.observability.context import run_scope
 from tests.support import FakeClock
 
 POLICY = RetryPolicy(max_attempts=3, base_delay_s=0.5, max_delay_s=8.0)
@@ -88,10 +89,11 @@ class TestRetry:
         assert first.sleeps == second.sleeps
 
 
-def faults(**probabilities: float) -> FaultInjector:
+def faults(*script: FaultKind, **probabilities: float) -> FaultInjector:
     policy = FaultPolicy(
         enabled=True,
         services=frozenset({"llm"}),
+        script=script,
         p_timeout=probabilities.get("p_timeout", 0.0),
         p_rate_limit=probabilities.get("p_rate_limit", 0.0),
         p_server_error=probabilities.get("p_server_error", 0.0),
@@ -149,3 +151,28 @@ class TestFaultInjector:
                 pass
         # Three attempts at 40% failure each leave about 6% of calls failing.
         assert 85 <= recovered < 100
+
+    def test_the_script_comes_first_in_order(self) -> None:
+        injector = faults("rate_limit", "malformed", p_timeout=1.0)
+        with run_scope("run-1"):
+            drawn = [type(injector.draw("llm")) for _ in range(3)]
+        assert drawn == [
+            errors.ExternalRateLimited,
+            errors.ExternalMalformedResponse,
+            errors.ExternalTimeout,
+        ]
+
+    def test_the_script_restarts_with_every_run(self) -> None:
+        injector = faults("server_error")
+        for run in ("run-1", "run-2"):
+            with run_scope(run):
+                assert isinstance(injector.draw("llm"), errors.ExternalUnavailable)
+                assert injector.draw("llm") is None
+
+    def test_retry_recovers_from_the_whole_script(self, clock: FakeClock) -> None:
+        fn, calls = flaky([])
+        stack = Invoker([retry(clock), faults("rate_limit", "malformed")])
+        with run_scope("run-1"):
+            assert stack(call(), fn) == RESULT
+        assert len(calls) == 1
+        assert clock.sleeps[0] >= 1.5

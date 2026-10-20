@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# A1: full NutriCart, the reference (PROJECT_PLAN.md, section 6; ADR-046). It overrides
+# nothing: base.yaml is A1. The system is restated so the file is never empty.
+eval:
+  system: nutricart

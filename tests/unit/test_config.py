@@ -6,6 +6,7 @@ import pytest
 
 from nutricart.config import load_settings
 from nutricart.domain.errors import ConfigError
+from tests.conftest import PROJECT_ROOT
 
 FAKE_GROQ = "gsk_test_value_not_a_real_key_0001"
 FAKE_FDC = "fdc-test-value-not-a-real-key-0001"
@@ -139,6 +140,28 @@ def test_override_files_merge_over_the_profile(config_root: Path, tmp_path: Path
     settings = load_settings(root=config_root, overrides=[ablation], use_env_file=False)
     assert settings.retry.max_attempts == 1
     assert settings.retry.max_delay_s == 8.0
+
+
+def test_forced_files_beat_the_environment_and_overrides_do_not(
+    config_root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_FAULTS__ENABLED", "false")
+    toggle = tmp_path / "toggle.yaml"
+    toggle.write_text("faults:\n  enabled: true\n", encoding="utf-8")
+    overridden = load_settings(root=config_root, overrides=[toggle], use_env_file=False)
+    forced = load_settings(root=config_root, forced=[toggle], use_env_file=False)
+    assert overridden.faults.enabled is False
+    assert forced.faults.enabled is True
+
+
+def test_the_demo_fault_file_scripts_a_recovery() -> None:
+    base = load_settings(root=PROJECT_ROOT, use_env_file=False)
+    demo = load_settings(
+        root=PROJECT_ROOT, forced=[base.resolve(base.ui.fault_config)], use_env_file=False
+    )
+    assert demo.faults.enabled
+    # Every scripted fault must leave an attempt to recover with.
+    assert len(demo.faults.script) < demo.retry.max_attempts
 
 
 @pytest.mark.parametrize(

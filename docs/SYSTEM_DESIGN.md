@@ -211,6 +211,9 @@ The order matters:
 - **Tracing is outermost**, so it records every attempt and every cache hit.
 - **The cache sits before the rate limit and retry**, so a hit costs nothing.
 - **Faults are injected inside the retry**, so the evaluation measures real recovery.
+- **Offline with faults on, the cache moves below the fault injector**, so the committed
+  fixtures stand where the live service would and demo scenario 4 recovers without a network
+  (ADR-045).
 
 ## 7. Result states
 

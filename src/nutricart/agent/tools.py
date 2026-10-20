@@ -59,6 +59,7 @@ from nutricart.domain.models import (
 from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS, RECIPE_TAG_LABELS
 from nutricart.kg.loader import KnowledgeGraph, NodeKind, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
+from nutricart.nutrition.shares import energy_shares
 from nutricart.nutrition.verifier import line_grams, recipe_per_serving
 from nutricart.parser.profile import ProfileBuilder
 from nutricart.planner.propose import VARIANT_SEPARATOR, base_recipe
@@ -453,10 +454,7 @@ class Toolbox:
         agent = self._settings.agent
         step = Decimal(str(agent.energy_step_pct)) / _HUNDRED
         bound = Decimal(str(agent.max_energy_shift_pct)) / _HUNDRED
-        shares = {
-            slot: Decimal(str(share))
-            for slot, share in self._settings.nutrition.slot_energy_shares.items()
-        }
+        shares = energy_shares(session.profile, self._settings.nutrition)
         factors = {(s.day, s.slot): s.factor for s in session.edits.shifts}
         meals = sorted(session.meals)
         if action.direction == "balance":
@@ -540,9 +538,9 @@ class Toolbox:
         plan = version.result.plan
         if plan is None or not plan.days:
             return ()
-        shares = self._settings.nutrition.slot_energy_shares
+        shares = energy_shares(session.profile, self._settings.nutrition)
         kcal = Decimal(session.profile.kcal_per_day)
-        unshifted = sum((kcal * Decimal(str(shares[meal.slot])) for meal in plan.slots), Decimal(0))
+        unshifted = sum((kcal * shares[meal.slot] for meal in plan.slots), Decimal(0))
         planned = sum((day.totals.kcal for day in plan.days), Decimal(0))
         change = ((planned - unshifted) / unshifted * _HUNDRED).quantize(_GRAM, ROUND_HALF_EVEN)
         days = "; ".join(

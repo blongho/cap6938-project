@@ -21,6 +21,7 @@ from typing import Final, get_args
 
 from nutricart.config import NutritionSettings, PlanningSettings
 from nutricart.domain.models import ClientProfile, MealType, NutrientTotals, PlannedMeal
+from nutricart.nutrition.shares import energy_shares
 
 EnergyShifts = Mapping[tuple[int, MealType], Decimal]
 
@@ -49,10 +50,10 @@ def portion(
     """
     bounds = _Bounds(
         low=Decimal(str(planning.scale_min)),
-        high=Decimal(str(planning.scale_max)),
+        high=Decimal(str(planning.largest_scale(whole_day=profile.meals_cover_day))),
         step=Decimal(str(planning.scale_step)),
     )
-    shares = {slot: Decimal(str(share)) for slot, share in nutrition.slot_energy_shares.items()}
+    shares = energy_shares(profile, nutrition)
     kcal_per_day = Decimal(profile.kcal_per_day)
     kcal = [per_serving[meal.recipe_id].kcal for meal in meals]
     targets = [

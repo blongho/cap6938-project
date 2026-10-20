@@ -96,7 +96,7 @@ def test_water_is_left_out_and_salt_and_pepper_become_pinches() -> None:
 
 
 def test_a_line_without_a_quantity_or_with_an_unknown_name_is_a_problem() -> None:
-    assert PARSER.parse("- butter") == LineProblem("quantity", "butter")
+    assert PARSER.parse("- butter") == LineProblem("quantity", "butter", "butter")
     unknown = PARSER.parse("- twelve drachms of ambergris")
     assert isinstance(unknown, LineProblem)
     assert unknown.reason == "unknown"
@@ -231,3 +231,67 @@ def test_the_committed_library_matches_its_report_and_the_graph() -> None:
         assert recipe.provenance is not None
         assert recipe.provenance.collection in RULES.collections
         assert all(item.kg_id in KG.ingredient_ids for item in recipe.ingredients)
+
+
+COUNTING = LineParser(
+    RULES, KG, frozenset(kg_id for kg_id, row in TABLE.items() if "piece" in row.unit_weights)
+)
+
+
+def amount_from(line_text: str, method: str) -> ParsedLine | None:
+    problem = COUNTING.parse(line_text)
+    assert isinstance(problem, LineProblem)
+    return COUNTING.from_method(problem, line_text, method)
+
+
+@pytest.mark.parametrize(
+    ("line_text", "method", "quantity", "unit"),
+    [
+        ("- flour", "Mix three table-spoonfuls of flour with a quart of milk.", "3", "tbsp"),
+        ("- cloves", "Add a bay leaf, half a dozen cloves and some mace.", "6", "piece"),
+        ("- flour", "Add three and one half cups flour, and beat well.", "3.5", "cup"),
+        ("- onion", "Slice an onion into the pan.", "1", "piece"),
+    ],
+)
+def test_a_missing_amount_is_read_from_the_method(
+    line_text: str, method: str, quantity: str, unit: str
+) -> None:
+    found = amount_from(line_text, method)
+    assert found is not None
+    assert (found.quantity, found.unit) == (Decimal(quantity), unit)
+    assert "amount from the method" in found.raw
+
+
+@pytest.mark.parametrize(
+    ("line_text", "method"),
+    [
+        # A part of the food is not the food.
+        ("- eggs", "Stir in the yolks of two eggs."),
+        ("- lemon", "Add the juice of half a lemon."),
+        # A ratio is not an amount, before or after the food.
+        ("- sugar", "To each quart of juice allow a pound of sugar."),
+        ("- sugar", "Make a syrup of 3/4 pound sugar to 1 pound citron."),
+        # Vague amounts, and a measure left out.
+        ("- sugar", "Sprinkle a little sugar over the top."),
+        ("- wine", "Add 4 tablespoonfuls of water, 2 of wine."),
+        # A dish of the food counted bare, and a food the table cannot weigh by the piece.
+        ("- beef stock", "Add a good beef stock and bake."),
+        # A line that names a use may share its food with another use.
+        ("- butter for greasing", "Cream a quarter of a pound of butter with the sugar."),
+        # The method names the food without an amount.
+        ("- butter", "Fry in butter until brown."),
+    ],
+)
+def test_no_amount_is_taken_where_the_method_does_not_state_one(
+    line_text: str, method: str
+) -> None:
+    assert amount_from(line_text, method) is None
+
+
+def test_a_recipe_whose_amounts_the_method_states_is_kept_and_says_so() -> None:
+    method = " Serves six persons. Mix two cups of flour with one cup of milk."
+    kept = record("Ginger Cakes", "- flour", "- milk", body_extra=method)
+    [recipe], report = import_records([kept], RULES, KG, TABLE)
+    assert recipe.provenance is not None
+    assert recipe.provenance.amounts_from_method == 2
+    assert report.from_method == 2

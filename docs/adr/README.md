@@ -43,3 +43,8 @@ each have a file here.
 | [039](039-archive-import-details.md) | How the archive library is imported: data-driven rules, historical synonyms only for the import, names that fail closed | Accepted | 2026-10-20 |
 | [040](040-knowledge-graph-v2.md) | Knowledge graph v2: 472 ingredients from the archive's gaps and hidden-allergen foods, fail-closed modelling rules, no embedding fallback | Accepted | 2026-10-20 |
 | [041](041-grounded-plan-explanations.md) | Grounded plan explanations: on demand, facts built by code with comparisons made, a post-check on citations and numbers | Accepted | 2026-10-20 |
+| [042](042-meals-per-day-and-answers.md) | Meals a client does not eat, low energy targets, larger flagged portions for a whole day in one meal, and answers to questions added after the note | Accepted | 2026-10-20 |
+| [043](043-amounts-from-the-method.md) | Archive amounts read from the method under a strict rule; 28 of 30 right on a held-out sample | Accepted | 2026-10-20 |
+| [044](044-vegetable-oil-is-soybean-oil.md) | Vegetable oil is soybean oil; canola and sunflower oil are separate | Accepted | 2026-10-20 |
+| [045](045-fault-scenario-and-forced-settings.md) | The fault scenario: scripted faults, offline faults in front of the fixtures, and a toggle that outranks the environment | Accepted | 2026-10-20 |
+| [046](046-evaluation-harness.md) | The evaluation harness, the A0 baseline scored by the same checker and verifier against gold, and the simulated reviewer | Accepted | 2026-10-20 |

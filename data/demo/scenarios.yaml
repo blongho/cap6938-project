@@ -5,6 +5,7 @@
 # development note from data/benchmark/notes.jsonl or carries its own synthetic note. Offline
 # mode replays the parse of each note, which `uv run nox -s record -- --split dev` records.
 # A scenario with a conversation offers that script's requests as suggestions in the chat.
+# A scenario with faults turns on the fault toggle (ADR-045).
 scenarios:
   - id: typical
     title: "1 · Typical note"
@@ -27,6 +28,13 @@ scenarios:
     note: >-
       Vegan, M 30, 2,800 kcal/day. Allergic to peanuts, tree nuts and soy, and avoids all
       legumes. Cooks for one. Lunch and dinner every day.
+  - id: faults
+    title: "4 · Fault toggle"
+    summary: >-
+      The typical note again, with faults injected: the model and the store first answer with
+      an HTTP 429, then a malformed reply. The retries recover, and the trace shows each one.
+    note_id: dev-001
+    faults: true
   - id: revision
     title: "5 · Revision conversation"
     summary: >-

@@ -33,6 +33,7 @@ def extraction(**changes: Any) -> IntakeExtraction:
         "avoid": [],
         "likes": [],
         "meals": NO_MEALS,
+        "meals_per_day": None,
         "macros": None,
     }
     return IntakeExtraction.model_validate(fields | changes)
@@ -328,3 +329,43 @@ def test_a_loosening_names_the_allergy_its_food_belongs_to(
     builder: ProfileBuilder, food: str, allergens: set[str]
 ) -> None:
     assert builder.allergens_named(food) == allergens
+
+
+def test_meals_named_as_all_the_client_eats_cover_the_day(builder: ProfileBuilder) -> None:
+    profile = build(builder, meals=NO_MEALS | {"dinner": 7}, meals_per_day=1)
+    assert profile.meal_slots == {"dinner": 7}
+    assert profile.meals_cover_day
+    assert profile.ambiguities == ()
+
+
+def test_a_meal_count_without_the_meals_is_asked_about(builder: ProfileBuilder) -> None:
+    profile = build(builder, meals_per_day=1)
+    assert not profile.meals_cover_day
+    [question] = profile.ambiguities
+    assert "1 meal a day but not which" in question
+
+
+def test_more_meals_named_than_counted_is_asked_about(builder: ProfileBuilder) -> None:
+    profile = build(
+        builder, meals=NO_MEALS | {"breakfast": 7, "lunch": 7, "dinner": 7}, meals_per_day=2
+    )
+    [question] = profile.ambiguities
+    assert "2 meals a day but names breakfast, lunch and dinner" in question
+
+
+@pytest.mark.parametrize("count", [None, 3])
+def test_meals_not_planned_are_eaten_elsewhere_by_default(
+    builder: ProfileBuilder, count: int | None
+) -> None:
+    # "Two of three meals planned" and "no count at all" leave the rest to other meals.
+    profile = build(builder, meals=NO_MEALS | {"breakfast": 7, "dinner": 7}, meals_per_day=count)
+    assert not profile.meals_cover_day
+    assert profile.ambiguities == ()
+
+
+def test_every_meal_type_planned_leaves_nothing_to_cover(builder: ProfileBuilder) -> None:
+    # "All three meals plus a snack" plans the whole day; the flag would change nothing.
+    every = {"breakfast": 7, "lunch": 7, "dinner": 7, "snack": 7}
+    profile = build(builder, meals=every, meals_per_day=4)
+    assert not profile.meals_cover_day
+    assert profile.ambiguities == ()

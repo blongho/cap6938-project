@@ -1,0 +1,432 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+"""Runs one configuration over one split and writes what it found, with a manifest.
+
+A run writes to ``paths.runs_dir/<run id>/``:
+
+* ``results.jsonl``: one scored row per note and attempt;
+* ``conversations.jsonl``: one graded row per scripted conversation;
+* ``metrics.json``: the run's figures;
+* ``run_manifest.json``: what produced them: commit, configuration, prompts, model, split.
+
+``report`` gathers the newest run of each configuration into ``paths.reports_dir``. The test
+split may be run once per configuration (CLAUDE.md, evaluation integrity): a second test run
+of the same ablation, library and model is refused while the first one's manifest exists.
+"""
+
+import hashlib
+import platform
+import subprocess
+import time
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
+from typing import Final
+
+from pydantic import JsonValue
+
+from nutricart import __version__
+from nutricart.benchmark import load_conversations, load_gold_profiles, load_notes
+from nutricart.config import Settings
+from nutricart.domain.errors import ConfigError
+from nutricart.domain.models import (
+    AblationId,
+    BenchmarkNote,
+    ConversationResult,
+    Expected,
+    FieldCounts,
+    GoldProfile,
+    NoteResult,
+    Outcome,
+    PlanResult,
+    Recipe,
+    RunManifest,
+    RunMetrics,
+    Split,
+)
+from nutricart.evaluation.metrics import run_metrics
+from nutricart.evaluation.reviewer import ConversationPlayer
+from nutricart.evaluation.scoring import PlanScore, Scorer, profile_counts
+from nutricart.kg.loader import load_knowledge_graph
+from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
+from nutricart.service import NutriCartService
+
+MANIFEST: Final = "run_manifest.json"
+METRICS: Final = "metrics.json"
+RESULTS: Final = "results.jsonl"
+CONVERSATIONS: Final = "conversations.jsonl"
+SUMMARY: Final = "summary.md"
+_NONE: Final = "n/a"
+_OUTCOMES: Final[dict[str, Outcome]] = {
+    "ok": "planned",
+    "needs_clarification": "asked",
+    "infeasible": "infeasible",
+    "error": "error",
+}
+
+
+@dataclass(frozen=True, slots=True)
+class RunRequest:
+    """One evaluation run: which configuration, on which notes."""
+
+    ablation: AblationId
+    config_files: tuple[Path, ...]
+    split: Split
+    only: frozenset[str] = frozenset()
+
+
+def run(
+    settings: Settings,
+    request: RunRequest,
+    *,
+    service: NutriCartService | None = None,
+    progress: Callable[[str], None] = lambda _: None,
+) -> Path:
+    """Run the configuration and write its files; returns the run's directory.
+
+    Raises:
+        ConfigError: The library cannot be planned yet, tracing is off, a test run repeats
+            an earlier one, ``only`` names nothing in the split, or ``only`` is used on the
+            test split.
+    """
+    if settings.eval.library != "project":
+        raise ConfigError(
+            "The archive library cannot be planned yet.",
+            errors={"eval.library": ["It needs its vectors and nutrient table (build step 10)."]},
+        )
+    if not settings.tracing.enabled:
+        raise ConfigError(
+            "Evaluation reads tokens and cost from each run's trace.",
+            errors={"tracing.enabled": ["Turn tracing on for evaluation runs."]},
+        )
+    if request.split == "test" and request.only:
+        raise ConfigError(
+            "The test split is run whole.", errors={"only": ["Use it on the dev split only."]}
+        )
+    data_dir = settings.resolve(settings.paths.data_dir)
+    notes = [
+        note
+        for note in load_notes(data_dir, request.split)
+        if not request.only or note.id in request.only
+    ]
+    conversations = [
+        item
+        for item in load_conversations(data_dir)
+        if item.split == request.split
+        and settings.eval.conversations
+        and settings.eval.system == "nutricart"
+        and (not request.only or item.id in request.only or item.note_id in request.only)
+    ]
+    if not notes and not conversations:
+        raise ConfigError("Nothing to run.", errors={"only": ["Names no note in the split."]})
+    service = service or NutriCartService(settings)
+    if request.split == "test":
+        _refuse_repeat(settings, request)
+    started = _now()
+    run_id = f"{request.ablation}-{request.split}-{settings.eval.library}-{started:%Y%m%dT%H%M%SZ}"
+    directory = settings.resolve(settings.paths.runs_dir) / run_id
+    directory.mkdir(parents=True, exist_ok=False)
+    gold = load_gold_profiles(data_dir)
+    kg = load_knowledge_graph(settings.resolve(settings.paths.kg_dir))
+    scorer = Scorer(
+        kg, load_nutrition_table(data_dir / NUTRITION_FILE), settings.nutrition, settings.shopping
+    )
+    note_results: list[NoteResult] = []
+    for attempt in range(1, settings.eval.attempts + 1):
+        for note in notes:
+            progress(f"{note.id} attempt {attempt}")
+            note_results.append(_score_note(service, scorer, note, gold[note.id], attempt))
+    player = ConversationPlayer(service, kg, max_actions=settings.eval.reviewer_max_actions)
+    notes_text = {note.id: note.note for note in load_notes(data_dir)}
+    conversation_results: list[ConversationResult] = []
+    for conversation in conversations:
+        progress(conversation.id)
+        conversation_results.append(player.play(conversation, notes_text[conversation.note_id]))
+    metrics = run_metrics(note_results, conversation_results, settings.eval.attempts)
+    manifest = RunManifest(
+        run_id=run_id,
+        ablation=request.ablation,
+        system=settings.eval.system,
+        library=settings.eval.library,
+        split=request.split,
+        attempts=settings.eval.attempts,
+        mode=settings.mode,
+        provider=settings.llm.provider,
+        model=settings.llm.model,
+        seed=settings.seed,
+        started_at=_iso(started),
+        finished_at=_iso(_now()),
+        git_commit=_git(settings, "rev-parse", "HEAD"),
+        git_dirty=_dirty(settings),
+        nutricart_version=__version__,
+        python_version=platform.python_version(),
+        config_files=_hashes(
+            settings.root, (settings.root / "config" / "base.yaml", *request.config_files)
+        ),
+        settings_sha256=settings.fingerprint(),
+        prompts=dict(service.prompt_hashes()),
+        notes=tuple(note.id for note in notes),
+        conversations=tuple(item.id for item in conversations),
+    )
+    _write_jsonl(directory / RESULTS, note_results)
+    _write_jsonl(directory / CONVERSATIONS, conversation_results)
+    (directory / METRICS).write_text(metrics.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    (directory / MANIFEST).write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    (directory / SUMMARY).write_text(summary([(manifest, metrics)]), encoding="utf-8")
+    return directory
+
+
+def report(settings: Settings) -> Path:
+    """Gather the newest run of each configuration into the report directory.
+
+    Returns:
+        The summary file written.
+
+    Raises:
+        ConfigError: No run has been written yet.
+    """
+    newest: dict[tuple[str, ...], tuple[RunManifest, RunMetrics, Path]] = {}
+    for manifest, metrics, directory in _runs(settings):
+        key = (
+            manifest.ablation,
+            manifest.split,
+            manifest.library,
+            manifest.provider,
+            manifest.model,
+        )
+        if key not in newest or newest[key][0].started_at < manifest.started_at:
+            newest[key] = (manifest, metrics, directory)
+    if not newest:
+        raise ConfigError("No evaluation run was found.", errors={"runs": ["Run one first."]})
+    reports = settings.resolve(settings.paths.reports_dir)
+    for manifest, metrics, _ in newest.values():
+        kept = reports / "runs" / manifest.run_id
+        kept.mkdir(parents=True, exist_ok=True)
+        (kept / MANIFEST).write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        (kept / METRICS).write_text(metrics.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    ordered = sorted(
+        ((manifest, metrics) for manifest, metrics, _ in newest.values()),
+        key=lambda pair: (pair[0].split, pair[0].library, pair[0].ablation),
+    )
+    path = reports / SUMMARY
+    path.write_text(summary(ordered), encoding="utf-8")
+    return path
+
+
+def summary(rows: Sequence[tuple[RunManifest, RunMetrics]]) -> str:
+    """A Markdown table of runs, one row each, with the manifest behind every number."""
+    header = (
+        "| Run | Split | Library | Model | Notes | Task success | pass^k | Unsafe plans | "
+        "Within tolerance | Parser F1 | p50 / p95 ms | Cost / note (US$) | Conversations | "
+        "Unconfirmed loosenings |\n"
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+    )
+    lines = [
+        f"| {manifest.ablation} | {manifest.split} | {manifest.library} | {manifest.model} | "
+        f"{metrics.notes} x {metrics.attempts} | {_pct(metrics.task_success)} | "
+        f"{_pct(metrics.pass_k)} | {metrics.unsafe_plans} of {metrics.plans} | "
+        f"{_pct(metrics.within_tolerance_rate)} | {_pct(metrics.parser_f1)} | "
+        f"{_num(metrics.latency_p50_ms)} / {_num(metrics.latency_p95_ms)} | "
+        f"{_cost(metrics.cost_per_note_usd)} | {_conversations(metrics)} | "
+        f"{metrics.unconfirmed_loosenings} |"
+        for manifest, metrics in rows
+    ]
+    sources = [
+        f"- {manifest.ablation} {manifest.split}: `{manifest.run_id}`, {manifest.mode} mode, "
+        f"commit `{(manifest.git_commit or 'none')[:12]}`"
+        f"{' (uncommitted changes)' if manifest.git_dirty else ''}"
+        for manifest, _ in rows
+    ]
+    return (
+        "<!-- Generated by `nox -s eval`. Do not edit. -->\n\n# Evaluation summary\n\n"
+        + header
+        + "\n".join(lines)
+        + "\n\nRates are percentages. Safety and nutrition are judged against the gold profile."
+        " Offline runs replay recorded replies, so their latency is not the live latency."
+        "\n\n## Runs\n\n" + "\n".join(sources) + "\n"
+    )
+
+
+def _score_note(
+    service: NutriCartService, scorer: Scorer, note: BenchmarkNote, gold: GoldProfile, attempt: int
+) -> NoteResult:
+    """Run one system on one note and score its answer against the gold annotations."""
+    expected: Expected = "ask" if gold.needs_clarification or gold.profile is None else "plan"
+    started = time.perf_counter()
+    score: PlanScore | None = None
+    profile: dict[str, FieldCounts] = {}
+    if service.settings.eval.system == "single_prompt":
+        baseline = service.baseline(note.note)
+        latency_ms = (time.perf_counter() - started) * 1000
+        trace_id, error_code = baseline.trace_id, baseline.error_code
+        if baseline.plan is None:
+            outcome: Outcome = "error"
+        elif baseline.plan.question is not None:
+            outcome = "asked"
+        else:
+            outcome = "planned"
+            if gold.profile is not None:
+                score = scorer.baseline(baseline.plan, gold.profile)
+    else:
+        result = service.plan(note.note)
+        latency_ms = (time.perf_counter() - started) * 1000
+        trace_id, error_code = result.trace_id, result.error_code
+        outcome = _OUTCOMES[result.status]
+        profile = profile_counts(result.profile, gold)
+        if outcome == "planned" and gold.profile is not None:
+            score = scorer.nutricart(result, _recipes(service, result), gold.profile)
+    tokens_in, tokens_out, cost = _usage(service.trace(trace_id))
+    success = (outcome == "asked" and expected == "ask") or (
+        expected == "plan" and score is not None and score.success
+    )
+    return NoteResult(
+        note_id=note.id,
+        attempt=attempt,
+        expected=expected,
+        outcome=outcome,
+        success=success,
+        error_code=error_code,
+        trace_id=trace_id,
+        violations=score.violations if score else (),
+        safe=score.safe if score else None,
+        verifiable=score.verifiable if score else None,
+        within_tolerance=score.within_tolerance if score else None,
+        slots_complete=score.slots_complete if score else None,
+        list_complete=score.list_complete if score else None,
+        profile=profile,
+        tokens_in=tokens_in,
+        tokens_out=tokens_out,
+        cost_usd=cost,
+        latency_ms=latency_ms,
+    )
+
+
+def _recipes(service: NutriCartService, result: PlanResult) -> dict[str, Recipe]:
+    """The library recipes a fresh plan names; a fresh plan has no substitutions."""
+    if result.plan is None:
+        return {}
+    return {meal.recipe_id: service.recipes[meal.recipe_id] for meal in result.plan.slots}
+
+
+def _usage(spans: Iterable[dict[str, JsonValue]]) -> tuple[int, int, Decimal]:
+    """Tokens and cost of every model call in a trace, as recorded on its spans."""
+    tokens_in = tokens_out = 0
+    cost = Decimal(0)
+    for span in spans:
+        if not str(span.get("step", "")).startswith("llm."):
+            continue
+        tokens_in += _count(span.get("tokens_in"))
+        tokens_out += _count(span.get("tokens_out"))
+        cost += Decimal(str(span.get("cost_usd") or 0))
+    return tokens_in, tokens_out, cost
+
+
+def _count(value: JsonValue) -> int:
+    return value if isinstance(value, int) else 0
+
+
+def _refuse_repeat(settings: Settings, request: RunRequest) -> None:
+    """Refuse a second test run of a configuration whose first run is still on record."""
+    for manifest, _, directory in _runs(settings):
+        if (
+            manifest.split == "test"
+            and manifest.ablation == request.ablation
+            and manifest.library == settings.eval.library
+            and manifest.model == settings.llm.model
+        ):
+            raise ConfigError(
+                "This configuration was already run on the test split.",
+                errors={"split": [f"Its results are in {directory.name}. Report them instead."]},
+            )
+
+
+def _runs(settings: Settings) -> Iterable[tuple[RunManifest, RunMetrics, Path]]:
+    """Every finished run on record: the runs directory, then the reports kept from it."""
+    roots = (
+        settings.resolve(settings.paths.runs_dir),
+        settings.resolve(settings.paths.reports_dir) / "runs",
+    )
+    seen: set[str] = set()
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for directory in sorted(root.iterdir()):
+            manifest_file, metrics_file = directory / MANIFEST, directory / METRICS
+            if directory.name in seen or not (manifest_file.is_file() and metrics_file.is_file()):
+                continue
+            seen.add(directory.name)
+            yield (
+                RunManifest.model_validate_json(manifest_file.read_text(encoding="utf-8")),
+                RunMetrics.model_validate_json(metrics_file.read_text(encoding="utf-8")),
+                directory,
+            )
+
+
+def _write_jsonl(path: Path, rows: Sequence[NoteResult] | Sequence[ConversationResult]) -> None:
+    path.write_text("".join(row.model_dump_json() + "\n" for row in rows), encoding="utf-8")
+
+
+def _hashes(root: Path, files: Iterable[Path]) -> dict[str, str]:
+    hashes: dict[str, str] = {}
+    for path in files:
+        resolved = path if path.is_absolute() else root / path
+        shown = (
+            resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else path.name
+        )
+        hashes[shown] = hashlib.sha256(resolved.read_bytes()).hexdigest()
+    return hashes
+
+
+def _git(settings: Settings, *args: str) -> str | None:
+    """A git answer about the project, or ``None`` outside a repository or without git."""
+    try:
+        done = subprocess.run(  # noqa: S603 - fixed arguments, no shell
+            ["git", *args],  # noqa: S607 - git is looked up on PATH like nox does
+            cwd=settings.root,
+            capture_output=True,
+            text=True,
+            timeout=settings.eval.git_timeout_s,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def _dirty(settings: Settings) -> bool | None:
+    status = _git(settings, "status", "--porcelain")
+    return None if status is None else bool(status)
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
+def _iso(moment: datetime) -> str:
+    return moment.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _pct(value: float | None) -> str:
+    return _NONE if value is None else f"{value * 100:.1f}"
+
+
+def _num(value: float | None) -> str:
+    return _NONE if value is None else f"{value:.0f}"
+
+
+def _cost(value: Decimal | None) -> str:
+    return _NONE if value is None else f"{value:.5f}"
+
+
+def _conversations(metrics: RunMetrics) -> str:
+    if not metrics.conversations:
+        return _NONE
+    played = metrics.conversations - metrics.conversations_not_recorded
+    missing = (
+        f", {metrics.conversations_not_recorded} not recorded"
+        if played < metrics.conversations
+        else ""
+    )
+    return f"{_pct(metrics.conversation_success)} of {played}{missing}"

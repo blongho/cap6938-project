@@ -11,7 +11,7 @@ import tempfile
 import threading
 import time
 import uuid
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -24,12 +24,22 @@ from nutricart.agent.attention import review_flags
 from nutricart.agent.loop import RevisionAgent
 from nutricart.agent.session import RevisionSession, SessionStore, meal_name, note_with_changes
 from nutricart.agent.tools import PlanFn, Toolbox
+from nutricart.baselines.single_prompt import SinglePromptBaseline
 from nutricart.benchmark import load_conversations, load_notes
 from nutricart.config import Settings
-from nutricart.domain.errors import ErrorCode, InvalidInput, NotFound, NutriCartError
+from nutricart.domain.errors import (
+    ErrorCode,
+    ExternalServiceError,
+    InvalidInput,
+    NotFound,
+    NutriCartError,
+    ParseError,
+)
 from nutricart.domain.models import (
     AddExclusion,
+    BaselineRun,
     BenchmarkNote,
+    ClarifyingAnswer,
     ClientProfile,
     ConversationTurn,
     DemoScenario,
@@ -62,7 +72,7 @@ from nutricart.observability import semconv
 from nutricart.observability.context import current_run_id, run_scope, step_started
 from nutricart.observability.redaction import Redactor
 from nutricart.observability.tracing import RecentTraces, create_tracer_provider
-from nutricart.parser.intake import IntakeParser, note_digest
+from nutricart.parser.intake import IntakeParser, note_digest, note_with_answers
 from nutricart.parser.profile import ProfileBuilder
 from nutricart.pipeline import Pipeline
 from nutricart.planner.propose import Planner, StepScope, base_recipe
@@ -92,6 +102,7 @@ class _Components:
     toolbox: Toolbox
     agent: RevisionAgent
     explainer: Explainer
+    baseline: SinglePromptBaseline
 
 
 class NutriCartService:
@@ -143,8 +154,8 @@ class NutriCartService:
         """The settings this service was built with."""
         return self._settings
 
-    def parse_intake(self, note: str) -> ClientProfile:
-        """Parse an intake note into a client profile.
+    def parse_intake(self, note: str, answers: Sequence[ClarifyingAnswer] = ()) -> ClientProfile:
+        """Parse an intake note, and any answers to NutriCart's questions, into a profile.
 
         Raises:
             InvalidInput: The note is empty or too large.
@@ -156,7 +167,7 @@ class NutriCartService:
             if span is not None:
                 span.set_attribute(semconv.NOTE_SHA256, note_digest(note))
                 span.set_attribute(semconv.PROMPT_HASH, parts.parser.prompt_hash)
-            return parts.parser.parse(note)
+            return parts.parser.parse(note, answers)
 
     def propose(self, note: str) -> MealProposal:
         """Parse an intake note and propose a week for it.
@@ -182,7 +193,7 @@ class NutriCartService:
         with run_scope(current_run_id() or uuid.uuid4().hex):
             return parts.planner.propose(profile)
 
-    def plan(self, note: str) -> PlanResult:
+    def plan(self, note: str, answers: Sequence[ClarifyingAnswer] = ()) -> PlanResult:
         """Plan a week and its shopping list for an intake note.
 
         Every expected outcome is a status on the result: a note to clarify, an infeasible
@@ -192,25 +203,64 @@ class NutriCartService:
             InvalidInput: The note is empty or too large.
         """
         parts = self._parts()
-        return self._run(parts, lambda trace_id: parts.pipeline.run(note, trace_id=trace_id))
+        return self._run(
+            parts, lambda trace_id: parts.pipeline.run(note, trace_id=trace_id, answers=answers)
+        )
+
+    def baseline(self, note: str) -> BaselineRun:
+        """Run the single-prompt baseline (A0) on a note, for evaluation only.
+
+        A reply that does not validate and a provider that fails are outcomes of the run,
+        recorded as its error code, because the evaluation scores them.
+
+        Raises:
+            InvalidInput: The note is empty or too large.
+        """
+        parts = self._parts()
+        run_id = current_run_id() or uuid.uuid4().hex
+        with run_scope(run_id), _root(parts.tracer, "baseline") as span:
+            trace_id = run_id if span is None else format_trace_id(span.get_span_context().trace_id)
+            if span is not None:
+                span.set_attribute(semconv.NOTE_SHA256, note_digest(note))
+                span.set_attribute(semconv.PROMPT_HASH, parts.baseline.prompt_hash)
+            try:
+                return BaselineRun(trace_id=trace_id, plan=parts.baseline.plan(note))
+            except (ParseError, ExternalServiceError) as exc:
+                return BaselineRun(trace_id=trace_id, error_code=exc.code)
+
+    def prompt_hashes(self) -> Mapping[str, str]:
+        """The hash of each component's prompt set, for run manifests."""
+        parts = self._parts()
+        return {
+            "intake": parts.parser.prompt_hash,
+            "baseline": parts.baseline.prompt_hash,
+            "agent": parts.agent.prompt_hash,
+            "explain": parts.explainer.prompt_hash,
+        }
 
     def plan_for(self, profile: ClientProfile) -> PlanResult:
         """Plan a week and its shopping list for a profile that is already parsed."""
         parts = self._parts()
         return self._run(parts, lambda trace_id: parts.pipeline.run_for(profile, trace_id=trace_id))
 
-    def start_session(self, note: str) -> tuple[PlanResult, SessionView | None]:
+    def start_session(
+        self, note: str, answers: Sequence[ClarifyingAnswer] = ()
+    ) -> tuple[PlanResult, SessionView | None]:
         """Plan for a note and open a revision session on the result.
 
-        A result without a profile, such as an unreadable note, opens no session.
+        ``answers`` are the dietitian's answers to the questions NutriCart asked about the
+        note. They are added after the note, which stays as written, and the session keeps
+        the note with its answers. A result without a profile, such as an unreadable note,
+        opens no session.
 
         Raises:
-            InvalidInput: The note is empty or too large.
+            InvalidInput: The note, with its answers, is empty or too large.
         """
-        result = self.plan(note)
+        result = self.plan(note, answers)
         if result.profile is None:
             return result, None
-        return result, self._view(self._sessions.create(note, result))
+        record = note_with_answers(note, answers) if answers else note
+        return result, self._view(self._sessions.create(record, result))
 
     def start_session_for(self, profile: ClientProfile) -> tuple[PlanResult, SessionView]:
         """Plan for a parsed profile and open a revision session on the result."""
@@ -641,6 +691,12 @@ class NutriCartService:
             nutrition=settings.nutrition,
             llm_settings=settings.llm,
         )
+        baseline = SinglePromptBaseline(
+            llm,
+            baseline=settings.baseline,
+            intake=settings.intake,
+            llm_settings=settings.llm,
+        )
         pipeline = Pipeline(
             parse=self.parse_intake,
             planner=planner,
@@ -662,6 +718,7 @@ class NutriCartService:
             toolbox=toolbox,
             agent=agent,
             explainer=explainer,
+            baseline=baseline,
         )
 
     def _matcher(self, tracer: Tracer | None) -> ProductMatcher | None:

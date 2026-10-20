@@ -12,6 +12,7 @@ import hashlib
 import logging
 import re
 import unicodedata
+from collections.abc import Sequence
 from typing import Final, get_args
 
 from pydantic import ValidationError
@@ -20,10 +21,12 @@ from nutricart.config import IntakeSettings, LlmSettings
 from nutricart.domain.errors import InvalidInput, ParseError, validation_messages
 from nutricart.domain.llm_schema import strict_json_schema
 from nutricart.domain.models import (
+    ClarifyingAnswer,
     ClientProfile,
     IntakeExtraction,
     LLMMessage,
     LLMRequest,
+    MealType,
 )
 from nutricart.domain.vocabulary import Diet
 from nutricart.kg.loader import KnowledgeGraph, NodeKind
@@ -33,7 +36,7 @@ from nutricart.prompts import combined_hash, load_prompt
 
 _log = logging.getLogger(__name__)
 
-_DELIMITER: Final = re.compile(r"<\s*/?\s*intake_note\b[^>]*>", re.IGNORECASE)
+_DELIMITER: Final = re.compile(r"<\s*/?\s*(?:intake_note|answers)\b[^>]*>", re.IGNORECASE)
 _KEPT_CONTROLS: Final = frozenset("\n\t")
 _UNREADABLE = "The intake note could not be read reliably. Rephrase the note and try again."
 
@@ -57,6 +60,39 @@ def clean_note(note: str, *, max_bytes: int) -> str:
     if not text:
         raise InvalidInput(errors={"note": ["The note is empty."]})
     return text
+
+
+_MEAL_WORDS: Final[dict[str, MealType]] = {
+    "breakfast": "breakfast",
+    "lunch": "lunch",
+    "dinner": "dinner",
+    "supper": "dinner",
+    "snack": "snack",
+}
+_MEAL_WORD: Final = re.compile(r"\b(" + "|".join(_MEAL_WORDS) + r")e?s?\b", re.IGNORECASE)
+
+
+def _meals_named(text: str) -> set[MealType]:
+    """Every meal a text names, such as dinner for "dinner is at her daughter's"."""
+    return {_MEAL_WORDS[match.lower()] for match in _MEAL_WORD.findall(text)}
+
+
+def delimit(text: str) -> str:
+    """``text`` with every tag that delimits data removed, so it cannot close its own block."""
+    return _DELIMITER.sub("[tag removed]", text)
+
+
+def note_with_answers(note: str, answers: Sequence[ClarifyingAnswer]) -> str:
+    """The note followed by each question NutriCart asked and the dietitian's answer.
+
+    This is the session's record of the note, for "Add to note". The model is never sent this
+    text: it reads the answers in their own block (:meth:`IntakeParser.parse`).
+    """
+    exchanges = [
+        f"NutriCart asked: {item.question}\nThe dietitian answered: {item.answer}"
+        for item in answers
+    ]
+    return "\n\n".join([note.strip(), *exchanges])
 
 
 def note_digest(note: str) -> str:
@@ -101,8 +137,11 @@ class IntakeParser:
         """The hash of every template this parser uses, for traces and run manifests."""
         return self._prompt_hash
 
-    def parse(self, note: str) -> ClientProfile:
-        """Parse a note.
+    def parse(self, note: str, answers: Sequence[ClarifyingAnswer] = ()) -> ClientProfile:
+        """Parse a note, with the dietitian's answers to questions NutriCart asked about it.
+
+        The answers go to the model in their own block after the note, never inside it, so
+        text in the note cannot pass itself off as an answer.
 
         Raises:
             InvalidInput: The note is empty or too large.
@@ -111,10 +150,19 @@ class IntakeParser:
             ExternalServiceError: The provider failed after the middleware's retries.
         """
         text = clean_note(note, max_bytes=self._intake.max_note_bytes)
-        delimited = _DELIMITER.sub("[tag removed]", text)
+        delimited = delimit(text)
+        replies = [
+            {
+                "question": delimit(item.question),
+                "answer": delimit(clean_note(item.answer, max_bytes=self._intake.max_note_bytes)),
+            }
+            for item in answers
+        ]
         base = (
             LLMMessage(role="system", content=self._system_text),
-            LLMMessage(role="user", content=self._note_prompt.render(note=delimited)),
+            LLMMessage(
+                role="user", content=self._note_prompt.render(note=delimited, answers=replies)
+            ),
         )
         messages: tuple[LLMMessage, ...] = base
         problems: dict[str, list[str]] = {}
@@ -135,6 +183,11 @@ class IntakeParser:
                 )
                 continue
             profile = self._builder.build(extraction)
+            said = " ".join([text, *(item.answer for item in answers)])
+            if profile.meals_cover_day and _meals_named(said) - set(profile.meal_slots):
+                # The note names a meal it does not plan, so the client eats it elsewhere and
+                # the planned meals cannot carry the whole day, whatever the model read.
+                profile = profile.model_copy(update={"meals_cover_day": False})
             _log.info(
                 "intake.parsed",
                 extra={

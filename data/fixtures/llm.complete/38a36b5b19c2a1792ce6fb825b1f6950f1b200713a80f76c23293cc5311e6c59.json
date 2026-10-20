@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T17:39:07+00:00",
+  "request_sha256": "38a36b5b19c2a1792ce6fb825b1f6950f1b200713a80f76c23293cc5311e6c59",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":1600,\"diets\":[\"Vegan\"],\"allergies\":[\"Sesame allergy (history of anaphylaxis)\"],\"avoid\":[],\"likes\":[],\"meals\":{\"breakfast\":7,\"lunch\":7,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":{\"protein_pct\":20,\"fat_pct\":30,\"carb_pct\":50}}",
+    "usage": {
+      "cost_usd": "0.000165675",
+      "tokens_in": 1373,
+      "tokens_out": 209
+    }
+  }
+}

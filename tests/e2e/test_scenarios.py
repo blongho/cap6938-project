@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Longho Bernard
 # SPDX-License-Identifier: MIT
-"""Demo scenarios 2, 3 and 5 run offline from committed data, with no keys and no network.
+"""Demo scenarios 2 to 5 run offline from committed data, with no keys and no network.
 
 Scenario 5 replays the recorded revision conversation (``cv-001``). Its requests include the
 plan as the agent saw it, so any change to planning, the tools or the prompts that changes a
@@ -50,6 +50,36 @@ def test_scenario_2_rejects_the_whey_pancakes_citing_the_graph(offline: Settings
     assert not any(
         line.kg_id in milk for rid in planned for line in service.recipes[rid].ingredients
     )
+
+
+def test_scenario_4_recovers_from_the_injected_faults(offline: Settings) -> None:
+    demo = load_settings(
+        root=PROJECT_ROOT,
+        mode="offline",
+        forced=(offline.resolve(offline.ui.fault_config),),
+        use_env_file=False,
+    )
+    service = NutriCartService(demo)
+    chosen = scenario(service, "faults")
+    assert chosen.faults
+    started = time.perf_counter()
+    result = service.plan(chosen.note or "")
+    assert time.perf_counter() - started < BUDGET_S
+    assert result.status == "ok"
+    assert result.commerce is not None
+    spans = service.trace(result.trace_id)
+    events = [
+        (str(span["step"]).split(".")[0], event["name"])
+        for span in spans
+        if isinstance(span["events"], list)
+        for event in span["events"]
+        if isinstance(event, dict)
+    ]
+    # The model and the store each fail twice, are retried twice and recover.
+    for port in ("llm", "commerce"):
+        assert events.count((port, "fault.injected")) >= 2, port
+        assert events.count((port, "retry")) >= 2, port
+    assert all(span["status"] != "error" for span in spans)
 
 
 def test_scenario_3_asks_which_restriction_to_relax(offline: Settings) -> None:

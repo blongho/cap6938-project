@@ -29,6 +29,7 @@ from nutricart.config import load_settings
 from nutricart.domain.errors import ConfigError, ErrorCode, NutriCartError
 from nutricart.domain.models import (
     AddExclusion,
+    ClarifyingAnswer,
     CommerceResult,
     LockRecipe,
     MealType,
@@ -46,6 +47,7 @@ from nutricart.domain.models import (
     TurnResult,
 )
 from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS, RECIPE_TAG_LABELS
+from nutricart.observability import semconv
 from nutricart.observability.context import step_listener
 from nutricart.service import NutriCartService
 from nutricart.shopping.builder import meal_amounts
@@ -75,8 +77,10 @@ _SLOTS: Final[tuple[MealType, ...]] = get_args(MealType)
 _HUNDREDTH: Final = Decimal("0.01")
 _PREVIEW: Final = 70
 _SCENARIO: Final = "scenario:"
+_RECOVERY_EVENTS: Final = {semconv.EVENT_FAULT: "injected fault", semconv.EVENT_RETRY: "retry"}
 _FLAG_TEXT: Final[Mapping[str, str]] = {
     "substitution": "changed by a substitution",
+    "large_portion": "a portion above 2 servings, carrying the client's whole day",
     "near_tolerance": "its day is near the energy tolerance",
     "low_preference": "matches none of the client's preferences",
 }
@@ -104,6 +108,10 @@ _STAGE_NAMES: Final[Mapping[str, str]] = {
     "explain": "Writing the explanation from the plan's facts",
 }
 _AGENT_STAGE: Final = "Running: {}"
+_QUESTION_MAX: Final = 1000
+_ANSWER_OFFLINE: Final = (
+    "Offline mode replays only recorded notes, so an answer needs live mode to be read."
+)
 _EXPLAIN_HELP: Final = (
     "The language model explains why this week fits the client, using only facts NutriCart "
     "takes from the checked plan. Each sentence cites its facts, and any sentence that cites "
@@ -113,6 +121,13 @@ _EXPLAIN_OFFLINE: Final = (
     "Offline mode has recorded explanations only for the demo scenarios' first plans. "
     "Switch to live mode to explain this version."
 )
+_FACT_KINDS: Final[Mapping[str, str]] = {
+    "profile": "profile",
+    "meal": "meal",
+    "nutrition": "nutrition",
+    "safety": "safety check",
+    "rejection": "rejected recipes",
+}
 _DROP_TEXT: Final[Mapping[str, str]] = {
     "no_citation": "cited no fact",
     "unknown_citation": "cited a fact it was not given",
@@ -132,9 +147,17 @@ def plain(text: str) -> str:
 
 
 @st.cache_resource(show_spinner=False)
-def service(mode: Mode | None) -> NutriCartService:
-    """One service per mode for the life of the server; ``None`` is the configured mode."""
-    return NutriCartService(load_settings(mode=mode))
+def service(mode: Mode | None, faults: bool = False) -> NutriCartService:
+    """One service per mode and fault setting for the life of the server.
+
+    ``None`` is the configured mode. With ``faults``, the fault toggle's file is loaded over
+    the environment, as an explicit choice; its scripted faults restart with every run, so
+    one service serves them all.
+    """
+    if not faults:
+        return NutriCartService(load_settings(mode=mode))
+    base = load_settings(mode=mode)
+    return NutriCartService(load_settings(mode=mode, forced=(base.resolve(base.ui.fault_config),)))
 
 
 def main() -> None:
@@ -151,6 +174,7 @@ def main() -> None:
             f"{_SCENARIO}{item.id}": (item.title, item.note or "") for item in default.scenarios()
         }
         notes |= {item.id: (item.id, item.note) for item in default.example_notes()}
+        faulty = {f"{_SCENARIO}{item.id}" for item in default.scenarios() if item.faults}
         scenario = st.selectbox(
             "Scenario or example note",
             options=list(notes),
@@ -161,6 +185,7 @@ def main() -> None:
         )
         if st.session_state.get("loaded_scenario") != scenario:
             st.session_state["note"] = notes[scenario][1]
+            st.session_state["faults"] = scenario in faulty
             st.session_state["loaded_scenario"] = scenario
         note = st.text_area("Note", key="note", height=220)
         mode = st.radio(
@@ -170,6 +195,14 @@ def main() -> None:
             horizontal=True,
             help="Offline replays committed fixtures and needs no keys or network.",
         )
+        faults = st.toggle(
+            "Inject faults",
+            key="faults",
+            help=(
+                "The model and the store first answer with an HTTP 429, then a malformed "
+                "reply. The Trace tab shows each retry and the recovery."
+            ),
+        )
         generate = st.button("Generate plan", type="primary", width="stretch")
         if (fallback := default.settings.fallback) is not None:
             st.info(
@@ -178,27 +211,43 @@ def main() -> None:
             )
 
     if generate:
-        for key in ("result", "session", "turn", "elapsed"):
+        for key in ("result", "session", "turn", "elapsed", "answers"):
             st.session_state.pop(key, None)
-        try:
-            chosen = service(mode if mode != default.settings.mode else None)
-            result, view = _timed("Planning", "planned", partial(chosen.start_session, note))
-            st.session_state["result"] = (result, mode)
-            if view is not None:
-                st.session_state["session"] = view.id
-        except ConfigError as exc:
-            st.error(f"{plain(exc.message)} Missing or invalid: {', '.join(sorted(exc.errors))}.")
-        except NutriCartError as exc:
-            st.error(plain(exc.message))
+        st.session_state["asked_note"] = note
+        st.session_state["planned_faults"] = faults
+        _plan(service(mode if mode != default.settings.mode else None, faults), note, (), mode)
 
     stored = st.session_state.get("result")
     if stored is None:
         st.info("Pick a scenario or write a note, then choose **Generate plan**.")
         return
     result, used_mode = stored
-    svc = service(used_mode if used_mode != default.settings.mode else None)
+    svc = service(
+        used_mode if used_mode != default.settings.mode else None,
+        st.session_state.get("planned_faults", False),
+    )
     view = _session(svc)
     _show(svc, view.current.result if view is not None else result, used_mode, view)
+
+
+def _plan(
+    svc: NutriCartService, note: str, answers: Sequence[ClarifyingAnswer], mode: Mode
+) -> None:
+    """Plan for the note and its answers so far, and keep what came back for the page."""
+    try:
+        result, view = _timed("Planning", "planned", partial(svc.start_session, note, answers))
+    except ConfigError as exc:
+        st.error(f"{plain(exc.message)} Missing or invalid: {', '.join(sorted(exc.errors))}.")
+        return
+    except NutriCartError as exc:
+        st.error(plain(exc.message))
+        return
+    st.session_state["result"] = (result, mode)
+    st.session_state["answers"] = list(answers)
+    if view is not None:
+        st.session_state["session"] = view.id
+    else:
+        st.session_state.pop("session", None)
 
 
 def _session(svc: NutriCartService) -> SessionView | None:
@@ -225,10 +274,10 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
         st.warning(headline)
     else:
         st.error(headline)
-    if result.clarification:
-        st.write(plain(result.clarification))
-    for detail in result.details:
-        st.write(f"- {plain(detail)}")
+    _conversation(svc, result, mode)
+    if result.status != "needs_clarification":
+        for detail in result.details:
+            st.write(f"- {plain(detail)}")
     for warning in result.warnings:
         st.warning(plain(warning))
     if result.error_code is not None and result.status == "error":
@@ -266,6 +315,48 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
         _trace(svc.trace(result.trace_id))
 
 
+# --- Questions about the note ---------------------------------------------------------
+
+
+def _question(result: PlanResult) -> str:
+    """What NutriCart asks: the clarification and each open point, as one message."""
+    lines = [result.clarification or "", *(f"- {detail}" for detail in result.details)]
+    return "\n".join(line for line in lines if line)[:_QUESTION_MAX]
+
+
+def _conversation(svc: NutriCartService, result: PlanResult, mode: Mode) -> None:
+    """The questions NutriCart asked about the note and the answers, as a chat.
+
+    An answer is added after the note, which stays as the dietitian wrote it, and the note is
+    read again with every answer so far.
+    """
+    answers: list[ClarifyingAnswer] = st.session_state.get("answers", [])
+    asking = result.status == "needs_clarification"
+    if not answers and not asking:
+        return
+    for item in answers:
+        with st.chat_message("assistant"):
+            st.markdown(plain(item.question))
+        with st.chat_message("user"):
+            st.markdown(plain(item.answer))
+    if not asking:
+        return
+    question = _question(result)
+    with st.chat_message("assistant"):
+        st.markdown(plain(question))
+    if mode == "offline":
+        st.caption(_ANSWER_OFFLINE)
+    with st.form("answer", clear_on_submit=True, border=False):
+        reply = st.text_area(
+            "Your answer", placeholder="Answer here; the note stays as written.", height=80
+        )
+        if st.form_submit_button("Answer") and reply.strip():
+            note = st.session_state.get("asked_note", "")
+            asked = ClarifyingAnswer(question=question, answer=reply.strip()[:_QUESTION_MAX])
+            _plan(svc, note, [*answers, asked], mode)
+            st.rerun()
+
+
 # --- Explanation ----------------------------------------------------------------------
 
 
@@ -292,9 +383,14 @@ def _explanation(svc: NutriCartService, result: PlanResult, view: SessionView) -
             "No sentence the model wrote could be checked against the plan's facts, so none "
             "is shown."
         )
+    facts = {item.id: item for item in explanation.context}
     for sentence in explanation.sentences:
-        cites = " ".join(f"`{cite}`" for cite in sentence.cites)
-        st.markdown(f"{plain(sentence.text)} {cites}")
+        # Each citation reads as what it is, and hovering shows the facts it stands for.
+        badges = " ".join(
+            f":gray-badge[{_FACT_KINDS[facts[cite].kind]} {cite}]" for cite in sentence.cites
+        )
+        cited = "\n\n".join(f"**{cite}** {plain(facts[cite].text)}" for cite in sentence.cites)
+        st.markdown(f"{plain(sentence.text)} {badges}", help=cited)
     if explanation.dropped:
         reasons = Counter(dropped.reason for dropped in explanation.dropped)
         st.caption(
@@ -304,7 +400,7 @@ def _explanation(svc: NutriCartService, result: PlanResult, view: SessionView) -
         )
     with st.expander(f"The {len(explanation.context)} facts the model was given"):
         for item in explanation.context:
-            st.markdown(f"`{item.id}` {plain(item.text)}")
+            st.markdown(f":gray-badge[{_FACT_KINDS[item.kind]} {item.id}] {plain(item.text)}")
 
 
 # --- Review and revise ------------------------------------------------------------------
@@ -921,6 +1017,31 @@ def _trace(spans: Sequence[Mapping[str, JsonValue]]) -> None:
             hide_index=True,
             width="stretch",
         )
+    _recoveries(calls)
+
+
+def _recoveries(calls: Sequence[Mapping[str, JsonValue]]) -> None:
+    """Each injected fault and retry, in order, and whether its call recovered."""
+    rows: list[dict[str, JsonValue]] = []
+    for span in sorted(calls, key=lambda span: str(span.get("started_at", ""))):
+        events = span.get("events")
+        for event in events if isinstance(events, list) else ():
+            if not isinstance(event, dict) or event.get("name") not in _RECOVERY_EVENTS:
+                continue
+            attributes = event.get("attributes")
+            fields = attributes if isinstance(attributes, dict) else {}
+            rows.append(
+                {
+                    "Call": span.get("step"),
+                    "Event": _RECOVERY_EVENTS[str(event.get("name"))],
+                    "Error code": fields.get("error_code") or "",
+                    "Wait (s)": fields.get("delay_s"),
+                    "Call recovered": span.get("status") != "error",
+                }
+            )
+    if rows:
+        st.subheader("Faults and retries")
+        st.dataframe(rows, hide_index=True, width="stretch")
 
 
 def _is_step(span: Mapping[str, JsonValue]) -> bool:

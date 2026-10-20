@@ -26,7 +26,7 @@ def objects(node: Any) -> list[dict[str, Any]]:
 @pytest.mark.parametrize("name", INTAKE_PROMPTS)
 def test_license_headers_never_reach_the_model(name: str) -> None:
     prompt = load_prompt(name)
-    rendered = prompt.render(diets=["Vegan"], note="n", problems=["p"])
+    rendered = prompt.render(diets=["Vegan"], note="n", answers=[], problems=["p"])
     assert "SPDX" not in rendered
     assert len(prompt.sha256) == 64
 
@@ -37,8 +37,11 @@ def test_a_missing_variable_fails_instead_of_rendering_blank() -> None:
 
 
 def test_template_syntax_in_a_note_is_not_evaluated() -> None:
-    rendered = load_prompt("intake_note.j2").render(note="{{ 7 * 7 }} {% raw %}")
+    rendered = load_prompt("intake_note.j2").render(
+        note="{{ 7 * 7 }} {% raw %}", answers=[{"question": "Which?", "answer": "{{ 6 * 6 }}"}]
+    )
     assert "{{ 7 * 7 }} {% raw %}" in rendered
+    assert "The dietitian answered: {{ 6 * 6 }}" in rendered
 
 
 def test_the_combined_hash_changes_with_any_template() -> None:

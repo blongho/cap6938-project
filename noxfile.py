@@ -128,6 +128,16 @@ def record(session: nox.Session) -> None:
 
 
 @nox.session
+def eval(session: nox.Session) -> None:  # noqa: A001 - the session's documented name
+    """Run an ablation over a split, or build the report (ADR-046).
+
+    ``uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev``. The mode is
+    whatever the environment selects; set ``NUTRICART_MODE=offline`` to replay fixtures.
+    """
+    session.run("python", "-m", "nutricart.evaluation", *session.posargs)
+
+
+@nox.session
 def index(session: nox.Session) -> None:
     """Embed every recipe and planning query into data/index/. Downloads the pinned model once."""
     session.run("python", "-m", "nutricart.retrieval.index", *session.posargs)

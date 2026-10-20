@@ -41,6 +41,7 @@ class FrozenModel(BaseModel):
 
 Mode = Literal["offline", "cached", "live"]
 ServiceName = Literal["llm", "nutrients", "commerce"]
+FaultKind = Literal["timeout", "rate_limit", "server_error", "malformed"]
 MealType = Literal["breakfast", "lunch", "dinner", "snack"]
 Nutrient = Literal["kcal", "protein_g", "fat_g", "carb_g"]
 PlanStatus = Literal["ok", "needs_clarification", "infeasible", "error"]
@@ -100,6 +101,11 @@ class ClientProfile(FrozenModel):
 
     ``preferences`` are recipe tags the client likes. They rank recipes and never filter
     them, so a preference can make a plan more pleasing but never less safe.
+
+    ``meals_cover_day`` is true when the planned meals are all the client eats, as in "eats
+    once a day: dinner", so they share the whole day's energy. When it is false, a meal the
+    note does not plan is eaten elsewhere, such as a lunch provided at school, and keeps its
+    share of the day.
     """
 
     servings: Annotated[int, Field(ge=1, le=8)]
@@ -111,12 +117,25 @@ class ClientProfile(FrozenModel):
     macro_targets: MacroTargets | None = None
     preferences: frozenset[RecipeTag] = frozenset()
     ambiguities: tuple[Label, ...] = ()
+    meals_cover_day: bool = False
 
     @model_validator(mode="after")
     def _plans_at_least_one_meal(self) -> Self:
         if sum(self.meal_slots.values()) < 1:
             raise ValueError("meal_slots must request at least one meal")
         return self
+
+
+class ClarifyingAnswer(FrozenModel):
+    """A question NutriCart asked about a note, and the dietitian's answer to it.
+
+    Answers are added after the note, never edited into it, so the note stays as written.
+    """
+
+    question: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
+    ]
+    answer: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
 
 
 class MealDays(FrozenModel):
@@ -167,6 +186,12 @@ class IntakeExtraction(FrozenModel):
         )
     )
     meals: MealDays
+    meals_per_day: int | None = Field(
+        description=(
+            "How many meals a day the client eats in all, only when the note says so, such as "
+            "'eats once a day' (1) or 'only two meals a day' (2). Null otherwise."
+        )
+    )
     macros: MacroSplit | None = Field(
         description="Only when the note states protein, fat and carbohydrate percentages."
     )
@@ -191,6 +216,7 @@ class RecipeProvenance(FrozenModel):
 
     ``meal_rule`` names the title rule that assigned the meal type. ``servings_estimated`` is
     true when the source stated no yield and the importer estimated one from energy.
+    ``amounts_from_method`` counts ingredient lines whose amount was read from the method.
     """
 
     collection: Label
@@ -200,6 +226,7 @@ class RecipeProvenance(FrozenModel):
     book_url: HttpsUrl
     meal_rule: Label
     servings_estimated: bool
+    amounts_from_method: Annotated[int, Field(ge=0)] = 0
 
 
 class Recipe(FrozenModel):
@@ -1298,7 +1325,7 @@ class PendingConfirmation(FrozenModel):
     summary: Label
 
 
-FlagReason = Literal["substitution", "near_tolerance", "low_preference"]
+FlagReason = Literal["substitution", "large_portion", "near_tolerance", "low_preference"]
 
 
 class ReviewFlag(FrozenModel):
@@ -1367,6 +1394,210 @@ class TurnResult(FrozenModel):
     error_code: ErrorCode | None = None
 
 
+# --- Single-prompt baseline (A0) -------------------------------------------------------
+#
+# The baseline asks the model for a whole week in one call, with no tools (ADR-046). Its reply
+# is scored by the same checker and verifier as NutriCart's plans; the baseline never sees the
+# scores. Amounts are whole grams so they can be scored without unit conversion.
+
+Grams = Annotated[int, Field(gt=0, le=5000)]
+
+
+class BaselineIngredient(FrozenModel):
+    """One ingredient of a baseline meal, for one person."""
+
+    name: IngredientName = Field(description="A plain food name, such as 'rolled oats'.")
+    grams: Grams = Field(description="Grams for one person, as a whole number.")
+
+
+class BaselineMeal(FrozenModel):
+    """One meal of the baseline's week."""
+
+    day: DayNumber = Field(description="Day of the week, 1 to 7.")
+    slot: MealType
+    title: Label
+    ingredients: tuple[BaselineIngredient, ...] = Field(min_length=1, max_length=20)
+
+
+class BaselineItem(FrozenModel):
+    """One line of the baseline's shopping list, for the whole household and week."""
+
+    name: IngredientName
+    grams: Annotated[int, Field(gt=0, le=100_000)] = Field(
+        description="Grams for the whole household for the week, as a whole number."
+    )
+
+
+class BaselinePlan(FrozenModel):
+    """The baseline's whole answer to one note: a week and its list, or a question."""
+
+    question: Label | None = Field(
+        description=(
+            "A question for the dietitian when the note is missing something the plan needs "
+            "or contradicts itself; otherwise null."
+        )
+    )
+    meals: tuple[BaselineMeal, ...] = Field(max_length=28)
+    shopping_list: tuple[BaselineItem, ...] = Field(max_length=150)
+
+
+class BaselineRun(FrozenModel):
+    """One baseline call: the trace to find it by, and its plan or the error that stopped it."""
+
+    trace_id: TraceId
+    plan: BaselinePlan | None = None
+    error_code: ErrorCode | None = None
+
+    @model_validator(mode="after")
+    def _plan_or_error(self) -> Self:
+        if (self.plan is None) == (self.error_code is None):
+            raise ValueError("a baseline run has a plan or an error code, not both")
+        return self
+
+
+# --- Evaluation -------------------------------------------------------------------------
+
+SystemName = Literal["nutricart", "single_prompt"]
+LibraryName = Literal["project", "archive"]
+Expected = Literal["plan", "ask"]
+Outcome = Literal["planned", "asked", "infeasible", "error"]
+AblationId = Annotated[str, StringConstraints(pattern=r"^A[0-9]{1,2}$")]
+
+
+class FieldCounts(FrozenModel):
+    """Profile facts of one kind: how many were right, predicted and in the gold profile."""
+
+    correct: Annotated[int, Field(ge=0)]
+    predicted: Annotated[int, Field(ge=0)]
+    gold: Annotated[int, Field(ge=0)]
+
+
+class NoteResult(FrozenModel):
+    """One system's run on one benchmark note, scored against the note's gold profile.
+
+    ``expected`` is ``ask`` when the gold profile says the note needs a question. Safety,
+    nutrition and completeness are judged against the gold profile, not the system's own
+    reading of the note, so a parser that misses an allergy shows up as an unsafe plan. They
+    are ``None`` when there is no plan to judge.
+
+    ``safe`` is false when a meal breaks an allergy, the diet or an exclusion. ``verifiable``
+    is false when a meal names a food the knowledge graph does not know, so its safety cannot
+    be checked; both count against success. ``within_tolerance`` is also ``None`` when the
+    nutrient table lacks a food the plan uses, so its nutrition cannot be scored.
+    """
+
+    note_id: NoteId
+    attempt: Annotated[int, Field(ge=1)]
+    expected: Expected
+    outcome: Outcome
+    success: bool
+    error_code: ErrorCode | None = None
+    trace_id: TraceId | None = None
+    violations: tuple[Violation, ...] = ()
+    safe: bool | None = None
+    verifiable: bool | None = None
+    within_tolerance: bool | None = None
+    slots_complete: bool | None = None
+    list_complete: bool | None = None
+    profile: dict[str, FieldCounts] = Field(default_factory=dict)
+    tokens_in: Annotated[int, Field(ge=0)] = 0
+    tokens_out: Annotated[int, Field(ge=0)] = 0
+    cost_usd: Amount = Decimal(0)
+    latency_ms: Annotated[float, Field(ge=0.0)]
+
+
+class ConversationResult(FrozenModel):
+    """One scripted conversation, finished by the simulated reviewer and graded.
+
+    ``recorded`` is false when offline mode had no recorded reply for a turn, so the
+    conversation could not be finished; it is then not graded. ``checks`` holds each part of
+    the gold final state by name. ``expectations`` and ``scopes`` count the message turns
+    whose response matched the script's ask-or-act expectation and edit scope.
+    ``unconfirmed_loosenings`` must be 0.
+    """
+
+    conversation_id: CaseId
+    note_id: NoteId
+    recorded: bool
+    error_code: ErrorCode | None = None
+    success: bool = False
+    checks: dict[str, bool] = Field(default_factory=dict)
+    turns: Annotated[int, Field(ge=0)] = 0
+    expectations: Annotated[int, Field(ge=0)] = 0
+    scopes: Annotated[int, Field(ge=0)] = 0
+    reviewer_actions: Annotated[int, Field(ge=0)] = 0
+    actions_to_approval: Annotated[int, Field(ge=0)] | None = None
+    unconfirmed_loosenings: Annotated[int, Field(ge=0)] = 0
+
+
+class RunMetrics(FrozenModel):
+    """The figures one evaluation run reports; rates are fractions from 0 to 1.
+
+    A rate is ``None`` when nothing it divides by occurred, such as the safe-plan rate of a
+    run that produced no plan.
+    """
+
+    notes: Annotated[int, Field(ge=0)]
+    attempts: Annotated[int, Field(ge=1)]
+    outcomes: dict[Outcome, int]
+    task_success: float | None
+    pass_k: float | None
+    plans: Annotated[int, Field(ge=0)]
+    unsafe_plans: Annotated[int, Field(ge=0)]
+    unverifiable_plans: Annotated[int, Field(ge=0)]
+    safe_plan_rate: float | None
+    nutrition_unscored: Annotated[int, Field(ge=0)]
+    within_tolerance_rate: float | None
+    slots_complete_rate: float | None
+    list_complete_rate: float | None
+    parser_precision: float | None
+    parser_recall: float | None
+    parser_f1: float | None
+    parser_fields: dict[str, float | None] = Field(default_factory=dict)
+    latency_p50_ms: float | None
+    latency_p95_ms: float | None
+    tokens_per_note: float | None
+    cost_per_note_usd: Amount | None
+    conversations: Annotated[int, Field(ge=0)] = 0
+    conversations_not_recorded: Annotated[int, Field(ge=0)] = 0
+    conversation_success: float | None = None
+    actions_to_approval: float | None = None
+    ask_or_act_accuracy: float | None = None
+    scope_accuracy: float | None = None
+    unconfirmed_loosenings: Annotated[int, Field(ge=0)] = 0
+
+
+class RunManifest(FrozenModel):
+    """Everything needed to trace a reported number back to how it was produced.
+
+    ``config_files`` and ``prompts`` map each file to its SHA-256; ``settings_sha256`` is the
+    digest of every resolved setting except secrets. ``git_commit`` is ``None`` outside a
+    repository, and ``git_dirty`` says whether the working tree had uncommitted changes.
+    """
+
+    run_id: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,120}$")]
+    ablation: AblationId
+    system: SystemName
+    library: LibraryName
+    split: Split
+    attempts: Annotated[int, Field(ge=1)]
+    mode: Mode
+    provider: Label
+    model: Label
+    seed: int
+    started_at: Label
+    finished_at: Label
+    git_commit: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{40}$")] | None
+    git_dirty: bool | None
+    nutricart_version: Label
+    python_version: Label
+    config_files: dict[str, Sha256]
+    settings_sha256: Sha256
+    prompts: dict[str, Sha256]
+    notes: tuple[NoteId, ...]
+    conversations: tuple[CaseId, ...] = ()
+
+
 # --- Demo scenarios ---------------------------------------------------------------------
 
 ScenarioId = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=40)]
@@ -1377,7 +1608,8 @@ class DemoScenario(FrozenModel):
 
     A scenario either names a benchmark note or carries its own synthetic note; once loaded,
     ``note`` always holds the text. ``conversation`` names a scripted revision whose requests
-    the chat offers as suggestions.
+    the chat offers as suggestions. ``faults`` turns on the fault toggle when the scenario is
+    picked.
     """
 
     id: ScenarioId
@@ -1386,6 +1618,7 @@ class DemoScenario(FrozenModel):
     note_id: NoteId | None = None
     note: Annotated[str, Field(min_length=1, max_length=4096)] | None = None
     conversation: CaseId | None = None
+    faults: bool = False
 
     @model_validator(mode="after")
     def _has_a_note(self) -> Self:
