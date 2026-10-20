@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "940ae7f5b431d44f9dd72c28a32049f351c7d8c47bca11c658ed365e12791739",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Butternut Squash",
+        "product_id": "demo-e4776f223db6",
+        "size": "2 lb"
+      }
+    ],
+    "term": "butternut squash"
+  }
+}

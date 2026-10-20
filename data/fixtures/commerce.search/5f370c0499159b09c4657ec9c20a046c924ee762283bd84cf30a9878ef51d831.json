@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "5f370c0499159b09c4657ec9c20a046c924ee762283bd84cf30a9878ef51d831",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Ginger Root",
+        "product_id": "demo-470a1092dd40",
+        "size": "4 oz"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Ginger",
+        "product_id": "demo-3f064925bdc6",
+        "size": "1.5 oz"
+      }
+    ],
+    "term": "ginger root"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "82edbef69dd31a203ed31da1ba00ca9e05ca22fd7590209e762b6d2e84624fd0",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Shelled Edamame",
+        "product_id": "demo-d972a68906bf",
+        "size": "12 oz"
+      }
+    ],
+    "term": "edamame"
+  }
+}

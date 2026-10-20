@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "9b715c0f1f5a655d39f3c825a9643594100cb3fb4b9c7cc1c1cc8b8d05a79252",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pinto Beans",
+        "product_id": "demo-c9d9ba297e2d",
+        "size": "15.5 oz"
+      }
+    ],
+    "term": "pinto beans"
+  }
+}

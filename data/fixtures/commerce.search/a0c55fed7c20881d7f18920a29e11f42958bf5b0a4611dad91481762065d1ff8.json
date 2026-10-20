@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "a0c55fed7c20881d7f18920a29e11f42958bf5b0a4611dad91481762065d1ff8",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Boneless Skinless Chicken Breasts",
+        "product_id": "demo-e850ef4a3ee4",
+        "size": "2 lb"
+      }
+    ],
+    "term": "chicken"
+  }
+}

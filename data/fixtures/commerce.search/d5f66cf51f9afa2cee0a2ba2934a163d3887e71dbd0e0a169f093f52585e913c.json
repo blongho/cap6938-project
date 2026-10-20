@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "d5f66cf51f9afa2cee0a2ba2934a163d3887e71dbd0e0a169f093f52585e913c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Garam Masala",
+        "product_id": "demo-3e9a56d5511b",
+        "size": "1.8 oz"
+      }
+    ],
+    "term": "garam masala"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "f2aa02d651c8d3bed79539b99f22f59e6dca734585f7842a59653dc84adfce6b",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Cleaned Squid Tubes",
+        "product_id": "demo-fb7a2a588478",
+        "size": "1 lb"
+      }
+    ],
+    "term": "squid"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "b61f24ef0d73522a4e36bbc2dc55af495808a6631fbadd6a2d50d4de24fca472",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Chickpeas Garbanzo Beans",
+        "product_id": "demo-d9a82a38d104",
+        "size": "15.5 oz"
+      }
+    ],
+    "term": "chickpea"
+  }
+}

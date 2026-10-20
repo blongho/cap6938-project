@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "b922116bb6c9a4b65005e8eb14ab2b7b8fee27c2a9b73bc9d641629c8f408f58",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pearled Barley",
+        "product_id": "demo-543be691e06c",
+        "size": "16 oz"
+      }
+    ],
+    "term": "barley"
+  }
+}

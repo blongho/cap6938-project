@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "7949da22bd103cddd4d67ed779fb244dc14315662d035ee8e08e5f1265d92f8b",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Blueberries",
+        "product_id": "demo-531a443374d9",
+        "size": "6 oz"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Frozen Blueberries",
+        "product_id": "demo-342ee08c8486",
+        "size": "16 oz"
+      }
+    ],
+    "term": "blueberry"
+  }
+}

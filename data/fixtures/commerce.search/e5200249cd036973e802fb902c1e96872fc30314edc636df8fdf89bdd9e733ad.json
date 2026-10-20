@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "e5200249cd036973e802fb902c1e96872fc30314edc636df8fdf89bdd9e733ad",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Hulled Millet",
+        "product_id": "demo-28feeda197a1",
+        "size": "16 oz"
+      }
+    ],
+    "term": "millet"
+  }
+}

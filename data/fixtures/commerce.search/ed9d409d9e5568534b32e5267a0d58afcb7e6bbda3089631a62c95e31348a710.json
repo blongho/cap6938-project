@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "ed9d409d9e5568534b32e5267a0d58afcb7e6bbda3089631a62c95e31348a710",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Cilantro Bunch",
+        "product_id": "demo-0aaa38589fc2",
+        "size": "2 oz"
+      }
+    ],
+    "term": "cilantro"
+  }
+}

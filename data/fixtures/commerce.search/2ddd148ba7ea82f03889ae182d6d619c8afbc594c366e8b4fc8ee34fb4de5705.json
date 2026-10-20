@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "2ddd148ba7ea82f03889ae182d6d619c8afbc594c366e8b4fc8ee34fb4de5705",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Extra Firm Tofu",
+        "product_id": "demo-1f276f621e98",
+        "size": "14 oz"
+      }
+    ],
+    "term": "tofu"
+  }
+}

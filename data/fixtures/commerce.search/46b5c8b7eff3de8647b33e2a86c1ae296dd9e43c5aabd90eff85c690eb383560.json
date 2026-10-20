@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "46b5c8b7eff3de8647b33e2a86c1ae296dd9e43c5aabd90eff85c690eb383560",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Unsweetened Cocoa Powder",
+        "product_id": "demo-fcb2c5b70413",
+        "size": "8 oz"
+      }
+    ],
+    "term": "cocoa powder"
+  }
+}

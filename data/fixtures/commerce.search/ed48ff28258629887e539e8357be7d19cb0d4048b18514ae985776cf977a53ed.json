@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "ed48ff28258629887e539e8357be7d19cb0d4048b18514ae985776cf977a53ed",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Whole Milk Ricotta Cheese",
+        "product_id": "demo-6e7bae1250f7",
+        "size": "15 oz"
+      }
+    ],
+    "term": "ricotta"
+  }
+}

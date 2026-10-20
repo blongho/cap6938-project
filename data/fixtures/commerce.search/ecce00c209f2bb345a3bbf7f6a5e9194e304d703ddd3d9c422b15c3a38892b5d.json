@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "ecce00c209f2bb345a3bbf7f6a5e9194e304d703ddd3d9c422b15c3a38892b5d",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Unflavored Whey Protein",
+        "product_id": "demo-67e484287618",
+        "size": "2 lb"
+      }
+    ],
+    "term": "whey"
+  }
+}

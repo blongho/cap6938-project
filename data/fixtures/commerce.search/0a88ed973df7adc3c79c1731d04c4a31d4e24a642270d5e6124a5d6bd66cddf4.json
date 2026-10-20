@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "0a88ed973df7adc3c79c1731d04c4a31d4e24a642270d5e6124a5d6bd66cddf4",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pure Vanilla Extract",
+        "product_id": "demo-76a0ed3a73e0",
+        "size": "2 fl oz"
+      }
+    ],
+    "term": "vanilla extract"
+  }
+}

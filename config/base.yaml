@@ -148,7 +148,8 @@ shopping:
 commerce:
   enabled: true
   provider: kroger
-  location_id: ""
+  # Kroger Northland Village, 1745 Morse Rd, Columbus OH 43229: the demo's store.
+  location_id: "01600593"
   search_limit: 10
   min_name_score: 0.4
   size_fit_weight: 0.3

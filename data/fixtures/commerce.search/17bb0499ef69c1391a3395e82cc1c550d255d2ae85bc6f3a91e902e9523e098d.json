@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "17bb0499ef69c1391a3395e82cc1c550d255d2ae85bc6f3a91e902e9523e098d",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Green Onions Scallion Bunch",
+        "product_id": "demo-e9c9951908b8",
+        "size": "6 ct"
+      }
+    ],
+    "term": "scallion"
+  }
+}

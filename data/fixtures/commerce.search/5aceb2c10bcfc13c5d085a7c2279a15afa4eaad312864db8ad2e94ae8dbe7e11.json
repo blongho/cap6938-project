@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "5aceb2c10bcfc13c5d085a7c2279a15afa4eaad312864db8ad2e94ae8dbe7e11",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Wide Egg Noodles",
+        "product_id": "demo-73a1fdcd6789",
+        "size": "12 oz"
+      }
+    ],
+    "term": "egg noodles"
+  }
+}

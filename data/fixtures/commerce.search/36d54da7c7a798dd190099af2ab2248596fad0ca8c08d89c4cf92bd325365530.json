@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "36d54da7c7a798dd190099af2ab2248596fad0ca8c08d89c4cf92bd325365530",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Red Bell Pepper",
+        "product_id": "demo-c716f93e38c6",
+        "size": "1 each"
+      }
+    ],
+    "term": "bell pepper"
+  }
+}

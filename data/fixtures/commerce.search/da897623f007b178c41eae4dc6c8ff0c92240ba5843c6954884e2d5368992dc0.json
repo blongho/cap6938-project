@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "da897623f007b178c41eae4dc6c8ff0c92240ba5843c6954884e2d5368992dc0",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Sesame Tahini",
+        "product_id": "demo-599f5e8f27f8",
+        "size": "16 oz"
+      }
+    ],
+    "term": "tahini"
+  }
+}

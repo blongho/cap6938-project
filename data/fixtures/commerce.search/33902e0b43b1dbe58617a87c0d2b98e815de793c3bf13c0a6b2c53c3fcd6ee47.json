@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "33902e0b43b1dbe58617a87c0d2b98e815de793c3bf13c0a6b2c53c3fcd6ee47",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Flax Seeds",
+        "product_id": "demo-dc8f3cc8293e",
+        "size": "16 oz"
+      }
+    ],
+    "term": "flax seeds"
+  }
+}

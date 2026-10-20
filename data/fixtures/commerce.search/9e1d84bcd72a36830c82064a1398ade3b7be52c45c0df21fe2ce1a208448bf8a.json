@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "9e1d84bcd72a36830c82064a1398ade3b7be52c45c0df21fe2ce1a208448bf8a",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pacific Halibut Fillets",
+        "product_id": "demo-ef8ab0cdc86b",
+        "size": "1 lb"
+      }
+    ],
+    "term": "halibut"
+  }
+}

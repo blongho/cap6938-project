@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "babe68c2806bb4e88d9bea45fb67fbac280b8c9dc50a84fa0269a51ae22aa15d",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Medium Chunky Salsa",
+        "product_id": "demo-8bdf1ab544bb",
+        "size": "16 oz"
+      }
+    ],
+    "term": "salsa"
+  }
+}

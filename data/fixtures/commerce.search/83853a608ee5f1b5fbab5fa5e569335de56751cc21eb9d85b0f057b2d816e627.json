@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "83853a608ee5f1b5fbab5fa5e569335de56751cc21eb9d85b0f057b2d816e627",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Turmeric",
+        "product_id": "demo-14844e20dd26",
+        "size": "1.37 oz"
+      }
+    ],
+    "term": "ground turmeric"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "892e769e38be26498c1479daddc1990dc6cdee57b3faca444e2895dfdd31794c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Oregano Leaves",
+        "product_id": "demo-1540fbaa4fb1",
+        "size": "0.75 oz"
+      }
+    ],
+    "term": "oregano"
+  }
+}

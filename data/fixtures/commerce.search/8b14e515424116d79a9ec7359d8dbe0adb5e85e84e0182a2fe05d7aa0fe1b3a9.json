@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "8b14e515424116d79a9ec7359d8dbe0adb5e85e84e0182a2fe05d7aa0fe1b3a9",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Long Grain White Rice",
+        "product_id": "demo-e876b743c3b2",
+        "size": "2 lb"
+      }
+    ],
+    "term": "rice"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "351bfd747640f50c1d9a03bd2aa8ed514bfcb285c792cb4367170b02700fbdce",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Raspberries",
+        "product_id": "demo-50e39347f286",
+        "size": "6 oz"
+      }
+    ],
+    "term": "raspberry"
+  }
+}

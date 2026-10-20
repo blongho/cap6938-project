@@ -48,7 +48,10 @@ def managed(settings: Settings) -> ManagedCommerce:
 
 
 def test_offline_search_replays_the_catalogue_without_the_store(offline: Settings) -> None:
-    result = managed(offline).search("egg", location_id=None, limit=offline.commerce.search_limit)
+    commerce = offline.commerce
+    result = managed(offline).search(
+        "egg", location_id=commerce.location_id or None, limit=commerce.search_limit
+    )
     assert result.products
     assert all(product.product_id.startswith("demo-") for product in result.products)
 

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "ebb85220f792b149509a29df55347a3cfd7c02387fee21978e612d7a1fa8263c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Yellow Onions",
+        "product_id": "demo-60ad3e97e713",
+        "size": "3 lb"
+      }
+    ],
+    "term": "onion"
+  }
+}

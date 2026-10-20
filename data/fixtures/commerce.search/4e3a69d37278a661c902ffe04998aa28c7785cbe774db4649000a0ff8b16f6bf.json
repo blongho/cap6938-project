@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "4e3a69d37278a661c902ffe04998aa28c7785cbe774db4649000a0ff8b16f6bf",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Atlantic Salmon Fillet",
+        "product_id": "demo-8ed3e9c52c86",
+        "size": "1 lb"
+      }
+    ],
+    "term": "salmon"
+  }
+}

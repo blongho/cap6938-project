@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "f474b1295da368af8ea674a3a5e937216c212481549ec977ab96094788513fec",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Mint",
+        "product_id": "demo-9af547448527",
+        "size": "0.75 oz"
+      }
+    ],
+    "term": "mint"
+  }
+}

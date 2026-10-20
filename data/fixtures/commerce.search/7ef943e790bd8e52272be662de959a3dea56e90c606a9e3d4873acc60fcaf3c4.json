@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "7ef943e790bd8e52272be662de959a3dea56e90c606a9e3d4873acc60fcaf3c4",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market All Purpose Wheat Flour",
+        "product_id": "demo-0b7653f13e49",
+        "size": "5 lb"
+      }
+    ],
+    "term": "wheat flour"
+  }
+}

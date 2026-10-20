@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "03b7f1ce293c67f9bc16c3c8a3e762695fe3233d88182e4be297c81a2742afbc",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Dark Red Kidney Beans",
+        "product_id": "demo-22d4715a6dce",
+        "size": "15.5 oz"
+      }
+    ],
+    "term": "kidney beans"
+  }
+}

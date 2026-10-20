@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "c9650287990d2bdccf89f03cebcf5f98e8a71c9e293ce48c666b2c27b0babf73",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Shredded Coconut",
+        "product_id": "demo-f26743fa49ad",
+        "size": "7 oz"
+      }
+    ],
+    "term": "coconut"
+  }
+}

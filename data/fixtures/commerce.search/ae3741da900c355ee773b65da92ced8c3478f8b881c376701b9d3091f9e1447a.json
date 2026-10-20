@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "ae3741da900c355ee773b65da92ced8c3478f8b881c376701b9d3091f9e1447a",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Jalapeño Peppers",
+        "product_id": "demo-1648cde314b8",
+        "size": "1 each"
+      }
+    ],
+    "term": "jalapeño"
+  }
+}

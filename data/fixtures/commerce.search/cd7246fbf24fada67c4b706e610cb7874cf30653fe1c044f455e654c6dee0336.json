@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "cd7246fbf24fada67c4b706e610cb7874cf30653fe1c044f455e654c6dee0336",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Zucchini",
+        "product_id": "demo-01da451b7017",
+        "size": "1 each"
+      }
+    ],
+    "term": "zucchini"
+  }
+}

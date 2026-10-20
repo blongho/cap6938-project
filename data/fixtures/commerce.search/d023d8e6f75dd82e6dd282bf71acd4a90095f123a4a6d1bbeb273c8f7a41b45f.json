@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "d023d8e6f75dd82e6dd282bf71acd4a90095f123a4a6d1bbeb273c8f7a41b45f",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Bananas",
+        "product_id": "demo-2d385662ab15",
+        "size": "1 each"
+      }
+    ],
+    "term": "banana"
+  }
+}

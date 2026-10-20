@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "4cd4c34025a76adf4718bea39be11bd775f92b9a17cc75819c46857b5aecf2e5",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Curry Powder",
+        "product_id": "demo-cb7a98a77620",
+        "size": "1.75 oz"
+      }
+    ],
+    "term": "curry powder"
+  }
+}

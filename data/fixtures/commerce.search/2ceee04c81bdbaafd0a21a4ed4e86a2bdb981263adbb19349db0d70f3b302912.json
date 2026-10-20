@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "2ceee04c81bdbaafd0a21a4ed4e86a2bdb981263adbb19349db0d70f3b302912",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Small Curd Cottage Cheese",
+        "product_id": "demo-040024a7e948",
+        "size": "16 oz"
+      }
+    ],
+    "term": "cottage cheese"
+  }
+}

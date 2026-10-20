@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "42f16da84e12fea73345d232553d8d6855e1627cf367c5d04bd0882c226fddee",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Walnut Halves",
+        "product_id": "demo-59bf7f841e3e",
+        "size": "16 oz"
+      }
+    ],
+    "term": "walnut"
+  }
+}

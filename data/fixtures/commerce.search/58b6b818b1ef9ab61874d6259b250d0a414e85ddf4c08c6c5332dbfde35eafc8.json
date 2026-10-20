@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "58b6b818b1ef9ab61874d6259b250d0a414e85ddf4c08c6c5332dbfde35eafc8",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pepitas Pumpkin Seeds",
+        "product_id": "demo-d8e1fb427758",
+        "size": "8 oz"
+      }
+    ],
+    "term": "pumpkin seeds"
+  }
+}

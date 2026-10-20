@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "7251993a2df4ac5c2dd018af59741ef8f94168632906b0550fd6e5b287210ff2",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Cream Cheese",
+        "product_id": "demo-7792d4024125",
+        "size": "8 oz"
+      }
+    ],
+    "term": "cream cheese"
+  }
+}

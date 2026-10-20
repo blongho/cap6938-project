@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "f1e070975a08140e203c8f8ced3130ce10cce8c374c8e8cbf4459c8412b1ba98",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Romaine Lettuce Hearts",
+        "product_id": "demo-51e14523674b",
+        "size": "3 ct"
+      }
+    ],
+    "term": "lettuce"
+  }
+}

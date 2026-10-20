@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "70707acf4828f58e636c8056ed54ffd0f1a298bda0ae07788fa4bc0c083a4483",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Iodized Salt",
+        "product_id": "demo-f65e8dbaa9b5",
+        "size": "26 oz"
+      }
+    ],
+    "term": "salt"
+  }
+}

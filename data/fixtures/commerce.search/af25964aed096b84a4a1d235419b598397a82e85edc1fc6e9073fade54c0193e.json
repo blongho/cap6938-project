@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "af25964aed096b84a4a1d235419b598397a82e85edc1fc6e9073fade54c0193e",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Old Fashioned Rolled Oats",
+        "product_id": "demo-f8037d0e25c2",
+        "size": "42 oz"
+      }
+    ],
+    "term": "oats"
+  }
+}

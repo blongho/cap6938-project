@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "1d4988f3ce7a6b39615406542482950f4a7cfa81008d645d75f467650755cd0e",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Sardines in Olive Oil",
+        "product_id": "demo-039949a8fd28",
+        "size": "4.4 oz"
+      }
+    ],
+    "term": "sardine"
+  }
+}

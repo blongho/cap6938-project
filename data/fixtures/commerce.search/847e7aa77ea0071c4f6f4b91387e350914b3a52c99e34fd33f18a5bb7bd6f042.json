@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "847e7aa77ea0071c4f6f4b91387e350914b3a52c99e34fd33f18a5bb7bd6f042",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pork Tenderloin",
+        "product_id": "demo-36789b6e3078",
+        "size": "1.5 lb"
+      }
+    ],
+    "term": "pork"
+  }
+}

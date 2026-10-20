@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "35b3ce85a0081d6bb107fe34fd9100685dfdf2c97c03496bf25ecf432bbe3728",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Celery Bunch",
+        "product_id": "demo-379238d33a21",
+        "size": "2 lb"
+      }
+    ],
+    "term": "celery"
+  }
+}

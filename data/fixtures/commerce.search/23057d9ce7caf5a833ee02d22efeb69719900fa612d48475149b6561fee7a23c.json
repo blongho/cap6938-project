@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "23057d9ce7caf5a833ee02d22efeb69719900fa612d48475149b6561fee7a23c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pineapple Chunks",
+        "product_id": "demo-2dc1e5fe8b5b",
+        "size": "16 oz"
+      }
+    ],
+    "term": "pineapple"
+  }
+}

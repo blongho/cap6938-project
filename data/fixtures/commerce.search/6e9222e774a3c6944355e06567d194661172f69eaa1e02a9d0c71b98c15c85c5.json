@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "6e9222e774a3c6944355e06567d194661172f69eaa1e02a9d0c71b98c15c85c5",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market White Miso Paste",
+        "product_id": "demo-0291f2d54d4d",
+        "size": "14 oz"
+      }
+    ],
+    "term": "miso"
+  }
+}

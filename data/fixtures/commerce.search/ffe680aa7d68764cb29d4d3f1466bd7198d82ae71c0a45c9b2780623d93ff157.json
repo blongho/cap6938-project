@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "ffe680aa7d68764cb29d4d3f1466bd7198d82ae71c0a45c9b2780623d93ff157",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Red Lentils",
+        "product_id": "demo-691405667607",
+        "size": "16 oz"
+      }
+    ],
+    "term": "red lentils"
+  }
+}

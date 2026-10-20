@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "cbbe874e51f3fa61934a19983ea9c89492f551b98b6fc5c46c79afc99ce01e18",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market White Quinoa",
+        "product_id": "demo-2e8ec7aef905",
+        "size": "16 oz"
+      }
+    ],
+    "term": "quinoa"
+  }
+}

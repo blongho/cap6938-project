@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "cfaa2a7fa42f797788bf942628ff28640bf0831618f26a4e1b72b1105eb3f303",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Unsalted Butter",
+        "product_id": "demo-aa1d1f5b5e6d",
+        "size": "16 oz"
+      }
+    ],
+    "term": "butter"
+  }
+}

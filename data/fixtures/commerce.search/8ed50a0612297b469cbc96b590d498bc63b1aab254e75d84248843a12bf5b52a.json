@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "8ed50a0612297b469cbc96b590d498bc63b1aab254e75d84248843a12bf5b52a",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Cucumber",
+        "product_id": "demo-5c563aa6d7a9",
+        "size": "1 each"
+      }
+    ],
+    "term": "cucumber"
+  }
+}

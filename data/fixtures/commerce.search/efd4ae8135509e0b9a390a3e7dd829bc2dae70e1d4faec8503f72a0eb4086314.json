@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "efd4ae8135509e0b9a390a3e7dd829bc2dae70e1d4faec8503f72a0eb4086314",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Chia Seeds",
+        "product_id": "demo-274b5b5b0216",
+        "size": "12 oz"
+      }
+    ],
+    "term": "chia seeds"
+  }
+}

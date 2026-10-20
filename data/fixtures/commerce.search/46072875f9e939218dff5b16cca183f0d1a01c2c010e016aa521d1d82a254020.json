@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "46072875f9e939218dff5b16cca183f0d1a01c2c010e016aa521d1d82a254020",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Plain Nonfat Greek Yogurt",
+        "product_id": "demo-71ed33bedfea",
+        "size": "32 oz"
+      }
+    ],
+    "term": "greek yogurt"
+  }
+}

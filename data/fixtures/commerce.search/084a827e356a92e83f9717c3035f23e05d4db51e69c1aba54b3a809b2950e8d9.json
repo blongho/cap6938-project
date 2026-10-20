@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "084a827e356a92e83f9717c3035f23e05d4db51e69c1aba54b3a809b2950e8d9",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pure Sesame Oil",
+        "product_id": "demo-1e373d724635",
+        "size": "5 fl oz"
+      }
+    ],
+    "term": "sesame oil"
+  }
+}

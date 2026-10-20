@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "05997c7640c5eee3a4eea11b3b9eb093d6196c0db85255290bd439337a8db384",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Thyme",
+        "product_id": "demo-13833834ad88",
+        "size": "0.75 oz"
+      }
+    ],
+    "term": "thyme"
+  }
+}

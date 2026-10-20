@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "bd3c871e59fdbf5162a8bf008b62438495ee0ab40db0a551bb0ca455b5e32b3c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Parmigiano-Reggiano Wedge",
+        "product_id": "demo-4cb67acc781e",
+        "size": "8 oz"
+      }
+    ],
+    "term": "parmigiano-reggiano"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "15613104d79a4a441236467c2bc14ae5e5510c971716a352ff4bd5cb7642875d",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Balsamic Vinegar",
+        "product_id": "demo-a48ee5f27068",
+        "size": "16.9 fl oz"
+      }
+    ],
+    "term": "balsamic vinegar"
+  }
+}

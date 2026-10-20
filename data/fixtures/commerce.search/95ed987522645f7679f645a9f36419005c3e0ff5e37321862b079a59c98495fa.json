@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "95ed987522645f7679f645a9f36419005c3e0ff5e37321862b079a59c98495fa",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Cornstarch",
+        "product_id": "demo-47a03a144825",
+        "size": "16 oz"
+      }
+    ],
+    "term": "cornstarch"
+  }
+}

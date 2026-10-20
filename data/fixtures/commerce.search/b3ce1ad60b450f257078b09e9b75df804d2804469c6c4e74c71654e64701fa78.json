@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "b3ce1ad60b450f257078b09e9b75df804d2804469c6c4e74c71654e64701fa78",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Classic Hummus",
+        "product_id": "demo-34fa90f11d4d",
+        "size": "10 oz"
+      }
+    ],
+    "term": "hummus"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "56e1a038f5fc22c74dd23eeb4b4d0ef602b8b056202332cbdf26612d88192ab6",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Nutmeg",
+        "product_id": "demo-db180d15fcf4",
+        "size": "1.1 oz"
+      }
+    ],
+    "term": "ground nutmeg"
+  }
+}

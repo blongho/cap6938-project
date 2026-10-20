@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "11666854f497add8f32c740660acaf3ca5cbc98e06e45bc78d0c3ee5fb330ec7",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Caesar Dressing",
+        "product_id": "demo-6d7170e68ed0",
+        "size": "16 fl oz"
+      }
+    ],
+    "term": "caesar dressing"
+  }
+}

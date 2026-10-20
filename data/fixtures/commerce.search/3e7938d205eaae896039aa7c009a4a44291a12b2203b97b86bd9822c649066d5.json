@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "3e7938d205eaae896039aa7c009a4a44291a12b2203b97b86bd9822c649066d5",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Russet Potatoes",
+        "product_id": "demo-a7fa34b2338e",
+        "size": "5 lb"
+      }
+    ],
+    "term": "potato"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "52c1586556ad1be23ce6df53ee7f7e2afc98c1351c11264a3a840c401994b95c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Seeded Rye Bread",
+        "product_id": "demo-ab72641b9719",
+        "size": "16 oz"
+      }
+    ],
+    "term": "rye bread"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "09fef6669d83e06b9dd94a74f3dd4ae0887e8754a555e406b34e092b5f0daa82",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Cauliflower",
+        "product_id": "demo-2bac7e0863ef",
+        "size": "1 each"
+      }
+    ],
+    "term": "cauliflower"
+  }
+}

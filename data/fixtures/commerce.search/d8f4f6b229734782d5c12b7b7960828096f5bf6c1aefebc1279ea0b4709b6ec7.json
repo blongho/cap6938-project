@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "d8f4f6b229734782d5c12b7b7960828096f5bf6c1aefebc1279ea0b4709b6ec7",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Lump Crab Meat",
+        "product_id": "demo-726e2cd8861c",
+        "size": "8 oz"
+      }
+    ],
+    "term": "crab"
+  }
+}

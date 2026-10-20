@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "c970afe7ea968c3f6c7dd56d7740530b74eaad8b30a4942ebca8879fdd271e4f",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Sesame Seeds",
+        "product_id": "demo-5a902db30038",
+        "size": "2.75 oz"
+      }
+    ],
+    "term": "sesame seed"
+  }
+}

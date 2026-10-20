@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "fd2b2dc69e9971cc6f8d3bbdb994098ce409e06ac92763890274dd185389ded8",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Lime",
+        "product_id": "demo-3bac8a4d1d3d",
+        "size": "1 each"
+      }
+    ],
+    "term": "lime"
+  }
+}

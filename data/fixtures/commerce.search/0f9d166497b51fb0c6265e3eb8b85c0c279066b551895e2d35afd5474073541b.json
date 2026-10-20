@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "0f9d166497b51fb0c6265e3eb8b85c0c279066b551895e2d35afd5474073541b",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Carrots",
+        "product_id": "demo-4ee7cf915e2f",
+        "size": "2 lb"
+      }
+    ],
+    "term": "carrot"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "fb45b8f17ba520f156d3bd96bd578959691eb56e1e7bbfe43938363dce46a1cf",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Dijon Mustard",
+        "product_id": "demo-1c4eff10f0c5",
+        "size": "12 oz"
+      }
+    ],
+    "term": "mustard"
+  }
+}

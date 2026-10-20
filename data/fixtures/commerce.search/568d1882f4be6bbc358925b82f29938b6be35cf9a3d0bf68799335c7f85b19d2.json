@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "568d1882f4be6bbc358925b82f29938b6be35cf9a3d0bf68799335c7f85b19d2",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Navel Orange",
+        "product_id": "demo-bd27c91937d5",
+        "size": "1 each"
+      }
+    ],
+    "term": "orange"
+  }
+}

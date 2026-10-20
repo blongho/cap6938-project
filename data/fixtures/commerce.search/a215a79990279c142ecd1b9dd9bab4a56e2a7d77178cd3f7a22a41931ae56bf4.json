@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "a215a79990279c142ecd1b9dd9bab4a56e2a7d77178cd3f7a22a41931ae56bf4",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Plain Kefir",
+        "product_id": "demo-6eb2c4a416f0",
+        "size": "32 fl oz"
+      }
+    ],
+    "term": "kefir"
+  }
+}

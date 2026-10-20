@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "bc133bd3b824c48e763a5c0662fcfcffb44c3254b9c5130cfd7f6dc96e586bec",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Coriander",
+        "product_id": "demo-80ce0a695741",
+        "size": "1.25 oz"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Whole Coriander Seed",
+        "product_id": "demo-2627a4f446ca",
+        "size": "1.25 oz"
+      }
+    ],
+    "term": "ground coriander"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "3fd06c2002ea31c36461b4ca961e127d678ad2e0eb21528a2bb7571b48e8d705",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Beef Chuck Roast",
+        "product_id": "demo-08380e2e183a",
+        "size": "2 lb"
+      }
+    ],
+    "term": "beef"
+  }
+}

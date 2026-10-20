@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "fd0d6b48907ee71fe5d94044b5986200b0001bd9bad5b6b7a59b4c03c5b06435",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Paprika",
+        "product_id": "demo-1946be67b9c5",
+        "size": "2.5 oz"
+      }
+    ],
+    "term": "paprika"
+  }
+}

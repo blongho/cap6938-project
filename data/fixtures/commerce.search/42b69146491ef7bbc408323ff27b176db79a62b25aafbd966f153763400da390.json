@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "42b69146491ef7bbc408323ff27b176db79a62b25aafbd966f153763400da390",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Plain Breadcrumbs",
+        "product_id": "demo-3b13fc0f8781",
+        "size": "15 oz"
+      }
+    ],
+    "term": "breadcrumbs"
+  }
+}

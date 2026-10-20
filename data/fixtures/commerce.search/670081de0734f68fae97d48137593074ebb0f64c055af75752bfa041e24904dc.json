@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "670081de0734f68fae97d48137593074ebb0f64c055af75752bfa041e24904dc",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Soy Sauce",
+        "product_id": "demo-057a98bd14df",
+        "size": "15 fl oz"
+      }
+    ],
+    "term": "soy sauce"
+  }
+}

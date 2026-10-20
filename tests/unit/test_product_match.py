@@ -127,7 +127,8 @@ def test_the_matcher_prefers_the_food_over_another_form(settings: Settings) -> N
     assert match.description == "Acme Fresh Garlic Bulbs"
     assert match.packages == 1
     assert 0 < match.confidence <= 1
-    assert shelf.searches == [("garlic", None, settings.commerce.search_limit)]
+    commerce = settings.commerce
+    assert shelf.searches == [("garlic", commerce.location_id or None, commerce.search_limit)]
 
 
 def test_a_buy_as_name_passes_over_a_smaller_package_in_another_form(

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "4d0a7f46dc53c016263af309668220af31cf0a0154193eda2bb22fbf713efbef",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Green Lentils",
+        "product_id": "demo-9caa96deea02",
+        "size": "16 oz"
+      }
+    ],
+    "term": "green lentils"
+  }
+}

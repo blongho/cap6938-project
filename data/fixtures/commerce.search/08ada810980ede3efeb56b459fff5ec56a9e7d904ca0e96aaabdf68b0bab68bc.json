@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "08ada810980ede3efeb56b459fff5ec56a9e7d904ca0e96aaabdf68b0bab68bc",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Pearled Farro",
+        "product_id": "demo-52d92be9f30d",
+        "size": "16 oz"
+      }
+    ],
+    "term": "farro"
+  }
+}

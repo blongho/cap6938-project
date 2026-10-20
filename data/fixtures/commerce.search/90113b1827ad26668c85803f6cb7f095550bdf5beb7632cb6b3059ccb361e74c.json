@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "90113b1827ad26668c85803f6cb7f095550bdf5beb7632cb6b3059ccb361e74c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Shelled Pistachios",
+        "product_id": "demo-62bfea0dd65b",
+        "size": "6 oz"
+      }
+    ],
+    "term": "pistachio"
+  }
+}

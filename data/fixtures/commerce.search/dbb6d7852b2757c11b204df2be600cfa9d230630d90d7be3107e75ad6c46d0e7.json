@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "dbb6d7852b2757c11b204df2be600cfa9d230630d90d7be3107e75ad6c46d0e7",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Penne Pasta",
+        "product_id": "demo-b655453f1430",
+        "size": "16 oz"
+      }
+    ],
+    "term": "pasta"
+  }
+}

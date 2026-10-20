@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "3ff381b01c29d1fbe70da1d2e7a704841762517f53ac084da9855a5566cc1276",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Whole Wheat Pita Bread",
+        "product_id": "demo-72383eea48a4",
+        "size": "6 ct"
+      }
+    ],
+    "term": "pita"
+  }
+}

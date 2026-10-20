@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "de3dce5b2b21f6aa0960d4c2e1f62f7a1cb1611d9d7497a447e4fbbfcfbf3c3e",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Bulgur Wheat",
+        "product_id": "demo-2ce9f8570dd4",
+        "size": "24 oz"
+      }
+    ],
+    "term": "bulgur"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "5393e193fe28ad61a7f3b768eb64f3ab727c3e0fe4720c17108225a62feab41a",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Real Mayonnaise",
+        "product_id": "demo-b3d8f3bf14bf",
+        "size": "30 fl oz"
+      }
+    ],
+    "term": "mayonnaise"
+  }
+}

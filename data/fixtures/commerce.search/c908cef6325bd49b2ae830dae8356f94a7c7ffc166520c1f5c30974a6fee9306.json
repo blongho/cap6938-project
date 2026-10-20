@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "c908cef6325bd49b2ae830dae8356f94a7c7ffc166520c1f5c30974a6fee9306",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Distilled White Vinegar",
+        "product_id": "demo-3dc8fcccfbfc",
+        "size": "32 fl oz"
+      }
+    ],
+    "term": "vinegar"
+  }
+}

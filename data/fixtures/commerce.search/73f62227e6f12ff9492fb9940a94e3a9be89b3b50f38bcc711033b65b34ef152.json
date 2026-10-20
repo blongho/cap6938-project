@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "73f62227e6f12ff9492fb9940a94e3a9be89b3b50f38bcc711033b65b34ef152",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Large Grade A Eggs",
+        "product_id": "demo-786b56a99e8a",
+        "size": "12 ct"
+      }
+    ],
+    "term": "egg"
+  }
+}

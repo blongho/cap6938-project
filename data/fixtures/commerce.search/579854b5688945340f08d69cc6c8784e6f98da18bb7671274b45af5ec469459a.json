@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "579854b5688945340f08d69cc6c8784e6f98da18bb7671274b45af5ec469459a",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Buckwheat Groats",
+        "product_id": "demo-3a4407cfba7b",
+        "size": "16 oz"
+      }
+    ],
+    "term": "buckwheat"
+  }
+}

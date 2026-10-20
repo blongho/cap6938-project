@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "1081143f6caaaf61b9280b9b921a233076ead8b8e7f4753a0a1ada28037ffe1a",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Beef Broth",
+        "product_id": "demo-5d34b031b90f",
+        "size": "32 fl oz"
+      }
+    ],
+    "term": "beef broth"
+  }
+}

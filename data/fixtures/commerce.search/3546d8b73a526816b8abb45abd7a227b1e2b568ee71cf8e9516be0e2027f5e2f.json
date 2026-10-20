@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "3546d8b73a526816b8abb45abd7a227b1e2b568ee71cf8e9516be0e2027f5e2f",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Ground Cinnamon",
+        "product_id": "demo-4756a8ba595e",
+        "size": "2.37 oz"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Cinnamon Sticks",
+        "product_id": "demo-2d92dec454e5",
+        "size": "0.75 oz"
+      }
+    ],
+    "term": "ground cinnamon"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "30618edff554c9fd4896a2bcc33214d5a6f2f345fd54a8d50b6ebf708377a21c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Canned Diced Tomatoes",
+        "product_id": "demo-f94f9100ceef",
+        "size": "14.5 oz"
+      }
+    ],
+    "term": "canned tomatoes"
+  }
+}

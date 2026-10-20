@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "b02812eb2313507e3453fce446db09e5ddade834446021769dddf5570c14313f",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Gala Apple",
+        "product_id": "demo-cad038c521ae",
+        "size": "1 each"
+      }
+    ],
+    "term": "apple"
+  }
+}

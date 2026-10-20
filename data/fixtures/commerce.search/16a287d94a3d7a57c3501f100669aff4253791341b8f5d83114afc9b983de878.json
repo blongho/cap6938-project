@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "16a287d94a3d7a57c3501f100669aff4253791341b8f5d83114afc9b983de878",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Long Grain Brown Rice",
+        "product_id": "demo-283658dc3f8e",
+        "size": "2 lb"
+      }
+    ],
+    "term": "brown rice"
+  }
+}

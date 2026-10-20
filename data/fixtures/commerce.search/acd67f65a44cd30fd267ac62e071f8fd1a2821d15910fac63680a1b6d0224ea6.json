@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "acd67f65a44cd30fd267ac62e071f8fd1a2821d15910fac63680a1b6d0224ea6",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Unseasoned Rice Vinegar",
+        "product_id": "demo-5e4a7bb0e2cc",
+        "size": "12 fl oz"
+      }
+    ],
+    "term": "rice vinegar"
+  }
+}

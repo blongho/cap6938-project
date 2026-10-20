@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "6fc13b89c5e2cebda284f95373d8f811b7a5f5651b846b37ffe765b4ba795d28",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Sweet Corn Kernels",
+        "product_id": "demo-d2e722e03a8c",
+        "size": "12 oz"
+      }
+    ],
+    "term": "corn"
+  }
+}

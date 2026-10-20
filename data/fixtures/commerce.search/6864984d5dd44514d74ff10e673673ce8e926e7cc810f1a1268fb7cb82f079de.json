@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "6864984d5dd44514d74ff10e673673ce8e926e7cc810f1a1268fb7cb82f079de",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Atlantic Cod Fillets",
+        "product_id": "demo-a6c1a351a960",
+        "size": "1 lb"
+      }
+    ],
+    "term": "cod"
+  }
+}

@@ -130,6 +130,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Store searches default to Kroger Northland Village, Columbus OH 43229 (location
+  `01600593`), so live results carry store availability and prices. Offline fixtures are
+  rendered for the same location.
+
 - The intake schema gains `likes`, so every recorded parse was recorded again. The profile
   builder reads "Ketogenic diet" as the keto diet, reads "all legumes" and "nuts of any kind"
   without their quantifiers, and reads a food the model lists both as an allergy and as one to

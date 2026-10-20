@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "b5b5e63b62d127aa3df959380f1fc228d19b70cf3da14ad02d0c3054d5163869",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Sweet Potatoes",
+        "product_id": "demo-3aab41f0b8a9",
+        "size": "1 each"
+      }
+    ],
+    "term": "sweet potato"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "aa48a6a0bf67fbe265252ce2bd880cab80270eb9c229ce727cddc2debb418ba3",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Tomato Paste",
+        "product_id": "demo-f79163d585a1",
+        "size": "6 oz"
+      }
+    ],
+    "term": "tomato paste"
+  }
+}

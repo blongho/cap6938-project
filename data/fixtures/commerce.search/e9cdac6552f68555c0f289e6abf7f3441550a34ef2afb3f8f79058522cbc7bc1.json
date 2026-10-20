@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "e9cdac6552f68555c0f289e6abf7f3441550a34ef2afb3f8f79058522cbc7bc1",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Seedless Raisins",
+        "product_id": "demo-d9ae60a73e4e",
+        "size": "12 oz"
+      }
+    ],
+    "term": "raisin"
+  }
+}

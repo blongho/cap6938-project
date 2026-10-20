@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "19ef1cf7f823ca62550fabf4f2497b304b5b5e8b0813ea211225f0b87eb66fa1",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Rosemary",
+        "product_id": "demo-86e060d48a8f",
+        "size": "0.75 oz"
+      }
+    ],
+    "term": "rosemary"
+  }
+}

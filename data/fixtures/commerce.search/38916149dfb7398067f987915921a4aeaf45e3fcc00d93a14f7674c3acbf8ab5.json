@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "38916149dfb7398067f987915921a4aeaf45e3fcc00d93a14f7674c3acbf8ab5",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Yellow Corn Tortillas",
+        "product_id": "demo-4f8d2a95f295",
+        "size": "30 ct"
+      }
+    ],
+    "term": "corn tortilla"
+  }
+}

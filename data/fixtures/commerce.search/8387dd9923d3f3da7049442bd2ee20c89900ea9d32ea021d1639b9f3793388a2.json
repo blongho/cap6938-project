@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "8387dd9923d3f3da7049442bd2ee20c89900ea9d32ea021d1639b9f3793388a2",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Crumbled Feta Cheese",
+        "product_id": "demo-5b06e9a0bc11",
+        "size": "6 oz"
+      }
+    ],
+    "term": "feta"
+  }
+}

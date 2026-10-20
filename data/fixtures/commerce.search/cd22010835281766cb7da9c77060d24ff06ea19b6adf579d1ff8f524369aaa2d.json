@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "cd22010835281766cb7da9c77060d24ff06ea19b6adf579d1ff8f524369aaa2d",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Eggplant",
+        "product_id": "demo-90aea26a7bb2",
+        "size": "1 each"
+      }
+    ],
+    "term": "eggplant"
+  }
+}

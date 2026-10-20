@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "5901e012dae67c7ba33b2762eeb1c972a4776c36cf3665b1be3c880c76ee28a2",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Lemon",
+        "product_id": "demo-88da8d5023e7",
+        "size": "1 each"
+      }
+    ],
+    "term": "lemon"
+  }
+}

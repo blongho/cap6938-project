@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "95bb8b08d312203b2ef6542ce69eafbbfcd7e97bbecb2e32a43f89cc9801c49c",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Flour Tortillas",
+        "product_id": "demo-7ecd8fa5047a",
+        "size": "10 ct"
+      }
+    ],
+    "term": "flour tortilla"
+  }
+}

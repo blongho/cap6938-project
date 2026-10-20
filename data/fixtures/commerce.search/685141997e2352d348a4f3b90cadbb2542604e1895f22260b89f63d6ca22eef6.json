@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "685141997e2352d348a4f3b90cadbb2542604e1895f22260b89f63d6ca22eef6",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Fresh Basil",
+        "product_id": "demo-72359b1d7a18",
+        "size": "0.75 oz"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Dried Basil Leaves",
+        "product_id": "demo-ddff1cf55943",
+        "size": "0.62 oz"
+      }
+    ],
+    "term": "basil"
+  }
+}

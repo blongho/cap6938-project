@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "6a08ce0a17e129b3d8f7deb0693779b84ec1fe96ba8d2516b859f4de6bea9139",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Whole Wheat Sandwich Bread",
+        "product_id": "demo-8df68d0558ee",
+        "size": "20 oz"
+      }
+    ],
+    "term": "bread"
+  }
+}

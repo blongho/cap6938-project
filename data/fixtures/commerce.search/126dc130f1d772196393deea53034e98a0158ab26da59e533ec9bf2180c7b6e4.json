@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "126dc130f1d772196393deea53034e98a0158ab26da59e533ec9bf2180c7b6e4",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Whole Almonds",
+        "product_id": "demo-0f5fba0b54ed",
+        "size": "16 oz"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Roasted Salted Almonds",
+        "product_id": "demo-c36fe6a079bd",
+        "size": "16 oz"
+      }
+    ],
+    "term": "almond"
+  }
+}

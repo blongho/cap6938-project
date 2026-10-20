@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "0ccc68948f73567f1f3b49f3d702c63ed32a6d6b2eb3160516c03614135afb7a",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Original Tempeh",
+        "product_id": "demo-42e6c1d0cdac",
+        "size": "8 oz"
+      }
+    ],
+    "term": "tempeh"
+  }
+}

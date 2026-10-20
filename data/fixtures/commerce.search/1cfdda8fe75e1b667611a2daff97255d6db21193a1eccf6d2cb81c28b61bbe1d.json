@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "1cfdda8fe75e1b667611a2daff97255d6db21193a1eccf6d2cb81c28b61bbe1d",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Sharp Cheddar Cheese",
+        "product_id": "demo-d0c58ec58adf",
+        "size": "8 oz"
+      }
+    ],
+    "term": "cheddar"
+  }
+}

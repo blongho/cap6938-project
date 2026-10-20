@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "7b8ee398e40c6782961f1d4d80aba5aa26f431d4b72361f60c597e60826f27a4",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Coconut Milk",
+        "product_id": "demo-cf2d8e78fde8",
+        "size": "13.5 fl oz"
+      }
+    ],
+    "term": "coconut milk"
+  }
+}

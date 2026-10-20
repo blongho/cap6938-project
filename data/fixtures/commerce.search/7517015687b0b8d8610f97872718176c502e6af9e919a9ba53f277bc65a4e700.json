@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "7517015687b0b8d8610f97872718176c502e6af9e919a9ba53f277bc65a4e700",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Shelled Sunflower Seeds",
+        "product_id": "demo-7df4f1e234b6",
+        "size": "8 oz"
+      }
+    ],
+    "term": "sunflower seeds"
+  }
+}

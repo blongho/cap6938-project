@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "712ca5b1599aac8c9e2f4d169573f67fcbb870b0977025ea80fde3331a9b29de",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Crushed Red Pepper Flakes",
+        "product_id": "demo-aee45e035a87",
+        "size": "1.5 oz"
+      }
+    ],
+    "term": "red pepper flakes"
+  }
+}

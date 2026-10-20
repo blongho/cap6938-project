@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "a64f5c269af81906f5b2f0b29204d2235219884be6a0263b027bc7dfd9602994",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Great Northern White Beans",
+        "product_id": "demo-39a6c167ab0f",
+        "size": "15.5 oz"
+      }
+    ],
+    "term": "white beans"
+  }
+}

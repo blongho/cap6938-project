@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "96096333599c102fb072536cb83e01ccd9cc321a4f21911623fa92a4e1e46f89",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Green Cabbage",
+        "product_id": "demo-2c6a2090727c",
+        "size": "2 lb"
+      }
+    ],
+    "term": "cabbage"
+  }
+}

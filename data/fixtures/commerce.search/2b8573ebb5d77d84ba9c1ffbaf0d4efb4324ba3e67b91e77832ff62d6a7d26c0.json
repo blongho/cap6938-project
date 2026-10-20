@@ -1,0 +1,22 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "2b8573ebb5d77d84ba9c1ffbaf0d4efb4324ba3e67b91e77832ff62d6a7d26c0",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Vitamin D Whole Milk",
+        "product_id": "demo-17ee5cf2aaef",
+        "size": "0.5 gal"
+      },
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Nonfat Dry Milk Powder",
+        "product_id": "demo-691519e1c64a",
+        "size": "9.6 oz"
+      }
+    ],
+    "term": "milk"
+  }
+}

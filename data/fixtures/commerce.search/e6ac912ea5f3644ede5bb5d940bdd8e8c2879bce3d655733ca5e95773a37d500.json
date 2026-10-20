@@ -1,0 +1,16 @@
+{
+  "namespace": "commerce.search",
+  "recorded_at": "2026-10-19T00:00:00+00:00",
+  "request_sha256": "e6ac912ea5f3644ede5bb5d940bdd8e8c2879bce3d655733ca5e95773a37d500",
+  "response": {
+    "products": [
+      {
+        "brand": "Demo Market",
+        "description": "Demo Market Raw Peeled Shrimp",
+        "product_id": "demo-4dea89270a1c",
+        "size": "1 lb"
+      }
+    ],
+    "term": "shrimp"
+  }
+}
