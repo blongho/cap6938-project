@@ -13,7 +13,7 @@ Conventions:
 """
 
 from decimal import Decimal
-from typing import Annotated, Literal, Self
+from typing import Annotated, Final, Literal, Self
 
 from pydantic import (
     BaseModel,
@@ -582,6 +582,60 @@ class CommerceResult(FrozenModel):
         return self
 
 
+ContextId = Annotated[str, StringConstraints(pattern=r"^[A-Z][0-9]{1,3}$")]
+ContextKind = Literal["profile", "meal", "nutrition", "safety", "rejection"]
+DropReason = Literal[
+    "no_citation", "unknown_citation", "too_many_citations", "unsupported_number", "over_limit"
+]
+_EXPLANATION_TEXT_MAX: Final = 600
+
+
+class ContextItem(FrozenModel):
+    """One fact an explanation may cite. Code builds it from the checked plan, never a model."""
+
+    id: ContextId
+    kind: ContextKind
+    text: Annotated[str, StringConstraints(min_length=1, max_length=2000)]
+
+
+class ExplanationSentence(FrozenModel):
+    """A sentence that passed the grounding check, with the facts it cites."""
+
+    text: Annotated[str, StringConstraints(min_length=1, max_length=_EXPLANATION_TEXT_MAX)]
+    cites: tuple[ContextId, ...] = Field(min_length=1)
+
+
+class DroppedSentence(FrozenModel):
+    """A sentence the grounding check removed, and why, so groundedness can be measured."""
+
+    text: Annotated[str, StringConstraints(max_length=_EXPLANATION_TEXT_MAX)]
+    reason: DropReason
+
+
+class Explanation(FrozenModel):
+    """Why the plan fits the client, in sentences that each cite the plan's own facts.
+
+    ``context`` holds every fact the model was given, so a reader can check each citation.
+    """
+
+    sentences: tuple[ExplanationSentence, ...]
+    context: tuple[ContextItem, ...] = Field(min_length=1)
+    dropped: tuple[DroppedSentence, ...] = ()
+
+
+class DraftSentence(FrozenModel):
+    """One sentence of the model's explanation, before the grounding check."""
+
+    text: str = Field(description="One plain sentence, without fact ids in it.")
+    cites: list[str] = Field(description="The ids of the facts the sentence relies on, such as M2.")
+
+
+class ExplanationDraft(FrozenModel):
+    """The model's structured-output schema for a plan explanation."""
+
+    sentences: list[DraftSentence] = Field(description="The explanation, one sentence per item.")
+
+
 class PlanResult(FrozenModel):
     """The outcome of one planning run.
 
@@ -592,7 +646,7 @@ class PlanResult(FrozenModel):
     ``details`` says what to do next: the open questions of a ``needs_clarification``
     result, or why an ``infeasible`` or ``error`` result has no plan to use. ``warnings``
     are about an ``ok`` result that is complete but degraded, such as a store that could not
-    be reached.
+    be reached. ``explanation`` is written only on request, and only for an ``ok`` result.
     """
 
     status: PlanStatus
@@ -601,7 +655,7 @@ class PlanResult(FrozenModel):
     plan: MealPlan | None = None
     shopping_list: ShoppingList | None = None
     commerce: CommerceResult | None = None
-    explanation: str | None = None
+    explanation: Explanation | None = None
     rejected: tuple[Violation, ...] = ()
     violations: tuple[Violation, ...] = ()
     clarification: Label | None = None
@@ -629,6 +683,8 @@ class PlanResult(FrozenModel):
                 raise ValueError("status 'ok' cannot carry an error code")
         elif self.commerce is not None:
             raise ValueError("only an 'ok' plan may carry store product matches")
+        elif self.explanation is not None:
+            raise ValueError("only an 'ok' plan may carry an explanation")
         if self.status == "needs_clarification" and self.clarification is None:
             raise ValueError("status 'needs_clarification' requires a clarification question")
         if self.status == "error" and self.error_code is None:

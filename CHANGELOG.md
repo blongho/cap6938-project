@@ -147,8 +147,25 @@ All notable changes to this project are documented here. The format follows
   a drop report and a data card. Recipes gain an optional `provenance` field; historical
   synonyms in `data/kg/synonyms.yaml` resolve only for the import. First import: 48 of
   19,491 recipes kept.
+- Knowledge graph v2 (build step 10, ADR-040): 472 ingredients, 240 of them new, chosen from
+  the archive's unknown names and from prepared foods that hide allergens (kimchi, Thai curry
+  paste, tapenade, mole, barbecue sauce, refried beans). Ambiguous foods fail closed, and
+  each rule is stated in the YAML header. There are 23 historical synonyms. Re-imported, the
+  archive keeps 49 recipes, and the recipes whose every name is known nearly doubled.
+- Grounded plan explanations (build step 10, ADR-041): the demo's Explanation tab asks the
+  model to explain the current version from facts NutriCart builds out of the checked plan.
+  Each sentence cites its facts, and a post-check drops any sentence that cites nothing,
+  cites too much, or states a number its facts lack. `nox -s record -- explanations` records
+  the demo scenarios' explanations for offline mode.
 
 ### Changed
+
+- After an `explain` action, the agent's answer loses any sentence stating a number that the
+  turn's facts do not contain, and says so.
+- The archive's name parser treats an ingredient made into an adjective ("buttered") as an
+  ingredient, so "buttered toast" no longer reads as bread.
+- Two dev gold profiles and one dev conversation name "olive" rather than "olives", the
+  graph's name now that olive is an ingredient.
 
 - Store searches default to Kroger Northland Village, Columbus OH 43229 (location
   `01600593`), so live results carry store availability and prices. Offline fixtures are

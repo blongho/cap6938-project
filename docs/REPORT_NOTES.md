@@ -315,9 +315,35 @@ report in two ways:
   strict, published rule, not of choices made by hand. The drop table belongs next to every
   archive result.
 - **Safety shapes the parser too.** A name may lose leading words only if none of them is an
-  ingredient: "anchovy butter" stays unknown rather than becoming butter, which would hide a
-  fish allergen. This costs recipes and is the same fail-closed rule as the rest of the
-  system.
+  ingredient, or an ingredient made into an adjective: "anchovy cream" stays unknown rather
+  than becoming cream, which would hide a fish allergen, and "buttered toast" stays unknown
+  rather than becoming bread. This costs recipes and is the same fail-closed rule as the rest
+  of the system.
 
 If the method is used for amounts (open in ADR-039), report how often the amount found was
 checked as right on a sample, alongside the recipes it added.
+
+Knowledge graph v2 (ADR-040) nearly doubled the recipes whose every name is known, from 1,430
+to 2,821, yet the archive kept only one more recipe: most of the newly readable recipes have
+no meal-type rule or cannot be weighed by the nutrient table. Growing the graph and rebuilding
+the nutrient table are one piece of work, as far as the archive is concerned.
+
+## A number check is not a groundedness check: what the explanation showed
+
+- Decision: [ADR-041](adr/041-grounded-plan-explanations.md).
+
+The plan's post-check (every cited id exists, every number appears in the context) passed
+all 24 sentences of the first three recorded explanations. Reading them showed at least five
+wrong claims. The worst was "daily totals range from 1468 to 1716 kcal, all above the 1620
+kcal target": every number was real, and the comparison was the model's own.
+
+- **Give the model the comparisons, not the numbers alone.** Once code stated each comparison
+  the verifier makes (percentage off target, inside the tolerance or not, lowest and highest
+  day, the safety verdict, the rejection count), and a sentence could cite at most three facts,
+  the same plans gave 23 kept sentences, one dropped, and three that still overreach on my
+  reading. Two of the three say "mainly", generalising from a few listed rejection reasons.
+- **What to report.** Report the automatic check's drop counts beside the manual claim-level
+  labels, never instead of them. The check guarantees that no number is invented. Only the
+  labels measure whether a claim is true.
+- **The same lesson as the planner.** Wherever a claim can be computed, code computes it and
+  the language model only words it. This is ADR-001's split, applied to explanations.

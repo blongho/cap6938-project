@@ -11,6 +11,7 @@
 
 references:
   merriam_webster: "Merriam-Webster.com Dictionary, the entry for each term"
+  spelling: "An old or variant spelling of the modern name, as printed in the archive's books (project-authored)"
 
 synonyms:
   - {term: soda, means: baking_soda, ref: merriam_webster}
@@ -26,3 +27,13 @@ synonyms:
   - {term: loaf sugar, means: sugar, ref: merriam_webster}
   - {term: lump sugar, means: sugar, ref: merriam_webster}
   - {term: irish potato, means: potato, ref: merriam_webster}
+  - {term: fowl, means: chicken, ref: merriam_webster}
+  - {term: eschalot, means: shallot, ref: merriam_webster}
+  - {term: shalot, means: shallot, ref: spelling}
+  - {term: tumeric, means: turmeric, ref: spelling}
+  - {term: carraway seed, means: caraway_seed, ref: spelling}
+  - {term: currie powder, means: curry_powder, ref: spelling}
+  - {term: sal aratus, means: baking_soda, ref: spelling}
+  - {term: cocoa nut, means: coconut, ref: spelling}
+  - {term: arrow root, means: arrowroot, ref: spelling}
+  - {term: pepper corn, means: black_pepper, ref: spelling}

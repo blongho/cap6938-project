@@ -59,6 +59,7 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
         "Recipes",
         "Nutrition",
         "Shopping list",
+        "Explanation",
         "Versions",
         "Trace",
     ]
@@ -130,7 +131,7 @@ def test_scenario_5_revises_through_the_suggested_requests(demo: AppTest) -> Non
     assert any("remove the peanut allergy" in w.value.lower() for w in review.warning)
     assert len(review.chat_message) == 12
     assert re.search(r"answered in \d+\.\d s", headline(demo))
-    versions = demo.tabs[5]
+    versions = demo.tabs[6]
     assert any("Version 4" in expander.label for expander in versions.expander)
     demo.button(key="decline-p1").click().run()
     assert not demo.exception
@@ -150,3 +151,18 @@ def test_a_meals_alternatives_can_be_shown_and_used(demo: AppTest) -> None:
     assert re.search(r"updated in \d+\.\d s", headline(demo))
     assert "version 2" in headline(demo)
     assert not any((b.key or "").startswith("use-") for b in demo.button)
+
+
+def test_a_demo_plan_is_explained_offline_with_citations(demo: AppTest) -> None:
+    generate(demo, "dev-001")
+    explanation = demo.tabs[5]
+    assert any("cites its facts" in caption.value for caption in explanation.caption)
+    demo.button(key="explain-1").click().run()
+    assert not demo.exception
+    explanation = demo.tabs[5]
+    sentences = [md.value for md in explanation.markdown if re.search(r"`[A-Z]\d+`$", md.value)]
+    assert sentences
+    assert explanation.expander[0].label.startswith("The ")
+    # Facts are listed with their ids, so every citation can be checked by the reader.
+    facts = [md.value for md in explanation.expander[0].markdown]
+    assert any(fact.startswith("`S1`") for fact in facts)

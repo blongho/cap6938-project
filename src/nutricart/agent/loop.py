@@ -36,6 +36,7 @@ from nutricart.domain.models import (
     Recipe,
     ToolOutcome,
 )
+from nutricart.explain.rag import supported_reply
 from nutricart.parser.intake import clean_note
 from nutricart.ports.llm import LLMProvider
 from nutricart.prompts import combined_hash, load_prompt
@@ -49,6 +50,9 @@ OFFLINE: Final = (
 _UNAVAILABLE: Final = (
     "The language model is unavailable right now, so this request was not handled. "
     "The recipe buttons still work."
+)
+_UNSUPPORTED: Final = (
+    "(A sentence was left out because it stated a number the plan's facts do not contain.)"
 )
 _TAGS: Final = re.compile(r"<\s*/?\s*(?:plan|conversation|request|results)\b[^>]*>", re.IGNORECASE)
 _BYTES_PER_CHAR: Final = 4
@@ -146,7 +150,7 @@ class RevisionAgent:
                     self._summary(outcomes, _UNAVAILABLE), tuple(outcomes), error_code=exc.code
                 )
             if not isinstance(decision, str) and decision.action == "reply":
-                reply = (decision.text or "").strip()
+                reply = self._grounded((decision.text or "").strip(), request, outcomes)
                 return Turn(reply or self._summary(outcomes, ""), tuple(outcomes))
             if left == 0:
                 break
@@ -205,6 +209,21 @@ class RevisionAgent:
             return AgentDecision.model_validate_json(response.text)
         except ValidationError:
             return "not run: the reply did not match the schema. Reply with one valid action."
+
+    @staticmethod
+    def _grounded(reply: str, request: str, outcomes: Sequence[ToolOutcome]) -> str:
+        """An answer to a question keeps only the sentences whose numbers the turn gave it.
+
+        After ``explain``, every number in the reply must appear in the request or in what
+        this turn's actions returned; a sentence with any other number is dropped.
+        """
+        if not reply or not any(outcome.status == "explained" for outcome in outcomes):
+            return reply
+        sources = [request, *(o.message for o in outcomes), *(f for o in outcomes for f in o.facts)]
+        kept, dropped = supported_reply(reply, sources)
+        if dropped:
+            return " ".join(filter(None, (kept, _UNSUPPORTED)))
+        return kept
 
     def _summary(self, outcomes: Sequence[ToolOutcome], note: str) -> str:
         done = [outcome.message for outcome in outcomes if outcome.status != "explained"]

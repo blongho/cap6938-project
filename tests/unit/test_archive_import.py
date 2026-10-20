@@ -97,18 +97,27 @@ def test_water_is_left_out_and_salt_and_pepper_become_pinches() -> None:
 
 def test_a_line_without_a_quantity_or_with_an_unknown_name_is_a_problem() -> None:
     assert PARSER.parse("- butter") == LineProblem("quantity", "butter")
-    # Cloves without "of garlic" are the spice, which the graph does not know yet.
-    unknown = PARSER.parse("- twelve cloves")
+    unknown = PARSER.parse("- twelve drachms of ambergris")
     assert isinstance(unknown, LineProblem)
     assert unknown.reason == "unknown"
 
 
-def test_a_name_never_drops_a_word_that_is_an_ingredient_itself() -> None:
-    # Reading "anchovy butter" as butter would hide the fish.
-    problem = PARSER.parse("- 2 ounces of anchovy butter")
+def test_cloves_alone_are_the_spice_and_cloves_of_garlic_are_garlic() -> None:
+    assert line("- twelve cloves").kg_id == "clove"
+    assert line("- 2 cloves of garlic").kg_id == "garlic"
+
+
+@pytest.mark.parametrize("text", ["- 2 ounces of anchovy cream", "- 2 slices of buttered toast"])
+def test_a_name_never_drops_a_word_that_names_an_ingredient(text: str) -> None:
+    # Reading "anchovy cream" as cream would hide the fish; "buttered toast" as bread, the milk.
+    problem = PARSER.parse(text)
     assert isinstance(problem, LineProblem)
     assert problem.reason == "unknown"
     assert line("- nine large pippin apples").kg_id == "apple"
+
+
+def test_a_prepared_food_in_the_graph_keeps_what_it_is_made_from() -> None:
+    assert line("- 2 ounces of anchovy butter").kg_id == "anchovy_butter"
 
 
 def test_historical_names_resolve_only_for_the_import() -> None:

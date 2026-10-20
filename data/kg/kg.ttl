@@ -87,11 +87,21 @@ nc:diet_vegetarian a nc:Diet ;
     skos:altLabel "ovo lacto vegetarian" ;
     nc:includes nc:diet_pescatarian .
 
+nc:ingredient_agar a nc:Ingredient ;
+    rdfs:label "Agar" ;
+    skos:altLabel "agar agar" ;
+    nc:derivedFrom nc:ingredient_seaweed .
+
 nc:ingredient_aioli a nc:Ingredient ;
     rdfs:label "Aioli" ;
     nc:derivedFrom nc:ingredient_egg ;
     nc:derivedFrom nc:ingredient_garlic ;
     nc:derivedFrom nc:ingredient_olive_oil .
+
+nc:ingredient_allspice a nc:Ingredient ;
+    rdfs:label "Allspice" ;
+    skos:altLabel "ground allspice" ;
+    skos:altLabel "whole allspice" .
 
 nc:ingredient_almond a nc:Ingredient ;
     rdfs:label "Almond" ;
@@ -101,6 +111,11 @@ nc:ingredient_almond a nc:Ingredient ;
 
 nc:ingredient_almond_butter a nc:Ingredient ;
     rdfs:label "Almond butter" ;
+    nc:derivedFrom nc:ingredient_almond .
+
+nc:ingredient_almond_extract a nc:Ingredient ;
+    rdfs:label "Almond extract" ;
+    skos:altLabel "almond essence" ;
     nc:derivedFrom nc:ingredient_almond .
 
 nc:ingredient_almond_flour a nc:Ingredient ;
@@ -120,12 +135,55 @@ nc:ingredient_anchovy a nc:Ingredient ;
     skos:altLabel "anchovy fillets" ;
     nc:isA nc:ingredient_fish .
 
+nc:ingredient_anchovy_butter a nc:Ingredient ;
+    rdfs:label "Anchovy butter" ;
+    nc:derivedFrom nc:ingredient_anchovy ;
+    nc:derivedFrom nc:ingredient_butter .
+
+nc:ingredient_anchovy_paste a nc:Ingredient ;
+    rdfs:label "Anchovy paste" ;
+    nc:derivedFrom nc:ingredient_anchovy .
+
+nc:ingredient_anise a nc:Ingredient ;
+    rdfs:label "Anise" ;
+    skos:altLabel "aniseed" ;
+    skos:altLabel "anise seed" ;
+    skos:altLabel "star anise" .
+
 nc:ingredient_apple a nc:Ingredient ;
     rdfs:label "Apple" ;
     skos:altLabel "apples" .
 
+nc:ingredient_apple_cider a nc:Ingredient ;
+    rdfs:label "Apple cider" ;
+    skos:altLabel "cider" ;
+    skos:altLabel "sweet cider" ;
+    skos:altLabel "apple juice" ;
+    nc:derivedFrom nc:ingredient_apple .
+
 nc:ingredient_apple_cider_vinegar a nc:Ingredient ;
-    rdfs:label "Apple cider vinegar" .
+    rdfs:label "Apple cider vinegar" ;
+    skos:altLabel "cider vinegar" .
+
+nc:ingredient_apple_sauce a nc:Ingredient ;
+    rdfs:label "Apple sauce" ;
+    skos:altLabel "applesauce" ;
+    nc:derivedFrom nc:ingredient_apple .
+
+nc:ingredient_apricot a nc:Ingredient ;
+    rdfs:label "Apricot" ;
+    skos:altLabel "apricots" ;
+    skos:altLabel "dried apricots" .
+
+nc:ingredient_arrowroot a nc:Ingredient ;
+    rdfs:label "Arrowroot" ;
+    skos:altLabel "arrowroot starch" ;
+    skos:altLabel "arrowroot powder" .
+
+nc:ingredient_artichoke a nc:Ingredient ;
+    rdfs:label "Artichoke" ;
+    skos:altLabel "artichokes" ;
+    skos:altLabel "artichoke hearts" .
 
 nc:ingredient_arugula a nc:Ingredient ;
     rdfs:label "Arugula" ;
@@ -142,6 +200,13 @@ nc:ingredient_bacon a nc:Ingredient ;
     rdfs:label "Bacon" ;
     nc:derivedFrom nc:ingredient_pork .
 
+nc:ingredient_bagel a nc:Ingredient ;
+    rdfs:label "Bagel" ;
+    skos:altLabel "bagels" ;
+    skos:altLabel "english muffin" ;
+    skos:altLabel "english muffins" ;
+    nc:isA nc:ingredient_bread .
+
 nc:ingredient_baking_powder a nc:Ingredient ;
     rdfs:label "Baking powder" .
 
@@ -151,6 +216,9 @@ nc:ingredient_baking_soda a nc:Ingredient ;
 
 nc:ingredient_balsamic_vinegar a nc:Ingredient ;
     rdfs:label "Balsamic vinegar" .
+
+nc:ingredient_bamboo_shoots a nc:Ingredient ;
+    rdfs:label "Bamboo shoots" .
 
 nc:ingredient_banana a nc:Ingredient ;
     rdfs:label "Banana" ;
@@ -169,6 +237,18 @@ nc:ingredient_bay_leaf a nc:Ingredient ;
     rdfs:label "Bay leaf" ;
     skos:altLabel "bay leaves" .
 
+nc:ingredient_bbq_sauce a nc:Ingredient ;
+    rdfs:label "Barbecue sauce" ;
+    skos:altLabel "bbq sauce" ;
+    nc:derivedFrom nc:ingredient_tomato ;
+    nc:derivedFrom nc:ingredient_worcestershire_sauce .
+
+nc:ingredient_bean_sprouts a nc:Ingredient ;
+    rdfs:label "Bean sprouts" ;
+    skos:altLabel "bean sprout" ;
+    nc:derivedFrom nc:ingredient_mung_bean ;
+    nc:derivedFrom nc:ingredient_soybean .
+
 nc:ingredient_beef a nc:Ingredient ;
     rdfs:label "Beef" ;
     skos:altLabel "steak" ;
@@ -179,6 +259,14 @@ nc:ingredient_beef_broth a nc:Ingredient ;
     rdfs:label "Beef broth" ;
     skos:altLabel "beef stock" ;
     nc:derivedFrom nc:ingredient_beef .
+
+nc:ingredient_beer a nc:Ingredient ;
+    rdfs:label "Beer" ;
+    skos:altLabel "ale" ;
+    skos:altLabel "lager" ;
+    skos:altLabel "stout" ;
+    skos:altLabel "small beer" ;
+    nc:derivedFrom nc:ingredient_barley .
 
 nc:ingredient_beet a nc:Ingredient ;
     rdfs:label "Beet" ;
@@ -196,14 +284,59 @@ nc:ingredient_black_beans a nc:Ingredient ;
     skos:altLabel "black bean" ;
     nc:isA nc:ingredient_legume .
 
+nc:ingredient_black_eyed_peas a nc:Ingredient ;
+    rdfs:label "Black-eyed peas" ;
+    skos:altLabel "black eyed peas" ;
+    skos:altLabel "cowpeas" ;
+    nc:isA nc:ingredient_legume .
+
 nc:ingredient_black_pepper a nc:Ingredient ;
     rdfs:label "Black pepper" ;
     skos:altLabel "pepper" ;
-    skos:altLabel "ground black pepper" .
+    skos:altLabel "ground black pepper" ;
+    skos:altLabel "peppercorns" ;
+    skos:altLabel "black peppercorns" ;
+    skos:altLabel "whole peppercorns" .
+
+nc:ingredient_blackberry a nc:Ingredient ;
+    rdfs:label "Blackberry" ;
+    skos:altLabel "blackberries" .
+
+nc:ingredient_blue_cheese a nc:Ingredient ;
+    rdfs:label "Blue cheese" ;
+    skos:altLabel "gorgonzola" ;
+    skos:altLabel "roquefort" ;
+    skos:altLabel "stilton" ;
+    nc:isA nc:ingredient_cheese .
 
 nc:ingredient_blueberry a nc:Ingredient ;
     rdfs:label "Blueberry" ;
     skos:altLabel "blueberries" .
+
+nc:ingredient_bok_choy a nc:Ingredient ;
+    rdfs:label "Bok choy" ;
+    skos:altLabel "pak choi" ;
+    skos:altLabel "bok choi" .
+
+nc:ingredient_bone_marrow a nc:Ingredient ;
+    rdfs:label "Bone marrow" ;
+    skos:altLabel "beef marrow" ;
+    skos:altLabel "marrow bone" ;
+    skos:altLabel "marrow bones" ;
+    nc:derivedFrom nc:ingredient_beef .
+
+nc:ingredient_bonito_flakes a nc:Ingredient ;
+    rdfs:label "Bonito flakes" ;
+    skos:altLabel "katsuobushi" ;
+    skos:altLabel "bonito" ;
+    nc:derivedFrom nc:ingredient_fish .
+
+nc:ingredient_brandy a nc:Ingredient ;
+    rdfs:label "Brandy" ;
+    skos:altLabel "cognac" ;
+    skos:altLabel "french brandy" ;
+    skos:altLabel "kirsch" ;
+    skos:altLabel "kirschwasser" .
 
 nc:ingredient_brazil_nut a nc:Ingredient ;
     rdfs:label "Brazil nut" ;
@@ -215,12 +348,37 @@ nc:ingredient_bread a nc:Ingredient ;
     skos:altLabel "whole wheat bread" ;
     skos:altLabel "sandwich bread" ;
     skos:altLabel "sourdough bread" ;
+    skos:altLabel "toast" ;
+    skos:altLabel "dry toast" ;
     nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_bread_dough a nc:Ingredient ;
+    rdfs:label "Bread dough" ;
+    skos:altLabel "dough" ;
+    skos:altLabel "pizza dough" ;
+    nc:derivedFrom nc:ingredient_wheat_flour ;
+    nc:derivedFrom nc:ingredient_yeast .
 
 nc:ingredient_breadcrumbs a nc:Ingredient ;
     rdfs:label "Breadcrumbs" ;
     skos:altLabel "bread crumbs" ;
     nc:derivedFrom nc:ingredient_bread .
+
+nc:ingredient_bream a nc:Ingredient ;
+    rdfs:label "Bream" ;
+    skos:altLabel "sea bream" ;
+    nc:isA nc:ingredient_fish .
+
+nc:ingredient_brie a nc:Ingredient ;
+    rdfs:label "Brie" ;
+    skos:altLabel "camembert" ;
+    nc:isA nc:ingredient_cheese .
+
+nc:ingredient_brioche a nc:Ingredient ;
+    rdfs:label "Brioche" ;
+    nc:derivedFrom nc:ingredient_butter ;
+    nc:derivedFrom nc:ingredient_egg ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
 
 nc:ingredient_broccoli a nc:Ingredient ;
     rdfs:label "Broccoli" ;
@@ -229,6 +387,16 @@ nc:ingredient_broccoli a nc:Ingredient ;
 nc:ingredient_brown_rice a nc:Ingredient ;
     rdfs:label "Brown rice" ;
     nc:isA nc:ingredient_rice .
+
+nc:ingredient_brown_sauce a nc:Ingredient ;
+    rdfs:label "Brown sauce" ;
+    skos:altLabel "espagnole" ;
+    skos:altLabel "sauce espagnole" ;
+    skos:altLabel "espagnole sauce" ;
+    skos:altLabel "demi-glace" ;
+    nc:derivedFrom nc:ingredient_beef_broth ;
+    nc:derivedFrom nc:ingredient_butter ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
 
 nc:ingredient_brown_sugar a nc:Ingredient ;
     rdfs:label "Brown sugar" ;
@@ -240,6 +408,10 @@ nc:ingredient_brussels_sprouts a nc:Ingredient ;
 nc:ingredient_buckwheat a nc:Ingredient ;
     rdfs:label "Buckwheat" ;
     skos:altLabel "buckwheat groats" .
+
+nc:ingredient_buckwheat_flour a nc:Ingredient ;
+    rdfs:label "Buckwheat flour" ;
+    nc:derivedFrom nc:ingredient_buckwheat .
 
 nc:ingredient_bulgur a nc:Ingredient ;
     rdfs:label "Bulgur" ;
@@ -270,12 +442,31 @@ nc:ingredient_caesar_dressing a nc:Ingredient ;
     nc:derivedFrom nc:ingredient_egg ;
     nc:derivedFrom nc:ingredient_parmigiano_reggiano .
 
+nc:ingredient_candied_peel a nc:Ingredient ;
+    rdfs:label "Candied peel" ;
+    skos:altLabel "citron" ;
+    skos:altLabel "candied citron" ;
+    skos:altLabel "citron peel" ;
+    skos:altLabel "mixed peel" ;
+    skos:altLabel "candied lemon peel" ;
+    skos:altLabel "candied orange peel" ;
+    skos:altLabel "mixed candied peel" .
+
 nc:ingredient_canned_tomatoes a nc:Ingredient ;
     rdfs:label "Canned tomatoes" ;
     skos:altLabel "diced tomatoes" ;
     skos:altLabel "crushed tomatoes" ;
     skos:altLabel "canned diced tomatoes" ;
     nc:derivedFrom nc:ingredient_tomato .
+
+nc:ingredient_capers a nc:Ingredient ;
+    rdfs:label "Capers" ;
+    skos:altLabel "caper" .
+
+nc:ingredient_caraway_seed a nc:Ingredient ;
+    rdfs:label "Caraway seed" ;
+    skos:altLabel "caraway seeds" ;
+    skos:altLabel "caraway" .
 
 nc:ingredient_cardamom a nc:Ingredient ;
     rdfs:label "Cardamom" .
@@ -295,17 +486,49 @@ nc:ingredient_cashew a nc:Ingredient ;
     skos:altLabel "cashews" ;
     nc:isA nc:ingredient_tree_nut .
 
+nc:ingredient_cashew_butter a nc:Ingredient ;
+    rdfs:label "Cashew butter" ;
+    nc:derivedFrom nc:ingredient_cashew .
+
+nc:ingredient_catfish a nc:Ingredient ;
+    rdfs:label "Catfish" ;
+    nc:isA nc:ingredient_fish .
+
 nc:ingredient_cauliflower a nc:Ingredient ;
     rdfs:label "Cauliflower" .
+
+nc:ingredient_caviar a nc:Ingredient ;
+    rdfs:label "Caviar" ;
+    skos:altLabel "roe" ;
+    skos:altLabel "fish roe" ;
+    nc:derivedFrom nc:ingredient_fish .
 
 nc:ingredient_cayenne a nc:Ingredient ;
     rdfs:label "Cayenne" ;
     skos:altLabel "cayenne pepper" .
 
+nc:ingredient_celeriac a nc:Ingredient ;
+    rdfs:label "Celeriac" ;
+    skos:altLabel "celery root" .
+
 nc:ingredient_celery a nc:Ingredient ;
     rdfs:label "Celery" ;
     skos:altLabel "celery stalk" ;
     skos:altLabel "celery stalks" .
+
+nc:ingredient_celery_salt a nc:Ingredient ;
+    rdfs:label "Celery salt" ;
+    nc:derivedFrom nc:ingredient_celery_seed ;
+    nc:derivedFrom nc:ingredient_salt .
+
+nc:ingredient_celery_seed a nc:Ingredient ;
+    rdfs:label "Celery seed" ;
+    skos:altLabel "celery seeds" .
+
+nc:ingredient_champagne a nc:Ingredient ;
+    rdfs:label "Champagne" ;
+    skos:altLabel "sparkling wine" ;
+    nc:isA nc:ingredient_wine .
 
 nc:ingredient_cheddar a nc:Ingredient ;
     rdfs:label "Cheddar" ;
@@ -315,6 +538,18 @@ nc:ingredient_cheddar a nc:Ingredient ;
 nc:ingredient_cheese a nc:Ingredient ;
     rdfs:label "Cheese" ;
     nc:derivedFrom nc:ingredient_milk .
+
+nc:ingredient_cherry a nc:Ingredient ;
+    rdfs:label "Cherry" ;
+    skos:altLabel "cherries" ;
+    skos:altLabel "sour cherries" ;
+    skos:altLabel "morello cherries" .
+
+nc:ingredient_chestnut a nc:Ingredient ;
+    rdfs:label "Chestnut" ;
+    skos:altLabel "chestnuts" ;
+    skos:altLabel "roasted chestnuts" ;
+    nc:isA nc:ingredient_tree_nut .
 
 nc:ingredient_chia_seeds a nc:Ingredient ;
     rdfs:label "Chia seeds" ;
@@ -333,12 +568,23 @@ nc:ingredient_chicken_broth a nc:Ingredient ;
     skos:altLabel "chicken stock" ;
     nc:derivedFrom nc:ingredient_chicken .
 
+nc:ingredient_chicken_fat a nc:Ingredient ;
+    rdfs:label "Chicken fat" ;
+    skos:altLabel "schmaltz" ;
+    nc:derivedFrom nc:ingredient_chicken .
+
 nc:ingredient_chickpea a nc:Ingredient ;
     rdfs:label "Chickpea" ;
     skos:altLabel "chickpeas" ;
     skos:altLabel "garbanzo beans" ;
     skos:altLabel "garbanzo" ;
     nc:isA nc:ingredient_legume .
+
+nc:ingredient_chickpea_flour a nc:Ingredient ;
+    rdfs:label "Chickpea flour" ;
+    skos:altLabel "gram flour" ;
+    skos:altLabel "besan" ;
+    nc:derivedFrom nc:ingredient_chickpea .
 
 nc:ingredient_chili_pepper a nc:Ingredient ;
     rdfs:label "Chili pepper" ;
@@ -348,6 +594,35 @@ nc:ingredient_chili_pepper a nc:Ingredient ;
 
 nc:ingredient_chili_powder a nc:Ingredient ;
     rdfs:label "Chili powder" .
+
+nc:ingredient_chipotle a nc:Ingredient ;
+    rdfs:label "Chipotle pepper" ;
+    skos:altLabel "chipotle" ;
+    skos:altLabel "chipotles" ;
+    skos:altLabel "chipotle in adobo" ;
+    skos:altLabel "poblano" ;
+    skos:altLabel "poblano pepper" ;
+    nc:isA nc:ingredient_chili_pepper .
+
+nc:ingredient_chives a nc:Ingredient ;
+    rdfs:label "Chives" ;
+    skos:altLabel "chive" .
+
+nc:ingredient_chocolate a nc:Ingredient ;
+    rdfs:label "Chocolate" ;
+    skos:altLabel "baking chocolate" ;
+    skos:altLabel "unsweetened chocolate" ;
+    skos:altLabel "baker's chocolate" ;
+    skos:altLabel "bittersweet chocolate" ;
+    skos:altLabel "semisweet chocolate" ;
+    skos:altLabel "dark chocolate" ;
+    skos:altLabel "chocolate chips" ;
+    nc:derivedFrom nc:ingredient_cocoa_powder ;
+    nc:derivedFrom nc:ingredient_milk .
+
+nc:ingredient_chorizo a nc:Ingredient ;
+    rdfs:label "Chorizo" ;
+    nc:derivedFrom nc:ingredient_pork .
 
 nc:ingredient_cilantro a nc:Ingredient ;
     rdfs:label "Cilantro" ;
@@ -361,6 +636,24 @@ nc:ingredient_clam a nc:Ingredient ;
     rdfs:label "Clam" ;
     skos:altLabel "clams" ;
     nc:isA nc:ingredient_mollusc .
+
+nc:ingredient_clam_juice a nc:Ingredient ;
+    rdfs:label "Clam juice" ;
+    skos:altLabel "clam broth" ;
+    nc:derivedFrom nc:ingredient_clam .
+
+nc:ingredient_clove a nc:Ingredient ;
+    rdfs:label "Clove" ;
+    skos:altLabel "cloves" ;
+    skos:altLabel "whole cloves" ;
+    skos:altLabel "ground cloves" ;
+    skos:altLabel "powdered cloves" .
+
+nc:ingredient_cochineal a nc:Ingredient ;
+    rdfs:label "Cochineal" ;
+    skos:altLabel "carmine" ;
+    skos:altLabel "cochineal extract" ;
+    nc:violatesDiet nc:diet_vegetarian .
 
 nc:ingredient_cocoa_powder a nc:Ingredient ;
     rdfs:label "Cocoa powder" ;
@@ -381,11 +674,33 @@ nc:ingredient_coconut_oil a nc:Ingredient ;
     rdfs:label "Coconut oil" ;
     nc:derivedFrom nc:ingredient_coconut .
 
+nc:ingredient_coconut_water a nc:Ingredient ;
+    rdfs:label "Coconut water" ;
+    nc:derivedFrom nc:ingredient_coconut .
+
 nc:ingredient_cod a nc:Ingredient ;
     rdfs:label "Cod" ;
     skos:altLabel "cod fillet" ;
     skos:altLabel "cod fillets" ;
     nc:isA nc:ingredient_fish .
+
+nc:ingredient_coffee a nc:Ingredient ;
+    rdfs:label "Coffee" ;
+    skos:altLabel "ground coffee" ;
+    skos:altLabel "strong coffee" ;
+    skos:altLabel "brewed coffee" ;
+    skos:altLabel "espresso" .
+
+nc:ingredient_collard_greens a nc:Ingredient ;
+    rdfs:label "Collard greens" ;
+    skos:altLabel "collards" .
+
+nc:ingredient_consomme a nc:Ingredient ;
+    rdfs:label "Consommé" ;
+    skos:altLabel "consomme" ;
+    skos:altLabel "bouillon" ;
+    nc:derivedFrom nc:ingredient_egg_white ;
+    nc:derivedFrom nc:ingredient_meat_stock .
 
 nc:ingredient_coriander_seed a nc:Ingredient ;
     rdfs:label "Coriander seed" ;
@@ -395,6 +710,12 @@ nc:ingredient_corn a nc:Ingredient ;
     rdfs:label "Corn" ;
     skos:altLabel "sweet corn" ;
     skos:altLabel "corn kernels" .
+
+nc:ingredient_corn_syrup a nc:Ingredient ;
+    rdfs:label "Corn syrup" ;
+    skos:altLabel "light corn syrup" ;
+    skos:altLabel "dark corn syrup" ;
+    nc:derivedFrom nc:ingredient_corn .
 
 nc:ingredient_corn_tortilla a nc:Ingredient ;
     rdfs:label "Corn tortilla" ;
@@ -426,6 +747,27 @@ nc:ingredient_crab a nc:Ingredient ;
     skos:altLabel "crab meat" ;
     nc:isA nc:ingredient_crustacean .
 
+nc:ingredient_cracker a nc:Ingredient ;
+    rdfs:label "Cracker" ;
+    skos:altLabel "crackers" ;
+    skos:altLabel "soda crackers" ;
+    skos:altLabel "saltines" ;
+    skos:altLabel "saltine crackers" ;
+    skos:altLabel "common crackers" ;
+    skos:altLabel "soda biscuits" ;
+    skos:altLabel "water biscuits" ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_cracker_crumbs a nc:Ingredient ;
+    rdfs:label "Cracker crumbs" ;
+    skos:altLabel "rolled crackers" ;
+    nc:derivedFrom nc:ingredient_cracker .
+
+nc:ingredient_cranberry a nc:Ingredient ;
+    rdfs:label "Cranberry" ;
+    skos:altLabel "cranberries" ;
+    skos:altLabel "dried cranberries" .
+
 nc:ingredient_crawfish a nc:Ingredient ;
     rdfs:label "Crawfish" ;
     skos:altLabel "crayfish" ;
@@ -438,11 +780,31 @@ nc:ingredient_cream a nc:Ingredient ;
     skos:altLabel "light cream" ;
     skos:altLabel "double cream" ;
     skos:altLabel "half-and-half" ;
+    skos:altLabel "whipped cream" ;
     nc:derivedFrom nc:ingredient_milk .
 
 nc:ingredient_cream_cheese a nc:Ingredient ;
     rdfs:label "Cream cheese" ;
     nc:isA nc:ingredient_cheese .
+
+nc:ingredient_cream_of_tartar a nc:Ingredient ;
+    rdfs:label "Cream of tartar" ;
+    skos:altLabel "cream tartar" .
+
+nc:ingredient_creme_fraiche a nc:Ingredient ;
+    rdfs:label "Crème fraîche" ;
+    skos:altLabel "creme fraiche" ;
+    nc:derivedFrom nc:ingredient_cream .
+
+nc:ingredient_croissant a nc:Ingredient ;
+    rdfs:label "Croissant" ;
+    skos:altLabel "croissants" ;
+    nc:derivedFrom nc:ingredient_butter ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_croutons a nc:Ingredient ;
+    rdfs:label "Croutons" ;
+    nc:derivedFrom nc:ingredient_bread .
 
 nc:ingredient_crustacean a nc:Ingredient ;
     rdfs:label "Crustacean shellfish" ;
@@ -458,11 +820,57 @@ nc:ingredient_cumin a nc:Ingredient ;
     rdfs:label "Cumin" ;
     skos:altLabel "ground cumin" .
 
+nc:ingredient_currant a nc:Ingredient ;
+    rdfs:label "Currant" ;
+    skos:altLabel "currants" ;
+    skos:altLabel "dried currants" ;
+    skos:altLabel "zante currants" ;
+    skos:altLabel "red currants" ;
+    skos:altLabel "black currants" .
+
+nc:ingredient_currant_jelly a nc:Ingredient ;
+    rdfs:label "Currant jelly" ;
+    skos:altLabel "red currant jelly" ;
+    nc:derivedFrom nc:ingredient_currant .
+
 nc:ingredient_curry_powder a nc:Ingredient ;
     rdfs:label "Curry powder" .
 
+nc:ingredient_custard a nc:Ingredient ;
+    rdfs:label "Custard" ;
+    skos:altLabel "boiled custard" ;
+    skos:altLabel "pastry cream" ;
+    nc:derivedFrom nc:ingredient_egg ;
+    nc:derivedFrom nc:ingredient_milk ;
+    nc:derivedFrom nc:ingredient_sugar .
+
+nc:ingredient_dashi a nc:Ingredient ;
+    rdfs:label "Dashi" ;
+    skos:altLabel "dashi stock" ;
+    nc:derivedFrom nc:ingredient_bonito_flakes ;
+    nc:derivedFrom nc:ingredient_kombu .
+
+nc:ingredient_date a nc:Ingredient ;
+    rdfs:label "Date" ;
+    skos:altLabel "dates" ;
+    skos:altLabel "medjool dates" .
+
 nc:ingredient_dill a nc:Ingredient ;
     rdfs:label "Dill" .
+
+nc:ingredient_dripping a nc:Ingredient ;
+    rdfs:label "Dripping" ;
+    skos:altLabel "drippings" ;
+    skos:altLabel "beef dripping" ;
+    skos:altLabel "meat drippings" ;
+    nc:derivedFrom nc:ingredient_meat .
+
+nc:ingredient_duck a nc:Ingredient ;
+    rdfs:label "Duck" ;
+    skos:altLabel "duck breast" ;
+    skos:altLabel "ducks" ;
+    skos:altLabel "duckling" ;
+    nc:isA nc:ingredient_poultry .
 
 nc:ingredient_edamame a nc:Ingredient ;
     rdfs:label "Edamame" ;
@@ -479,6 +887,7 @@ nc:ingredient_egg a nc:Ingredient ;
 
 nc:ingredient_egg_noodles a nc:Ingredient ;
     rdfs:label "Egg noodles" ;
+    skos:altLabel "noodles" ;
     nc:derivedFrom nc:ingredient_egg ;
     nc:derivedFrom nc:ingredient_wheat_flour .
 
@@ -496,20 +905,54 @@ nc:ingredient_eggplant a nc:Ingredient ;
     rdfs:label "Eggplant" ;
     skos:altLabel "aubergine" .
 
+nc:ingredient_enchilada_sauce a nc:Ingredient ;
+    rdfs:label "Enchilada sauce" ;
+    nc:derivedFrom nc:ingredient_chili_pepper ;
+    nc:derivedFrom nc:ingredient_tomato ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
 nc:ingredient_evaporated_milk a nc:Ingredient ;
     rdfs:label "Evaporated milk" ;
     skos:altLabel "condensed milk" ;
     skos:altLabel "sweetened condensed milk" ;
     nc:derivedFrom nc:ingredient_milk .
 
+nc:ingredient_falafel a nc:Ingredient ;
+    rdfs:label "Falafel" ;
+    nc:derivedFrom nc:ingredient_chickpea .
+
+nc:ingredient_farina a nc:Ingredient ;
+    rdfs:label "Farina" ;
+    skos:altLabel "cream of wheat" ;
+    nc:derivedFrom nc:ingredient_wheat .
+
 nc:ingredient_farro a nc:Ingredient ;
     rdfs:label "Farro" ;
     nc:isA nc:ingredient_wheat .
+
+nc:ingredient_fava_beans a nc:Ingredient ;
+    rdfs:label "Fava beans" ;
+    skos:altLabel "fava bean" ;
+    skos:altLabel "broad beans" ;
+    nc:isA nc:ingredient_legume .
+
+nc:ingredient_fennel a nc:Ingredient ;
+    rdfs:label "Fennel" ;
+    skos:altLabel "fennel bulb" .
+
+nc:ingredient_fennel_seed a nc:Ingredient ;
+    rdfs:label "Fennel seed" ;
+    skos:altLabel "fennel seeds" .
 
 nc:ingredient_feta a nc:Ingredient ;
     rdfs:label "Feta" ;
     skos:altLabel "feta cheese" ;
     nc:isA nc:ingredient_cheese .
+
+nc:ingredient_fig a nc:Ingredient ;
+    rdfs:label "Fig" ;
+    skos:altLabel "figs" ;
+    skos:altLabel "dried figs" .
 
 nc:ingredient_fish a nc:Ingredient ;
     rdfs:label "Fish" ;
@@ -530,6 +973,11 @@ nc:ingredient_flax_seeds a nc:Ingredient ;
     skos:altLabel "flaxseed" ;
     skos:altLabel "ground flaxseed" .
 
+nc:ingredient_flounder a nc:Ingredient ;
+    rdfs:label "Flounder" ;
+    skos:altLabel "sole" ;
+    nc:isA nc:ingredient_fish .
+
 nc:ingredient_flour_tortilla a nc:Ingredient ;
     rdfs:label "Flour tortilla" ;
     skos:altLabel "flour tortillas" ;
@@ -543,6 +991,11 @@ nc:ingredient_garlic a nc:Ingredient ;
     rdfs:label "Garlic" ;
     skos:altLabel "garlic clove" ;
     skos:altLabel "garlic cloves" .
+
+nc:ingredient_garlic_powder a nc:Ingredient ;
+    rdfs:label "Garlic powder" ;
+    skos:altLabel "granulated garlic" ;
+    nc:derivedFrom nc:ingredient_garlic .
 
 nc:ingredient_gelatin a nc:Ingredient ;
     rdfs:label "Gelatin" ;
@@ -563,6 +1016,73 @@ nc:ingredient_gluten_free_oats a nc:Ingredient ;
     rdfs:label "Certified gluten-free oats" ;
     skos:altLabel "gluten-free oats" .
 
+nc:ingredient_gnocchi a nc:Ingredient ;
+    rdfs:label "Gnocchi" ;
+    nc:derivedFrom nc:ingredient_potato ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_goat_cheese a nc:Ingredient ;
+    rdfs:label "Goat cheese" ;
+    skos:altLabel "chèvre" ;
+    skos:altLabel "chevre" ;
+    skos:altLabel "goat's cheese" ;
+    nc:derivedFrom nc:ingredient_goat_milk ;
+    nc:isA nc:ingredient_cheese .
+
+nc:ingredient_goat_milk a nc:Ingredient ;
+    rdfs:label "Goat or sheep milk" ;
+    skos:altLabel "goat's milk" ;
+    skos:altLabel "sheep's milk" ;
+    skos:altLabel "sheep milk" ;
+    nc:isA nc:ingredient_milk .
+
+nc:ingredient_gochujang a nc:Ingredient ;
+    rdfs:label "Gochujang" ;
+    skos:altLabel "korean chili paste" ;
+    nc:derivedFrom nc:ingredient_chili_pepper ;
+    nc:derivedFrom nc:ingredient_soybean ;
+    nc:derivedFrom nc:ingredient_wheat .
+
+nc:ingredient_golden_syrup a nc:Ingredient ;
+    rdfs:label "Golden syrup" ;
+    skos:altLabel "light treacle" .
+
+nc:ingredient_goose a nc:Ingredient ;
+    rdfs:label "Goose" ;
+    nc:isA nc:ingredient_poultry .
+
+nc:ingredient_gooseberry a nc:Ingredient ;
+    rdfs:label "Gooseberry" ;
+    skos:altLabel "gooseberries" ;
+    skos:altLabel "green gooseberries" .
+
+nc:ingredient_graham_cracker a nc:Ingredient ;
+    rdfs:label "Graham cracker" ;
+    skos:altLabel "graham crackers" ;
+    skos:altLabel "graham cracker crumbs" ;
+    nc:derivedFrom nc:ingredient_honey ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_granola a nc:Ingredient ;
+    rdfs:label "Granola" ;
+    nc:derivedFrom nc:ingredient_honey ;
+    nc:derivedFrom nc:ingredient_oats ;
+    nc:derivedFrom nc:ingredient_tree_nut .
+
+nc:ingredient_grape a nc:Ingredient ;
+    rdfs:label "Grape" ;
+    skos:altLabel "grapes" .
+
+nc:ingredient_grapefruit a nc:Ingredient ;
+    rdfs:label "Grapefruit" .
+
+nc:ingredient_gravy a nc:Ingredient ;
+    rdfs:label "Gravy" ;
+    skos:altLabel "brown gravy" ;
+    skos:altLabel "meat gravy" ;
+    nc:derivedFrom nc:ingredient_dripping ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
 nc:ingredient_greek_yogurt a nc:Ingredient ;
     rdfs:label "Greek yogurt" ;
     skos:altLabel "greek yoghurt" ;
@@ -571,6 +1091,9 @@ nc:ingredient_greek_yogurt a nc:Ingredient ;
 nc:ingredient_green_beans a nc:Ingredient ;
     rdfs:label "Green beans" ;
     skos:altLabel "green bean" ;
+    skos:altLabel "string beans" ;
+    skos:altLabel "french beans" ;
+    skos:altLabel "wax beans" ;
     nc:isA nc:ingredient_legume .
 
 nc:ingredient_green_lentils a nc:Ingredient ;
@@ -585,13 +1108,38 @@ nc:ingredient_ground_beef a nc:Ingredient ;
     skos:altLabel "beef mince" ;
     nc:isA nc:ingredient_beef .
 
+nc:ingredient_guacamole a nc:Ingredient ;
+    rdfs:label "Guacamole" ;
+    nc:derivedFrom nc:ingredient_avocado ;
+    nc:derivedFrom nc:ingredient_lime ;
+    nc:derivedFrom nc:ingredient_onion .
+
+nc:ingredient_haddock a nc:Ingredient ;
+    rdfs:label "Haddock" ;
+    nc:isA nc:ingredient_fish .
+
 nc:ingredient_halibut a nc:Ingredient ;
     rdfs:label "Halibut" ;
     nc:isA nc:ingredient_fish .
 
+nc:ingredient_halloumi a nc:Ingredient ;
+    rdfs:label "Halloumi" ;
+    nc:isA nc:ingredient_cheese .
+
+nc:ingredient_halva a nc:Ingredient ;
+    rdfs:label "Halva" ;
+    skos:altLabel "halvah" ;
+    nc:derivedFrom nc:ingredient_sugar ;
+    nc:derivedFrom nc:ingredient_tahini .
+
 nc:ingredient_ham a nc:Ingredient ;
     rdfs:label "Ham" ;
     nc:derivedFrom nc:ingredient_pork .
+
+nc:ingredient_harissa a nc:Ingredient ;
+    rdfs:label "Harissa" ;
+    nc:derivedFrom nc:ingredient_chili_pepper ;
+    nc:derivedFrom nc:ingredient_garlic .
 
 nc:ingredient_hazelnut a nc:Ingredient ;
     rdfs:label "Hazelnut" ;
@@ -600,9 +1148,65 @@ nc:ingredient_hazelnut a nc:Ingredient ;
     skos:altLabel "filberts" ;
     nc:isA nc:ingredient_tree_nut .
 
+nc:ingredient_hazelnut_spread a nc:Ingredient ;
+    rdfs:label "Hazelnut spread" ;
+    skos:altLabel "chocolate hazelnut spread" ;
+    skos:altLabel "nutella" ;
+    nc:derivedFrom nc:ingredient_cocoa_powder ;
+    nc:derivedFrom nc:ingredient_hazelnut ;
+    nc:derivedFrom nc:ingredient_milk ;
+    nc:derivedFrom nc:ingredient_sugar .
+
+nc:ingredient_herring a nc:Ingredient ;
+    rdfs:label "Herring" ;
+    skos:altLabel "kipper" ;
+    skos:altLabel "kippers" ;
+    nc:isA nc:ingredient_fish .
+
+nc:ingredient_hoisin_sauce a nc:Ingredient ;
+    rdfs:label "Hoisin sauce" ;
+    skos:altLabel "hoisin" ;
+    nc:derivedFrom nc:ingredient_sesame_seed ;
+    nc:derivedFrom nc:ingredient_soybean ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_hollandaise a nc:Ingredient ;
+    rdfs:label "Hollandaise sauce" ;
+    skos:altLabel "hollandaise" ;
+    nc:derivedFrom nc:ingredient_butter ;
+    nc:derivedFrom nc:ingredient_egg_yolk ;
+    nc:derivedFrom nc:ingredient_lemon .
+
+nc:ingredient_hominy a nc:Ingredient ;
+    rdfs:label "Hominy" ;
+    skos:altLabel "grits" ;
+    skos:altLabel "hominy grits" ;
+    nc:derivedFrom nc:ingredient_corn .
+
 nc:ingredient_honey a nc:Ingredient ;
     rdfs:label "Honey" ;
     nc:violatesDiet nc:diet_vegan .
+
+nc:ingredient_horseradish a nc:Ingredient ;
+    rdfs:label "Horseradish" ;
+    skos:altLabel "prepared horseradish" .
+
+nc:ingredient_hot_dog a nc:Ingredient ;
+    rdfs:label "Hot dog" ;
+    skos:altLabel "hot dogs" ;
+    skos:altLabel "frankfurter" ;
+    skos:altLabel "frankfurters" ;
+    skos:altLabel "wiener" ;
+    skos:altLabel "wieners" ;
+    nc:derivedFrom nc:ingredient_beef ;
+    nc:derivedFrom nc:ingredient_pork .
+
+nc:ingredient_hot_sauce a nc:Ingredient ;
+    rdfs:label "Hot sauce" ;
+    skos:altLabel "sriracha" ;
+    skos:altLabel "tabasco" ;
+    skos:altLabel "pepper sauce" ;
+    nc:derivedFrom nc:ingredient_chili_pepper .
 
 nc:ingredient_hummus a nc:Ingredient ;
     rdfs:label "Hummus" ;
@@ -613,9 +1217,27 @@ nc:ingredient_hummus a nc:Ingredient ;
     nc:derivedFrom nc:ingredient_olive_oil ;
     nc:derivedFrom nc:ingredient_tahini .
 
+nc:ingredient_ice_cream a nc:Ingredient ;
+    rdfs:label "Ice cream" ;
+    skos:altLabel "vanilla ice cream" ;
+    nc:derivedFrom nc:ingredient_cream ;
+    nc:derivedFrom nc:ingredient_sugar .
+
+nc:ingredient_isinglass a nc:Ingredient ;
+    rdfs:label "Isinglass" ;
+    nc:derivedFrom nc:ingredient_fish .
+
 nc:ingredient_jalapeno a nc:Ingredient ;
     rdfs:label "Jalapeño" ;
     skos:altLabel "jalapenos" .
+
+nc:ingredient_jam a nc:Ingredient ;
+    rdfs:label "Jam" ;
+    skos:altLabel "preserves" ;
+    skos:altLabel "fruit preserves" ;
+    skos:altLabel "raspberry jam" ;
+    skos:altLabel "strawberry jam" ;
+    skos:altLabel "apricot jam" .
 
 nc:ingredient_kale a nc:Ingredient ;
     rdfs:label "Kale" .
@@ -625,13 +1247,29 @@ nc:ingredient_kefir a nc:Ingredient ;
     nc:derivedFrom nc:ingredient_milk .
 
 nc:ingredient_ketchup a nc:Ingredient ;
-    rdfs:label "Ketchup" .
+    rdfs:label "Ketchup" ;
+    skos:altLabel "catsup" ;
+    skos:altLabel "tomato catsup" ;
+    skos:altLabel "tomato ketchup" .
 
 nc:ingredient_kidney_beans a nc:Ingredient ;
     rdfs:label "Kidney beans" ;
     skos:altLabel "kidney bean" ;
     skos:altLabel "red kidney beans" ;
     nc:isA nc:ingredient_legume .
+
+nc:ingredient_kimchi a nc:Ingredient ;
+    rdfs:label "Kimchi" ;
+    nc:derivedFrom nc:ingredient_cabbage ;
+    nc:derivedFrom nc:ingredient_chili_pepper ;
+    nc:derivedFrom nc:ingredient_fish_sauce ;
+    nc:derivedFrom nc:ingredient_shrimp_paste .
+
+nc:ingredient_kombu a nc:Ingredient ;
+    rdfs:label "Kombu" ;
+    skos:altLabel "kelp" ;
+    skos:altLabel "wakame" ;
+    nc:isA nc:ingredient_seaweed .
 
 nc:ingredient_lactose_free_milk a nc:Ingredient ;
     rdfs:label "Lactose-free milk" ;
@@ -659,7 +1297,19 @@ nc:ingredient_legume a nc:Ingredient ;
 nc:ingredient_lemon a nc:Ingredient ;
     rdfs:label "Lemon" ;
     skos:altLabel "lemons" ;
-    skos:altLabel "lemon juice" .
+    skos:altLabel "lemon juice" ;
+    skos:altLabel "lemon zest" ;
+    skos:altLabel "lemon peel" ;
+    skos:altLabel "lemon rind" .
+
+nc:ingredient_lemon_extract a nc:Ingredient ;
+    rdfs:label "Lemon extract" ;
+    skos:altLabel "lemon essence" ;
+    nc:derivedFrom nc:ingredient_lemon .
+
+nc:ingredient_lemongrass a nc:Ingredient ;
+    rdfs:label "Lemongrass" ;
+    skos:altLabel "lemon grass" .
 
 nc:ingredient_lentil a nc:Ingredient ;
     rdfs:label "Lentil" ;
@@ -670,10 +1320,28 @@ nc:ingredient_lettuce a nc:Ingredient ;
     rdfs:label "Lettuce" ;
     skos:altLabel "romaine lettuce" .
 
+nc:ingredient_lima_beans a nc:Ingredient ;
+    rdfs:label "Lima beans" ;
+    skos:altLabel "lima bean" ;
+    skos:altLabel "butter beans" ;
+    skos:altLabel "dried lima beans" ;
+    nc:isA nc:ingredient_legume .
+
 nc:ingredient_lime a nc:Ingredient ;
     rdfs:label "Lime" ;
     skos:altLabel "limes" ;
-    skos:altLabel "lime juice" .
+    skos:altLabel "lime juice" ;
+    skos:altLabel "lime zest" .
+
+nc:ingredient_liver a nc:Ingredient ;
+    rdfs:label "Liver" ;
+    skos:altLabel "beef liver" ;
+    skos:altLabel "calf liver" ;
+    skos:altLabel "calf's liver" ;
+    skos:altLabel "chicken liver" ;
+    skos:altLabel "chicken livers" ;
+    nc:isA nc:ingredient_meat ;
+    nc:isA nc:ingredient_poultry .
 
 nc:ingredient_lobster a nc:Ingredient ;
     rdfs:label "Lobster" ;
@@ -683,6 +1351,14 @@ nc:ingredient_macadamia a nc:Ingredient ;
     rdfs:label "Macadamia nut" ;
     skos:altLabel "macadamia nuts" ;
     nc:isA nc:ingredient_tree_nut .
+
+nc:ingredient_mace a nc:Ingredient ;
+    rdfs:label "Mace" ;
+    skos:altLabel "ground mace" .
+
+nc:ingredient_mackerel a nc:Ingredient ;
+    rdfs:label "Mackerel" ;
+    nc:isA nc:ingredient_fish .
 
 nc:ingredient_malt a nc:Ingredient ;
     rdfs:label "Malt" ;
@@ -696,11 +1372,43 @@ nc:ingredient_mango a nc:Ingredient ;
 nc:ingredient_maple_syrup a nc:Ingredient ;
     rdfs:label "Maple syrup" .
 
+nc:ingredient_margarine a nc:Ingredient ;
+    rdfs:label "Margarine" ;
+    skos:altLabel "oleomargarine" ;
+    skos:altLabel "oleo" ;
+    nc:derivedFrom nc:ingredient_milk ;
+    nc:derivedFrom nc:ingredient_soybean_oil ;
+    nc:derivedFrom nc:ingredient_vegetable_oil .
+
+nc:ingredient_marjoram a nc:Ingredient ;
+    rdfs:label "Marjoram" .
+
+nc:ingredient_marmalade a nc:Ingredient ;
+    rdfs:label "Marmalade" ;
+    skos:altLabel "orange marmalade" .
+
 nc:ingredient_marzipan a nc:Ingredient ;
     rdfs:label "Marzipan" ;
     skos:altLabel "almond paste" ;
     nc:derivedFrom nc:ingredient_almond ;
     nc:derivedFrom nc:ingredient_sugar .
+
+nc:ingredient_masa_harina a nc:Ingredient ;
+    rdfs:label "Masa harina" ;
+    skos:altLabel "masa" ;
+    nc:derivedFrom nc:ingredient_corn .
+
+nc:ingredient_mascarpone a nc:Ingredient ;
+    rdfs:label "Mascarpone" ;
+    nc:isA nc:ingredient_cheese .
+
+nc:ingredient_matzo a nc:Ingredient ;
+    rdfs:label "Matzo" ;
+    skos:altLabel "matzah" ;
+    skos:altLabel "matzoth" ;
+    skos:altLabel "matzos" ;
+    skos:altLabel "matzo meal" ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
 
 nc:ingredient_mayonnaise a nc:Ingredient ;
     rdfs:label "Mayonnaise" ;
@@ -712,6 +1420,32 @@ nc:ingredient_meat a nc:Ingredient ;
     rdfs:label "Meat" ;
     skos:altLabel "red meat" ;
     nc:violatesDiet nc:diet_pescatarian .
+
+nc:ingredient_meat_stock a nc:Ingredient ;
+    rdfs:label "Meat stock" ;
+    skos:altLabel "stock" ;
+    skos:altLabel "broth" ;
+    skos:altLabel "soup stock" ;
+    skos:altLabel "white stock" ;
+    skos:altLabel "brown stock" ;
+    skos:altLabel "common stock" ;
+    skos:altLabel "brown soup stock" ;
+    skos:altLabel "veal stock" ;
+    skos:altLabel "bone broth" ;
+    skos:altLabel "bone stock" ;
+    nc:derivedFrom nc:ingredient_meat ;
+    nc:derivedFrom nc:ingredient_poultry .
+
+nc:ingredient_melon a nc:Ingredient ;
+    rdfs:label "Melon" ;
+    skos:altLabel "cantaloupe" ;
+    skos:altLabel "honeydew" ;
+    skos:altLabel "watermelon" .
+
+nc:ingredient_meringue a nc:Ingredient ;
+    rdfs:label "Meringue" ;
+    nc:derivedFrom nc:ingredient_egg_white ;
+    nc:derivedFrom nc:ingredient_sugar .
 
 nc:ingredient_milk a nc:Ingredient ;
     rdfs:label "Milk" ;
@@ -725,17 +1459,72 @@ nc:ingredient_milk a nc:Ingredient ;
     nc:containsAllergen nc:allergen_milk ;
     nc:violatesDiet nc:diet_vegan .
 
+nc:ingredient_milk_chocolate a nc:Ingredient ;
+    rdfs:label "Milk chocolate" ;
+    skos:altLabel "white chocolate" ;
+    nc:isA nc:ingredient_chocolate .
+
+nc:ingredient_milk_powder a nc:Ingredient ;
+    rdfs:label "Milk powder" ;
+    skos:altLabel "powdered milk" ;
+    skos:altLabel "dry milk" ;
+    skos:altLabel "nonfat dry milk" ;
+    skos:altLabel "milk solids" ;
+    nc:derivedFrom nc:ingredient_milk .
+
 nc:ingredient_millet a nc:Ingredient ;
     rdfs:label "Millet" .
 
 nc:ingredient_mint a nc:Ingredient ;
     rdfs:label "Mint" .
 
+nc:ingredient_mirin a nc:Ingredient ;
+    rdfs:label "Mirin" ;
+    nc:derivedFrom nc:ingredient_rice .
+
 nc:ingredient_miso a nc:Ingredient ;
     rdfs:label "Miso" ;
     skos:altLabel "miso paste" ;
     skos:altLabel "white miso" ;
     nc:derivedFrom nc:ingredient_soybean .
+
+nc:ingredient_mixed_herbs a nc:Ingredient ;
+    rdfs:label "Mixed herbs" ;
+    skos:altLabel "herb bouquet" ;
+    skos:altLabel "bouquet garni" ;
+    skos:altLabel "sweet herbs" ;
+    skos:altLabel "savory herbs" ;
+    skos:altLabel "savoury herbs" ;
+    skos:altLabel "fagot of herbs" ;
+    skos:altLabel "dried herbs" ;
+    skos:altLabel "italian seasoning" ;
+    skos:altLabel "herbes de provence" .
+
+nc:ingredient_mixed_spice a nc:Ingredient ;
+    rdfs:label "Mixed spice" ;
+    skos:altLabel "mixed spices" ;
+    skos:altLabel "pumpkin pie spice" ;
+    skos:altLabel "apple pie spice" ;
+    skos:altLabel "sweet spices" ;
+    skos:altLabel "five spice powder" ;
+    skos:altLabel "chinese five spice" .
+
+nc:ingredient_molasses a nc:Ingredient ;
+    rdfs:label "Molasses" ;
+    skos:altLabel "blackstrap molasses" ;
+    skos:altLabel "blackstrap" ;
+    skos:altLabel "treacle" ;
+    skos:altLabel "black treacle" .
+
+nc:ingredient_mole_sauce a nc:Ingredient ;
+    rdfs:label "Mole sauce" ;
+    skos:altLabel "mole" ;
+    skos:altLabel "mole poblano" ;
+    nc:derivedFrom nc:ingredient_almond ;
+    nc:derivedFrom nc:ingredient_chili_pepper ;
+    nc:derivedFrom nc:ingredient_chocolate ;
+    nc:derivedFrom nc:ingredient_peanut ;
+    nc:derivedFrom nc:ingredient_sesame_seed .
 
 nc:ingredient_mollusc a nc:Ingredient ;
     rdfs:label "Mollusc" ;
@@ -744,16 +1533,32 @@ nc:ingredient_mollusc a nc:Ingredient ;
     skos:altLabel "mollusks" ;
     nc:violatesDiet nc:diet_vegetarian .
 
+nc:ingredient_monterey_jack a nc:Ingredient ;
+    rdfs:label "Monterey Jack" ;
+    skos:altLabel "jack cheese" ;
+    skos:altLabel "pepper jack" ;
+    nc:isA nc:ingredient_cheese .
+
 nc:ingredient_mozzarella a nc:Ingredient ;
     rdfs:label "Mozzarella" ;
     skos:altLabel "mozzarella cheese" ;
     nc:isA nc:ingredient_cheese .
+
+nc:ingredient_mung_bean a nc:Ingredient ;
+    rdfs:label "Mung bean" ;
+    skos:altLabel "mung beans" ;
+    nc:isA nc:ingredient_legume .
 
 nc:ingredient_mushroom a nc:Ingredient ;
     rdfs:label "Mushroom" ;
     skos:altLabel "mushrooms" ;
     skos:altLabel "cremini mushrooms" ;
     skos:altLabel "button mushrooms" .
+
+nc:ingredient_mushroom_ketchup a nc:Ingredient ;
+    rdfs:label "Mushroom ketchup" ;
+    skos:altLabel "mushroom catsup" ;
+    nc:derivedFrom nc:ingredient_mushroom .
 
 nc:ingredient_mussel a nc:Ingredient ;
     rdfs:label "Mussel" ;
@@ -765,11 +1570,48 @@ nc:ingredient_mustard a nc:Ingredient ;
     skos:altLabel "dijon mustard" ;
     skos:altLabel "yellow mustard" .
 
+nc:ingredient_mustard_seed a nc:Ingredient ;
+    rdfs:label "Mustard seed" ;
+    skos:altLabel "mustard seeds" ;
+    skos:altLabel "white mustard seed" ;
+    skos:altLabel "yellow mustard seed" ;
+    skos:altLabel "mustard powder" ;
+    skos:altLabel "dry mustard" ;
+    skos:altLabel "ground mustard" .
+
+nc:ingredient_mutton a nc:Ingredient ;
+    rdfs:label "Mutton" ;
+    skos:altLabel "leg of mutton" ;
+    nc:isA nc:ingredient_meat .
+
+nc:ingredient_naan a nc:Ingredient ;
+    rdfs:label "Naan" ;
+    skos:altLabel "naan bread" ;
+    nc:derivedFrom nc:ingredient_wheat_flour ;
+    nc:derivedFrom nc:ingredient_yogurt .
+
+nc:ingredient_natto a nc:Ingredient ;
+    rdfs:label "Natto" ;
+    nc:derivedFrom nc:ingredient_soybean .
+
+nc:ingredient_nori a nc:Ingredient ;
+    rdfs:label "Nori" ;
+    skos:altLabel "nori sheets" ;
+    nc:isA nc:ingredient_seaweed .
+
 nc:ingredient_nutmeg a nc:Ingredient ;
     rdfs:label "Nutmeg" .
 
 nc:ingredient_nutritional_yeast a nc:Ingredient ;
     rdfs:label "Nutritional yeast" .
+
+nc:ingredient_oat_flour a nc:Ingredient ;
+    rdfs:label "Oat flour" ;
+    nc:derivedFrom nc:ingredient_oats .
+
+nc:ingredient_oat_milk a nc:Ingredient ;
+    rdfs:label "Oat milk" ;
+    nc:derivedFrom nc:ingredient_oats .
 
 nc:ingredient_oats a nc:Ingredient ;
     rdfs:label "Oats" ;
@@ -779,6 +1621,20 @@ nc:ingredient_oats a nc:Ingredient ;
     skos:altLabel "steel-cut oats" ;
     skos:altLabel "quick oats" ;
     nc:violatesDiet nc:diet_gluten_free .
+
+nc:ingredient_octopus a nc:Ingredient ;
+    rdfs:label "Octopus" ;
+    nc:isA nc:ingredient_mollusc .
+
+nc:ingredient_okra a nc:Ingredient ;
+    rdfs:label "Okra" .
+
+nc:ingredient_olive a nc:Ingredient ;
+    rdfs:label "Olive" ;
+    skos:altLabel "olives" ;
+    skos:altLabel "black olives" ;
+    skos:altLabel "green olives" ;
+    skos:altLabel "kalamata olives" .
 
 nc:ingredient_olive_oil a nc:Ingredient ;
     rdfs:label "Olive oil" ;
@@ -792,21 +1648,60 @@ nc:ingredient_onion a nc:Ingredient ;
     skos:altLabel "red onion" ;
     skos:altLabel "white onion" .
 
+nc:ingredient_onion_powder a nc:Ingredient ;
+    rdfs:label "Onion powder" ;
+    nc:derivedFrom nc:ingredient_onion .
+
 nc:ingredient_orange a nc:Ingredient ;
     rdfs:label "Orange" ;
-    skos:altLabel "oranges" .
+    skos:altLabel "oranges" ;
+    skos:altLabel "orange juice" ;
+    skos:altLabel "orange zest" ;
+    skos:altLabel "orange peel" .
+
+nc:ingredient_orange_extract a nc:Ingredient ;
+    rdfs:label "Orange extract" ;
+    skos:altLabel "orange essence" ;
+    nc:derivedFrom nc:ingredient_orange .
+
+nc:ingredient_orange_flower_water a nc:Ingredient ;
+    rdfs:label "Orange flower water" ;
+    skos:altLabel "orange blossom water" ;
+    skos:altLabel "rose water" ;
+    skos:altLabel "rosewater" .
 
 nc:ingredient_oregano a nc:Ingredient ;
     rdfs:label "Oregano" .
+
+nc:ingredient_oxtail a nc:Ingredient ;
+    rdfs:label "Oxtail" ;
+    skos:altLabel "ox tail" ;
+    skos:altLabel "ox tails" ;
+    skos:altLabel "oxtails" ;
+    nc:isA nc:ingredient_beef .
 
 nc:ingredient_oyster a nc:Ingredient ;
     rdfs:label "Oyster" ;
     skos:altLabel "oysters" ;
     nc:isA nc:ingredient_mollusc .
 
+nc:ingredient_oyster_liquor a nc:Ingredient ;
+    rdfs:label "Oyster liquor" ;
+    skos:altLabel "oyster water" ;
+    skos:altLabel "oyster juice" ;
+    nc:derivedFrom nc:ingredient_oyster .
+
 nc:ingredient_oyster_sauce a nc:Ingredient ;
     rdfs:label "Oyster sauce" ;
     nc:derivedFrom nc:ingredient_oyster .
+
+nc:ingredient_pancetta a nc:Ingredient ;
+    rdfs:label "Pancetta" ;
+    nc:derivedFrom nc:ingredient_pork .
+
+nc:ingredient_paneer a nc:Ingredient ;
+    rdfs:label "Paneer" ;
+    nc:isA nc:ingredient_cheese .
 
 nc:ingredient_panko a nc:Ingredient ;
     rdfs:label "Panko" ;
@@ -828,6 +1723,10 @@ nc:ingredient_parsley a nc:Ingredient ;
     rdfs:label "Parsley" ;
     skos:altLabel "flat-leaf parsley" .
 
+nc:ingredient_parsnip a nc:Ingredient ;
+    rdfs:label "Parsnip" ;
+    skos:altLabel "parsnips" .
+
 nc:ingredient_pasta a nc:Ingredient ;
     rdfs:label "Pasta" ;
     skos:altLabel "spaghetti" ;
@@ -836,7 +1735,18 @@ nc:ingredient_pasta a nc:Ingredient ;
     skos:altLabel "fusilli" ;
     skos:altLabel "linguine" ;
     skos:altLabel "whole wheat pasta" ;
+    skos:altLabel "orzo" ;
+    skos:altLabel "lasagna" ;
+    skos:altLabel "lasagne" ;
+    skos:altLabel "fettuccine" ;
+    skos:altLabel "rigatoni" ;
     nc:derivedFrom nc:ingredient_wheat .
+
+nc:ingredient_peach a nc:Ingredient ;
+    rdfs:label "Peach" ;
+    skos:altLabel "peaches" ;
+    skos:altLabel "nectarine" ;
+    skos:altLabel "nectarines" .
 
 nc:ingredient_peanut a nc:Ingredient ;
     rdfs:label "Peanut" ;
@@ -855,6 +1765,10 @@ nc:ingredient_peanut_oil a nc:Ingredient ;
     skos:altLabel "groundnut oil" ;
     nc:derivedFrom nc:ingredient_peanut .
 
+nc:ingredient_pear a nc:Ingredient ;
+    rdfs:label "Pear" ;
+    skos:altLabel "pears" .
+
 nc:ingredient_peas a nc:Ingredient ;
     rdfs:label "Peas" ;
     skos:altLabel "green peas" ;
@@ -866,6 +1780,12 @@ nc:ingredient_pecan a nc:Ingredient ;
     skos:altLabel "pecans" ;
     nc:isA nc:ingredient_tree_nut .
 
+nc:ingredient_pecorino a nc:Ingredient ;
+    rdfs:label "Pecorino" ;
+    skos:altLabel "pecorino romano" ;
+    skos:altLabel "romano cheese" ;
+    nc:isA nc:ingredient_cheese .
+
 nc:ingredient_pesto a nc:Ingredient ;
     rdfs:label "Pesto" ;
     skos:altLabel "basil pesto" ;
@@ -874,6 +1794,33 @@ nc:ingredient_pesto a nc:Ingredient ;
     nc:derivedFrom nc:ingredient_olive_oil ;
     nc:derivedFrom nc:ingredient_parmigiano_reggiano ;
     nc:derivedFrom nc:ingredient_pine_nut .
+
+nc:ingredient_pickle a nc:Ingredient ;
+    rdfs:label "Pickle" ;
+    skos:altLabel "pickles" ;
+    skos:altLabel "dill pickles" ;
+    skos:altLabel "gherkin" ;
+    skos:altLabel "gherkins" ;
+    nc:derivedFrom nc:ingredient_cucumber ;
+    nc:derivedFrom nc:ingredient_vinegar .
+
+nc:ingredient_pie_crust a nc:Ingredient ;
+    rdfs:label "Pie crust" ;
+    skos:altLabel "pie dough" ;
+    skos:altLabel "pastry" ;
+    skos:altLabel "puff pastry" ;
+    skos:altLabel "shortcrust pastry" ;
+    skos:altLabel "pie paste" ;
+    skos:altLabel "plain paste" ;
+    skos:altLabel "plain pie paste" ;
+    nc:derivedFrom nc:ingredient_butter ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_pigeon a nc:Ingredient ;
+    rdfs:label "Pigeon" ;
+    skos:altLabel "pigeons" ;
+    skos:altLabel "squab" ;
+    nc:isA nc:ingredient_poultry .
 
 nc:ingredient_pine_nut a nc:Ingredient ;
     rdfs:label "Pine nut" ;
@@ -898,30 +1845,114 @@ nc:ingredient_pita a nc:Ingredient ;
     skos:altLabel "pita bread" ;
     nc:derivedFrom nc:ingredient_wheat_flour .
 
+nc:ingredient_plum a nc:Ingredient ;
+    rdfs:label "Plum" ;
+    skos:altLabel "plums" ;
+    skos:altLabel "damson" ;
+    skos:altLabel "damsons" .
+
+nc:ingredient_pomegranate a nc:Ingredient ;
+    rdfs:label "Pomegranate" ;
+    skos:altLabel "pomegranate seeds" ;
+    skos:altLabel "pomegranate arils" .
+
+nc:ingredient_poppy_seed a nc:Ingredient ;
+    rdfs:label "Poppy seed" ;
+    skos:altLabel "poppy seeds" .
+
 nc:ingredient_pork a nc:Ingredient ;
     rdfs:label "Pork" ;
     skos:altLabel "pork loin" ;
     skos:altLabel "pork shoulder" ;
     nc:isA nc:ingredient_meat .
 
+nc:ingredient_port_wine a nc:Ingredient ;
+    rdfs:label "Port wine" ;
+    skos:altLabel "port" ;
+    nc:isA nc:ingredient_wine .
+
 nc:ingredient_potato a nc:Ingredient ;
     rdfs:label "Potato" ;
     skos:altLabel "potatoes" .
+
+nc:ingredient_potato_starch a nc:Ingredient ;
+    rdfs:label "Potato starch" ;
+    skos:altLabel "potato flour" ;
+    nc:derivedFrom nc:ingredient_potato .
 
 nc:ingredient_poultry a nc:Ingredient ;
     rdfs:label "Poultry" ;
     nc:violatesDiet nc:diet_pescatarian .
 
+nc:ingredient_powdered_sugar a nc:Ingredient ;
+    rdfs:label "Powdered sugar" ;
+    skos:altLabel "icing sugar" ;
+    skos:altLabel "confectioners sugar" ;
+    skos:altLabel "confectioners' sugar" ;
+    nc:isA nc:ingredient_sugar .
+
+nc:ingredient_prosciutto a nc:Ingredient ;
+    rdfs:label "Prosciutto" ;
+    skos:altLabel "parma ham" ;
+    nc:derivedFrom nc:ingredient_pork .
+
+nc:ingredient_prune a nc:Ingredient ;
+    rdfs:label "Prune" ;
+    skos:altLabel "prunes" ;
+    skos:altLabel "dried plums" ;
+    nc:derivedFrom nc:ingredient_plum .
+
+nc:ingredient_pumpkin a nc:Ingredient ;
+    rdfs:label "Pumpkin" ;
+    skos:altLabel "pumpkin puree" ;
+    skos:altLabel "canned pumpkin" .
+
 nc:ingredient_pumpkin_seeds a nc:Ingredient ;
     rdfs:label "Pumpkin seeds" ;
     skos:altLabel "pepitas" .
 
+nc:ingredient_quail a nc:Ingredient ;
+    rdfs:label "Quail" ;
+    nc:isA nc:ingredient_poultry .
+
+nc:ingredient_queso_fresco a nc:Ingredient ;
+    rdfs:label "Queso fresco" ;
+    skos:altLabel "queso blanco" ;
+    skos:altLabel "cotija" ;
+    nc:isA nc:ingredient_cheese .
+
+nc:ingredient_quince a nc:Ingredient ;
+    rdfs:label "Quince" ;
+    skos:altLabel "quinces" .
+
 nc:ingredient_quinoa a nc:Ingredient ;
     rdfs:label "Quinoa" .
+
+nc:ingredient_rabbit a nc:Ingredient ;
+    rdfs:label "Rabbit" ;
+    skos:altLabel "hare" ;
+    nc:isA nc:ingredient_meat .
+
+nc:ingredient_radish a nc:Ingredient ;
+    rdfs:label "Radish" ;
+    skos:altLabel "radishes" .
 
 nc:ingredient_raisin a nc:Ingredient ;
     rdfs:label "Raisin" ;
     skos:altLabel "raisins" .
+
+nc:ingredient_ramen a nc:Ingredient ;
+    rdfs:label "Ramen noodles" ;
+    skos:altLabel "ramen" ;
+    skos:altLabel "instant noodles" ;
+    skos:altLabel "udon" ;
+    skos:altLabel "udon noodles" ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_ranch_dressing a nc:Ingredient ;
+    rdfs:label "Ranch dressing" ;
+    nc:derivedFrom nc:ingredient_buttermilk ;
+    nc:derivedFrom nc:ingredient_mayonnaise .
 
 nc:ingredient_raspberry a nc:Ingredient ;
     rdfs:label "Raspberry" ;
@@ -937,11 +1968,27 @@ nc:ingredient_red_pepper_flakes a nc:Ingredient ;
     skos:altLabel "chili flakes" ;
     skos:altLabel "crushed red pepper" .
 
+nc:ingredient_refried_beans a nc:Ingredient ;
+    rdfs:label "Refried beans" ;
+    nc:derivedFrom nc:ingredient_lard ;
+    nc:derivedFrom nc:ingredient_pinto_beans .
+
+nc:ingredient_rhubarb a nc:Ingredient ;
+    rdfs:label "Rhubarb" .
+
 nc:ingredient_rice a nc:Ingredient ;
     rdfs:label "Rice" ;
     skos:altLabel "white rice" ;
     skos:altLabel "jasmine rice" ;
-    skos:altLabel "basmati rice" .
+    skos:altLabel "basmati rice" ;
+    skos:altLabel "arborio rice" ;
+    skos:altLabel "sushi rice" .
+
+nc:ingredient_rice_flour a nc:Ingredient ;
+    rdfs:label "Rice flour" ;
+    skos:altLabel "sweet rice flour" ;
+    skos:altLabel "glutinous rice flour" ;
+    nc:derivedFrom nc:ingredient_rice .
 
 nc:ingredient_rice_noodles a nc:Ingredient ;
     rdfs:label "Rice noodles" ;
@@ -958,6 +2005,15 @@ nc:ingredient_ricotta a nc:Ingredient ;
 nc:ingredient_rosemary a nc:Ingredient ;
     rdfs:label "Rosemary" .
 
+nc:ingredient_rum a nc:Ingredient ;
+    rdfs:label "Rum" ;
+    skos:altLabel "dark rum" ;
+    skos:altLabel "jamaica rum" .
+
+nc:ingredient_rutabaga a nc:Ingredient ;
+    rdfs:label "Rutabaga" ;
+    skos:altLabel "swede" .
+
 nc:ingredient_rye a nc:Ingredient ;
     rdfs:label "Rye" ;
     nc:violatesDiet nc:diet_gluten_free .
@@ -966,6 +2022,30 @@ nc:ingredient_rye_bread a nc:Ingredient ;
     rdfs:label "Rye bread" ;
     nc:derivedFrom nc:ingredient_rye ;
     nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_rye_flour a nc:Ingredient ;
+    rdfs:label "Rye flour" ;
+    skos:altLabel "rye meal" ;
+    skos:altLabel "dark rye flour" ;
+    nc:derivedFrom nc:ingredient_rye .
+
+nc:ingredient_saffron a nc:Ingredient ;
+    rdfs:label "Saffron" ;
+    skos:altLabel "saffron threads" .
+
+nc:ingredient_sage a nc:Ingredient ;
+    rdfs:label "Sage" ;
+    skos:altLabel "powdered sage" ;
+    skos:altLabel "rubbed sage" .
+
+nc:ingredient_sago a nc:Ingredient ;
+    rdfs:label "Sago" .
+
+nc:ingredient_salami a nc:Ingredient ;
+    rdfs:label "Salami" ;
+    skos:altLabel "pepperoni" ;
+    nc:derivedFrom nc:ingredient_beef ;
+    nc:derivedFrom nc:ingredient_pork .
 
 nc:ingredient_salmon a nc:Ingredient ;
     rdfs:label "Salmon" ;
@@ -982,10 +2062,25 @@ nc:ingredient_salt a nc:Ingredient ;
     skos:altLabel "sea salt" ;
     skos:altLabel "kosher salt" .
 
+nc:ingredient_salt_pork a nc:Ingredient ;
+    rdfs:label "Salt pork" ;
+    skos:altLabel "fat salt pork" ;
+    nc:derivedFrom nc:ingredient_pork .
+
 nc:ingredient_sardine a nc:Ingredient ;
     rdfs:label "Sardine" ;
     skos:altLabel "sardines" ;
     nc:isA nc:ingredient_fish .
+
+nc:ingredient_satay_sauce a nc:Ingredient ;
+    rdfs:label "Satay sauce" ;
+    skos:altLabel "peanut sauce" ;
+    nc:derivedFrom nc:ingredient_peanut ;
+    nc:derivedFrom nc:ingredient_soy_sauce .
+
+nc:ingredient_sauerkraut a nc:Ingredient ;
+    rdfs:label "Sauerkraut" ;
+    nc:derivedFrom nc:ingredient_cabbage .
 
 nc:ingredient_sausage a nc:Ingredient ;
     rdfs:label "Sausage" ;
@@ -1003,6 +2098,10 @@ nc:ingredient_scallop a nc:Ingredient ;
     rdfs:label "Scallop" ;
     skos:altLabel "scallops" ;
     nc:isA nc:ingredient_mollusc .
+
+nc:ingredient_seaweed a nc:Ingredient ;
+    rdfs:label "Seaweed" ;
+    skos:altLabel "irish moss" .
 
 nc:ingredient_seitan a nc:Ingredient ;
     rdfs:label "Seitan" ;
@@ -1023,11 +2122,34 @@ nc:ingredient_sesame_seed a nc:Ingredient ;
     rdfs:label "Sesame seed" ;
     skos:altLabel "sesame" ;
     skos:altLabel "sesame seeds" ;
+    skos:altLabel "benne seeds" ;
     nc:containsAllergen nc:allergen_sesame .
 
 nc:ingredient_shallot a nc:Ingredient ;
     rdfs:label "Shallot" ;
     skos:altLabel "shallots" .
+
+nc:ingredient_sherry a nc:Ingredient ;
+    rdfs:label "Sherry" ;
+    skos:altLabel "sherry wine" ;
+    skos:altLabel "pale sherry" ;
+    skos:altLabel "dry sherry" ;
+    skos:altLabel "madeira" ;
+    skos:altLabel "madeira wine" ;
+    skos:altLabel "marsala" ;
+    nc:isA nc:ingredient_wine .
+
+nc:ingredient_shiitake a nc:Ingredient ;
+    rdfs:label "Shiitake" ;
+    skos:altLabel "shiitake mushrooms" ;
+    skos:altLabel "portobello" ;
+    skos:altLabel "portobello mushrooms" ;
+    nc:isA nc:ingredient_mushroom .
+
+nc:ingredient_shortening a nc:Ingredient ;
+    rdfs:label "Shortening" ;
+    skos:altLabel "vegetable shortening" ;
+    nc:derivedFrom nc:ingredient_soybean_oil .
 
 nc:ingredient_shrimp a nc:Ingredient ;
     rdfs:label "Shrimp" ;
@@ -1035,9 +2157,51 @@ nc:ingredient_shrimp a nc:Ingredient ;
     skos:altLabel "prawns" ;
     nc:isA nc:ingredient_crustacean .
 
+nc:ingredient_shrimp_paste a nc:Ingredient ;
+    rdfs:label "Shrimp paste" ;
+    skos:altLabel "belacan" ;
+    skos:altLabel "shrimp sauce" ;
+    nc:derivedFrom nc:ingredient_shrimp .
+
+nc:ingredient_simple_syrup a nc:Ingredient ;
+    rdfs:label "Simple syrup" ;
+    skos:altLabel "plain syrup" ;
+    skos:altLabel "sugar syrup" ;
+    nc:derivedFrom nc:ingredient_sugar .
+
+nc:ingredient_smoked_salmon a nc:Ingredient ;
+    rdfs:label "Smoked salmon" ;
+    skos:altLabel "lox" ;
+    nc:derivedFrom nc:ingredient_salmon .
+
+nc:ingredient_snail a nc:Ingredient ;
+    rdfs:label "Snail" ;
+    skos:altLabel "snails" ;
+    skos:altLabel "escargot" ;
+    nc:isA nc:ingredient_mollusc .
+
+nc:ingredient_snapper a nc:Ingredient ;
+    rdfs:label "Snapper" ;
+    skos:altLabel "red snapper" ;
+    nc:isA nc:ingredient_fish .
+
+nc:ingredient_snow_peas a nc:Ingredient ;
+    rdfs:label "Snow peas" ;
+    skos:altLabel "snap peas" ;
+    skos:altLabel "sugar snap peas" ;
+    skos:altLabel "mangetout" ;
+    nc:isA nc:ingredient_peas .
+
+nc:ingredient_sorrel a nc:Ingredient ;
+    rdfs:label "Sorrel" .
+
 nc:ingredient_sour_cream a nc:Ingredient ;
     rdfs:label "Sour cream" ;
     nc:derivedFrom nc:ingredient_cream .
+
+nc:ingredient_soy_flour a nc:Ingredient ;
+    rdfs:label "Soy flour" ;
+    nc:derivedFrom nc:ingredient_soybean .
 
 nc:ingredient_soy_lecithin a nc:Ingredient ;
     rdfs:label "Soy lecithin" ;
@@ -1075,6 +2239,19 @@ nc:ingredient_spinach a nc:Ingredient ;
     rdfs:label "Spinach" ;
     skos:altLabel "baby spinach" .
 
+nc:ingredient_split_peas a nc:Ingredient ;
+    rdfs:label "Split peas" ;
+    skos:altLabel "split pea" ;
+    skos:altLabel "yellow split peas" ;
+    skos:altLabel "green split peas" ;
+    nc:isA nc:ingredient_legume .
+
+nc:ingredient_sponge_cake a nc:Ingredient ;
+    rdfs:label "Sponge cake" ;
+    nc:derivedFrom nc:ingredient_egg ;
+    nc:derivedFrom nc:ingredient_sugar ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
 nc:ingredient_squid a nc:Ingredient ;
     rdfs:label "Squid" ;
     skos:altLabel "calamari" ;
@@ -1084,10 +2261,19 @@ nc:ingredient_strawberry a nc:Ingredient ;
     rdfs:label "Strawberry" ;
     skos:altLabel "strawberries" .
 
+nc:ingredient_suet a nc:Ingredient ;
+    rdfs:label "Suet" ;
+    skos:altLabel "beef suet" ;
+    skos:altLabel "chopped suet" ;
+    nc:derivedFrom nc:ingredient_beef .
+
 nc:ingredient_sugar a nc:Ingredient ;
     rdfs:label "Sugar" ;
     skos:altLabel "granulated sugar" ;
     skos:altLabel "white sugar" .
+
+nc:ingredient_sumac a nc:Ingredient ;
+    rdfs:label "Sumac" .
 
 nc:ingredient_sunflower_seeds a nc:Ingredient ;
     rdfs:label "Sunflower seeds" .
@@ -1096,15 +2282,90 @@ nc:ingredient_sweet_potato a nc:Ingredient ;
     rdfs:label "Sweet potato" ;
     skos:altLabel "sweet potatoes" .
 
+nc:ingredient_sweetbread a nc:Ingredient ;
+    rdfs:label "Sweetbread" ;
+    skos:altLabel "sweetbreads" ;
+    nc:isA nc:ingredient_meat .
+
+nc:ingredient_swiss_chard a nc:Ingredient ;
+    rdfs:label "Swiss chard" ;
+    skos:altLabel "chard" ;
+    skos:altLabel "rainbow chard" .
+
+nc:ingredient_swiss_cheese a nc:Ingredient ;
+    rdfs:label "Swiss cheese" ;
+    skos:altLabel "emmental" ;
+    skos:altLabel "emmentaler" ;
+    skos:altLabel "gruyère" ;
+    skos:altLabel "gruyere" ;
+    nc:isA nc:ingredient_cheese .
+
 nc:ingredient_tahini a nc:Ingredient ;
     rdfs:label "Tahini" ;
     skos:altLabel "sesame paste" ;
     skos:altLabel "tahina" ;
     nc:derivedFrom nc:ingredient_sesame_seed .
 
+nc:ingredient_tallow a nc:Ingredient ;
+    rdfs:label "Tallow" ;
+    skos:altLabel "beef tallow" ;
+    nc:derivedFrom nc:ingredient_beef .
+
+nc:ingredient_tapenade a nc:Ingredient ;
+    rdfs:label "Tapenade" ;
+    skos:altLabel "olive tapenade" ;
+    nc:derivedFrom nc:ingredient_anchovy ;
+    nc:derivedFrom nc:ingredient_capers ;
+    nc:derivedFrom nc:ingredient_olive ;
+    nc:derivedFrom nc:ingredient_olive_oil .
+
+nc:ingredient_tapioca a nc:Ingredient ;
+    rdfs:label "Tapioca" ;
+    skos:altLabel "pearl tapioca" ;
+    skos:altLabel "minute tapioca" ;
+    skos:altLabel "tapioca pearls" ;
+    skos:altLabel "tapioca starch" .
+
+nc:ingredient_tarragon a nc:Ingredient ;
+    rdfs:label "Tarragon" .
+
+nc:ingredient_tartar_sauce a nc:Ingredient ;
+    rdfs:label "Tartar sauce" ;
+    nc:derivedFrom nc:ingredient_mayonnaise ;
+    nc:derivedFrom nc:ingredient_pickle .
+
+nc:ingredient_tea a nc:Ingredient ;
+    rdfs:label "Tea" ;
+    skos:altLabel "black tea" ;
+    skos:altLabel "green tea" ;
+    skos:altLabel "tea infusion" .
+
 nc:ingredient_tempeh a nc:Ingredient ;
     rdfs:label "Tempeh" ;
     nc:derivedFrom nc:ingredient_soybean .
+
+nc:ingredient_teriyaki_sauce a nc:Ingredient ;
+    rdfs:label "Teriyaki sauce" ;
+    skos:altLabel "teriyaki" ;
+    nc:derivedFrom nc:ingredient_soy_sauce ;
+    nc:derivedFrom nc:ingredient_sugar .
+
+nc:ingredient_textured_vegetable_protein a nc:Ingredient ;
+    rdfs:label "Textured vegetable protein" ;
+    skos:altLabel "tvp" ;
+    skos:altLabel "textured soy protein" ;
+    nc:derivedFrom nc:ingredient_soybean .
+
+nc:ingredient_thai_curry_paste a nc:Ingredient ;
+    rdfs:label "Thai curry paste" ;
+    skos:altLabel "curry paste" ;
+    skos:altLabel "red curry paste" ;
+    skos:altLabel "green curry paste" ;
+    nc:derivedFrom nc:ingredient_chili_pepper ;
+    nc:derivedFrom nc:ingredient_garlic ;
+    nc:derivedFrom nc:ingredient_lemongrass ;
+    nc:derivedFrom nc:ingredient_shallot ;
+    nc:derivedFrom nc:ingredient_shrimp_paste .
 
 nc:ingredient_thyme a nc:Ingredient ;
     rdfs:label "Thyme" .
@@ -1130,10 +2391,38 @@ nc:ingredient_tomato_paste a nc:Ingredient ;
     rdfs:label "Tomato paste" ;
     nc:derivedFrom nc:ingredient_tomato .
 
+nc:ingredient_tomato_sauce a nc:Ingredient ;
+    rdfs:label "Tomato sauce" ;
+    skos:altLabel "marinara" ;
+    skos:altLabel "marinara sauce" ;
+    skos:altLabel "pizza sauce" ;
+    skos:altLabel "passata" ;
+    nc:derivedFrom nc:ingredient_tomato .
+
+nc:ingredient_tongue a nc:Ingredient ;
+    rdfs:label "Tongue" ;
+    skos:altLabel "tongues" ;
+    skos:altLabel "beef tongue" ;
+    skos:altLabel "ox tongue" ;
+    nc:isA nc:ingredient_beef .
+
+nc:ingredient_tortilla_chips a nc:Ingredient ;
+    rdfs:label "Tortilla chips" ;
+    nc:derivedFrom nc:ingredient_corn .
+
 nc:ingredient_tree_nut a nc:Ingredient ;
     rdfs:label "Tree nut" ;
     skos:altLabel "tree nuts" ;
     nc:containsAllergen nc:allergen_tree_nut .
+
+nc:ingredient_trout a nc:Ingredient ;
+    rdfs:label "Trout" ;
+    nc:isA nc:ingredient_fish .
+
+nc:ingredient_truffle a nc:Ingredient ;
+    rdfs:label "Truffle" ;
+    skos:altLabel "truffles" ;
+    nc:isA nc:ingredient_mushroom .
 
 nc:ingredient_tuna a nc:Ingredient ;
     rdfs:label "Tuna" ;
@@ -1150,9 +2439,30 @@ nc:ingredient_turkey a nc:Ingredient ;
 nc:ingredient_turmeric a nc:Ingredient ;
     rdfs:label "Turmeric" .
 
+nc:ingredient_turnip a nc:Ingredient ;
+    rdfs:label "Turnip" ;
+    skos:altLabel "turnips" .
+
+nc:ingredient_tzatziki a nc:Ingredient ;
+    rdfs:label "Tzatziki" ;
+    nc:derivedFrom nc:ingredient_cucumber ;
+    nc:derivedFrom nc:ingredient_garlic ;
+    nc:derivedFrom nc:ingredient_yogurt .
+
+nc:ingredient_vanilla_bean a nc:Ingredient ;
+    rdfs:label "Vanilla bean" ;
+    skos:altLabel "vanilla beans" ;
+    skos:altLabel "vanilla pod" .
+
 nc:ingredient_vanilla_extract a nc:Ingredient ;
     rdfs:label "Vanilla extract" ;
     skos:altLabel "vanilla" .
+
+nc:ingredient_veal a nc:Ingredient ;
+    rdfs:label "Veal" ;
+    skos:altLabel "veal cutlet" ;
+    skos:altLabel "knuckle of veal" ;
+    nc:isA nc:ingredient_meat .
 
 nc:ingredient_vegetable_broth a nc:Ingredient ;
     rdfs:label "Vegetable broth" ;
@@ -1164,6 +2474,22 @@ nc:ingredient_vegetable_oil a nc:Ingredient ;
     skos:altLabel "rapeseed oil" ;
     skos:altLabel "sunflower oil" .
 
+nc:ingredient_venison a nc:Ingredient ;
+    rdfs:label "Venison" ;
+    skos:altLabel "deer meat" ;
+    nc:isA nc:ingredient_meat .
+
+nc:ingredient_vermicelli a nc:Ingredient ;
+    rdfs:label "Vermicelli" ;
+    nc:isA nc:ingredient_pasta .
+
+nc:ingredient_vinaigrette a nc:Ingredient ;
+    rdfs:label "Vinaigrette" ;
+    skos:altLabel "french dressing" ;
+    skos:altLabel "plain french dressing" ;
+    nc:derivedFrom nc:ingredient_vegetable_oil ;
+    nc:derivedFrom nc:ingredient_vinegar .
+
 nc:ingredient_vinegar a nc:Ingredient ;
     rdfs:label "Vinegar" ;
     skos:altLabel "white vinegar" .
@@ -1173,13 +2499,36 @@ nc:ingredient_walnut a nc:Ingredient ;
     skos:altLabel "walnuts" ;
     nc:isA nc:ingredient_tree_nut .
 
+nc:ingredient_walnut_ketchup a nc:Ingredient ;
+    rdfs:label "Walnut ketchup" ;
+    skos:altLabel "walnut catsup" ;
+    nc:derivedFrom nc:ingredient_walnut .
+
+nc:ingredient_walnut_oil a nc:Ingredient ;
+    rdfs:label "Walnut oil" ;
+    nc:derivedFrom nc:ingredient_walnut .
+
 nc:ingredient_water a nc:Ingredient ;
     rdfs:label "Water" .
+
+nc:ingredient_water_chestnut a nc:Ingredient ;
+    rdfs:label "Water chestnut" ;
+    skos:altLabel "water chestnuts" .
+
+nc:ingredient_watercress a nc:Ingredient ;
+    rdfs:label "Watercress" ;
+    skos:altLabel "cress" .
 
 nc:ingredient_wheat a nc:Ingredient ;
     rdfs:label "Wheat" ;
     nc:containsAllergen nc:allergen_wheat ;
     nc:violatesDiet nc:diet_gluten_free .
+
+nc:ingredient_wheat_bran a nc:Ingredient ;
+    rdfs:label "Wheat bran" ;
+    skos:altLabel "bran" ;
+    skos:altLabel "wheat germ" ;
+    nc:derivedFrom nc:ingredient_wheat .
 
 nc:ingredient_wheat_flour a nc:Ingredient ;
     rdfs:label "Wheat flour" ;
@@ -1189,6 +2538,11 @@ nc:ingredient_wheat_flour a nc:Ingredient ;
     skos:altLabel "bread flour" ;
     skos:altLabel "whole wheat flour" ;
     skos:altLabel "wholemeal flour" ;
+    skos:altLabel "graham flour" ;
+    nc:derivedFrom nc:ingredient_wheat .
+
+nc:ingredient_wheat_starch a nc:Ingredient ;
+    rdfs:label "Wheat starch" ;
     nc:derivedFrom nc:ingredient_wheat .
 
 nc:ingredient_whey a nc:Ingredient ;
@@ -1197,12 +2551,50 @@ nc:ingredient_whey a nc:Ingredient ;
     skos:altLabel "whey powder" ;
     nc:derivedFrom nc:ingredient_milk .
 
+nc:ingredient_whiskey a nc:Ingredient ;
+    rdfs:label "Whiskey" ;
+    skos:altLabel "whisky" ;
+    skos:altLabel "bourbon" .
+
 nc:ingredient_white_beans a nc:Ingredient ;
     rdfs:label "White beans" ;
     skos:altLabel "cannellini beans" ;
     skos:altLabel "navy beans" ;
     skos:altLabel "great northern beans" ;
     nc:isA nc:ingredient_legume .
+
+nc:ingredient_white_pepper a nc:Ingredient ;
+    rdfs:label "White pepper" ;
+    skos:altLabel "ground white pepper" ;
+    skos:altLabel "white peppercorns" .
+
+nc:ingredient_white_sauce a nc:Ingredient ;
+    rdfs:label "White sauce" ;
+    skos:altLabel "béchamel" ;
+    skos:altLabel "bechamel" ;
+    skos:altLabel "bechamel sauce" ;
+    skos:altLabel "cream sauce" ;
+    nc:derivedFrom nc:ingredient_butter ;
+    nc:derivedFrom nc:ingredient_milk ;
+    nc:derivedFrom nc:ingredient_wheat_flour .
+
+nc:ingredient_wild_rice a nc:Ingredient ;
+    rdfs:label "Wild rice" .
+
+nc:ingredient_wine a nc:Ingredient ;
+    rdfs:label "Wine" ;
+    skos:altLabel "red wine" ;
+    skos:altLabel "white wine" ;
+    skos:altLabel "dry white wine" ;
+    skos:altLabel "claret" ;
+    skos:altLabel "cooking wine" ;
+    skos:altLabel "burgundy" .
+
+nc:ingredient_wine_vinegar a nc:Ingredient ;
+    rdfs:label "Wine vinegar" ;
+    skos:altLabel "red wine vinegar" ;
+    skos:altLabel "white wine vinegar" ;
+    nc:isA nc:ingredient_vinegar .
 
 nc:ingredient_worcestershire_sauce a nc:Ingredient ;
     rdfs:label "Worcestershire sauce" ;
@@ -1212,13 +2604,29 @@ nc:ingredient_worcestershire_sauce a nc:Ingredient ;
 nc:ingredient_yeast a nc:Ingredient ;
     rdfs:label "Yeast" ;
     skos:altLabel "active dry yeast" ;
-    skos:altLabel "instant yeast" .
+    skos:altLabel "instant yeast" ;
+    skos:altLabel "yeast cake" ;
+    skos:altLabel "compressed yeast" ;
+    skos:altLabel "fresh yeast" .
+
+nc:ingredient_yellow_squash a nc:Ingredient ;
+    rdfs:label "Yellow squash" ;
+    skos:altLabel "summer squash" ;
+    skos:altLabel "acorn squash" ;
+    skos:altLabel "spaghetti squash" .
 
 nc:ingredient_yogurt a nc:Ingredient ;
     rdfs:label "Yogurt" ;
     skos:altLabel "yoghurt" ;
     skos:altLabel "plain yogurt" ;
     nc:derivedFrom nc:ingredient_milk .
+
+nc:ingredient_zaatar a nc:Ingredient ;
+    rdfs:label "Za'atar" ;
+    skos:altLabel "za'atar" ;
+    nc:derivedFrom nc:ingredient_sesame_seed ;
+    nc:derivedFrom nc:ingredient_sumac ;
+    nc:derivedFrom nc:ingredient_thyme .
 
 nc:ingredient_zucchini a nc:Ingredient ;
     rdfs:label "Zucchini" ;

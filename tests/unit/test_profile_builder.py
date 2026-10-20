@@ -109,8 +109,8 @@ def test_an_unknown_allergy_is_excluded_by_name_and_questioned(
 
 
 def test_an_unknown_dislike_is_excluded_by_name_without_asking(builder: ProfileBuilder) -> None:
-    profile = build(builder, avoid=["Olives", "beets"])
-    assert profile.exclusions == {"olives", "beet"}
+    profile = build(builder, avoid=["Durians", "beets"])
+    assert profile.exclusions == {"durians", "beet"}
     assert profile.ambiguities == ()
 
 

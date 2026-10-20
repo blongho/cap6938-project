@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T05:27:21+00:00",
+  "request_sha256": "a5c285474d9a35938634b5363d3476d864993e6216c6f8e6487b39288d295c28",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet with a target of 1800 kcal a day per person, and each meal serves 4.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes breakfast, lunch and dinner for 7 days, with no allergies, excluded foods or preferences.\",\"cites\":[\"P1\"]},{\"text\":\"The average day gives 1593 kcal per person against a target of 1620 kcal, which is -1.7% and inside the 10% energy tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Every day is within 10% of its own target, with Monday at 1716 kcal and Saturday at 1468 kcal.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge-graph re-check against the client's allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge-graph check rejected 15 recipes, mainly because they contained spinach, an excluded food.\",\"cites\":[\"X0\",\"X1\"]},{\"text\":\"The rejected recipes included Vegetable omelette with cheddar, Savoury oats with spinach, egg and parmesan, Spinach and feta egg muffins, Turkey and spinach scramble, Spinach and mushroom frittata, and Tofu scramble with spinach.\",\"cites\":[\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"All remaining recipes were verified for safety and nutrition, and the energy check passed without a repair round.\",\"cites\":[\"S1\",\"N4\"]}]}",
+    "usage": {
+      "cost_usd": "0.00029085",
+      "tokens_in": 2498,
+      "tokens_out": 345
+    }
+  }
+}

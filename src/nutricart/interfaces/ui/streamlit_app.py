@@ -26,7 +26,7 @@ from pydantic import JsonValue
 
 from nutricart.agent.session import meal_name
 from nutricart.config import load_settings
-from nutricart.domain.errors import ConfigError, NutriCartError
+from nutricart.domain.errors import ConfigError, ErrorCode, NutriCartError
 from nutricart.domain.models import (
     AddExclusion,
     CommerceResult,
@@ -101,8 +101,25 @@ _STAGE_NAMES: Final[Mapping[str, str]] = {
     "verify": "Verifying nutrition and safety",
     "list": "Building the shopping list",
     "commerce": "Matching store products and prices",
+    "explain": "Writing the explanation from the plan's facts",
 }
 _AGENT_STAGE: Final = "Running: {}"
+_EXPLAIN_HELP: Final = (
+    "The language model explains why this week fits the client, using only facts NutriCart "
+    "takes from the checked plan. Each sentence cites its facts, and any sentence that cites "
+    "none, or states a number they do not contain, is left out. The plan itself never changes."
+)
+_EXPLAIN_OFFLINE: Final = (
+    "Offline mode has recorded explanations only for the demo scenarios' first plans. "
+    "Switch to live mode to explain this version."
+)
+_DROP_TEXT: Final[Mapping[str, str]] = {
+    "no_citation": "cited no fact",
+    "unknown_citation": "cited a fact it was not given",
+    "too_many_citations": "needed more facts than a sentence may cite",
+    "unsupported_number": "stated a number its facts do not contain",
+    "over_limit": "went past the sentence limit",
+}
 _PANTRY: Final = (
     "Staples most kitchens keep. The week needs only the amount shown, so buy one only if "
     "it is missing."
@@ -217,15 +234,26 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
     if result.error_code is not None and result.status == "error":
         st.caption(f"Error code `{result.error_code.value}`. Quote the trace id if you report it.")
 
-    names = ["Review", "Profile", "Recipes", "Nutrition", "Shopping list", "Versions", "Trace"]
+    names = [
+        "Review",
+        "Profile",
+        "Recipes",
+        "Nutrition",
+        "Shopping list",
+        "Explanation",
+        "Versions",
+        "Trace",
+    ]
     if view is None:
-        names = [name for name in names if name not in ("Review", "Versions")]
+        names = [name for name in names if name not in ("Review", "Explanation", "Versions")]
     tabs = dict(zip(names, st.tabs(names), strict=True))
     if view is not None:
         with tabs["Review"]:
             _review(svc, view, mode)
         with tabs["Versions"]:
             _versions(svc, view)
+        with tabs["Explanation"]:
+            _explanation(svc, result, view)
     with tabs["Profile"]:
         _profile(result)
     with tabs["Recipes"]:
@@ -236,6 +264,47 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
         _shopping(svc, result, mode, view)
     with tabs["Trace"]:
         _trace(svc.trace(result.trace_id))
+
+
+# --- Explanation ----------------------------------------------------------------------
+
+
+def _explanation(svc: NutriCartService, result: PlanResult, view: SessionView) -> None:
+    if result.status != "ok":
+        st.info("Only a plan that passed every check is explained.")
+        return
+    explanation = result.explanation
+    if explanation is None:
+        st.caption(_EXPLAIN_HELP)
+        if st.button("Explain this plan", key=f"explain-{view.current.number}"):
+            try:
+                _timed("Explaining", "explained", partial(svc.explain, view.id))
+            except NutriCartError as exc:
+                if exc.code is ErrorCode.CACHE_MISS:
+                    st.info(_EXPLAIN_OFFLINE)
+                else:
+                    st.error(plain(exc.message))
+                return
+            st.rerun()
+        return
+    if not explanation.sentences:
+        st.warning(
+            "No sentence the model wrote could be checked against the plan's facts, so none "
+            "is shown."
+        )
+    for sentence in explanation.sentences:
+        cites = " ".join(f"`{cite}`" for cite in sentence.cites)
+        st.markdown(f"{plain(sentence.text)} {cites}")
+    if explanation.dropped:
+        reasons = Counter(dropped.reason for dropped in explanation.dropped)
+        st.caption(
+            "Left out: "
+            + "; ".join(f"{count} that {_DROP_TEXT[reason]}" for reason, count in reasons.items())
+            + "."
+        )
+    with st.expander(f"The {len(explanation.context)} facts the model was given"):
+        for item in explanation.context:
+            st.markdown(f"`{item.id}` {plain(item.text)}")
 
 
 # --- Review and revise ------------------------------------------------------------------

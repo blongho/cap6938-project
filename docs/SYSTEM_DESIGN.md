@@ -100,8 +100,8 @@ flowchart TD
     V -->|"fail, round = 2"| INF["status = infeasible<br/>+ reason"]
     V -->|"pass"| SL["9 · Shopping-list builder<br/>[units · scale · merge]"]
     SL --> IC["10 · Commerce adapter<br/>[Kroger · CSV export]"]
-    IC --> EX["11 · Grounded explanation<br/>[RAG + citation check]"]
-    EX --> OK["status = ok<br/>PlanResult"]
+    IC --> OK["status = ok<br/>PlanResult"]
+    OK -.->|"on request (ADR-041)"| EX["11 · Grounded explanation<br/>[RAG + citation check]"]
 ```
 
 | # | Step | Port it uses | Deterministic? | Metric |
@@ -116,7 +116,7 @@ flowchart TD
 | 8 | Verifier and repair | — | Yes | Tolerance rate, repair success |
 | 9 | List builder | — | Yes | Item F1, quantity accuracy |
 | 10 | Commerce | `CommercePort` | Offline (invented products): yes | API success, product-match rate |
-| 11 | Explanation | `LLMProvider` | At temperature 0 with replay | Claim groundedness |
+| 11 | Explanation, on request for a session's current version (ADR-041) | `LLMProvider` | At temperature 0 with replay; the demo scenarios' first plans are recorded | Claim groundedness |
 
 ### Revision loop (ADR-024)
 
@@ -224,7 +224,7 @@ stateDiagram-v2
     Repairing --> Verifying
     Verifying --> Infeasible: still failing after 2 repairs, or no safe candidates
     Verifying --> Finalizing: within tolerance
-    Finalizing --> OK: store-matched list + explanation
+    Finalizing --> OK: store-matched list (explanation on request, ADR-041)
     Finalizing --> OK: store API failed → list + CSV export, no matches (degraded)
     Parsing --> Error: external service error after retries
     Finalizing --> Error: unexpected failure
@@ -292,7 +292,7 @@ classDiagram
     class PlanResult {
         status: ok|needs_clarification|infeasible|error
         commerce: CommerceResult
-        explanation: str
+        explanation: Explanation
         trace_id: str
     }
     Recipe "1" *-- "many" IngredientLine

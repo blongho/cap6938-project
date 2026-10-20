@@ -189,14 +189,14 @@ class TestExclusions:
         assert compiled.unresolved_exclusions == frozenset()
 
     def test_unknown_exclusions_are_enforced_by_word(self) -> None:
-        compiled = CHECKER.compile_constraints(profile(exclusions=["okra"]))
-        assert compiled.unresolved_exclusions == frozenset({"okra"})
+        compiled = CHECKER.compile_constraints(profile(exclusions=["durian"]))
+        assert compiled.unresolved_exclusions == frozenset({"durian"})
         violations = CHECKER.check(
-            recipe({"name": "rice"}, {"name": "fried okras", "raw": "2 cups fried okras"}),
+            recipe({"name": "rice"}, {"name": "fried durians", "raw": "2 cups fried durians"}),
             compiled,
         )
         assert [(v.ingredient, v.rule) for v in violations if v.rule == "exclusion"] == [
-            ("fried okras", "exclusion")
+            ("fried durians", "exclusion")
         ]
 
     def test_singular_exclusions_resolve_to_plural_nodes(self) -> None:
@@ -247,7 +247,7 @@ class TestCheckFailsClosed:
         assert len(violations) == 1
 
     def test_compilation_is_deterministic(self) -> None:
-        busy = profile(diet="vegan", allergens=["milk", "soy"], exclusions=["okra", "pork"])
+        busy = profile(diet="vegan", allergens=["milk", "soy"], exclusions=["durian", "pork"])
         assert CHECKER.compile_constraints(busy) == CHECKER.compile_constraints(busy)
 
 

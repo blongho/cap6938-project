@@ -45,6 +45,7 @@ confirmation cards for any loosening, and **Approve plan**. The other tabs show:
 - the week, and the recipes the safety check rejected;
 - the nutrition against its targets;
 - the shopping list, with its store matches and, after approval, its CSV;
+- an explanation of the plan on request, each sentence citing the plan's facts;
 - every plan version and what changed;
 - the trace of every step.
 
@@ -75,6 +76,7 @@ The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
 | `uv run nox -s codegen` | Regenerates every derived artifact (vocabulary, API contract docs, KG export, recipes, nutrient table, offline store products) from its source. |
 | `uv run nox -s demo` | Serves the Streamlit demo. Streamlit's usage statistics and public-address lookup are off. |
 | `uv run nox -s record -- --split dev` | Records live LLM replies for the benchmark notes into `data/fixtures/`, for offline replay. Needs the keys. |
+| `uv run nox -s record -- explanations` | Records the explanations of the demo scenarios' first plans, so the Explanation tab works offline. Needs the keys. |
 | `uv run pre-commit install` | Installs the hooks: ruff, mypy, gitleaks, REUSE and codegen. |
 
 Configuration lives in [`config/base.yaml`](config/base.yaml). Every value can be overridden

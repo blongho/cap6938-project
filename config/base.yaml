@@ -132,6 +132,12 @@ review:
   edge_fraction: 0.7
   alternatives: 3
 
+explain:
+  max_sentences: 8
+  max_rejections: 6
+  max_ingredients: 12
+  max_citations: 3
+
 shopping:
   ounce_step: 1.0
   pound_step: 0.25

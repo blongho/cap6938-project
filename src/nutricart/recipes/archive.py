@@ -329,14 +329,14 @@ class LineParser:
     def _name(self, text: str) -> tuple[str, str | None]:
         """The cleaned name and its ingredient: the whole name, a shorter tail, or its core.
 
-        A tail counts only when none of the words dropped before it is an ingredient itself,
-        so "pippin apples" finds apple but "anchovy butter" is not read as butter alone: that
-        would hide the fish.
+        A tail counts only when none of the words dropped before it names an ingredient, so
+        "pippin apples" finds apple but "anchovy cream" is not read as cream alone, and
+        "buttered toast" is not read as bread: either would hide an allergen.
         """
         words = _clean(text).split()
         for start in range(len(words)):
             candidate = " ".join(words[start:])
-            if start and any(self._kg.resolve(w, historical=True) for w in words[:start]):
+            if start and any(self._names_ingredient(word) for word in words[:start]):
                 break
             if (kg_id := self._kg.resolve(candidate, historical=True)) is not None:
                 return candidate, kg_id
@@ -344,6 +344,11 @@ class LineParser:
         if core and (kg_id := self._kg.resolve(core, historical=True)) is not None:
             return core, kg_id
         return " ".join(words), None
+
+    def _names_ingredient(self, word: str) -> bool:
+        """Whether a word is an ingredient, or one made into an adjective: "buttered"."""
+        forms = (word, word[:-2], word[:-1]) if word.endswith("ed") else (word,)
+        return any(self._kg.resolve(form, historical=True) is not None for form in forms if form)
 
 
 def _clean(text: str) -> str:

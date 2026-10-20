@@ -5,170 +5,42 @@
     "license": "Unlicense"
   },
   "read": 19491,
-  "kept": 48,
+  "kept": 49,
   "dropped": {
-    "a line without a quantity": 14926,
-    "an unknown ingredient": 3135,
-    "no meal type": 906,
-    "no yield, and its energy cannot be computed": 476
+    "a line without a quantity": 14949,
+    "an unknown ingredient": 1721,
+    "no meal type": 1812,
+    "no yield, and its energy cannot be computed": 960
   },
   "kept_by_collection": {
     "australian-table": 4,
-    "canadian-kitchen": 16,
+    "canadian-kitchen": 15,
     "filipino-kitchen": 1,
     "indian-kitchen": 1,
     "jewish-kitchen": 1,
-    "louisiana-creole": 9,
+    "louisiana-creole": 10,
     "victorian-britain": 5,
-    "ye-old-american": 11
+    "ye-old-american": 12
   },
   "kept_by_meal_type": {
     "breakfast": 22,
-    "dinner": 7,
+    "dinner": 8,
     "lunch": 8,
     "snack": 11
   },
-  "servings_estimated": 47,
+  "servings_estimated": 46,
   "top_unknown_names": [
-    [
-      "molasses",
-      205
-    ],
-    [
-      "cloves",
-      198
-    ],
-    [
-      "currants",
-      178
-    ],
-    [
-      "brandy",
-      122
-    ],
-    [
-      "allspice",
-      94
-    ],
-    [
-      "suet",
-      71
-    ],
-    [
-      "mace",
-      65
-    ],
-    [
-      "cream tartar",
-      60
-    ],
-    [
-      "wine",
-      43
-    ],
-    [
-      "citron",
-      39
-    ],
-    [
-      "cream of tartar",
-      39
-    ],
-    [
-      "stock",
-      36
-    ],
-    [
-      "turnips",
-      32
-    ],
-    [
-      "white wine",
-      29
-    ],
     [
       "syou",
       26
     ],
     [
-      "celery seed",
-      25
-    ],
-    [
-      "peppercorns",
-      25
-    ],
-    [
-      "turnip",
-      25
-    ],
-    [
-      "sherry",
-      24
-    ],
-    [
-      "figs",
-      23
-    ],
-    [
-      "ground cloves",
-      23
-    ],
-    [
-      "herb bouquet",
-      23
-    ],
-    [
-      "dates",
-      22
-    ],
-    [
-      "grated chocolate",
-      22
-    ],
-    [
-      "mustard seed",
-      22
-    ],
-    [
-      "oil",
-      22
-    ],
-    [
       "",
-      21
-    ],
-    [
-      "beef suet",
-      21
-    ],
-    [
-      "clove",
-      21
-    ],
-    [
-      "water chestnuts",
-      21
-    ],
-    [
-      "broth",
       20
     ],
     [
-      "gravy",
-      19
-    ],
-    [
-      "orange flower water",
-      19
-    ],
-    [
-      "rice flour",
-      19
-    ],
-    [
-      "rum",
-      19
+      "oil",
+      20
     ],
     [
       "saltpetre",
@@ -179,95 +51,15 @@
       19
     ],
     [
-      "bamboo shoots",
-      18
-    ],
-    [
-      "claret",
-      18
-    ],
-    [
       "fruit",
       18
-    ],
-    [
-      "shortening",
-      18
-    ],
-    [
-      "spirits of wine",
-      18
-    ],
-    [
-      "cherries",
-      16
-    ],
-    [
-      "chocolate",
-      16
-    ],
-    [
-      "orange juice",
-      16
-    ],
-    [
-      "arrowroot",
-      15
-    ],
-    [
-      "cracker crumbs",
-      15
     ],
     [
       "fat",
       15
     ],
     [
-      "port wine",
-      15
-    ],
-    [
-      "sherry wine",
-      15
-    ],
-    [
-      "tapioca",
-      15
-    ],
-    [
-      "white stock",
-      15
-    ],
-    [
-      "cranberries",
-      14
-    ],
-    [
-      "toast",
-      14
-    ],
-    [
-      "treacle",
-      14
-    ],
-    [
-      "dripping",
-      13
-    ],
-    [
       "hops",
-      13
-    ],
-    [
-      "lemon extract",
-      13
-    ],
-    [
-      "mixed spice",
-      13
-    ],
-    [
-      "plain syrup",
       13
     ],
     [
@@ -275,39 +67,7 @@
       13
     ],
     [
-      "shalots",
-      13
-    ],
-    [
-      "whole cloves",
-      13
-    ],
-    [
-      "chestnuts",
-      12
-    ],
-    [
-      "chopped suet",
-      12
-    ],
-    [
-      "fowl",
-      12
-    ],
-    [
       "piece of butter the size of an egg",
-      12
-    ],
-    [
-      "quinces",
-      12
-    ],
-    [
-      "squares baker's chocolate",
-      12
-    ],
-    [
-      "veal",
       12
     ],
     [
@@ -331,59 +91,7 @@
       11
     ],
     [
-      "tumeric",
-      11
-    ],
-    [
-      "white mustard seed",
-      11
-    ],
-    [
-      "fun wine",
-      10
-    ],
-    [
-      "lemon peel",
-      10
-    ],
-    [
-      "sage",
-      10
-    ],
-    [
-      "string beans",
-      10
-    ],
-    [
-      "blade of mace",
-      9
-    ],
-    [
-      "bunch of savoury herbs",
-      9
-    ],
-    [
-      "bunch of sweet herbs",
-      9
-    ],
-    [
-      "candied peel",
-      9
-    ],
-    [
       "chinese sauce",
-      9
-    ],
-    [
-      "coffee",
-      9
-    ],
-    [
-      "cream sauce",
-      9
-    ],
-    [
-      "currant jelly",
       9
     ],
     [
@@ -391,66 +99,358 @@
       9
     ],
     [
-      "jam",
-      9
-    ],
-    [
-      "peaches",
-      9
-    ],
-    [
-      "plain french dressing",
-      9
-    ],
-    [
-      "prunes",
-      9
-    ],
-    [
-      "rhubarb",
-      9
-    ],
-    [
-      "rye flour",
-      9
-    ],
-    [
-      "rye meal",
-      9
-    ],
-    [
-      "sago",
-      9
-    ],
-    [
       "soda dissolved in hot water",
       9
     ],
     [
-      "soup stock",
+      "yeast cake dissolved in 1/4 cup lukewarm water",
       9
+    ],
+    [
+      "alcohol",
+      8
+    ],
+    [
+      "chopped nuts",
+      8
+    ],
+    [
+      "salt and pepper",
+      8
+    ],
+    [
+      "tarragon vinegar",
+      8
+    ],
+    [
+      "tartaric acid",
+      8
+    ],
+    [
+      "white stock iii",
+      8
+    ],
+    [
+      "beans",
+      7
+    ],
+    [
+      "fine",
+      7
+    ],
+    [
+      "gravy beef",
+      7
+    ],
+    [
+      "maraschino",
+      7
+    ],
+    [
+      "nuts",
+      7
+    ],
+    [
+      "spice",
+      7
+    ],
+    [
+      "onion juice",
+      6
+    ],
+    [
+      "pearl ash",
+      6
+    ],
+    [
+      "raspberry juice",
+      6
+    ],
+    [
+      "red pepper pod",
+      6
+    ],
+    [
+      "stock no. 105",
+      6
+    ],
+    [
+      "strawberry juice",
+      6
+    ],
+    [
+      "tumeric powder",
+      6
+    ],
+    [
+      "yeast powder",
+      6
+    ],
+    [
+      "curacoa",
+      5
+    ],
+    [
+      "eggs beaten separately",
+      5
+    ],
+    [
+      "emptins",
+      5
+    ],
+    [
+      "flavoring sauce",
+      5
+    ],
+    [
+      "harvey's sauce",
+      5
+    ],
+    [
+      "jelly",
+      5
+    ],
+    [
+      "mushroom liquor",
+      5
+    ],
+    [
+      "pineapple juice",
+      5
+    ],
+    [
+      "powdered saltpetre",
+      5
+    ],
+    [
+      "seasoning sauce",
+      5
+    ],
+    [
+      "soda dissolved in water",
+      5
+    ],
+    [
+      "sultanas",
+      5
+    ],
+    [
+      "walnut meats",
+      5
+    ],
+    [
+      "blackberry juice",
+      4
+    ],
+    [
+      "boned brisket",
+      4
+    ],
+    [
+      "chaurice",
+      4
+    ],
+    [
+      "chittacks",
+      4
+    ],
+    [
+      "dried red beans",
+      4
+    ],
+    [
+      "each of the two sauces",
+      4
+    ],
+    [
+      "eggs—whites and yolks beaten separately",
+      4
+    ],
+    [
+      "few drops sesamum seed oil",
+      4
+    ],
+    [
+      "fresh",
+      4
+    ],
+    [
+      "ginger root juice",
+      4
+    ],
+    [
+      "grape juice",
+      4
+    ],
+    [
+      "kudzu starch",
+      4
+    ],
+    [
+      "lemon—juice and grated rind",
+      4
+    ],
+    [
+      "lotus seeds",
+      4
+    ],
+    [
+      "lump of ice",
+      4
+    ],
+    [
+      "macaroons",
+      4
+    ],
+    [
+      "meal",
+      4
+    ],
+    [
+      "mirin sauce",
+      4
+    ],
+    [
+      "sauce a la maitre d'hotel",
+      4
+    ],
+    [
+      "seer",
+      4
+    ],
+    [
+      "suet crust",
+      4
+    ],
+    [
+      "the fruit",
+      4
+    ],
+    [
+      "walnut pickle",
+      4
+    ],
+    [
+      "white stock ii",
+      4
+    ],
+    [
+      "absinthe",
+      3
+    ],
+    [
+      "alum",
+      3
+    ],
+    [
+      "anisette",
+      3
+    ],
+    [
+      "apollinaris",
+      3
+    ],
+    [
+      "apple marmalade",
+      3
+    ],
+    [
+      "beefsteak",
+      3
+    ],
+    [
+      "bird nest",
+      3
+    ],
+    [
+      "butter and lard mixed",
+      3
+    ],
+    [
+      "butter creamed",
+      3
+    ],
+    [
+      "buttered cracker crumbs",
+      3
+    ],
+    [
+      "buttered toast",
+      3
+    ],
+    [
+      "coffee sugar",
+      3
+    ],
+    [
+      "cummin seed",
+      3
+    ],
+    [
+      "drachms of essence of ambergris",
+      3
+    ],
+    [
+      "drops sesamun oil",
+      3
+    ],
+    [
+      "egg plants",
+      3
+    ],
+    [
+      "eggs beaten very light",
+      3
+    ],
+    [
+      "few drops of sesamum seed oil",
+      3
+    ],
+    [
+      "few pieces of ice",
+      3
+    ],
+    [
+      "fruit juice",
+      3
+    ],
+    [
+      "glycerine",
+      3
+    ],
+    [
+      "gum arabic",
+      3
+    ],
+    [
+      "gum tragacanth",
+      3
+    ],
+    [
+      "lard and butter mixed",
+      3
     ]
   ],
   "top_lines_without_quantity": [
     [
       "butter",
-      2885
+      2882
     ],
     [
       "eggs",
-      2457
+      2454
     ],
     [
       "flour",
-      1750
+      1736
     ],
     [
       "sugar",
-      1685
+      1427
     ],
     [
       "lemon",
-      1225
+      1224
     ],
     [
       "parsley",
@@ -458,43 +458,43 @@
     ],
     [
       "egg",
-      915
-    ],
-    [
-      "vinegar",
-      761
+      913
     ],
     [
       "nutmeg",
-      754
-    ],
-    [
-      "milk",
       744
     ],
     [
-      "cream",
-      542
+      "milk",
+      743
     ],
     [
-      "bread crumbs",
-      524
+      "vinegar",
+      638
     ],
     [
       "onion",
       523
     ],
     [
-      "bread",
-      521
+      "bread crumbs",
+      517
     ],
     [
       "potatoes",
-      452
+      451
+    ],
+    [
+      "cream",
+      444
     ],
     [
       "onions",
       431
+    ],
+    [
+      "bread",
+      430
     ],
     [
       "cayenne",
@@ -506,7 +506,11 @@
     ],
     [
       "cinnamon",
-      391
+      387
+    ],
+    [
+      "mace",
+      384
     ],
     [
       "pepper and salt",
@@ -517,28 +521,28 @@
       345
     ],
     [
-      "lard",
-      295
-    ],
-    [
       "cloves",
-      275
+      303
     ],
     [
-      "mace",
-      268
+      "lard",
+      294
+    ],
+    [
+      "powdered sugar",
+      235
     ],
     [
       "celery",
-      231
+      230
+    ],
+    [
+      "gravy",
+      222
     ],
     [
       "ginger",
-      223
-    ],
-    [
-      "beef",
-      214
+      220
     ],
     [
       "vanilla",
@@ -546,107 +550,131 @@
     ],
     [
       "fish",
-      207
-    ],
-    [
-      "almonds",
-      201
+      202
     ],
     [
       "bacon",
       198
     ],
     [
+      "almonds",
+      197
+    ],
+    [
+      "beef",
+      197
+    ],
+    [
       "ghee",
       189
     ],
     [
-      "mustard",
-      188
-    ],
-    [
       "apples",
-      184
-    ],
-    [
-      "meat",
       182
     ],
     [
-      "loaf sugar",
+      "mustard",
       181
+    ],
+    [
+      "loaf sugar",
+      180
     ],
     [
       "oil",
       179
     ],
     [
+      "meat",
+      175
+    ],
+    [
       "tomatoes",
       175
     ],
     [
+      "lemon peel",
+      174
+    ],
+    [
       "white sugar",
-      173
+      172
     ],
     [
       "thyme",
-      170
+      169
     ],
     [
       "cayenne pepper",
-      161
+      160
     ],
     [
       "garlic",
-      161
+      159
     ],
     [
       "rice",
       157
     ],
     [
-      "ham",
-      155
-    ],
-    [
       "puff paste",
       152
     ],
     [
-      "gravy",
-      146
+      "wine",
+      150
+    ],
+    [
+      "mutton",
+      149
+    ],
+    [
+      "ham",
+      148
+    ],
+    [
+      "marjoram",
+      141
     ],
     [
       "mushrooms",
-      146
+      140
     ],
     [
       "oysters",
-      139
-    ],
-    [
-      "cheese",
-      135
-    ],
-    [
-      "chicken",
-      135
+      138
     ],
     [
       "allspice",
+      132
+    ],
+    [
+      "cheese",
+      131
+    ],
+    [
+      "sweet herbs",
+      131
+    ],
+    [
+      "chicken",
       130
     ],
     [
       "carrots",
-      129
+      128
     ],
     [
       "oranges",
       128
     ],
     [
-      "wine",
-      128
+      "veal",
+      123
+    ],
+    [
+      "stock",
+      119
     ],
     [
       "turmeric",
@@ -657,15 +685,27 @@
       114
     ],
     [
-      "raisins",
+      "white pepper",
       109
     ],
     [
-      "pork",
-      106
+      "raisins",
+      105
+    ],
+    [
+      "toast",
+      104
+    ],
+    [
+      "turnips",
+      103
     ],
     [
       "paste",
+      101
+    ],
+    [
+      "pork",
       101
     ],
     [
@@ -673,7 +713,15 @@
       100
     ],
     [
+      "brandy",
+      98
+    ],
+    [
       "orange",
+      98
+    ],
+    [
+      "peaches",
       98
     ],
     [
@@ -685,27 +733,31 @@
       95
     ],
     [
-      "sweet herbs",
-      93
+      "whipped cream",
+      90
     ],
     [
       "bay leaf",
-      89
+      88
     ],
     [
-      "lemon peel",
-      87
+      "sage",
+      88
     ],
     [
       "olive oil",
       87
     ],
     [
-      "stock",
-      84
+      "rose water",
+      86
     ],
     [
-      "brandy",
+      "cherries",
+      85
+    ],
+    [
+      "currants",
       83
     ],
     [
@@ -713,39 +765,35 @@
       83
     ],
     [
-      "cucumbers",
-      82
-    ],
-    [
       "carrot",
       79
     ],
     [
-      "turnips",
-      78
+      "cucumbers",
+      79
     ],
     [
       "mayonnaise",
       75
     ],
     [
-      "sage",
-      75
+      "currant jelly",
+      74
     ],
     [
-      "currant jelly",
+      "broth",
+      72
+    ],
+    [
+      "french dressing",
+      71
+    ],
+    [
+      "saffron",
       71
     ],
     [
       "cauliflower",
-      70
-    ],
-    [
-      "french dressing",
-      69
-    ],
-    [
-      "toast",
       69
     ],
     [
@@ -757,7 +805,7 @@
       68
     ],
     [
-      "marjoram",
+      "cracker crumbs",
       67
     ],
     [
@@ -773,64 +821,16 @@
       65
     ],
     [
-      "peas",
+      "capers",
       64
     ],
     [
-      "broth",
+      "dripping",
       63
     ],
     [
-      "currants",
+      "fowl",
       60
-    ],
-    [
-      "grated lemon peel",
-      60
-    ],
-    [
-      "lettuce",
-      60
-    ],
-    [
-      "peaches",
-      60
-    ],
-    [
-      "strawberries",
-      60
-    ],
-    [
-      "flavoring",
-      59
-    ],
-    [
-      "capers",
-      58
-    ],
-    [
-      "cassia leaves",
-      58
-    ],
-    [
-      "egg yolk",
-      58
-    ],
-    [
-      "white wine",
-      58
-    ],
-    [
-      "beets",
-      57
-    ],
-    [
-      "spice",
-      57
-    ],
-    [
-      "cracker crumbs",
-      56
     ]
   ]
 }

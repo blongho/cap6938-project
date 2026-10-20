@@ -41,3 +41,5 @@ each have a file here.
 | [037](037-parallel-store-searches-and-match-reuse.md) | Parallel store searches, and reusing a session's matches for unchanged items | Accepted | 2026-10-19 |
 | [038](038-recipe-and-product-alternatives.md) | Recipe and product alternatives the dietitian can pick | Accepted | 2026-10-20 |
 | [039](039-archive-import-details.md) | How the archive library is imported: data-driven rules, historical synonyms only for the import, names that fail closed | Accepted | 2026-10-20 |
+| [040](040-knowledge-graph-v2.md) | Knowledge graph v2: 472 ingredients from the archive's gaps and hidden-allergen foods, fail-closed modelling rules, no embedding fallback | Accepted | 2026-10-20 |
+| [041](041-grounded-plan-explanations.md) | Grounded plan explanations: on demand, facts built by code with comparisons made, a post-check on citations and numbers | Accepted | 2026-10-20 |

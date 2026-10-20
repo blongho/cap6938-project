@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T05:28:01+00:00",
+  "request_sha256": "dd14614b3a0ff0563c3d9812ea89acfb718c01709551003aa32853b9b4258c2f",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet and aims for 1800 kcal per day.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly plan provides dinner each day, with one serving per meal.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy is 628 kcal, which is -0.3% of the 630 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy ranges from 588 kcal on Tuesday to 669 kcal on Wednesday, all within 10% of the target.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The plan’s protein, fat, and carbohydrate averages are 41 g, 25 g, and 62 g respectively.\",\"cites\":[\"N1\"]},{\"text\":\"All recipes meet the client’s omnivore diet and allergy requirements, with no peanuts present.\",\"cites\":[\"P1\",\"S1\"]},{\"text\":\"The knowledge‑graph check did not reject any of the recipes for this client.\",\"cites\":[\"X0\"]},{\"text\":\"All recipes passed the final knowledge‑graph re‑check for allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]}]}",
+    "usage": {
+      "cost_usd": "0.0001833",
+      "tokens_in": 1348,
+      "tokens_out": 274
+    }
+  }
+}

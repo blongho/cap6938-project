@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T05:27:41+00:00",
+  "request_sha256": "f304208725319441ca5800e58ea7cf9894243a3cf0d6ef0725d566e6483a6685",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet with a target of 2200 kcal a day per person and has a milk allergy.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes breakfast and dinner for 7 days, each serving 1.\",\"cites\":[\"P1\"]},{\"text\":\"The plan meets the client’s high‑protein preference, with 10 of the 14 recipes tagged high‑protein.\",\"cites\":[\"P2\"]},{\"text\":\"The average day provides 1288 kcal per person, which is -2.4% of the target 1320 kcal and within the 10% energy tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, ranging from 1200 kcal on Saturday to 1344 kcal on Monday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 30 recipes, mainly because they contained milk or milk‑derived ingredients.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejected recipes include Vegetable omelette with cheddar, Spinach and feta egg muffins, and Banana protein pancakes, all due to milk allergens.\",\"cites\":[\"X1\",\"X2\",\"X3\"]}]}",
+    "usage": {
+      "cost_usd": "0.000249675",
+      "tokens_in": 2085,
+      "tokens_out": 311
+    }
+  }
+}

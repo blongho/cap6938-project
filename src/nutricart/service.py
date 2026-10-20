@@ -33,6 +33,7 @@ from nutricart.domain.models import (
     ClientProfile,
     ConversationTurn,
     DemoScenario,
+    Explanation,
     IngredientNutrition,
     LockRecipe,
     MealProposal,
@@ -49,6 +50,7 @@ from nutricart.domain.models import (
     SwapRecipe,
     TurnResult,
 )
+from nutricart.explain.rag import Explainer
 from nutricart.kg.loader import KnowledgeGraph, load_knowledge_graph, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.middleware.commerce import ManagedCommerce
@@ -89,6 +91,7 @@ class _Components:
     recipes: Mapping[str, Recipe]
     toolbox: Toolbox
     agent: RevisionAgent
+    explainer: Explainer
 
 
 class NutriCartService:
@@ -347,6 +350,51 @@ class NutriCartService:
             )
             return self._view(session)
 
+    def explain(self, session_id: str) -> Explanation:
+        """Explain the current version of a passing plan, once; later calls return it again.
+
+        The model words the explanation from the plan's own facts, and every sentence it
+        cannot support from them is dropped. The plan itself never changes.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+            InvalidInput: The current version is not a passing plan.
+            ExternalServiceError: The language model failed after retries and fallback, or
+                offline mode has no recorded explanation for this plan.
+        """
+        parts = self._parts()
+        session = self._sessions.get(session_id)
+        with session.lock:
+            version = session.current
+            result = version.result
+            if result.explanation is not None:
+                return result.explanation
+            if result.status != "ok":
+                raise InvalidInput(
+                    errors={"plan": ["Only a plan that passed every check is explained."]}
+                )
+            recipes = {**parts.recipes, **{r.id: r for r in session.edits.variants}}
+            started = time.perf_counter()
+            run_id = uuid.uuid4().hex
+            with run_scope(run_id), _root(parts.tracer, "explanation") as span:
+                trace_id = (
+                    run_id if span is None else format_trace_id(span.get_span_context().trace_id)
+                )
+                if span is not None:
+                    span.set_attribute(semconv.PROMPT_HASH, parts.explainer.prompt_hash)
+                with _step(parts.tracer, "explain"):
+                    explanation = parts.explainer.explain(result, recipes)
+                self._completed(
+                    "explain.completed",
+                    started,
+                    trace_id,
+                    sentences=len(explanation.sentences),
+                    dropped=len(explanation.dropped),
+                )
+            explained = result.model_copy(update={"explanation": explanation})
+            session.versions[-1] = version.model_copy(update={"result": explained})
+            return explanation
+
     def approve(self, session_id: str) -> SessionView:
         """Approve the current version, which unlocks export.
 
@@ -586,6 +634,13 @@ class NutriCartService:
             llm_settings=settings.llm,
             step=lambda name: _step(tracer, name),
         )
+        explainer = Explainer(
+            llm,
+            table,
+            explain=settings.explain,
+            nutrition=settings.nutrition,
+            llm_settings=settings.llm,
+        )
         pipeline = Pipeline(
             parse=self.parse_intake,
             planner=planner,
@@ -606,6 +661,7 @@ class NutriCartService:
             recipes=recipes,
             toolbox=toolbox,
             agent=agent,
+            explainer=explainer,
         )
 
     def _matcher(self, tracer: Tracer | None) -> ProductMatcher | None:

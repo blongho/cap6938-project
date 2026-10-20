@@ -490,6 +490,22 @@ class ShoppingSettings(Section):
     pantry: frozenset[Annotated[str, Field(min_length=1)]]
 
 
+class ExplainSettings(Section):
+    """The grounded plan explanation: how much context the model sees and how much it writes.
+
+    Attributes:
+        max_sentences: Sentences kept at most; the model is asked for no more.
+        max_rejections: Recipes the safety check rejected that are given as facts.
+        max_ingredients: Ingredients named in each meal's fact, in recipe order.
+        max_citations: Facts one sentence may cite; a sentence citing more is dropped.
+    """
+
+    max_sentences: Annotated[int, Field(ge=1, le=30)]
+    max_rejections: Annotated[int, Field(ge=0, le=50)]
+    max_ingredients: Annotated[int, Field(ge=1, le=50)]
+    max_citations: Annotated[int, Field(ge=1, le=10)]
+
+
 class ArchiveSettings(Section):
     """Downloading the archive library's source files for an import (ADR-023).
 
@@ -595,6 +611,7 @@ class Settings(BaseSettings):
     rerank: RerankSettings
     agent: AgentSettings
     review: ReviewSettings
+    explain: ExplainSettings
     shopping: ShoppingSettings
     commerce: CommerceSettings
     kroger: KrogerSettings

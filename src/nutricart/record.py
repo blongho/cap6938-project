@@ -8,6 +8,7 @@ paces calls for the providers' free plans::
     uv run nox -s record -- --split dev     # model replies for the dev notes and demo notes
     uv run nox -s record -- conversations   # the agent's replies for the dev conversations
     uv run nox -s record -- conversations --only cv-001
+    uv run nox -s record -- explanations    # explanations of the demo scenarios' first plans
     uv run nox -s record -- nutrients       # FoodData Central foods for the nutrient table
 
 Each note's outcome is printed by note id only. The fixtures it writes contain responses,
@@ -48,7 +49,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     """
     parser = argparse.ArgumentParser(prog="nutricart.record", description=__doc__)
     parser.add_argument(
-        "target", nargs="?", choices=("intake", "conversations", "nutrients"), default="intake"
+        "target",
+        nargs="?",
+        choices=("intake", "conversations", "explanations", "nutrients"),
+        default="intake",
     )
     parser.add_argument("--split", choices=[*get_args(Split), "all"], default="dev")
     parser.add_argument("--only", action="append", default=[], help="a conversation id")
@@ -85,6 +89,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     split = None if args.split == "all" else args.split
     if args.target == "conversations":
         return _record_conversations(settings, split, frozenset(args.only))
+    if args.target == "explanations":
+        return _record_explanations(settings)
     data_dir = settings.resolve(settings.paths.data_dir)
     notes = [(note.id, note.note) for note in load_notes(data_dir, split)]
     if split != "test":
@@ -155,6 +161,33 @@ def _record_conversations(settings: Settings, split: Split | None, only: frozens
                 else:
                     sys.stdout.write(f"{conversation.id}: turn {number} had nothing to confirm\n")
                 sys.stdout.flush()
+    finally:
+        service.close()
+    return 1 if failures else 0
+
+
+def _record_explanations(settings: Settings) -> int:
+    """Plan each demo scenario and explain its first plan, recording the model's reply."""
+    data_dir = settings.resolve(settings.paths.data_dir)
+    service = NutriCartService(settings)
+    failures = 0
+    try:
+        for scenario in load_scenarios(data_dir):
+            result, view = service.start_session(scenario.note or "")
+            if view is None or result.status != "ok":
+                sys.stdout.write(f"scenario {scenario.id}: no plan to explain ({result.status})\n")
+                continue
+            try:
+                explanation = service.explain(view.id)
+            except ExternalServiceError as exc:
+                failures += 1
+                sys.stdout.write(f"scenario {scenario.id}: failed ({exc.code})\n")
+                continue
+            sys.stdout.write(
+                f"scenario {scenario.id}: recorded, {len(explanation.sentences)} sentence(s) "
+                f"kept, {len(explanation.dropped)} dropped\n"
+            )
+            sys.stdout.flush()
     finally:
         service.close()
     return 1 if failures else 0
