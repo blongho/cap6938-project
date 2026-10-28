@@ -31,6 +31,7 @@ from nutricart.evaluation.runner import (
     RunRequest,
     report,
     run,
+    run_ranking,
 )
 from nutricart.kg.loader import load_knowledge_graph
 from nutricart.kg.reasoner import KnowledgeGraphChecker
@@ -316,3 +317,36 @@ def test_a_reviewer_without_budget_leaves_the_dislike_and_fails(
     assert not graded.checks["approved"]
     assert graded.actions_to_approval is None
     assert not graded.success
+
+
+def test_the_ranking_run_scores_both_libraries_and_records_what_it_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = offline(tmp_path, monkeypatch)
+    path = run_ranking(settings, "dev")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    assert payload["split"] == "dev"
+    assert payload["settings_sha256"] == settings.fingerprint()
+    assert set(payload["file_sha256"]) >= {
+        "data/recipes/recipes.jsonl",
+        "data/recipes/archive/recipes.jsonl",
+        "data/benchmark/relevance.jsonl",
+        "data/benchmark/relevance_archive.jsonl",
+    }
+    scores = {
+        (library["library"], ranker["ranker"]): ranker
+        for library in payload["libraries"]
+        for ranker in library["rankers"]
+    }
+    assert set(scores) == {
+        (library, ranker) for library in ("project", "archive") for ranker in ("dense", "reranked")
+    }
+    for score in scores.values():
+        assert score["judged_notes"] == 10
+        assert 0 < score["scored_notes"] <= 10
+        assert 0.0 <= score["ndcg_at_10"] <= 1.0
+        assert 0.0 <= score["recall_at_20"] <= 1.0
+    # The reranker is what preferences reach: it must beat dense order where they are judged.
+    assert (
+        scores[("project", "reranked")]["ndcg_at_10"] > scores[("project", "dense")]["ndcg_at_10"]
+    )

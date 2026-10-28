@@ -24,16 +24,19 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
-from typing import Final
+from typing import Final, get_args
 
 from pydantic import JsonValue
 
 from nutricart import __version__
 from nutricart.benchmark import (
+    BENCHMARK_DIR,
+    RELEVANCE_FILES,
     load_conversations,
     load_gold_links,
     load_gold_profiles,
     load_notes,
+    load_relevance,
 )
 from nutricart.config import Settings
 from nutricart.domain.errors import CacheMiss, ConfigError
@@ -44,6 +47,7 @@ from nutricart.domain.models import (
     Expected,
     FieldCounts,
     GoldProfile,
+    LibraryName,
     NoteResult,
     Outcome,
     PlanResult,
@@ -54,6 +58,7 @@ from nutricart.domain.models import (
 )
 from nutricart.evaluation.linking import link_accuracy
 from nutricart.evaluation.metrics import run_metrics
+from nutricart.evaluation.ranking import RankerName, RankingScore, score_ranking
 from nutricart.evaluation.reviewer import ConversationPlayer
 from nutricart.evaluation.scoring import PlanScore, Scorer, profile_counts, supports
 from nutricart.kg.loader import load_knowledge_graph
@@ -62,9 +67,10 @@ from nutricart.middleware.nutrients import ManagedNutrients
 from nutricart.middleware.stack import build_fixture_store, build_invoker
 from nutricart.nutrition.hybrid import SIMILARITY_FILE, load_similarity
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table, units_by_ingredient
-from nutricart.recipes.library import RECIPES_FILE, load_recipes
+from nutricart.recipes.library import LIBRARY_INDEX, LIBRARY_RECIPES, RECIPES_FILE, load_recipes
 from nutricart.registry import create_nutrient_source
-from nutricart.service import NutriCartService
+from nutricart.retrieval.index import VECTORS_FILE, load_index
+from nutricart.service import NutriCartService, build_planner
 
 MANIFEST: Final = "run_manifest.json"
 METRICS: Final = "metrics.json"
@@ -294,6 +300,90 @@ def run_links(settings: Settings, split: Split) -> Path:
     path = directory / "links.json"
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return path
+
+
+def run_ranking(settings: Settings, split: Split) -> Path:
+    """Score the planner's ranking on each library's relevance judgments for the split.
+
+    Each library is ranked twice from the gold profiles: in dense order (ablation A3) and
+    reranked. Writes ``ranking.json`` with nDCG@10 and Recall@20, every note's scores, and
+    the commit, settings digest and file hashes behind them; returns its path.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    index_dir = settings.resolve(settings.paths.index_dir)
+    kg = load_knowledge_graph(settings.resolve(settings.paths.kg_dir))
+    table = load_nutrition_table(data_dir / NUTRITION_FILE)
+    gold = load_gold_profiles(data_dir)
+    splits = {note.id: note.split for note in load_notes(data_dir)}
+    profiles = {note_id: row.profile for note_id, row in gold.items() if row.profile is not None}
+    started = _now()
+    libraries: list[JsonValue] = []
+    files: list[Path] = [data_dir / NUTRITION_FILE]
+    for library in get_args(LibraryName):
+        judgments = [
+            row for row in load_relevance(data_dir, library) if splits[row.note_id] == split
+        ]
+        recipes_path = data_dir / LIBRARY_RECIPES[library]
+        recipes = {recipe.id: recipe for recipe in load_recipes(recipes_path)}
+        index = load_index(index_dir / LIBRARY_INDEX[library])
+        scores: list[RankingScore] = []
+        for ranker in get_args(RankerName):
+            ranked_settings = settings.model_copy(
+                update={
+                    "rerank": settings.rerank.model_copy(update={"enabled": ranker == "reranked"})
+                }
+            )
+            planner = build_planner(ranked_settings, kg, recipes, index, table)
+            scores.append(score_ranking(ranker, planner, judgments, profiles))
+        files.extend(
+            (
+                recipes_path,
+                data_dir / BENCHMARK_DIR / RELEVANCE_FILES[library],
+                index_dir / LIBRARY_INDEX[library] / VECTORS_FILE,
+            )
+        )
+        libraries.append({"library": library, "rankers": [_ranking(score) for score in scores]})
+    directory = (
+        settings.resolve(settings.paths.runs_dir) / f"ranking-{split}-{started:%Y%m%dT%H%M%SZ}"
+    )
+    directory.mkdir(parents=True, exist_ok=False)
+    hashes: dict[str, JsonValue] = dict(_hashes(settings.root, files))
+    payload: dict[str, JsonValue] = {
+        "split": split,
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "settings_sha256": settings.fingerprint(),
+        "file_sha256": hashes,
+        "libraries": libraries,
+    }
+    path = directory / "ranking.json"
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def _ranking(score: RankingScore) -> JsonValue:
+    return {
+        "ranker": score.ranker,
+        "judged_notes": score.judged,
+        "scored_notes": score.scored,
+        "ndcg_at_10": _rounded(score.ndcg),
+        "recall_at_20": _rounded(score.recall),
+        "notes": [
+            {
+                "note_id": note.note_id,
+                "ranked": note.ranked,
+                "relevant": note.relevant,
+                "ndcg_at_10": _rounded(note.ndcg),
+                "recall_at_20": _rounded(note.recall),
+            }
+            for note in score.notes
+        ],
+    }
+
+
+def _rounded(value: float | None) -> float | None:
+    return None if value is None else round(value, 4)
 
 
 def summary(rows: Sequence[tuple[RunManifest, RunMetrics]]) -> str:
