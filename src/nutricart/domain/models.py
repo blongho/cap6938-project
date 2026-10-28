@@ -650,6 +650,25 @@ class Explanation(FrozenModel):
     dropped: tuple[DroppedSentence, ...] = ()
 
 
+class GroundednessLabel(FrozenModel):
+    """A labeller's reading of one kept explanation sentence, claim by claim.
+
+    ``claims`` counts the separate statements the sentence makes; ``supported`` counts those
+    its cited facts establish on their own, comparisons and generalisations included.
+    """
+
+    note_id: NoteId
+    sentence: Annotated[int, Field(ge=1)]
+    claims: Annotated[int, Field(ge=1)]
+    supported: Annotated[int, Field(ge=0)]
+
+    @model_validator(mode="after")
+    def _supported_within_claims(self) -> Self:
+        if self.supported > self.claims:
+            raise ValueError("supported cannot exceed claims")
+        return self
+
+
 class DraftSentence(FrozenModel):
     """One sentence of the model's explanation, before the grounding check."""
 

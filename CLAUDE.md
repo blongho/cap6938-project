@@ -65,7 +65,23 @@ Run `lint types tests` before declaring any task done. Never claim that tests, b
   - Use LLM temperature 0.
   - Pin Hugging Face model revisions by commit hash.
 - **Dependencies:** add them with `uv add` only, and justify each new one. Copyleft or unknown licenses are not allowed in runtime dependencies.
-- **Commit messages:** suggest them in Conventional Commits format, but don't run them.
+- **Commit messages:** suggest them, but don't run them. Use this shape:
+
+  ```
+  feat(eval): ranking evaluation on both libraries
+
+  - Add nDCG@10 and Recall@20 per library, dense and reranked
+  - Add eval ranking subcommand writing ranking.json
+  ```
+
+  - The topic line is at most 50 characters, in Conventional Commits form
+    (`type(scope): summary`), with no trailing period.
+  - A blank line follows the topic.
+  - The body is a list of `- ` bullets, one per change. Every line is at most 72
+    characters, counting the `- `. Split a long item into two bullets rather than
+    wrapping it.
+  - No `Co-Authored-By` or other trailer.
+  - When showing the command, use single quotes: `git commit -m '...'`.
 
 ## Security
 

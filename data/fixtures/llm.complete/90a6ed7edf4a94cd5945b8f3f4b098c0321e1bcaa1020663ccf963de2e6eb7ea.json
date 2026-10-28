@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:06:36+00:00",
+  "request_sha256": "90a6ed7edf4a94cd5945b8f3f4b098c0321e1bcaa1020663ccf963de2e6eb7ea",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet with a target of 2800 kcal per day and no allergies or excluded foods.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes breakfast, lunch, dinner and snack for each of the 7 days.\",\"cites\":[\"P1\"]},{\"text\":\"All 28 planned recipes are tagged high‑protein, matching the client’s preference.\",\"cites\":[\"P2\"]},{\"text\":\"The average daily energy is 2710 kcal, which is 3.2% below the 2800 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of the target, with Monday at 2828 kcal and Wednesday at 2539 kcal.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to adjust meals so every day met the energy tolerance.\",\"cites\":[\"S1\",\"S1\"]},{\"text\":\"All recipes passed the final knowledge‑graph re‑check for allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected none of the recipes retrieved for this client.\",\"cites\":[\"X0\"]}]}",
+    "usage": {
+      "cost_usd": "0.00028755",
+      "tokens_in": 2726,
+      "tokens_out": 277
+    }
+  }
+}

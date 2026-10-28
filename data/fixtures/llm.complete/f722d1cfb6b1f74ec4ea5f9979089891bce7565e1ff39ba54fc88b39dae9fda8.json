@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:09:15+00:00",
+  "request_sha256": "f722d1cfb6b1f74ec4ea5f9979089891bce7565e1ff39ba54fc88b39dae9fda8",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a vegetarian diet and has a daily energy target of 2300 kcal, with each meal serving 4 people.\",\"cites\":[\"P1\"]},{\"text\":\"All planned recipes are vegetarian, contain no allergens, and have no excluded foods.\",\"cites\":[\"P1\",\"S1\"]},{\"text\":\"The plan includes breakfast, lunch and dinner for 7 days, meeting the client’s preference for quick meals.\",\"cites\":[\"P1\",\"P2\"]},{\"text\":\"The average daily energy is 2034 kcal, which is -1.7% of the target 2070 kcal and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, with Saturday at 1900 kcal and Sunday at 2186 kcal.\",\"cites\":[\"N3\"]},{\"text\":\"The planner performed one repair round to swap meals on days outside the energy tolerance before all days passed the check.\",\"cites\":[\"S4\"]},{\"text\":\"The knowledge‑graph check rejected 41 recipes, mainly because ingredients such as turkey, bacon, ham, sardines, salmon and chicken would violate the vegetarian diet.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"All 21 planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]}]}",
+    "usage": {
+      "cost_usd": "0.000286575",
+      "tokens_in": 2513,
+      "tokens_out": 327
+    }
+  }
+}

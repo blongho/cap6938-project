@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:05:56+00:00",
+  "request_sha256": "a3d713cd8301b494da1c32394e4661138a7dc962d06e1f89847642c6382350bb",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a gluten‑free diet and has a daily energy target of 1700 kcal, with each meal serving two people.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes breakfast, lunch and dinner for all seven days, meeting the client’s preference for quick meals.\",\"cites\":[\"P1\",\"P2\"]},{\"text\":\"The average daily energy is 1553 kcal, which is 1.5 % above the target of 1530 kcal and within the 10 % tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10 % of its target, ranging from 1474 kcal on Sunday to 1624 kcal on Monday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 61 recipes, mainly because they contained gluten or soybean ingredients.\",\"cites\":[\"X0\"]},{\"text\":\"Rejections included Overnight oats with berries, Cinnamon French toast, Whole wheat blueberry pancakes, Bean and egg breakfast burrito, Tofu scramble with spinach and Vegan overnight oats with banana and cinnamon.\",\"cites\":[\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"None of the rejected recipes were included in the final plan, so the plan contains only safe, compliant meals.\",\"cites\":[\"S1\"]}]}",
+    "usage": {
+      "cost_usd": "0.00029085",
+      "tokens_in": 2498,
+      "tokens_out": 345
+    }
+  }
+}

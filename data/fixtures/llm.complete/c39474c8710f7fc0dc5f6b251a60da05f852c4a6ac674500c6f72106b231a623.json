@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:00:35+00:00",
+  "request_sha256": "c39474c8710f7fc0dc5f6b251a60da05f852c4a6ac674500c6f72106b231a623",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The plan provides 980 kcal per person on average, which is 0.5% above the 975 kcal target and within the 10% energy tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of the target, with Monday at 938 kcal and Thursday at 1015 kcal.\",\"cites\":[\"N3\"]},{\"text\":\"The average daily protein is 62 g, fat 51 g and carbohydrate 75 g.\",\"cites\":[\"N1\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"No recipes were rejected by the knowledge‑graph check.\",\"cites\":[\"X0\"]},{\"text\":\"The client follows a low‑carbohydrate diet and the plan contains only low‑carb recipes.\",\"cites\":[\"P1\"]},{\"text\":\"The client has no allergies and excludes beet and olive, and none of the recipes contain these foods.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes lunch and dinner for seven days, meeting the client’s meal schedule.\",\"cites\":[\"P1\"]}]}",
+    "usage": {
+      "cost_usd": "0.0002163",
+      "tokens_in": 1808,
+      "tokens_out": 269
+    }
+  }
+}

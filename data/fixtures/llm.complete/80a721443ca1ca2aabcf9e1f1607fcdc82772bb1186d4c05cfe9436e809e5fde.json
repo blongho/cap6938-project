@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:08:15+00:00",
+  "request_sha256": "80a721443ca1ca2aabcf9e1f1607fcdc82772bb1186d4c05cfe9436e809e5fde",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet with a target of 2100 kcal a day per person, and each meal serves 2.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly dinner plan includes seven meals, one per day.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy is 741 kcal per person, which is +0.8% of the target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, with Wednesday at 669 kcal and Friday at 786 kcal.\",\"cites\":[\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected two recipes because they contained shrimp and crab, both crustacean shellfish allergens.\",\"cites\":[\"X0\",\"X1\",\"X2\"]},{\"text\":\"The plan contains no excluded foods and no preferences were specified, so all meals are acceptable.\",\"cites\":[\"P1\"]},{\"text\":\"The energy check for each day passed without a repair round, confirming the plan’s compliance.\",\"cites\":[\"S4\"]}]}",
+    "usage": {
+      "cost_usd": "0.000193875",
+      "tokens_in": 1453,
+      "tokens_out": 283
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:03:55+00:00",
+  "request_sha256": "1bb32f8e4f9b67f9a5c7b761b2d18acbcf516c6f032dd250c75121b8af207cf5",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet with a target of 1500 kcal per day and no allergies or excluded foods.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes 7 breakfasts, 7 lunches, 7 dinners and 7 snacks, each serving one person.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy is 1493 kcal, which is -0.5% of the target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of the target, ranging from 1424 kcal on Monday to 1568 kcal on Sunday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All 28 planned recipes passed the final knowledge‑graph re‑check for allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected none of the recipes retrieved for this client.\",\"cites\":[\"X0\"]},{\"text\":\"Fourteen of the 28 recipes carry the client’s preferred tags of salad or soup.\",\"cites\":[\"P2\"]},{\"text\":\"The plan respects the client’s preferences for salad and soup while meeting the energy target and allergy constraints.\",\"cites\":[\"P1\",\"P2\",\"S1\"]}]}",
+    "usage": {
+      "cost_usd": "0.00028905",
+      "tokens_in": 2694,
+      "tokens_out": 290
+    }
+  }
+}

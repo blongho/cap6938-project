@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:00:57+00:00",
+  "request_sha256": "57257aab1a4a6691d6f3ae256fbb115395cb3c7f395cd6387c8cedb682dedaff",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a vegetarian diet and has a daily energy target of 2000 kcal, with each meal serving 3 people.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes dinner on six days, each meal providing the specified calories, protein, fat, and carbohydrate amounts.\",\"cites\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\"]},{\"text\":\"The average daily energy from the plan is 718 kcal per person, which is 2.6% above the 700 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, ranging from 669 kcal on Monday to 764 kcal on Wednesday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to swap meals on days outside the energy tolerance before all days met the tolerance.\",\"cites\":[\"S1\",\"S1\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 37 recipes, mainly because they contained excluded foods or non‑vegetarian ingredients.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejected recipes include tofu stir‑fry due to soy sauce containing wheat, and steak salad because beef conflicts with the vegetarian diet.\",\"cites\":[\"X1\",\"X2\"]}]}",
+    "usage": {
+      "cost_usd": "0.000217425",
+      "tokens_in": 1567,
+      "tokens_out": 333
+    }
+  }
+}

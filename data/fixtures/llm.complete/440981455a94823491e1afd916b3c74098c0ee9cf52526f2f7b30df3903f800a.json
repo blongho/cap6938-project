@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:06:56+00:00",
+  "request_sha256": "440981455a94823491e1afd916b3c74098c0ee9cf52526f2f7b30df3903f800a",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a vegetarian diet and has a daily energy target of 1400 kcal, with each meal serving one person.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly plan includes breakfast and lunch for seven days, with no excluded foods and no specific preferences.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy from the plan is 792 kcal, which is 55% of the client’s 1400 kcal target and is +2.8% within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Daily energy totals range from 765 kcal on Saturday to 824 kcal on Wednesday, all within 10% of the target.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 34 recipes, mainly because they contained ingredients that violate the client’s vegetarian diet or allergy to egg.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejected recipes include Vegetable omelette with cheddar due to egg, Turkey and spinach scramble due to turkey, and Bacon, eggs and grilled tomato with toast due to bacon.\",\"cites\":[\"X1\",\"X2\",\"X3\"]},{\"text\":\"The plan’s recipes are all safe for the client’s egg allergy and vegetarian diet, and no recipe was excluded for other reasons.\",\"cites\":[\"S1\"]}]}",
+    "usage": {
+      "cost_usd": "0.0002511",
+      "tokens_in": 2028,
+      "tokens_out": 330
+    }
+  }
+}

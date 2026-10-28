@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:05:15+00:00",
+  "request_sha256": "63f7a7bac9a925a8678f8eae5318cc3757c3aaf0b4a33d36272c3847f3356faf",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a pescatarian diet and has a daily energy target of 2400 kcal, with each meal serving one person.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes lunch and dinner for seven days, meeting the client’s preference for high‑protein meals.\",\"cites\":[\"P1\",\"P2\"]},{\"text\":\"The average daily energy from the plan is 1536 kcal, which is 1.5% below the target of 1560 kcal and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy ranges from 1483 kcal on Saturday to 1593 kcal on Tuesday, all within 10% of the target.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to swap meals on days outside the energy tolerance before all days passed the tolerance check.\",\"cites\":[\"S1\",\"S1\"]},{\"text\":\"All 14 planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 40 recipes, mainly because they contained ingredients that violate the pescatarian diet or the client’s milk allergy.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"The rejected recipes included Cobb salad, Spinach and feta quiche, Turkey and avocado wrap, Steak salad with balsamic dressing, Spinach and mushroom frittata, and Greek salad with chickpeas.\",\"cites\":[\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]}]}",
+    "usage": {
+      "cost_usd": "0.000270525",
+      "tokens_in": 2107,
+      "tokens_out": 375
+    }
+  }
+}

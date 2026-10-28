@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:01:57+00:00",
+  "request_sha256": "3d70cb3b838658a037d4921a660c37c0f9ba7012fdf905ac08ee849dcab0e1d2",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a vegetarian diet and has a daily energy target of 1800 kcal, with each meal serving one person.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes dinner every day for seven days, with no allergies and the excluded food mushroom.\",\"cites\":[\"P1\"]},{\"text\":\"Four of the seven planned recipes are tagged as Italian, matching the client’s preference.\",\"cites\":[\"P1\",\"P2\"]},{\"text\":\"The average daily energy from the planned meals is 632 kcal, which is +0.3% of the target 630 kcal and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, ranging from 586 kcal on Friday to 669 kcal on Saturday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to swap meals on days outside the energy tolerance before all days met the target.\",\"cites\":[\"S1\",\"S4\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 30 recipes, including those containing chicken, mushroom, ground beef, turkey, shrimp, and beef, because they conflict with the vegetarian diet or the excluded mushroom.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]}]}",
+    "usage": {
+      "cost_usd": "0.00022815",
+      "tokens_in": 1662,
+      "tokens_out": 345
+    }
+  }
+}

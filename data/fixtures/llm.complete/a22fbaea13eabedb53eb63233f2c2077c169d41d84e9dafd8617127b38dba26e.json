@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:08:35+00:00",
+  "request_sha256": "a22fbaea13eabedb53eb63233f2c2077c169d41d84e9dafd8617127b38dba26e",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet and aims for 1900 kcal per day.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly plan includes lunch and dinner for seven days, each serving one person.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy is 1241 kcal, which is 0.5% above the target of 1235 kcal and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy ranges from 1181 kcal on Monday to 1349 kcal on Thursday, all within 10% of the target.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes meet the client’s omnivore diet, allergy to tree nuts, and have no excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected two recipes because they contain pesto, which includes pine nut, a tree nut allergen.\",\"cites\":[\"X0\",\"X1\",\"X2\"]}]}",
+    "usage": {
+      "cost_usd": "0.000213975",
+      "tokens_in": 1921,
+      "tokens_out": 233
+    }
+  }
+}

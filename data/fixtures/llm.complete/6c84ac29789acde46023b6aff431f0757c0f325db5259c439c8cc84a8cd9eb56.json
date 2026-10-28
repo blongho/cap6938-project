@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T17:59:55+00:00",
+  "request_sha256": "6c84ac29789acde46023b6aff431f0757c0f325db5259c439c8cc84a8cd9eb56",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a pescatarian diet and has a daily energy target of 2200 kcal.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly dinner plan includes seven meals, one per day.\",\"cites\":[\"P1\"]},{\"text\":\"Each dinner meal serves one person and provides between 435 and 572 kcal.\",\"cites\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\"]},{\"text\":\"The average daily energy from the plan is 766 kcal, which is 0.5% below the target of 770 kcal and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"All individual days are within 10% of their own target, with Sunday at 714 kcal and Thursday at 806 kcal.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to adjust meals that were outside the energy tolerance before all days met the requirement.\",\"cites\":[\"S1\",\"S4\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 18 recipes, including those containing beef, shrimp, chicken, turkey, pork, and ground beef, because they violate the pescatarian diet or the crustacean shellfish allergy.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]}]}",
+    "usage": {
+      "cost_usd": "0.000223875",
+      "tokens_in": 1621,
+      "tokens_out": 341
+    }
+  }
+}

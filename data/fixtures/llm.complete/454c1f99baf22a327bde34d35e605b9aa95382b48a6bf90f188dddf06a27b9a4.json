@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:01:16+00:00",
+  "request_sha256": "454c1f99baf22a327bde34d35e605b9aa95382b48a6bf90f188dddf06a27b9a4",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet and aims for 1700 kcal per day, with each meal serving two people.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly dinner plan provides 435 kcal per serving on Monday, 588 kcal on Tuesday, 536 kcal on Wednesday, 480 kcal on Thursday, 517 kcal on Friday, 506 kcal on Saturday, and 485 kcal on Sunday.\",\"cites\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\"]},{\"text\":\"The average daily energy from the planned meals is 593 kcal, which is 0.3% below the target of 595 kcal and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, with Wednesday at 536 kcal and Friday at 646 kcal being the lowest and highest respectively.\",\"cites\":[\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for the client’s allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 13 recipes, mainly because they contained soybean or soybean‑derived ingredients such as edamame, soy sauce, tofu, vegetable oil, mayonnaise, and tempeh.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"None of the rejected recipes were included in the final plan, ensuring no soybean allergens are present.\",\"cites\":[\"S1\"]},{\"text\":\"The plan meets the client’s dietary preferences, allergies, and energy target without any recipe being excluded for other reasons.\",\"cites\":[\"P1\",\"N1\"]}]}",
+    "usage": {
+      "cost_usd": "0.000236925",
+      "tokens_in": 1607,
+      "tokens_out": 388
+    }
+  }
+}

@@ -7,6 +7,7 @@
     uv run nox -s eval -- report
     uv run nox -s eval -- links --split dev     # the naive and hybrid linkers on gold links
     uv run nox -s eval -- ranking --split dev   # nDCG@10 and Recall@20 on both libraries
+    uv run nox -s eval -- groundedness --split dev   # the explanation labelling sheet
 
 ``run`` names the ablation after its config file (``A1.yaml`` is A1) and prints the run's
 directory. Progress goes to standard error by note id only, never note text.
@@ -22,7 +23,14 @@ from typing import Final, get_args
 from nutricart.config import load_settings
 from nutricart.domain.errors import ConfigError
 from nutricart.domain.models import Split
-from nutricart.evaluation.runner import RunRequest, report, run, run_links, run_ranking
+from nutricart.evaluation.runner import (
+    RunRequest,
+    report,
+    run,
+    run_groundedness,
+    run_links,
+    run_ranking,
+)
 from nutricart.observability.logging import configure_logging
 from nutricart.observability.redaction import Redactor
 
@@ -44,6 +52,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     links_parser.add_argument("--split", choices=get_args(Split), default="dev")
     ranking_parser = commands.add_parser("ranking", help="score the ranking on relevance")
     ranking_parser.add_argument("--split", choices=get_args(Split), default="dev")
+    sheet_parser = commands.add_parser("groundedness", help="write the labelling sheet")
+    sheet_parser.add_argument("--split", choices=get_args(Split), default="dev")
     args = parser.parse_args(argv)
 
     try:
@@ -58,6 +68,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "ranking":
             settings = load_settings(mode="offline")
             sys.stdout.write(f"{run_ranking(settings, args.split)}\n")
+            return 0
+        if args.command == "groundedness":
+            settings = load_settings(mode="offline")
+            sys.stdout.write(f"{run_groundedness(settings, args.split)}\n")
             return 0
         ablation = args.config.stem
         if not _ABLATION.match(ablation):

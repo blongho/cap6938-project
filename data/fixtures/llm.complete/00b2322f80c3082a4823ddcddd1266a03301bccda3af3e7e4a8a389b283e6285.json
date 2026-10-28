@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T17:59:35+00:00",
+  "request_sha256": "00b2322f80c3082a4823ddcddd1266a03301bccda3af3e7e4a8a389b283e6285",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a vegetarian diet and has a daily energy target of 2400 kcal.\",\"cites\":[\"P1\"]},{\"text\":\"The plan provides lunch and dinner on five days, each serving one portion.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy from the plan is 1550 kcal, which is -0.6% of the target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, ranging from 1512 kcal on Tuesday to 1595 kcal on Friday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes meet the client’s vegetarian diet and milk allergy, as verified by the knowledge‑graph re‑check.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 51 recipes, mainly because they contained non‑vegetarian ingredients or milk products.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejected recipes include Cobb salad, Shrimp and avocado salad, Tuna nicoise salad, Creamy tomato basil soup, Greek salad with chickpeas, and Salmon rice bowl with edamame.\",\"cites\":[\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"No recipes were rejected for excluded foods, as the client has none.\",\"cites\":[\"P1\"]}]}",
+    "usage": {
+      "cost_usd": "0.000228825",
+      "tokens_in": 1795,
+      "tokens_out": 314
+    }
+  }
+}

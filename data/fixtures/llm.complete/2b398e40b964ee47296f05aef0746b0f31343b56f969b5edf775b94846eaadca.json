@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:07:56+00:00",
+  "request_sha256": "2b398e40b964ee47296f05aef0746b0f31343b56f969b5edf775b94846eaadca",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a pescatarian diet and wants 1800 kcal per day, with each meal serving 3.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes 6 dinners, each serving 3, and the client has no excluded foods.\",\"cites\":[\"P1\"]},{\"text\":\"The plan meets the energy target, with an average of 624 kcal per person, which is -1.0% of the 630 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, ranging from 575 kcal on Tuesday to 653 kcal on Friday.\",\"cites\":[\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The client’s preferences for Greek, Mediterranean, and Spanish foods are represented, with 3 of the 6 recipes tagged accordingly.\",\"cites\":[\"P2\"]},{\"text\":\"The knowledge‑graph check rejected 18 recipes, mainly because they contained non‑pescatarian meats such as chicken, turkey, beef, pork, and lamb.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"None of the rejected recipes were included in the final plan, so the plan contains only safe, approved dishes.\",\"cites\":[\"S1\"]}]}",
+    "usage": {
+      "cost_usd": "0.00021675",
+      "tokens_in": 1566,
+      "tokens_out": 331
+    }
+  }
+}

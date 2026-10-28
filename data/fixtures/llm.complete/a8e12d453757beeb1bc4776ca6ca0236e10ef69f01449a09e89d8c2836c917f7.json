@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:02:55+00:00",
+  "request_sha256": "a8e12d453757beeb1bc4776ca6ca0236e10ef69f01449a09e89d8c2836c917f7",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a gluten‑free diet and has a daily energy target of 2400 kcal per person.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly plan provides lunch on five days and dinner on seven days, with each meal serving four people.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy from the plan is 1389 kcal, which is 56 % of the client’s 2400 kcal target and is +2.6 % above the target, within the 10 % tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10 % of its own target, ranging from 840 kcal on Sunday to 1716 kcal on Monday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round, swapping meals on days outside the energy tolerance, before all days met the tolerance.\",\"cites\":[\"S1\",\"N4\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 35 recipes for this client, mainly because they contained wheat or rye ingredients that violate the gluten‑free diet.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejected recipes include Tabbouleh with chickpeas, Spinach and feta quiche, Turkey and avocado wrap, Tuna salad sandwich, Tofu banh mi rice bowl, and Sardines on rye with tomato.\",\"cites\":[\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]}]}",
+    "usage": {
+      "cost_usd": "0.00025845",
+      "tokens_in": 1954,
+      "tokens_out": 373
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:07:15+00:00",
+  "request_sha256": "0f5d42ba2461712325386be0f9fc4a1c7b386b781b82658dd820170b372b521c",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet and wants 2100 kcal per day, with each meal serving 3 people.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes 7 dinners, one each day of the week.\",\"cites\":[\"P1\"]},{\"text\":\"All planned recipes are middle eastern, matching the client’s preference.\",\"cites\":[\"P1\",\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M7\"]},{\"text\":\"The average daily energy is 727 kcal, which is -1.1% of the 735 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy ranges from 678 kcal on Saturday to 771 kcal on Friday, all within 10% of the target.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected seven recipes because they contained fish or crustacean shellfish, which the client is allergic to.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"None of the rejected recipes were included in the final plan, so the plan contains no allergens for the client.\",\"cites\":[\"S1\"]}]}",
+    "usage": {
+      "cost_usd": "0.0002199",
+      "tokens_in": 1664,
+      "tokens_out": 317
+    }
+  }
+}

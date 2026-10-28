@@ -8,7 +8,7 @@ paces calls for the providers' free plans::
     uv run nox -s record -- --split dev     # model replies for the dev notes and demo notes
     uv run nox -s record -- conversations   # the agent's replies for the dev conversations
     uv run nox -s record -- conversations --only cv-001
-    uv run nox -s record -- explanations    # explanations of the demo scenarios' first plans
+    uv run nox -s record -- explanations    # first-plan explanations: scenarios, dev notes
     uv run nox -s record -- baseline --split dev   # the A0 baseline's week for each note
     uv run nox -s record -- nutrients       # FoodData Central foods for the nutrient table
     uv run nox -s record -- links           # the searches for every gold link's ingredient
@@ -102,7 +102,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.target == "conversations":
         return _record_conversations(settings, split, frozenset(args.only))
     if args.target == "explanations":
-        return _record_explanations(settings)
+        return _record_explanations(settings, split)
     if args.target == "baseline":
         return _record_baseline(settings, split)
     data_dir = settings.resolve(settings.paths.data_dir)
@@ -206,25 +206,33 @@ def _record_baseline(settings: Settings, split: Split | None) -> int:
     return 1 if failures else 0
 
 
-def _record_explanations(settings: Settings) -> int:
-    """Plan each demo scenario and explain its first plan, recording the model's reply."""
+def _record_explanations(settings: Settings, split: Split | None) -> int:
+    """Explain the first plan of each demo scenario and each note, recording the model's reply.
+
+    The notes' explanations are the ones whose sentences are labelled for groundedness
+    (``nox -s eval -- groundedness``). A note that does not plan ``ok`` has nothing to explain.
+    """
     data_dir = settings.resolve(settings.paths.data_dir)
+    notes = [
+        (f"scenario {scenario.id}", scenario.note or "") for scenario in load_scenarios(data_dir)
+    ]
+    notes += [(note.id, note.note) for note in load_notes(data_dir, split)]
     service = NutriCartService(settings)
     failures = 0
     try:
-        for scenario in load_scenarios(data_dir):
-            result, view = service.start_session(scenario.note or "")
+        for name, text in notes:
+            result, view = service.start_session(text)
             if view is None or result.status != "ok":
-                sys.stdout.write(f"scenario {scenario.id}: no plan to explain ({result.status})\n")
+                sys.stdout.write(f"{name}: no plan to explain ({result.status})\n")
                 continue
             try:
                 explanation = service.explain(view.id)
             except ExternalServiceError as exc:
                 failures += 1
-                sys.stdout.write(f"scenario {scenario.id}: failed ({exc.code})\n")
+                sys.stdout.write(f"{name}: failed ({exc.code})\n")
                 continue
             sys.stdout.write(
-                f"scenario {scenario.id}: recorded, {len(explanation.sentences)} sentence(s) "
+                f"{name}: recorded, {len(explanation.sentences)} sentence(s) "
                 f"kept, {len(explanation.dropped)} dropped\n"
             )
             sys.stdout.flush()

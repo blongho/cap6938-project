@@ -164,6 +164,29 @@ drift.
 - **Drafted with AI assistance; the author's review is pending** (see "Provenance and
   licence").
 
+### Groundedness labels
+
+- **Status: the sheet exists; labels are pending.** The metric is claim-level groundedness
+  of plan explanations on 30 plans (implementation plan §5.8, ADR-041). `uv run nox -s eval
+  -- groundedness --split dev` replays the recorded explanations of the first 30 dev notes
+  that plan `ok` and writes `sheet.csv`, one row per kept sentence, in its run directory.
+  The filled sheet is committed as `data/benchmark/groundedness.csv`.
+- **Labelled by a person.** Unlike the other files, these labels are not drafted with AI
+  assistance: the explanation's own model must not grade itself, and a second model would
+  share its blind spots.
+- **Protocol.** For each row, read the sentence against the cited facts shown beside it, and
+  only those.
+  - `claims`: how many separate statements the sentence makes. A number compared with a
+    target is one claim; "every meal passed the safety re-check and fits the target" is two.
+  - `supported`: how many of them the cited facts establish on their own. A comparison must
+    match the direction and size the fact states. A quantifier ("all", "every", "mainly",
+    "most") must be shown by the facts, not inferred from a few listed examples. Paraphrase
+    is fine; a fact true elsewhere in the plan but not cited does not count.
+  - `comment`: optional, for any claim not supported.
+- **What is reported.** Supported claims over all claims, with each note's own rate, beside
+  the post-check's drop counts by reason (`groundedness.json`). The model's name is
+  reported with it (ADR-041).
+
 ### Scripted conversations
 
 - **Structure.** Each conversation starts from a note that plans `ok` today. It gives the

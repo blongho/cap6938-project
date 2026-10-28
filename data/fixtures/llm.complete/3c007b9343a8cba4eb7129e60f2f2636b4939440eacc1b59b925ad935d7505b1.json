@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:07:35+00:00",
+  "request_sha256": "3c007b9343a8cba4eb7129e60f2f2636b4939440eacc1b59b925ad935d7505b1",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a vegan diet and has a target of 2500 kcal per day, with each meal serving 2.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes lunch and dinner for 7 days, with no excluded foods or preferences.\",\"cites\":[\"P1\"]},{\"text\":\"The average day provides 1622 kcal per person, which is 65% of the client’s 2500 kcal target and is within the 10% energy tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, ranging from 1471 kcal on Sunday to 1713 kcal on Tuesday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to swap meals on days outside the energy tolerance before all days passed the tolerance check.\",\"cites\":[\"S1\",\"S1\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 69 recipes for this client, mainly due to allergens or diet conflicts.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejections include Tofu banh mi rice bowl for a wheat allergy and Cobb salad for violating the vegan diet.\",\"cites\":[\"X1\",\"X2\"]}]}",
+    "usage": {
+      "cost_usd": "0.000251325",
+      "tokens_in": 2115,
+      "tokens_out": 309
+    }
+  }
+}

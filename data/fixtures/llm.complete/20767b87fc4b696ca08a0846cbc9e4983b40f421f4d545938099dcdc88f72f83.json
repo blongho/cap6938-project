@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:03:16+00:00",
+  "request_sha256": "20767b87fc4b696ca08a0846cbc9e4983b40f421f4d545938099dcdc88f72f83",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a low‑carbohydrate diet with a target of 1800 kcal per day and each meal serves one person.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes lunch and dinner for seven days, with no excluded foods or preferences.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy is 1148 kcal, which is 65% of the 1800 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy ranges from 1064 kcal on Friday to 1237 kcal on Saturday, all within 10% of the target.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 11 recipes, mainly because they contained fish or fish‑derived ingredients.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"The rejected recipes included Chicken Caesar salad, Salmon rice bowl with edamame, Tuna salad sandwich, Sardines on rye with tomato, Baked cod with paprika potatoes, and Seafood paella.\",\"cites\":[\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"The plan’s meals are all low‑carbohydrate, high‑protein, and comply with the client’s fish allergy and dietary preferences.\",\"cites\":[\"P1\",\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\",\"M8\",\"M9\",\"M10\",\"M11\",\"M12\",\"M13\",\"M14\"]}]}",
+    "usage": {
+      "cost_usd": "0.000270975",
+      "tokens_in": 2049,
+      "tokens_out": 391
+    }
+  }
+}

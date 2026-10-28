@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:01:36+00:00",
+  "request_sha256": "756e47d3868f66cb571023a1e94e12201030085eccad9e270ce1c06e88c28c52",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet with a target of 2000 kcal a day per person, and each meal serves 2.\",\"cites\":[\"P1\"]},{\"text\":\"All 21 planned recipes carry the client’s preferred tags mexican and quick.\",\"cites\":[\"P2\"]},{\"text\":\"The average day provides 1758 kcal per person, which is -2.3% of the 2000 kcal target and within the 10% energy tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its own target, ranging from 1692 kcal on Thursday to 1807 kcal on Wednesday.\",\"cites\":[\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected none of the recipes retrieved for this client.\",\"cites\":[\"X0\"]}]}",
+    "usage": {
+      "cost_usd": "0.0002361",
+      "tokens_in": 2240,
+      "tokens_out": 227
+    }
+  }
+}

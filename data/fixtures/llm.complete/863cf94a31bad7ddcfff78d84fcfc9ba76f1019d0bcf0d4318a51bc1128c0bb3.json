@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:06:15+00:00",
+  "request_sha256": "863cf94a31bad7ddcfff78d84fcfc9ba76f1019d0bcf0d4318a51bc1128c0bb3",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a low‑carbohydrate diet with a daily target of 2000 kcal per person, and each meal serves two people.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes breakfast, lunch and dinner for all seven days, with no allergies, excluded foods or preferences to consider.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy is 1752 kcal, which is 2.7% below the 1800 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, ranging from 1681 kcal on Wednesday to 1883 kcal on Thursday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to swap meals on days outside the energy tolerance before all days met the target.\",\"cites\":[\"S1\",\"N4\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected three recipes because they contained cauliflower, an excluded food.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\"]}]}",
+    "usage": {
+      "cost_usd": "0.000265575",
+      "tokens_in": 2409,
+      "tokens_out": 283
+    }
+  }
+}

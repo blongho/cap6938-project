@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:00:16+00:00",
+  "request_sha256": "cbc6b1de7c9f8dd8e945c0c2b814ca35f649f979b6739f0d6bdc6712b53703be",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a gluten‑free diet and has a daily energy target of 1900 kcal per person.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly plan includes breakfast on 7 days, lunch on 5 days and dinner on 7 days.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy from the plan is 1541 kcal, which is 81% of the client’s 1900 kcal target and is within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its own target, with Sunday at 1115 kcal and Wednesday at 1790 kcal.\",\"cites\":[\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 60 recipes for reasons such as containing gluten or egg, but none of the selected recipes were rejected.\",\"cites\":[\"X0\"]},{\"text\":\"The plan contains no foods that the client is allergic to, such as egg.\",\"cites\":[\"P1\"]},{\"text\":\"The plan contains no excluded foods, and all ingredients are gluten‑free.\",\"cites\":[\"P1\"]}]}",
+    "usage": {
+      "cost_usd": "0.00026535",
+      "tokens_in": 2374,
+      "tokens_out": 291
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:05:35+00:00",
+  "request_sha256": "6b7bda01b665590d808ad372fdf4cff73f3dd9d134126132e3f313dda8a8f8e7",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet and aims for 1900 kcal per day, with each meal serving 4 people.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes dinner for 7 days, each meal tagged as comfort food, and no allergens or excluded foods are present.\",\"cites\":[\"P1\",\"P2\"]},{\"text\":\"The average daily energy is 662 kcal, which is -0.4% of the 665 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy ranges from 616 kcal on Thursday to 720 kcal on Tuesday, all within 10% of the target.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to adjust meals that were outside the energy tolerance before all days met the target.\",\"cites\":[\"S1\",\"S1\"]},{\"text\":\"All seven planned recipes passed the final knowledge‑graph re‑check for allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected eight recipes because they contained the excluded foods eggplant or zucchini.\",\"cites\":[\"X0\"]},{\"text\":\"The rejected recipes included Turkey meatballs with zucchini, Eggplant parmesan, Spinach and zucchini lasagna, Pasta primavera, Roasted vegetable couscous with chickpeas, and Zucchini noodles with pesto chicken.\",\"cites\":[\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]}]}",
+    "usage": {
+      "cost_usd": "0.00022305",
+      "tokens_in": 1622,
+      "tokens_out": 338
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:04:55+00:00",
+  "request_sha256": "84f524d8f1911d8f6a2865e4c7cea9f70d0f97d132c2344c15ce8811ece6f74c",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a vegan diet and wants 1600 kcal per day, with each meal serving one person.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes dinner for all seven days.\",\"cites\":[\"P1\"]},{\"text\":\"Two of the seven recipes have tags that match the client’s preferred cuisines.\",\"cites\":[\"P2\"]},{\"text\":\"The average daily energy is 568 kcal, which is 1.4% above the 560 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of the target, ranging from 515 kcal on Saturday to 616 kcal on Monday.\",\"cites\":[\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for allergies, diet, and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 36 recipes, mainly because they contained ingredients that conflict with a vegan diet.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejected recipes include Cauliflower egg fried rice, Pork and cabbage stir‑fry, and Beef and broccoli, all rejected for containing non‑vegan ingredients.\",\"cites\":[\"X1\",\"X2\",\"X3\"]}]}",
+    "usage": {
+      "cost_usd": "0.000210375",
+      "tokens_in": 1657,
+      "tokens_out": 287
+    }
+  }
+}

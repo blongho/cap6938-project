@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:03:35+00:00",
+  "request_sha256": "6a0b79da9efe7aecdae5577ea32a01918bb336683f389e7f196360077c5469ae",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet and aims for 2600 kcal per day, with each meal serving 3 people.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes breakfast and dinner for all 7 days, with no excluded foods and no specific preferences.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy is 1508 kcal, which is 3.4% below the target of 1560 kcal and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy ranges from 1438 kcal on Saturday to 1617 kcal on Wednesday, all within 10% of the target.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"The planner performed one repair round to adjust meals that were outside the energy tolerance before all days met the target.\",\"cites\":[\"S4\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for the client’s wheat allergy, omnivore diet, and lack of excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 30 recipes, mainly because they contained wheat or wheat‑derived ingredients.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejected recipes include Bacon, eggs and grilled tomato with toast, Bean and egg breakfast burrito, and Whole wheat blueberry pancakes, all due to wheat allergens.\",\"cites\":[\"X1\",\"X2\",\"X5\"]}]}",
+    "usage": {
+      "cost_usd": "0.000253125",
+      "tokens_in": 2083,
+      "tokens_out": 323
+    }
+  }
+}

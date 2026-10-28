@@ -5,6 +5,8 @@
 Runs use committed fixtures offline, or a scripted model, so nothing touches the network.
 """
 
+import csv
+import io
 import json
 from pathlib import Path
 from typing import Any
@@ -31,6 +33,7 @@ from nutricart.evaluation.runner import (
     RunRequest,
     report,
     run,
+    run_groundedness,
     run_ranking,
 )
 from nutricart.kg.loader import load_knowledge_graph
@@ -350,3 +353,18 @@ def test_the_ranking_run_scores_both_libraries_and_records_what_it_read(
     assert (
         scores[("project", "reranked")]["ndcg_at_10"] > scores[("project", "dense")]["ndcg_at_10"]
     )
+
+
+def test_the_groundedness_sheet_lists_every_kept_sentence_of_30_explained_plans(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = offline(tmp_path, monkeypatch)
+    directory = run_groundedness(settings, "dev")
+    payload = json.loads((directory / "groundedness.json").read_text(encoding="utf-8"))
+    assert len(payload["notes"]) == 30
+    assert payload["notes_unrecorded"] == []
+    assert payload["model"] == settings.llm.model
+    rows = list(csv.DictReader(io.StringIO((directory / "sheet.csv").read_text("utf-8"))))
+    assert len(rows) == payload["sentences_kept"] > 0
+    assert {row["note_id"] for row in rows} <= set(payload["notes"])
+    assert all(row["cited_facts"] and not row["claims"] for row in rows)

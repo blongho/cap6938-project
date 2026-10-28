@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:04:16+00:00",
+  "request_sha256": "4233f123758260e80f70e98e23f524e9b6903eac96ce0462d7d60055bc17929e",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a vegetarian diet with a target of 2000 kcal a day per person, and each meal serves 2.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes breakfast, lunch and dinner for 7 days, with 21 planned recipes.\",\"cites\":[\"P1\"]},{\"text\":\"The average day gives 1808 kcal per person against a target of 1800 kcal, which is +0.5% and inside the 10% energy tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Every day is within 10% of its own target, with Monday at 1922 kcal and Saturday at 1717 kcal.\",\"cites\":[\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check against the client’s allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 50 recipes, including those containing bacon, turkey, sardines, ham, salmon and sesame oil, because they conflict with the vegetarian diet or sesame allergy.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"The plan respects the client’s preference for Indian cuisine, with 4 of the 21 recipes tagged as Indian.\",\"cites\":[\"P2\"]},{\"text\":\"None of the excluded foods are present in the plan, and no recipe was rejected for allergy or diet reasons.\",\"cites\":[\"P1\",\"S1\"]}]}",
+    "usage": {
+      "cost_usd": "0.000291525",
+      "tokens_in": 2547,
+      "tokens_out": 335
+    }
+  }
+}

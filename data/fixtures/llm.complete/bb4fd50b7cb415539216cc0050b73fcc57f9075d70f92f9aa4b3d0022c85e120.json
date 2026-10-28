@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:02:35+00:00",
+  "request_sha256": "bb4fd50b7cb415539216cc0050b73fcc57f9075d70f92f9aa4b3d0022c85e120",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows a pescatarian diet and has a daily energy target of 1700 kcal per person, with each meal serving two people.\",\"cites\":[\"P1\"]},{\"text\":\"The plan includes breakfast, lunch and dinner for all seven days, meeting the client’s preference for Greek, Mediterranean and Spanish cuisine.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy from the plan is 1530 kcal per person, which is 0.0% below the 10% tolerance of the target 1700 kcal.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its own target, ranging from 1423 kcal on Friday to 1678 kcal on Monday.\",\"cites\":[\"N3\"]},{\"text\":\"All 21 planned recipes passed the final knowledge‑graph re‑check for allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected 46 recipes, including those containing egg, turkey, bacon, chicken, mayonnaise and beef, because they violate the client’s allergy or pescatarian diet.\",\"cites\":[\"X0\",\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"None of the excluded foods or allergens appear in the approved recipes, ensuring the plan respects the client’s egg allergy.\",\"cites\":[\"P1\"]},{\"text\":\"The plan’s recipes are tagged with preferences such as Greek, Mediterranean and Spanish, and no recipe is excluded by preference ranking.\",\"cites\":[\"P2\"]}]}",
+    "usage": {
+      "cost_usd": "0.000293775",
+      "tokens_in": 2533,
+      "tokens_out": 346
+    }
+  }
+}

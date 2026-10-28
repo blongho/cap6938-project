@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:08:55+00:00",
+  "request_sha256": "e18abea22f88de7224df1fc453274eca8994409327eea941a8803084cfdfccf7",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"sentences\":[{\"text\":\"The client follows an omnivore diet and aims for 1600 kcal per day, with each meal serving two people.\",\"cites\":[\"P1\"]},{\"text\":\"The weekly plan includes breakfast, lunch and dinner for all seven days.\",\"cites\":[\"P1\"]},{\"text\":\"The average daily energy is 1430 kcal, which is -0.7% of the 1440 kcal target and within the 10% tolerance.\",\"cites\":[\"N1\"]},{\"text\":\"Each day’s energy is within 10% of its target, ranging from 1304 kcal on Friday to 1525 kcal on Thursday.\",\"cites\":[\"N2\",\"N3\"]},{\"text\":\"All planned recipes passed the final knowledge‑graph re‑check for allergies, diet and excluded foods.\",\"cites\":[\"S1\"]},{\"text\":\"The knowledge‑graph check rejected nine recipes because they contained the excluded ingredient cilantro.\",\"cites\":[\"X0\"]},{\"text\":\"Examples of rejected recipes include Black bean breakfast tacos, Huevos rancheros, Tofu banh mi rice bowl, Shrimp and avocado salad, Quinoa and black bean salad and Peanut noodle salad.\",\"cites\":[\"X1\",\"X2\",\"X3\",\"X4\",\"X5\",\"X6\"]},{\"text\":\"No recipe in the plan contains the excluded food cilantro or olive, and no allergies are present.\",\"cites\":[\"P1\"]}]}",
+    "usage": {
+      "cost_usd": "0.0002808",
+      "tokens_in": 2492,
+      "tokens_out": 313
+    }
+  }
+}

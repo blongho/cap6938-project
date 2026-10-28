@@ -39,12 +39,13 @@ from nutricart.benchmark import (
     load_relevance,
 )
 from nutricart.config import Settings
-from nutricart.domain.errors import CacheMiss, ConfigError
+from nutricart.domain.errors import CacheMiss, ConfigError, ExternalServiceError
 from nutricart.domain.models import (
     AblationId,
     BenchmarkNote,
     ConversationResult,
     Expected,
+    Explanation,
     FieldCounts,
     GoldProfile,
     LibraryName,
@@ -56,6 +57,7 @@ from nutricart.domain.models import (
     RunMetrics,
     Split,
 )
+from nutricart.evaluation.groundedness import PLANS, drop_counts, render_sheet
 from nutricart.evaluation.linking import link_accuracy
 from nutricart.evaluation.metrics import run_metrics
 from nutricart.evaluation.ranking import RankerName, RankingScore, score_ranking
@@ -384,6 +386,83 @@ def _ranking(score: RankingScore) -> JsonValue:
 
 def _rounded(value: float | None) -> float | None:
     return None if value is None else round(value, 4)
+
+
+def run_groundedness(settings: Settings, split: Split) -> Path:
+    """Write the labelling sheet for the explanations of the split's first passing plans.
+
+    Notes are taken in file order; each that plans ``ok`` has its first plan explained from
+    the recorded reply, until :data:`PLANS` are explained. Writes ``sheet.csv`` (one row per
+    kept sentence, label columns empty), ``explanations.jsonl`` and ``groundedness.json``
+    with the drop counts, the model, the prompt hashes and the commit; returns the directory.
+
+    Raises:
+        ConfigError: Fewer than :data:`PLANS` passing plans have a recorded explanation.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    started = _now()
+    service = NutriCartService(settings)
+    explained: list[tuple[str, Explanation]] = []
+    not_ok: list[JsonValue] = []
+    unrecorded: list[JsonValue] = []
+    try:
+        for note in load_notes(data_dir, split):
+            if len(explained) == PLANS:
+                break
+            result, view = service.start_session(note.note)
+            if view is None or result.status != "ok":
+                not_ok.append(note.id)
+                continue
+            try:
+                explained.append((note.id, service.explain(view.id)))
+            except ExternalServiceError:
+                unrecorded.append(note.id)
+        prompts = dict(service.prompt_hashes())
+    finally:
+        service.close()
+    if len(explained) < PLANS:
+        raise ConfigError(
+            f"Only {len(explained)} passing plans could be explained; {PLANS} are needed.",
+            errors={
+                "explanations": [
+                    f"{len(unrecorded)} have no recorded explanation. Run `uv run nox -s "
+                    f"record -- explanations --split {split}` with the live keys."
+                ]
+            },
+        )
+    directory = (
+        settings.resolve(settings.paths.runs_dir) / f"groundedness-{split}-{started:%Y%m%dT%H%M%SZ}"
+    )
+    directory.mkdir(parents=True, exist_ok=False)
+    (directory / "sheet.csv").write_text(render_sheet(explained), encoding="utf-8")
+    (directory / "explanations.jsonl").write_text(
+        "".join(
+            json.dumps({"note_id": note_id, "explanation": item.model_dump(mode="json")}) + "\n"
+            for note_id, item in explained
+        ),
+        encoding="utf-8",
+    )
+    prompt_hashes: dict[str, JsonValue] = dict(prompts)
+    payload: dict[str, JsonValue] = {
+        "split": split,
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "settings_sha256": settings.fingerprint(),
+        "mode": settings.mode,
+        "provider": settings.llm.provider,
+        "model": settings.llm.model,
+        "prompts": prompt_hashes,
+        "notes": [note_id for note_id, _ in explained],
+        "notes_not_ok": not_ok,
+        "notes_unrecorded": unrecorded,
+        "sentences_kept": sum(len(item.sentences) for _, item in explained),
+        "sentences_dropped": dict(drop_counts(item for _, item in explained)),
+    }
+    (directory / "groundedness.json").write_text(
+        json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+    )
+    return directory
 
 
 def summary(rows: Sequence[tuple[RunManifest, RunMetrics]]) -> str:
