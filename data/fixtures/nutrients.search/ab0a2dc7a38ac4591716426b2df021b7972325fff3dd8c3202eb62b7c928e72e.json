@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:11+00:00",
+  "request_sha256": "ab0a2dc7a38ac4591716426b2df021b7972325fff3dd8c3202eb62b7c928e72e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Edamame, frozen, prepared",
+        "fdc_id": 168411
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Edamame, frozen, prepared",
+        "fdc_id": 2758981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Edamame, frozen, unprepared",
+        "fdc_id": 168410
+      }
+    ],
+    "query": "Edamame"
+  }
+}

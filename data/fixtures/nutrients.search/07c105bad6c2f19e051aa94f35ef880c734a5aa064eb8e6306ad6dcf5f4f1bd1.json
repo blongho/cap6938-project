@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:44+00:00",
+  "request_sha256": "07c105bad6c2f19e051aa94f35ef880c734a5aa064eb8e6306ad6dcf5f4f1bd1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg custards, dry mix, prepared with 2% milk",
+        "fdc_id": 168787
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, rice, dry mix, prepared with 2% milk",
+        "fdc_id": 169611
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, tapioca, dry mix, prepared with 2% milk",
+        "fdc_id": 169612
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rennin, chocolate, dry mix, prepared with 2% milk",
+        "fdc_id": 168789
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rennin, vanilla, dry mix, prepared with 2% milk",
+        "fdc_id": 168790
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Flan, caramel custard, dry mix, prepared with 2% milk",
+        "fdc_id": 169621
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, evaporated, 2% fat, with added vitamin A and vitamin D",
+        "fdc_id": 171302
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, banana, dry mix, instant, prepared with 2% milk",
+        "fdc_id": 167588
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, banana, dry mix, regular, prepared with 2% milk",
+        "fdc_id": 167589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, chocolate, dry mix, instant, prepared with 2% milk",
+        "fdc_id": 167998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, chocolate, dry mix, regular, prepared with 2% milk",
+        "fdc_id": 168780
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, lemon, dry mix, instant, prepared with 2% milk",
+        "fdc_id": 168786
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, vanilla, dry mix, regular, prepared with 2% milk",
+        "fdc_id": 168788
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, instant, prepared with 2% milk",
+        "fdc_id": 168781
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, regular, prepared with 2% milk",
+        "fdc_id": 169615
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, reduced fat, fluid, 2% milkfat, with added nonfat milk solids and vitamin A and vitamin D",
+        "fdc_id": 170870
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, reduced fat, fluid, 2% milkfat, with added nonfat milk solids, without added vitamin A",
+        "fdc_id": 172193
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cornbread, dry mix, prepared with 2% milk, 80% margarine, and eggs",
+        "fdc_id": 174909
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cornbread, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 174910
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 174927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dessert topping, powdered, 1.5 ounce prepared with 1/2 cup milk",
+        "fdc_id": 170866
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "French toast, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 174998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+        "fdc_id": 171267
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+        "fdc_id": 746778
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, blueberry, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 172768
+      }
+    ],
+    "query": "2% milk"
+  }
+}

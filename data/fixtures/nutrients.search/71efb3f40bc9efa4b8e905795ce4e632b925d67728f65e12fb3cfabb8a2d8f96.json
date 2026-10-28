@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:31+00:00",
+  "request_sha256": "71efb3f40bc9efa4b8e905795ce4e632b925d67728f65e12fb3cfabb8a2d8f96",
+  "response": {
+    "candidates": [],
+    "query": "fusilli"
+  }
+}

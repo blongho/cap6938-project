@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:40:32+00:00",
+  "request_sha256": "73ccf5a70ad79b6914d70b645c68c3fe50a36016af8ab8eca1ce3dd280a798da",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Lentils, dry",
+        "fdc_id": 2644283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, raw",
+        "fdc_id": 172420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, raw",
+        "fdc_id": 168427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, pink or red, raw",
+        "fdc_id": 174284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, French Lentil",
+        "fdc_id": 171577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, brown",
+        "fdc_id": 168833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, with salt",
+        "fdc_id": 168551
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, lentil with ham, canned, ready-to-serve",
+        "fdc_id": 171549
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, hash browns",
+        "fdc_id": 169025
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, brown",
+        "fdc_id": 1104812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown, dry",
+        "fdc_id": 171565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Hash Brown",
+        "fdc_id": 173298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice flour, brown",
+        "fdc_id": 168898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 172421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, without salt",
+        "fdc_id": 168428
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas and brown rice",
+        "fdc_id": 169865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, boston brown, canned",
+        "fdc_id": 174907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CHICK-FIL-A, hash browns",
+        "fdc_id": 170304
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown instant, dry",
+        "fdc_id": 171588
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, brown rice chips",
+        "fdc_id": 173155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, hash brown, home-prepared",
+        "fdc_id": 170036
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetable and brown rice, strained",
+        "fdc_id": 169864
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Brown (0% moisture)",
+        "fdc_id": 747433
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, Hash Brown Rounds",
+        "fdc_id": 172078
+      }
+    ],
+    "query": "brown lentils"
+  }
+}

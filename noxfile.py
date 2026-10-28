@@ -139,8 +139,13 @@ def eval(session: nox.Session) -> None:  # noqa: A001 - the session's documented
 
 @nox.session
 def index(session: nox.Session) -> None:
-    """Embed every recipe and planning query into data/index/. Downloads the pinned model once."""
+    """Embed every recipe and planning query into data/index/. Downloads the pinned model once.
+
+    Then precompute the hybrid linker's similarities from the recorded nutrient searches.
+    """
     session.run("python", "-m", "nutricart.retrieval.index", *session.posargs)
+    session.run("python", "-m", "nutricart.retrieval.index", "--library", "archive")
+    session.run("python", "-m", "nutricart.nutrition.similarity")
 
 
 @nox.session

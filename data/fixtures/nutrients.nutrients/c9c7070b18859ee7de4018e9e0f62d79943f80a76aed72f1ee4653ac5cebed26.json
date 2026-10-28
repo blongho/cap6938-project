@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:29:15+00:00",
+  "request_sha256": "c9c7070b18859ee7de4018e9e0f62d79943f80a76aed72f1ee4653ac5cebed26",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Turkey, mechanically deboned, from turkey frames, raw",
+    "fdc_id": 171504,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "15.96",
+      "kcal": "201.0",
+      "protein_g": "13.29"
+    },
+    "portions": [
+      {
+        "amount": "0.5",
+        "gram_weight": "227.0",
+        "unit": "lb"
+      }
+    ]
+  }
+}

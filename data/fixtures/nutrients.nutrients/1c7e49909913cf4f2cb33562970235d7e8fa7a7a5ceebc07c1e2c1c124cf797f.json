@@ -1,0 +1,17 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:31:03+00:00",
+  "request_sha256": "1c7e49909913cf4f2cb33562970235d7e8fa7a7a5ceebc07c1e2c1c124cf797f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sauce, white, thin, prepared-from-recipe, with butter",
+    "fdc_id": 174542,
+    "per_100g": {
+      "carb_g": "8.29",
+      "fat_g": "2.56",
+      "kcal": "72.0",
+      "protein_g": "3.95"
+    },
+    "portions": []
+  }
+}

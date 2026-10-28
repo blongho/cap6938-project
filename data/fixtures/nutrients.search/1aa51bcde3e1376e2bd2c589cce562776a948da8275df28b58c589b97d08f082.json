@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:05+00:00",
+  "request_sha256": "1aa51bcde3e1376e2bd2c589cce562776a948da8275df28b58c589b97d08f082",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds",
+        "fdc_id": 170567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, almond",
+        "fdc_id": 171031
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, provolone, sliced",
+        "fdc_id": 2647440
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Ham, sliced, restaurant",
+        "fdc_id": 746952
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Luncheon slices, meatless",
+        "fdc_id": 169066
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Salami, hard, sliced",
+        "fdc_id": 2759005
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond butter, creamy",
+        "fdc_id": 2262074
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, nougat, with almonds",
+        "fdc_id": 169060
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond paste",
+        "fdc_id": 170160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds, blanched",
+        "fdc_id": 170568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheddar, sharp, sliced",
+        "fdc_id": 170899
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lunchmeat, chicken breast, sliced",
+        "fdc_id": 2759004
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peaches, frozen, sliced, sweetened",
+        "fdc_id": 169116
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pepperoni, beef and pork, sliced",
+        "fdc_id": 2759006
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepperoni, beef and pork, sliced",
+        "fdc_id": 174575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Strawberries, frozen, sweetened, sliced",
+        "fdc_id": 168174
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey breast, sliced, prepackaged",
+        "fdc_id": 172941
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate, with almonds",
+        "fdc_id": 168754
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sugar-coated almonds",
+        "fdc_id": 170656
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, almonds, whole, raw",
+        "fdc_id": 2346393
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lunchmeat, ham, black forest, sliced",
+        "fdc_id": 2759002
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lunchmeat, roast beef, sliced, prepackaged",
+        "fdc_id": 2759003
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lunchmeat, turkey, oven roasted, sliced",
+        "fdc_id": 2759001
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond milk, unsweetened, plain, refrigerated",
+        "fdc_id": 2257045
+      }
+    ],
+    "query": "sliced almonds"
+  }
+}

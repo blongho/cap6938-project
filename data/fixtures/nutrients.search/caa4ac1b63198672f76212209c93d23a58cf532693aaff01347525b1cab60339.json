@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:49:39+00:00",
+  "request_sha256": "caa4ac1b63198672f76212209c93d23a58cf532693aaff01347525b1cab60339",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Shallots, raw",
+        "fdc_id": 170499
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shallots, freeze-dried",
+        "fdc_id": 170082
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Shallots, bulb, peeled, root removed, raw",
+        "fdc_id": 2727586
+      }
+    ],
+    "query": "shallots"
+  }
+}

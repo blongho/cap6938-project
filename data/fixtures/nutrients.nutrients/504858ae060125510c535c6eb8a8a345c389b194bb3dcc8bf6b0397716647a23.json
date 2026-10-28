@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:08:19+00:00",
+  "request_sha256": "504858ae060125510c535c6eb8a8a345c389b194bb3dcc8bf6b0397716647a23",
+  "response": {
+    "data_type": "Foundation",
+    "description": "Flour, almond",
+    "fdc_id": 2261420,
+    "per_100g": {
+      "carb_g": "16.24925",
+      "fat_g": "50.23",
+      "kcal": "577.62536",
+      "protein_g": "26.24375"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "RACC"
+      }
+    ]
+  }
+}

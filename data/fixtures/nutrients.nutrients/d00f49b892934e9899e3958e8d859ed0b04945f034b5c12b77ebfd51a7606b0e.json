@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:16:23+00:00",
+  "request_sha256": "d00f49b892934e9899e3958e8d859ed0b04945f034b5c12b77ebfd51a7606b0e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Dates, deglet noor",
+    "fdc_id": 171726,
+    "per_100g": {
+      "carb_g": "75.03",
+      "fat_g": "0.39",
+      "kcal": "282.0",
+      "protein_g": "2.45"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "147.0",
+        "unit": "cup, chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "7.1",
+        "unit": "date, pitted"
+      }
+    ]
+  }
+}

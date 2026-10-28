@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:29:23+00:00",
+  "request_sha256": "644c62942f6c1e14a5fdedeee198b252c1a558fabd08001bc6c2a441e39981b3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Turnips, raw",
+    "fdc_id": 170465,
+    "per_100g": {
+      "carb_g": "6.43",
+      "fat_g": "0.1",
+      "kcal": "28.0",
+      "protein_g": "0.9"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "122.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "130.0",
+        "unit": "cup, cubes"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "65.0",
+        "unit": "cup, cubes"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "61.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "183.0",
+        "unit": "large"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:18:19+00:00",
+  "request_sha256": "61c956906ac6490369f8a4d5d4e0bc8b1fd5c3d7f9c66da276ecffba8b006fc2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown, dry",
+        "fdc_id": 171565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, CAMPBELL'S, chicken",
+        "fdc_id": 171600
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, chicken, dry",
+        "fdc_id": 171567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, mushroom, canned",
+        "fdc_id": 171170
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, turkey, dry",
+        "fdc_id": 171569
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey and gravy, frozen",
+        "fdc_id": 171500
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, au jus, canned",
+        "fdc_id": 171168
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, au jus, dry",
+        "fdc_id": 171169
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown instant, dry",
+        "fdc_id": 171588
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, instant beef, dry",
+        "fdc_id": 171589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, instant turkey, dry",
+        "fdc_id": 171590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, mushroom, dry, powder",
+        "fdc_id": 171171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, onion, dry, mix",
+        "fdc_id": 171172
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, pork, dry, powder",
+        "fdc_id": 171173
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, unspecified type, dry",
+        "fdc_id": 171570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salisbury steak with gravy, frozen",
+        "fdc_id": 168965
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, beef, canned, ready-to-serve",
+        "fdc_id": 171564
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, turkey, canned, ready-to-serve",
+        "fdc_id": 171568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, chicken, canned or bottled, ready-to-serve",
+        "fdc_id": 171566
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, HEINZ Home Style, classic chicken",
+        "fdc_id": 174072
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, HEINZ Home Style, savory beef",
+        "fdc_id": 171599
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, meat or poultry, low sodium, prepared",
+        "fdc_id": 171598
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HUNGRY MAN, Salisbury Steak With Gravy, frozen, unprepared",
+        "fdc_id": 169782
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BANQUET, Salisbury Steak With Gravy, family size, frozen, unprepared",
+        "fdc_id": 169783
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Grits, Redeye Gravy & Country Ham flavor, dry",
+        "fdc_id": 172992
+      }
+    ],
+    "query": "Gravy"
+  }
+}

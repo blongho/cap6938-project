@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:52+00:00",
+  "request_sha256": "1c498d86182ed08fca48c1b8b9d30708ecc6a3303f520e91e66199c55a8e75b2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Sweetened condensed milk",
+        "fdc_id": 2758990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, canned, condensed, sweetened",
+        "fdc_id": 171275
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Tomato Soup, condensed",
+        "fdc_id": 174547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cheese, canned, condensed",
+        "fdc_id": 171541
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, minestrone, canned, condensed",
+        "fdc_id": 171153
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, onion, canned, condensed",
+        "fdc_id": 171551
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, canned, condensed",
+        "fdc_id": 172882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Chicken Noodle Soup, condensed",
+        "fdc_id": 171556
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Cream of Mushroom Soup, condensed",
+        "fdc_id": 172901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, bean with frankfurters, canned, condensed",
+        "fdc_id": 171143
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, bean with pork, canned, condensed",
+        "fdc_id": 171142
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef mushroom, canned, condensed",
+        "fdc_id": 171175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef noodle, canned, condensed",
+        "fdc_id": 171539
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, black bean, canned, condensed",
+        "fdc_id": 171141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth, canned, condensed",
+        "fdc_id": 171542
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken gumbo, canned, condensed",
+        "fdc_id": 171147
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken mushroom, canned, condensed",
+        "fdc_id": 174522
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken noodle, canned, condensed",
+        "fdc_id": 171543
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken vegetable, canned, condensed",
+        "fdc_id": 171149
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken with rice, canned, condensed",
+        "fdc_id": 171545
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chili beef, canned, condensed",
+        "fdc_id": 171150
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of asparagus, canned, condensed",
+        "fdc_id": 171537
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of celery, canned, condensed",
+        "fdc_id": 171540
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of chicken, canned, condensed",
+        "fdc_id": 171146
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of mushroom, canned, condensed",
+        "fdc_id": 171155
+      }
+    ],
+    "query": "condensed milk"
+  }
+}

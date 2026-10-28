@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:15:23+00:00",
+  "request_sha256": "9acbecb177092184cd6c61ceadd70ed8b828f24698da8eacd46b5b9f29b5d155",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberries, raw",
+        "fdc_id": 171722
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cranberries, dried, sweetened",
+        "fdc_id": 2758976
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry juice, unsweetened",
+        "fdc_id": 168117
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cranberry juice cocktail",
+        "fdc_id": 173214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry juice cocktail, bottled",
+        "fdc_id": 171903
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry sauce, canned, sweetened",
+        "fdc_id": 173961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry-orange relish, canned",
+        "fdc_id": 173962
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Cranberry (0% moisture)",
+        "fdc_id": 747437
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, OCEAN SPRAY, Light Cranberry",
+        "fdc_id": 174148
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry juice cocktail, frozen concentrate",
+        "fdc_id": 173653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, cranberry (roman), mature seeds, canned",
+        "fdc_id": 173737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, cranberry (roman), mature seeds, raw",
+        "fdc_id": 175189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, cranberry-apple juice drink, bottled",
+        "fdc_id": 174140
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, cranberry-apricot juice drink, bottled",
+        "fdc_id": 174142
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, cranberry-grape juice drink, bottled",
+        "fdc_id": 171902
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, OCEAN SPRAY, Diet Cranberry Juice",
+        "fdc_id": 171896
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, OCEAN SPRAY, Ruby Red cranberry",
+        "fdc_id": 174856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, OCEAN SPRAY, White Cranberry Peach",
+        "fdc_id": 174149
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberries, wild, bush, raw (Alaska Native)",
+        "fdc_id": 169804
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry sauce, jellied, canned, OCEAN SPRAY",
+        "fdc_id": 167804
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry sauce, whole, canned, OCEAN SPRAY",
+        "fdc_id": 167803
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, OCEAN SPRAY, Light Cranberry, Concord Grape",
+        "fdc_id": 174150
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry juice cocktail, frozen concentrate, prepared with water",
+        "fdc_id": 173654
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cranberry juice, not fortified, from concentrate, shelf stable",
+        "fdc_id": 2003594
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry, low bush or lingenberry, raw (Alaska Native)",
+        "fdc_id": 169805
+      }
+    ],
+    "query": "Cranberry"
+  }
+}

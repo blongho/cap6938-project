@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:26+00:00",
+  "request_sha256": "d41cd2f76a5ee520a4bda91c5c31a3c60252b16f148d5d025bee1903374a1f12",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Stew, dumpling with mutton (Navajo)",
+    "fdc_id": 168042,
+    "per_100g": {
+      "carb_g": "8.03",
+      "fat_g": "3.78",
+      "kcal": "101.0",
+      "protein_g": "8.71"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "308.0",
+        "unit": "serving"
+      }
+    ]
+  }
+}

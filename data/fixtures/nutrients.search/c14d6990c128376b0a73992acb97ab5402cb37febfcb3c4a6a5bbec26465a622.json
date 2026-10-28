@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:49:56+00:00",
+  "request_sha256": "c14d6990c128376b0a73992acb97ab5402cb37febfcb3c4a6a5bbec26465a622",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Chai, soymilk",
+        "fdc_id": 173776
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Chocolate, soymilk",
+        "fdc_id": 173770
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Coffee, soymilk",
+        "fdc_id": 175224
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Mocha, soymilk",
+        "fdc_id": 173777
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Nog, soymilk",
+        "fdc_id": 173775
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plain, soymilk",
+        "fdc_id": 175218
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Unsweetened, soymilk",
+        "fdc_id": 175223
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Vanilla, soymilk",
+        "fdc_id": 175219
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk, chocolate, unfortified",
+        "fdc_id": 174293
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Light Chocolate, soymilk",
+        "fdc_id": 173773
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Light Plain, soymilk",
+        "fdc_id": 173771
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Light Vanilla, soymilk",
+        "fdc_id": 173772
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plus Fiber, soymilk",
+        "fdc_id": 175222
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Very Vanilla, soymilk",
+        "fdc_id": 173774
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk (All flavors), enhanced",
+        "fdc_id": 173765
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk, original and vanilla, unfortified",
+        "fdc_id": 172446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plus for Bone Health, soymilk",
+        "fdc_id": 175221
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plus Omega-3 DHA, soymilk",
+        "fdc_id": 175220
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk, chocolate, with added calcium, vitamins A and D",
+        "fdc_id": 174295
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA, Vitasoy Light Vanilla Soymilk",
+        "fdc_id": 175214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk, chocolate, nonfat, with added calcium, vitamins A and D",
+        "fdc_id": 175217
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk, original and vanilla, with added calcium, vitamins A and D",
+        "fdc_id": 172456
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA, Vitasoy Organic Classic Original Soymilk",
+        "fdc_id": 175213
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vitasoy USA, Vitasoy Organic Creamy Original Soymilk",
+        "fdc_id": 175212
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk (All flavors), lowfat, with added calcium, vitamins A and D",
+        "fdc_id": 173769
+      }
+    ],
+    "query": "soymilk"
+  }
+}

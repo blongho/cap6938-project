@@ -1,0 +1,923 @@
+{
+  "allspice": [
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "almond": [
+    "cup",
+    "g",
+    "tsp"
+  ],
+  "almond_extract": [
+    "tsp"
+  ],
+  "almond_flour": [
+    "g"
+  ],
+  "anchovy": [
+    "piece"
+  ],
+  "anchovy_butter": [
+    "g"
+  ],
+  "apple": [
+    "cup",
+    "g",
+    "piece"
+  ],
+  "apple_cider": [
+    "ml"
+  ],
+  "apple_cider_vinegar": [
+    "tbsp"
+  ],
+  "apple_sauce": [
+    "cup"
+  ],
+  "arrowroot": [
+    "g",
+    "tsp"
+  ],
+  "artichoke": [
+    "g",
+    "piece"
+  ],
+  "asparagus": [
+    "can",
+    "piece"
+  ],
+  "bacon": [
+    "g",
+    "piece",
+    "slice"
+  ],
+  "baking_powder": [
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "baking_soda": [
+    "g",
+    "piece",
+    "pinch",
+    "tbsp",
+    "tsp"
+  ],
+  "bamboo_shoots": [
+    "cup"
+  ],
+  "barley": [
+    "cup",
+    "g"
+  ],
+  "bay_leaf": [
+    "piece"
+  ],
+  "beef": [
+    "cup",
+    "g",
+    "piece",
+    "slice"
+  ],
+  "beef_broth": [
+    "ml"
+  ],
+  "beer": [
+    "ml",
+    "tbsp"
+  ],
+  "beet": [
+    "piece",
+    "slice"
+  ],
+  "bell_pepper": [
+    "piece"
+  ],
+  "black_beans": [
+    "ml"
+  ],
+  "black_pepper": [
+    "cup",
+    "g",
+    "piece",
+    "pinch",
+    "tsp"
+  ],
+  "brandy": [
+    "cup",
+    "ml",
+    "piece",
+    "tbsp"
+  ],
+  "bread": [
+    "cup",
+    "slice"
+  ],
+  "bread_dough": [
+    "cup",
+    "g",
+    "ml",
+    "piece"
+  ],
+  "breadcrumbs": [
+    "cup",
+    "ml",
+    "piece",
+    "tbsp"
+  ],
+  "brown_sauce": [
+    "ml"
+  ],
+  "brown_sugar": [
+    "cup",
+    "g",
+    "tbsp",
+    "tsp"
+  ],
+  "brussels_sprouts": [
+    "piece"
+  ],
+  "buckwheat": [
+    "cup"
+  ],
+  "buckwheat_flour": [
+    "cup"
+  ],
+  "butter": [
+    "cup",
+    "g",
+    "ml",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "buttermilk": [
+    "cup",
+    "ml"
+  ],
+  "cabbage": [
+    "ml",
+    "piece"
+  ],
+  "candied_peel": [
+    "cup",
+    "g",
+    "piece",
+    "tbsp"
+  ],
+  "canned_tomatoes": [
+    "ml"
+  ],
+  "caraway_seed": [
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "carrot": [
+    "cup",
+    "g",
+    "piece",
+    "slice"
+  ],
+  "cauliflower": [
+    "piece"
+  ],
+  "cayenne": [
+    "g",
+    "pinch",
+    "tsp"
+  ],
+  "celeriac": [
+    "cup",
+    "piece"
+  ],
+  "celery": [
+    "cup",
+    "g",
+    "ml",
+    "piece",
+    "tsp"
+  ],
+  "celery_salt": [
+    "tsp"
+  ],
+  "celery_seed": [
+    "tsp"
+  ],
+  "cheese": [
+    "cup",
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "chestnut": [
+    "cup"
+  ],
+  "chicken": [
+    "cup",
+    "g",
+    "ml",
+    "piece"
+  ],
+  "chicken_broth": [
+    "cup",
+    "ml"
+  ],
+  "chicken_fat": [
+    "tbsp"
+  ],
+  "chili_pepper": [
+    "piece",
+    "tsp"
+  ],
+  "chocolate": [
+    "cup",
+    "g",
+    "piece",
+    "tbsp"
+  ],
+  "cinnamon": [
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "clove": [
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "cocoa_powder": [
+    "cup",
+    "tbsp"
+  ],
+  "coconut": [
+    "cup",
+    "g",
+    "piece",
+    "tbsp"
+  ],
+  "coconut_oil": [
+    "tbsp"
+  ],
+  "coffee": [
+    "cup"
+  ],
+  "consomme": [
+    "ml"
+  ],
+  "coriander_seed": [
+    "g",
+    "piece",
+    "tbsp"
+  ],
+  "corn": [
+    "can",
+    "ml",
+    "piece"
+  ],
+  "cornmeal": [
+    "cup",
+    "ml",
+    "piece",
+    "tbsp"
+  ],
+  "cornstarch": [
+    "cup",
+    "g",
+    "tbsp",
+    "tsp"
+  ],
+  "crab": [
+    "cup",
+    "piece"
+  ],
+  "cracker": [
+    "cup",
+    "piece"
+  ],
+  "cracker_crumbs": [
+    "cup",
+    "piece",
+    "tbsp"
+  ],
+  "cranberry": [
+    "cup"
+  ],
+  "crawfish": [
+    "piece"
+  ],
+  "cream": [
+    "cup",
+    "ml",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "cream_of_tartar": [
+    "tbsp",
+    "tsp"
+  ],
+  "cucumber": [
+    "piece"
+  ],
+  "currant": [
+    "cup",
+    "g",
+    "piece",
+    "tbsp"
+  ],
+  "currant_jelly": [
+    "tbsp"
+  ],
+  "curry_powder": [
+    "g",
+    "tbsp"
+  ],
+  "date": [
+    "cup",
+    "g"
+  ],
+  "dripping": [
+    "cup",
+    "g",
+    "tbsp"
+  ],
+  "duck": [
+    "piece"
+  ],
+  "egg": [
+    "cup",
+    "g",
+    "piece"
+  ],
+  "egg_white": [
+    "piece"
+  ],
+  "egg_yolk": [
+    "piece"
+  ],
+  "fava_beans": [
+    "piece"
+  ],
+  "fig": [
+    "cup",
+    "g",
+    "piece"
+  ],
+  "fish": [
+    "g",
+    "ml",
+    "piece"
+  ],
+  "fish_stock": [
+    "cup"
+  ],
+  "flounder": [
+    "piece"
+  ],
+  "garlic": [
+    "clove",
+    "piece"
+  ],
+  "ghee": [
+    "g"
+  ],
+  "ginger": [
+    "cup",
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "goose": [
+    "piece"
+  ],
+  "gravy": [
+    "cup",
+    "ml"
+  ],
+  "green_beans": [
+    "cup",
+    "ml",
+    "tbsp"
+  ],
+  "haddock": [
+    "g"
+  ],
+  "ham": [
+    "cup",
+    "g",
+    "piece",
+    "slice",
+    "tbsp"
+  ],
+  "herring": [
+    "piece"
+  ],
+  "hominy": [
+    "cup",
+    "ml",
+    "piece",
+    "tbsp"
+  ],
+  "honey": [
+    "cup",
+    "ml"
+  ],
+  "hot_sauce": [
+    "piece"
+  ],
+  "isinglass": [
+    "g"
+  ],
+  "jam": [
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "ketchup": [
+    "tbsp",
+    "tsp"
+  ],
+  "lamb": [
+    "g",
+    "ml",
+    "piece"
+  ],
+  "lard": [
+    "cup",
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "leek": [
+    "piece"
+  ],
+  "lemon": [
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "lemon_extract": [
+    "tbsp",
+    "tsp"
+  ],
+  "lentil": [
+    "g",
+    "ml"
+  ],
+  "lettuce": [
+    "piece"
+  ],
+  "lima_beans": [
+    "cup",
+    "ml"
+  ],
+  "lobster": [
+    "g",
+    "piece"
+  ],
+  "mace": [
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "marjoram": [
+    "piece"
+  ],
+  "mayonnaise": [
+    "piece"
+  ],
+  "meat": [
+    "cup",
+    "g"
+  ],
+  "meat_stock": [
+    "cup",
+    "ml",
+    "piece"
+  ],
+  "milk": [
+    "cup",
+    "ml",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "mint": [
+    "piece",
+    "tbsp"
+  ],
+  "mixed_herbs": [
+    "piece"
+  ],
+  "mixed_spice": [
+    "tbsp"
+  ],
+  "molasses": [
+    "cup",
+    "g",
+    "ml",
+    "tbsp",
+    "tsp"
+  ],
+  "mushroom": [
+    "can",
+    "cup",
+    "g",
+    "piece"
+  ],
+  "mushroom_ketchup": [
+    "piece"
+  ],
+  "mustard": [
+    "tbsp",
+    "tsp"
+  ],
+  "mustard_seed": [
+    "tbsp",
+    "tsp"
+  ],
+  "mutton": [
+    "g",
+    "piece"
+  ],
+  "nutmeg": [
+    "g",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "oats": [
+    "cup",
+    "g",
+    "ml",
+    "tbsp"
+  ],
+  "okra": [
+    "can",
+    "ml"
+  ],
+  "olive_oil": [
+    "tbsp"
+  ],
+  "onion": [
+    "cup",
+    "g",
+    "piece",
+    "slice",
+    "tbsp",
+    "tsp"
+  ],
+  "orange": [
+    "g",
+    "ml",
+    "piece",
+    "tbsp"
+  ],
+  "orange_extract": [
+    "tsp"
+  ],
+  "orange_flower_water": [
+    "ml",
+    "piece",
+    "tbsp"
+  ],
+  "oxtail": [
+    "piece"
+  ],
+  "oyster": [
+    "ml",
+    "piece"
+  ],
+  "oyster_liquor": [
+    "ml",
+    "tbsp"
+  ],
+  "paprika": [
+    "pinch",
+    "tsp"
+  ],
+  "parmigiano_reggiano": [
+    "g",
+    "tbsp"
+  ],
+  "parsley": [
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "pasta": [
+    "cup",
+    "g",
+    "piece"
+  ],
+  "peanut": [
+    "cup"
+  ],
+  "pear": [
+    "g"
+  ],
+  "peas": [
+    "can",
+    "cup",
+    "ml",
+    "tbsp"
+  ],
+  "pickle": [
+    "ml",
+    "piece"
+  ],
+  "pineapple": [
+    "can",
+    "piece"
+  ],
+  "pork": [
+    "g"
+  ],
+  "port_wine": [
+    "ml"
+  ],
+  "potato": [
+    "cup",
+    "g",
+    "ml",
+    "piece",
+    "tbsp"
+  ],
+  "powdered_sugar": [
+    "cup",
+    "g",
+    "ml",
+    "tbsp"
+  ],
+  "prune": [
+    "g"
+  ],
+  "rabbit": [
+    "piece"
+  ],
+  "raisin": [
+    "cup",
+    "g",
+    "piece"
+  ],
+  "raspberry": [
+    "cup"
+  ],
+  "rice": [
+    "cup",
+    "g",
+    "ml",
+    "piece",
+    "tbsp"
+  ],
+  "rice_flour": [
+    "g",
+    "ml"
+  ],
+  "rum": [
+    "ml"
+  ],
+  "rye_bread": [
+    "slice"
+  ],
+  "rye_flour": [
+    "cup"
+  ],
+  "saffron": [
+    "piece"
+  ],
+  "sago": [
+    "g"
+  ],
+  "salmon": [
+    "can",
+    "cup",
+    "g",
+    "piece"
+  ],
+  "salt": [
+    "g",
+    "piece",
+    "pinch",
+    "tbsp",
+    "tsp"
+  ],
+  "salt_pork": [
+    "g",
+    "piece",
+    "slice"
+  ],
+  "sardine": [
+    "piece"
+  ],
+  "sausage": [
+    "piece"
+  ],
+  "scallion": [
+    "piece",
+    "tbsp"
+  ],
+  "scallop": [
+    "ml"
+  ],
+  "semolina": [
+    "g"
+  ],
+  "shallot": [
+    "piece"
+  ],
+  "sherry": [
+    "ml",
+    "piece"
+  ],
+  "shortening": [
+    "cup",
+    "piece",
+    "tbsp"
+  ],
+  "shrimp": [
+    "g",
+    "piece"
+  ],
+  "sorrel": [
+    "piece"
+  ],
+  "sour_cream": [
+    "cup",
+    "ml"
+  ],
+  "spinach": [
+    "ml",
+    "piece"
+  ],
+  "split_peas": [
+    "cup",
+    "g",
+    "ml"
+  ],
+  "sponge_cake": [
+    "piece"
+  ],
+  "suet": [
+    "cup",
+    "g",
+    "slice"
+  ],
+  "sugar": [
+    "cup",
+    "g",
+    "ml",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "sweet_potato": [
+    "cup",
+    "piece",
+    "tbsp"
+  ],
+  "sweetbread": [
+    "g",
+    "piece"
+  ],
+  "swiss_cheese": [
+    "g"
+  ],
+  "tapioca": [
+    "cup",
+    "g",
+    "tbsp"
+  ],
+  "tea": [
+    "cup"
+  ],
+  "thyme": [
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "tomato": [
+    "can",
+    "cup",
+    "ml",
+    "piece"
+  ],
+  "tomato_sauce": [
+    "ml"
+  ],
+  "tongue": [
+    "g",
+    "tbsp"
+  ],
+  "truffle": [
+    "g",
+    "piece"
+  ],
+  "turkey": [
+    "piece"
+  ],
+  "turmeric": [
+    "tsp"
+  ],
+  "turnip": [
+    "cup",
+    "piece",
+    "slice"
+  ],
+  "vanilla_extract": [
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "veal": [
+    "cup",
+    "g",
+    "ml",
+    "piece"
+  ],
+  "venison": [
+    "cup",
+    "slice"
+  ],
+  "vermicelli": [
+    "g"
+  ],
+  "vinaigrette": [
+    "piece"
+  ],
+  "vinegar": [
+    "cup",
+    "ml",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "walnut": [
+    "cup",
+    "g"
+  ],
+  "water": [
+    "cup",
+    "ml",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "water_chestnut": [
+    "cup"
+  ],
+  "wheat_bran": [
+    "cup",
+    "ml"
+  ],
+  "wheat_flour": [
+    "cup",
+    "g",
+    "ml",
+    "piece",
+    "tbsp",
+    "tsp"
+  ],
+  "white_beans": [
+    "cup",
+    "ml"
+  ],
+  "white_pepper": [
+    "g",
+    "piece",
+    "pinch"
+  ],
+  "white_sauce": [
+    "cup",
+    "ml",
+    "piece"
+  ],
+  "wine": [
+    "cup",
+    "ml",
+    "piece"
+  ],
+  "worcestershire_sauce": [
+    "pinch",
+    "tsp"
+  ],
+  "yeast": [
+    "cup",
+    "g",
+    "ml",
+    "piece",
+    "tbsp",
+    "tsp"
+  ]
+}

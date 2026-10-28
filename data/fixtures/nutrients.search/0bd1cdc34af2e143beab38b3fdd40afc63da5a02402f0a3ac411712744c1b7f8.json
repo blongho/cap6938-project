@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:35:23+00:00",
+  "request_sha256": "0bd1cdc34af2e143beab38b3fdd40afc63da5a02402f0a3ac411712744c1b7f8",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Chia seeds, dry, raw",
+        "fdc_id": 2710819
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, chia seeds, dried",
+        "fdc_id": 170554
+      }
+    ],
+    "query": "chia"
+  }
+}

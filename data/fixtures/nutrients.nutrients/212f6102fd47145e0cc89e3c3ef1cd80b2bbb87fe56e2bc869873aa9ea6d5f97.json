@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:22+00:00",
+  "request_sha256": "212f6102fd47145e0cc89e3c3ef1cd80b2bbb87fe56e2bc869873aa9ea6d5f97",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Stew, hominy with mutton (Navajo)",
+    "fdc_id": 168043,
+    "per_100g": {
+      "carb_g": "9.38",
+      "fat_g": "2.06",
+      "kcal": "83.0",
+      "protein_g": "6.71"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "411.0",
+        "unit": "serving"
+      }
+    ]
+  }
+}

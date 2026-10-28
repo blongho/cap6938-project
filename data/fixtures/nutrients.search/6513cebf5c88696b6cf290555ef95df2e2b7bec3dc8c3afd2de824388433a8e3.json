@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:47+00:00",
+  "request_sha256": "6513cebf5c88696b6cf290555ef95df2e2b7bec3dc8c3afd2de824388433a8e3",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, canned, red, ripe, diced",
+        "fdc_id": 333281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spanish rice mix, dry mix, prepared (with canola/vegetable oil blend or diced tomatoes and margarine)",
+        "fdc_id": 169777
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apples, dices, toddler",
+        "fdc_id": 173511
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peaches, dices, toddler",
+        "fdc_id": 171349
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, pears, dices, toddler",
+        "fdc_id": 171342
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas, dices, toddler",
+        "fdc_id": 170940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, green beans, dices, toddler",
+        "fdc_id": 172273
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato powder",
+        "fdc_id": 170461
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, roma",
+        "fdc_id": 1999634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with tomato tidbits",
+        "fdc_id": 170463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, diced, light and dark meat, seasoned",
+        "fdc_id": 171102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+        "fdc_id": 170051
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, puree, canned",
+        "fdc_id": 2685582
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 170501
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 2685581
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, grape, raw",
+        "fdc_id": 321360
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, green, raw",
+        "fdc_id": 170456
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, orange, raw",
+        "fdc_id": 170502
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, sun-dried",
+        "fdc_id": 168567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, yellow, raw",
+        "fdc_id": 170096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, canned, packed in tomato juice, no salt added",
+        "fdc_id": 170138
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Tomato Soup, condensed",
+        "fdc_id": 174547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, bacon and tomato",
+        "fdc_id": 167704
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, steak, tomato based",
+        "fdc_id": 171825
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, canned, condensed",
+        "fdc_id": 172882
+      }
+    ],
+    "query": "diced tomatoes"
+  }
+}

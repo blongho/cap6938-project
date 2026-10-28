@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:30:31+00:00",
+  "request_sha256": "b01d714d4b1520d3b7eef02ae4be7c241f8ffa852a4e4690e4f5717770ff6336",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Water, bottled, non-carbonated, NAYA",
+    "fdc_id": 173657,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.0",
+      "kcal": "0.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "29.6",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

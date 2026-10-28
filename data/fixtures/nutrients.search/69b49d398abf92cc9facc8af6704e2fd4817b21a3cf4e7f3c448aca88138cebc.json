@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:27:35+00:00",
+  "request_sha256": "69b49d398abf92cc9facc8af6704e2fd4817b21a3cf4e7f3c448aca88138cebc",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, sponge, commercially prepared",
+        "fdc_id": 172706
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, snack cakes, creme-filled, sponge",
+        "fdc_id": 174943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, sponge, prepared from recipe",
+        "fdc_id": 172707
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, snack cakes, creme-filled, chocolate with frosting",
+        "fdc_id": 174942
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, fudge, cake-type (includes trolley cakes)",
+        "fdc_id": 174951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, cheese",
+        "fdc_id": 172699
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, fruit",
+        "fdc_id": 174937
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, corn cakes",
+        "fdc_id": 168857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, popcorn, cakes",
+        "fdc_id": 167550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice cake, cracker (include hain mini rice cakes)",
+        "fdc_id": 168107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, angelfood, commercially prepared",
+        "fdc_id": 172694
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, cheesecake, commercially prepared",
+        "fdc_id": 172711
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, fruitcake, commercially prepared",
+        "fdc_id": 174939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, gingerbread, dry mix",
+        "fdc_id": 172701
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, snack cakes, not chocolate, with icing or filling, low-fat, with added fiber",
+        "fdc_id": 171839
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, snack cakes, creme-filled, chocolate with frosting, low-fat, with added fiber",
+        "fdc_id": 174082
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, angelfood, dry mix, prepared",
+        "fdc_id": 172695
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, cherry fudge with chocolate frosting",
+        "fdc_id": 174933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, gingerbread, prepared from recipe",
+        "fdc_id": 172702
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, yellow, enriched, dry mix",
+        "fdc_id": 174947
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, yellow, light, dry mix",
+        "fdc_id": 173244
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, yellow, unenriched, dry mix",
+        "fdc_id": 175055
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, cake, enriched",
+        "fdc_id": 169723
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, boston cream pie, commercially prepared",
+        "fdc_id": 172696
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, creme-filled with chocolate frosting",
+        "fdc_id": 174936
+      }
+    ],
+    "query": "Sponge cake"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:29:31+00:00",
+  "request_sha256": "8adbb74df59967bc580d8a164b44d8b786ccade1da036c57f5a31899f0037023",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Veal, ground, raw",
+    "fdc_id": 175290,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "13.06",
+      "kcal": "197.0",
+      "protein_g": "18.58"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:19+00:00",
+  "request_sha256": "da269be8f5096d6bea1f16c501e346bdcfd2be6c60edd2b75b6567d2d9e56968",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat flour, whole-groat",
+        "fdc_id": 170687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat groats, roasted, cooked",
+        "fdc_id": 170686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat groats, roasted, dry",
+        "fdc_id": 170685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat",
+        "fdc_id": 170286
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, buckwheat",
+        "fdc_id": 2512374
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Buckwheat, whole grain",
+        "fdc_id": 2512378
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, buckwheat, dry mix, incomplete",
+        "fdc_id": 172774
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat",
+        "fdc_id": 167967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat, unsalted",
+        "fdc_id": 170251
+      }
+    ],
+    "query": "buckwheat groats"
+  }
+}

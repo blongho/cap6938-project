@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:47+00:00",
+  "request_sha256": "b6a0e996f2df56cbf426960b90bf50be85b3f8171b0116379a345ae7a77793c3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, herring, Atlantic, kippered",
+    "fdc_id": 173668,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "12.37",
+      "kcal": "217.0",
+      "protein_g": "24.58"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz, boneless"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "cubic inch, boneless"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "65.0",
+        "unit": "fillet, large (7\" x 2-1/4\" x 1/4\")"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "fillet, small (2-3/8\" x 1-3/8\" x 1/4\")"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "40.0",
+        "unit": "fillet, medium (5\" x 1-3/4\" x 1/4\")"
+      }
+    ]
+  }
+}

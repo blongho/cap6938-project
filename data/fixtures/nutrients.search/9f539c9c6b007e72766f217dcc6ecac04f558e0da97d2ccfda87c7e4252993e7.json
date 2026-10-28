@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:48:32+00:00",
+  "request_sha256": "9f539c9c6b007e72766f217dcc6ecac04f558e0da97d2ccfda87c7e4252993e7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetarian fillets",
+        "fdc_id": 169068
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, salmon",
+        "fdc_id": 172343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, fan fillet, raw",
+        "fdc_id": 174476
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, flat fillet, raw",
+        "fdc_id": 174478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, raw",
+        "fdc_id": 173688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, smoked",
+        "fdc_id": 173687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chum, raw",
+        "fdc_id": 173689
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, pink, raw",
+        "fdc_id": 175138
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, sockeye, raw",
+        "fdc_id": 173691
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, fan fillet, cooked, broiled",
+        "fdc_id": 174477
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, Homestyle Chicken Fillet Sandwich",
+        "fdc_id": 170723
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, Atlantic, farmed, raw",
+        "fdc_id": 175167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, Atlantic, wild, raw",
+        "fdc_id": 173686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, coho, farmed, raw",
+        "fdc_id": 173715
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, coho, wild, raw",
+        "fdc_id": 175136
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salmon nuggets, breaded, frozen, heated",
+        "fdc_id": 173721
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salmon nuggets, cooked as purchased, unheated",
+        "fdc_id": 173722
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, fish fillet, battered or breaded, fried",
+        "fdc_id": 169024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, biscuit, with crispy chicken fillet",
+        "fdc_id": 173268
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, salmon, Atlantic, farm raised, raw",
+        "fdc_id": 2684441
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, cooked, dry heat",
+        "fdc_id": 171999
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, smoked, (lox), regular",
+        "fdc_id": 171985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chum, cooked, dry heat",
+        "fdc_id": 172000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chum, dried (Alaska Native)",
+        "fdc_id": 168054
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, Salmon, Chum, raw (Alaska Native)",
+        "fdc_id": 168046
+      }
+    ],
+    "query": "salmon fillets"
+  }
+}

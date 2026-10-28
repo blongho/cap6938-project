@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:17:07+00:00",
+  "request_sha256": "5af540fd6dd9d9f81f4e45e019f38e4fcd07aa27f45a84d8c35fbcbb2ca804aa",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Egg, yolk, raw, fresh",
+    "fdc_id": 172184,
+    "per_100g": {
+      "carb_g": "3.59",
+      "fat_g": "26.54",
+      "kcal": "322.0",
+      "protein_g": "15.86"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "243.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:15:03+00:00",
+  "request_sha256": "44b821f7b77ad745ec630b84c10180ef81df1c7f17c01f6a1bd011856994fa4a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cracker, meal",
+    "fdc_id": 172750,
+    "per_100g": {
+      "carb_g": "80.9",
+      "fat_g": "1.7",
+      "kcal": "383.0",
+      "protein_g": "9.3"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "115.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:41:07+00:00",
+  "request_sha256": "2731661247d919c6c9336009a38defa4ae168e501cf83dd1eade18a7b9642076",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, hazelnuts or filberts",
+        "fdc_id": 170581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, hazelnuts or filberts, blanched",
+        "fdc_id": 170582
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, hazelnuts or filberts, raw",
+        "fdc_id": 2515375
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, hazelnuts or filberts, dry roasted, without salt added",
+        "fdc_id": 170583
+      }
+    ],
+    "query": "filberts"
+  }
+}

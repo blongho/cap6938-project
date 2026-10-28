@@ -12,6 +12,7 @@ import pytest
 from nutricart.domain.errors import ConfigError
 from nutricart.kg.loader import load_knowledge_graph
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
+from nutricart.nutrition.verifier import recipe_per_serving
 from nutricart.recipes.archive import (
     MANIFEST_FILE,
     RECIPES_FILE,
@@ -231,6 +232,8 @@ def test_the_committed_library_matches_its_report_and_the_graph() -> None:
         assert recipe.provenance is not None
         assert recipe.provenance.collection in RULES.collections
         assert all(item.kg_id in KG.ingredient_ids for item in recipe.ingredients)
+        # Rule 4: every kept recipe can be weighed the way planning weighs it.
+        assert recipe_per_serving(recipe, TABLE).kcal > 0
 
 
 COUNTING = LineParser(
@@ -295,3 +298,32 @@ def test_a_recipe_whose_amounts_the_method_states_is_kept_and_says_so() -> None:
     assert recipe.provenance is not None
     assert recipe.provenance.amounts_from_method == 2
     assert report.from_method == 2
+
+
+def test_a_stated_yield_is_not_enough_when_a_line_cannot_be_weighed() -> None:
+    unweighable = {kg_id: row for kg_id, row in TABLE.items() if kg_id != "wheat_flour"}
+    records = [
+        record("Ginger Cakes", "- 2 cups flour", "- 1 cup milk", body_extra=" Serves six persons.")
+    ]
+    recipes, report = import_records(records, RULES, KG, unweighable)
+    assert recipes == ()
+    assert report.dropped == {"an ingredient the nutrient table cannot weigh": 1}
+    # The needs still name every ingredient and unit, so the table can learn to weigh them.
+    assert report.needs == {"wheat_flour": {"cup"}, "milk": {"cup"}}
+    assert json.loads(report.render_needs()) == {"milk": ["cup"], "wheat_flour": ["cup"]}
+
+
+def test_a_kept_line_is_in_a_unit_planning_can_weigh() -> None:
+    # Without a cup weight for flour, a cup is weighed through another volume unit and the
+    # kept line is written in grams, with the line as written kept in raw.
+    flour = TABLE["wheat_flour"]
+    weights = {unit: weight for unit, weight in flour.unit_weights.items() if unit != "cup"}
+    assert any(unit in weights for unit in ("tbsp", "tsp", "ml"))
+    no_cup = {**TABLE, "wheat_flour": flour.model_copy(update={"unit_weights": weights})}
+    records = [
+        record("Ginger Cakes", "- 2 cups flour", "- 1 cup milk", body_extra=" Serves six persons.")
+    ]
+    [kept], _ = import_records(records, RULES, KG, no_cup)
+    line = next(item for item in kept.ingredients if item.kg_id == "wheat_flour")
+    assert (line.unit, line.raw) == ("g", "2 cups flour")
+    assert recipe_per_serving(kept, no_cup).kcal > 0

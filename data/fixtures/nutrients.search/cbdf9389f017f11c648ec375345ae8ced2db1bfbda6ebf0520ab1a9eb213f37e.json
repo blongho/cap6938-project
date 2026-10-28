@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:19:23+00:00",
+  "request_sha256": "cbdf9389f017f11c648ec375345ae8ced2db1bfbda6ebf0520ab1a9eb213f37e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Jams and preserves",
+        "fdc_id": 169641
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jams and preserves, apricot",
+        "fdc_id": 170645
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jams, preserves, marmalade, reduced sugar",
+        "fdc_id": 167706
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jams, preserves, marmalades, sweetened with fruit juice",
+        "fdc_id": 170280
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jams and preserves, no sugar (with sodium saccharin), any flavor",
+        "fdc_id": 169058
+      }
+    ],
+    "query": "Jam"
+  }
+}

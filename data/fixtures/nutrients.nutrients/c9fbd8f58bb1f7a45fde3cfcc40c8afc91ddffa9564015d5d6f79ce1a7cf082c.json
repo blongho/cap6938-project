@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:38+00:00",
+  "request_sha256": "c9fbd8f58bb1f7a45fde3cfcc40c8afc91ddffa9564015d5d6f79ce1a7cf082c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Ostrich, oyster, raw",
+    "fdc_id": 174487,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "3.67",
+      "kcal": "125.0",
+      "protein_g": "21.55"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "85.0",
+        "unit": "serving ( cooked from 4 oz raw)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

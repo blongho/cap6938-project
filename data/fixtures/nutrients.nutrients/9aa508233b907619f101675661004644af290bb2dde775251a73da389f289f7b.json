@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:19:35+00:00",
+  "request_sha256": "9aa508233b907619f101675661004644af290bb2dde775251a73da389f289f7b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Jams and preserves, apricot",
+    "fdc_id": 170645,
+    "per_100g": {
+      "carb_g": "64.4",
+      "fat_g": "0.2",
+      "kcal": "242.0",
+      "protein_g": "0.7"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "14.0",
+        "unit": "packet (0.5 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

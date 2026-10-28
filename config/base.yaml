@@ -93,6 +93,14 @@ nutrition:
     lunch: [200, 1100]
     dinner: [250, 1300]
     snack: [50, 500]
+  # Tuned on the 67 dev gold links only (ADR-047).
+  linker: cascade
+  hybrid:
+    lexical_weight: 0.5
+    semantic_weight: 0.5
+    prior_weight: 0.1
+    data_type_priors: {SR Legacy: 1.0, Foundation: 0.5}
+    min_score: 0.5
 
 embeddings:
   model: BAAI/bge-small-en-v1.5
@@ -153,6 +161,7 @@ eval:
   conversations: true
   reviewer_max_actions: 10
   git_timeout_s: 5.0
+  coverage_min: {breakfast: 10, lunch: 10, dinner: 10, snack: 8}
 
 shopping:
   ounce_step: 1.0

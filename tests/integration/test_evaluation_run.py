@@ -236,15 +236,6 @@ def test_a_run_without_tracing_is_refused(tmp_path: Path, monkeypatch: pytest.Mo
         run(settings, RunRequest(ablation="A1", config_files=(A1,), split="dev"))
 
 
-def test_the_archive_library_is_refused_until_it_can_be_planned(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setenv("NUTRICART_EVAL__LIBRARY", "archive")
-    settings = offline(tmp_path, monkeypatch, A1)
-    with pytest.raises(ConfigError, match="archive library"):
-        run(settings, RunRequest(ablation="A1", config_files=(A1,), split="dev"))
-
-
 # --- The simulated reviewer -------------------------------------------------------------
 
 

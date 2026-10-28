@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:27+00:00",
+  "request_sha256": "0afd3e3fc438b6b934edf5faed06019e03958744b0a9ec3c932de46ffa4db6a9",
+  "response": {
+    "candidates": [],
+    "query": "bulghur"
+  }
+}

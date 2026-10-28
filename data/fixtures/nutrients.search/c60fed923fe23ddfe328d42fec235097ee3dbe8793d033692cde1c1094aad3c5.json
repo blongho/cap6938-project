@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:40:36+00:00",
+  "request_sha256": "c60fed923fe23ddfe328d42fec235097ee3dbe8793d033692cde1c1094aad3c5",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, grass-fed, ground, raw",
+        "fdc_id": 168608
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, patties, frozen, cooked, broiled",
+        "fdc_id": 169447
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, unspecified fat content, cooked",
+        "fdc_id": 172161
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "ON THE BORDER, soft taco with ground beef, cheese and lettuce",
+        "fdc_id": 167657
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 70% lean meat / 30% fat, raw",
+        "fdc_id": 168652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 75% lean meat / 25% fat, raw",
+        "fdc_id": 174037
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+        "fdc_id": 174036
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+        "fdc_id": 2514744
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 90% lean meat / 10% fat, raw",
+        "fdc_id": 174030
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beef, ground, 90% lean meat / 10% fat, raw",
+        "fdc_id": 2514743
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 93% lean meat / 7% fat, raw",
+        "fdc_id": 173110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 95% lean meat / 5% fat, raw",
+        "fdc_id": 171790
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 97% lean meat / 3% fat, raw",
+        "fdc_id": 173111
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, nachos, with cheese, beans, ground beef, and tomatoes",
+        "fdc_id": 170292
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Mexican, soft taco with ground beef, cheese and lettuce",
+        "fdc_id": 167658
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled",
+        "fdc_id": 174032
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flaxseed, ground",
+        "fdc_id": 2262075
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 70% lean meat / 30% fat, loaf, cooked, baked",
+        "fdc_id": 169474
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 70% lean meat / 30% fat, patty, cooked, broiled",
+        "fdc_id": 168651
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 75% lean meat / 25% fat, loaf, cooked, baked",
+        "fdc_id": 171801
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 75% lean meat / 25% fat, patty, cooked, broiled",
+        "fdc_id": 174038
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 80% lean meat / 20% fat, loaf, cooked, baked",
+        "fdc_id": 171800
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 80% lean meat / 20% fat, patty, cooked, broiled",
+        "fdc_id": 171797
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 85% lean meat / 15% fat, loaf, cooked, baked",
+        "fdc_id": 174035
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, ground, 90% lean meat / 10% fat, loaf, cooked, baked",
+        "fdc_id": 171795
+      }
+    ],
+    "query": "Ground beef"
+  }
+}

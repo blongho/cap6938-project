@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:30:55+00:00",
+  "request_sha256": "780a063ec81519ab3c2adf895cec21d365445dc6ee7d955e82d7b88f0aff8ab5",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, pepper, white",
+    "fdc_id": 170933,
+    "per_100g": {
+      "carb_g": "68.61",
+      "fat_g": "2.12",
+      "kcal": "296.0",
+      "protein_g": "10.4"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "7.1",
+        "unit": "tbsp, ground"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.4",
+        "unit": "tsp, ground"
+      }
+    ]
+  }
+}

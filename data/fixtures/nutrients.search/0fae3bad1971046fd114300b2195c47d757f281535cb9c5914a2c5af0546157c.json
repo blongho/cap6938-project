@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:12:35+00:00",
+  "request_sha256": "0fae3bad1971046fd114300b2195c47d757f281535cb9c5914a2c5af0546157c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, red or cayenne",
+        "fdc_id": 170932
+      }
+    ],
+    "query": "Cayenne"
+  }
+}

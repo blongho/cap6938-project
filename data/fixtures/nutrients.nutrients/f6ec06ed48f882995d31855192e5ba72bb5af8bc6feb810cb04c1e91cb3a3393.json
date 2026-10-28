@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:35+00:00",
+  "request_sha256": "f6ec06ed48f882995d31855192e5ba72bb5af8bc6feb810cb04c1e91cb3a3393",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fat, chicken",
+    "fdc_id": 173564,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "99.8",
+      "kcal": "900.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "205.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "12.8",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

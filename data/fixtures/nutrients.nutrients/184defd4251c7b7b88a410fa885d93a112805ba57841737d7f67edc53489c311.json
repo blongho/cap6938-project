@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:42+00:00",
+  "request_sha256": "184defd4251c7b7b88a410fa885d93a112805ba57841737d7f67edc53489c311",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Jellies",
+    "fdc_id": 169642,
+    "per_100g": {
+      "carb_g": "69.95",
+      "fat_g": "0.02",
+      "kcal": "266.0",
+      "protein_g": "0.15"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "14.0",
+        "unit": "packet (0.5 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "21.0",
+        "unit": "serving 1 tbsp"
+      }
+    ]
+  }
+}

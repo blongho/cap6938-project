@@ -1,0 +1,55 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:39:31+00:00",
+  "request_sha256": "3ca2afab37dd79fc6abca20321cbc755fc2ba0f9303eb49b58174291c8ccb7c4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cloves, ground",
+        "fdc_id": 171321
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Garlic, raw",
+        "fdc_id": 1104647
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Garlic, raw",
+        "fdc_id": 169230
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Garlic bread, frozen",
+        "fdc_id": 167939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, garlic powder",
+        "fdc_id": 171325
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "PIZZA HUT, breadstick, parmesan garlic",
+        "fdc_id": 170789
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, breadstick, soft, prepared with garlic and parmesan cheese",
+        "fdc_id": 170788
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HORMEL ALWAYS TENDER, Pork Loin Filets, Lemon Garlic-Flavored",
+        "fdc_id": 168318
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Abiyuch, raw",
+        "fdc_id": 167782
+      }
+    ],
+    "query": "garlic clove"
+  }
+}

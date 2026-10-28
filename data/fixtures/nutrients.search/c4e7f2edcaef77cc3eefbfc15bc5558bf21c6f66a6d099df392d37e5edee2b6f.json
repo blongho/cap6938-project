@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:06+00:00",
+  "request_sha256": "c4e7f2edcaef77cc3eefbfc15bc5558bf21c6f66a6d099df392d37e5edee2b6f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, almond milk, chocolate, ready-to-drink",
+        "fdc_id": 174820
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, almond milk, unsweetened, shelf stable",
+        "fdc_id": 174832
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink",
+        "fdc_id": 168751
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Malt liquor beverage",
+        "fdc_id": 171907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Carob-flavor beverage mix, powder",
+        "fdc_id": 174114
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate almond milk, unsweetened, shelf-stable, fortified with vitamin D2 and E",
+        "fdc_id": 173187
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee substitute, cereal grain beverage, powder",
+        "fdc_id": 174138
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, orange",
+        "fdc_id": 174854
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate syrup",
+        "fdc_id": 174117
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Lemonade, powder",
+        "fdc_id": 174858
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ZEVIA, cola",
+        "fdc_id": 174825
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee substitute, cereal grain beverage, prepared with water",
+        "fdc_id": 174139
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Carob-flavor beverage mix, powder, prepared with whole milk",
+        "fdc_id": 174115
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate-flavor beverage mix for milk, powder, with added nutrients",
+        "fdc_id": 174159
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate-flavor beverage mix, powder, prepared with whole milk",
+        "fdc_id": 171879
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Strawberry-flavor beverage mix, powder, prepared with whole milk",
+        "fdc_id": 174870
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light",
+        "fdc_id": 168749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, daiquiri, canned",
+        "fdc_id": 169573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, rice (sake)",
+        "fdc_id": 167723
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, whiskey sour",
+        "fdc_id": 173662
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, cooking",
+        "fdc_id": 169070
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, light",
+        "fdc_id": 169071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverages, wine, rose",
+        "fdc_id": 171908
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages,  Energy drink, Citrus",
+        "fdc_id": 174108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, AMBER, hard cider",
+        "fdc_id": 174146
+      }
+    ],
+    "query": "almond beverage"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:28:35+00:00",
+  "request_sha256": "be3809976b94849092074eb5f3781ec9d8ab57d829a5e2216e23f44ef67d4d16",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, hibiscus, brewed",
+        "fdc_id": 171946
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, Oolong, brewed",
+        "fdc_id": 174120
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, black, ready to drink",
+        "fdc_id": 174144
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, green, brewed, decaffeinated",
+        "fdc_id": 171910
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, green, brewed, regular",
+        "fdc_id": 171917
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, brewed, chamomile",
+        "fdc_id": 174156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, decaffeinated, unsweetened",
+        "fdc_id": 174872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, diet",
+        "fdc_id": 173231
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, unsweetened",
+        "fdc_id": 175088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, unsweetened, powder",
+        "fdc_id": 173230
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tea, herbal, brewed, Hohoysi (Hopi)",
+        "fdc_id": 169828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ARIZONA, tea, ready-to-drink, lemon",
+        "fdc_id": 175110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, black, ready to drink, decaffeinated",
+        "fdc_id": 173212
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, green, ready to drink, unsweetened",
+        "fdc_id": 171911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, green, ready-to-drink, diet",
+        "fdc_id": 171885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, green, ready-to-drink, sweetened",
+        "fdc_id": 174128
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, decaffeinated, lemon, diet",
+        "fdc_id": 173228
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, decaffeinated, lemon, sweetened",
+        "fdc_id": 173229
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, sweetened, powder",
+        "fdc_id": 175089
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, unsweetened, prepared with water",
+        "fdc_id": 174873
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, ready-to-drink, lemon, diet",
+        "fdc_id": 174129
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, WENDY'S, tea, ready-to-drink, unsweetened",
+        "fdc_id": 171924
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, NESTEA, tea, black, ready-to-drink, lemon",
+        "fdc_id": 174847
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, black, brewed, prepared with distilled water",
+        "fdc_id": 174155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, black, brewed, prepared with tap water",
+        "fdc_id": 173227
+      }
+    ],
+    "query": "Tea"
+  }
+}

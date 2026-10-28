@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:56+00:00",
+  "request_sha256": "96764db8ab391358d9c9805ff3b6c89a02d1643a94e8539440dd98bd5c5cbb46",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, green, raw",
+        "fdc_id": 2258588
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, orange, raw",
+        "fdc_id": 2258591
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, red, raw",
+        "fdc_id": 2258590
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, yellow, raw",
+        "fdc_id": 2258589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Nachos",
+        "fdc_id": 170336
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Bean Burrito",
+        "fdc_id": 170734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Nachos Supreme",
+        "fdc_id": 170337
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Taco Salad",
+        "fdc_id": 170736
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, BURRITO SUPREME with beef",
+        "fdc_id": 170735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, BURRITO SUPREME with chicken",
+        "fdc_id": 170334
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, BURRITO SUPREME with steak",
+        "fdc_id": 170335
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Soft Taco with steak",
+        "fdc_id": 170733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Original Taco with beef, cheese and lettuce",
+        "fdc_id": 170332
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Soft Taco with beef, cheese and lettuce",
+        "fdc_id": 170333
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Soft Taco with chicken, cheese and lettuce",
+        "fdc_id": 170732
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepper, banana, raw",
+        "fdc_id": 169394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, ancho, dried",
+        "fdc_id": 169396
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hungarian, raw",
+        "fdc_id": 168578
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, jalapeno, raw",
+        "fdc_id": 168576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, pasilla, dried",
+        "fdc_id": 168579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, serrano, raw",
+        "fdc_id": 169395
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, black",
+        "fdc_id": 170931
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, white",
+        "fdc_id": 170933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppered loaf, pork, beef",
+        "fdc_id": 174574
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, chili, green, canned",
+        "fdc_id": 168577
+      }
+    ],
+    "query": "bell peppers"
+  }
+}

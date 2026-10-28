@@ -1,0 +1,105 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:39:48+00:00",
+  "request_sha256": "a303693f1b93e479406d52f8c1735ae1f34667f75927f623c4d6bf6fcdd111b6",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Ginger root, raw",
+        "fdc_id": 169231
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ginger root, pickled, canned, with artificial sweetener",
+        "fdc_id": 169765
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Burdock root, raw",
+        "fdc_id": 169974
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicory roots, raw",
+        "fdc_id": 169993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lotus root, raw",
+        "fdc_id": 169250
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wasabi, root, raw",
+        "fdc_id": 168583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, root beer",
+        "fdc_id": 171871
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mashu roots, raw (Alaska Native)",
+        "fdc_id": 167608
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mouse nuts, roots (Alaska Native)",
+        "fdc_id": 168017
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Burdock root, cooked, boiled, drained, with salt",
+        "fdc_id": 169333
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Leeks, bulb and greens, root removed, raw",
+        "fdc_id": 2727584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lotus root, cooked, boiled, drained, with salt",
+        "fdc_id": 168536
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Shallots, bulb, peeled, root removed, raw",
+        "fdc_id": 2727586
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, ginger, ground",
+        "fdc_id": 170926
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Burdock root, cooked, boiled, drained, without salt",
+        "fdc_id": 170384
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lotus root, cooked, boiled, drained, without salt",
+        "fdc_id": 168430
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, ginger ale",
+        "fdc_id": 174846
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Green onion, (scallion), bulb and greens, root removed, raw",
+        "fdc_id": 2727585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Reduced Fat Ginger Snaps",
+        "fdc_id": 175077
+      }
+    ],
+    "query": "ginger root"
+  }
+}

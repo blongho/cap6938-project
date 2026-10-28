@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:08:16+00:00",
+  "request_sha256": "7dd70eaf542c1cc5a5eed5a7fd638175d462b7328a0804aded6481dc3ed7805f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, allspice, ground",
+    "fdc_id": 171315,
+    "per_100g": {
+      "carb_g": "72.12",
+      "fat_g": "8.69",
+      "kcal": "263.0",
+      "protein_g": "6.09"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "1.9",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

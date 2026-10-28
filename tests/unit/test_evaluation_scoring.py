@@ -20,8 +20,9 @@ from nutricart.domain.models import (
     PlannedMeal,
 )
 from nutricart.evaluation.metrics import run_metrics
-from nutricart.evaluation.scoring import Scorer, profile_counts
+from nutricart.evaluation.scoring import Scorer, profile_counts, supports
 from nutricart.kg.loader import load_knowledge_graph
+from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
 from tests.conftest import PROJECT_ROOT
@@ -214,3 +215,12 @@ def test_conversation_metrics_skip_conversations_that_were_not_played() -> None:
     assert metrics.ask_or_act_accuracy == 0.75
     assert metrics.scope_accuracy == 1.0
     assert metrics.actions_to_approval == 7.0
+
+
+def test_a_note_is_supported_only_when_the_library_covers_its_meals() -> None:
+    checker = KnowledgeGraphChecker(KG)
+    library = tuple(RECIPES.values())
+    assert supports(GOLD, library, checker, {"dinner": 10})
+    assert not supports(GOLD, library, checker, {"dinner": len(library) + 1})
+    # A meal the note does not plan needs no recipes.
+    assert supports(GOLD, library, checker, {"breakfast": len(library) + 1, "dinner": 1})

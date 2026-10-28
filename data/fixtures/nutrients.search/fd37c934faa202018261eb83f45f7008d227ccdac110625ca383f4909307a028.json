@@ -1,0 +1,60 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:20:15+00:00",
+  "request_sha256": "fd37c934faa202018261eb83f45f7008d227ccdac110625ca383f4909307a028",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Lentils, dry",
+        "fdc_id": 2644283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, raw",
+        "fdc_id": 172420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, raw",
+        "fdc_id": 168427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, pink or red, raw",
+        "fdc_id": 174284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, French Lentil",
+        "fdc_id": 171577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, with salt",
+        "fdc_id": 168551
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, lentil with ham, canned, ready-to-serve",
+        "fdc_id": 171549
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 172421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, without salt",
+        "fdc_id": 168428
+      }
+    ],
+    "query": "Lentil"
+  }
+}

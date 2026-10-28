@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:49:03+00:00",
+  "request_sha256": "bd0958ca42c768302ed7b5ec59b9a91a2e395335a7a9855da339c8fe9a95ef37",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, young green, tops only",
+        "fdc_id": 170006
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Green onion, (scallion), bulb and greens, root removed, raw",
+        "fdc_id": 2727585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with onions, green peppers, and celery",
+        "fdc_id": 170462
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, raw",
+        "fdc_id": 170000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, onion rings",
+        "fdc_id": 169844
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, dehydrated flakes",
+        "fdc_id": 170002
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, red, raw",
+        "fdc_id": 790577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, sweet, raw",
+        "fdc_id": 170008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, welsh, raw",
+        "fdc_id": 170007
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, white, raw",
+        "fdc_id": 1104962
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, yellow, raw",
+        "fdc_id": 790646
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, yellow, sauteed",
+        "fdc_id": 170004
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, onion powder",
+        "fdc_id": 171327
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, crunchy onion rings",
+        "fdc_id": 169840
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, Onion Rings",
+        "fdc_id": 170771
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, egg and onion",
+        "fdc_id": 172812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, onion, dry, mix",
+        "fdc_id": 171172
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, canned, solids and liquids",
+        "fdc_id": 170003
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, frozen, chopped, unprepared",
+        "fdc_id": 170410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, frozen, whole, unprepared",
+        "fdc_id": 170412
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, frozen, unprepared",
+        "fdc_id": 170020
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, onion, canned, condensed",
+        "fdc_id": 171551
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, onion, dry, mix",
+        "fdc_id": 171165
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Asparagus, green, raw",
+        "fdc_id": 2710823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beet greens, raw",
+        "fdc_id": 170375
+      }
+    ],
+    "query": "green onion"
+  }
+}

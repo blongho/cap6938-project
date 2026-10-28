@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:28:00+00:00",
+  "request_sha256": "1fcbba38cc8ba66de5548f51816f12c04fe1ffd926872f7d8da337eea888acbc",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugar, turbinado",
+        "fdc_id": 170674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, brown",
+        "fdc_id": 168833
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sugars, granulated",
+        "fdc_id": 746784
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, granulated",
+        "fdc_id": 169655
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, maple",
+        "fdc_id": 169658
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, powdered",
+        "fdc_id": 169656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar wafer, with creme filling, sugar free",
+        "fdc_id": 174970
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, sugar free",
+        "fdc_id": 169878
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sugar-coated almonds",
+        "fdc_id": 170656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar, refrigerated dough",
+        "fdc_id": 174972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut spread, reduced sugar",
+        "fdc_id": 172457
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rhubarb, frozen, cooked, with sugar",
+        "fdc_id": 168169
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugar-apples, (sweetsop), raw",
+        "fdc_id": 168175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, grape juice, no sugar, canned",
+        "fdc_id": 168144
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate powder, no sugar added",
+        "fdc_id": 174824
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Energy Drink, sugar free",
+        "fdc_id": 174822
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar wafer, chocolate-covered",
+        "fdc_id": 174088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar, refrigerated dough, baked",
+        "fdc_id": 172735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jams, preserves, marmalade, reduced sugar",
+        "fdc_id": 167706
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellies, reduced sugar, home preserved",
+        "fdc_id": 168145
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, chocolate, lowfat, reduced sugar",
+        "fdc_id": 170910
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweeteners, for baking, contains sugar and sucralose",
+        "fdc_id": 170673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweeteners, sugar substitute, granulated, brown",
+        "fdc_id": 170675
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toaster pastries, brown-sugar-cinnamon",
+        "fdc_id": 172801
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apples, dried, sulfured, stewed, with added sugar",
+        "fdc_id": 171693
+      }
+    ],
+    "query": "Sugar"
+  }
+}

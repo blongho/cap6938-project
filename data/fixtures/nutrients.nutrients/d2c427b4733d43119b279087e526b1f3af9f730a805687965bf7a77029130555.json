@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:28:03+00:00",
+  "request_sha256": "d2c427b4733d43119b279087e526b1f3af9f730a805687965bf7a77029130555",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sugar, turbinado",
+    "fdc_id": 170674,
+    "per_100g": {
+      "carb_g": "99.8",
+      "fat_g": "0.0",
+      "kcal": "399.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "4.6",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "202.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

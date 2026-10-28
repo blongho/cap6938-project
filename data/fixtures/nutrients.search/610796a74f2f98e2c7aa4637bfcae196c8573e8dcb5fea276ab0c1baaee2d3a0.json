@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:22:59+00:00",
+  "request_sha256": "610796a74f2f98e2c7aa4637bfcae196c8573e8dcb5fea276ab0c1baaee2d3a0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin flowers, raw",
+        "fdc_id": 169270
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sesbania flower, raw",
+        "fdc_id": 168459
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, flower clusters, raw",
+        "fdc_id": 169330
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gourd, white-flowered (calabash), raw",
+        "fdc_id": 169232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sesbania flower, cooked, steamed, with salt",
+        "fdc_id": 169368
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin, flowers, cooked, boiled, drained, with salt",
+        "fdc_id": 170119
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sesbania flower, cooked, steamed, without salt",
+        "fdc_id": 169281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin flowers, cooked, boiled, drained, without salt",
+        "fdc_id": 169271
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gourd, white-flowered (calabash), cooked, boiled, drained, with salt",
+        "fdc_id": 169353
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, orange-flavor drink, breakfast type, powder, prepared with water",
+        "fdc_id": 173236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, frozen concentrate, unsweetened, diluted with 3 volume water",
+        "fdc_id": 169102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gourd, white-flowered (calabash), cooked, boiled, drained, without salt",
+        "fdc_id": 169233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange drink, breakfast type, with juice and pulp, frozen concentrate, prepared with water",
+        "fdc_id": 175101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange-flavor drink, breakfast type, with pulp, frozen concentrate, prepared with water",
+        "fdc_id": 173652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, frozen concentrate, unsweetened, diluted with 3 volume water, with added calcium",
+        "fdc_id": 169921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Marmalade, orange",
+        "fdc_id": 168819
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sherbet, orange",
+        "fdc_id": 167577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water convolvulus,raw",
+        "fdc_id": 169301
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange",
+        "fdc_id": 171354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, orange",
+        "fdc_id": 174854
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange peel, raw",
+        "fdc_id": 169103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, Florida",
+        "fdc_id": 169918
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oranges, raw, navels",
+        "fdc_id": 746771
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, with peel",
+        "fdc_id": 169919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, orange, raw",
+        "fdc_id": 170502
+      }
+    ],
+    "query": "Orange flower water"
+  }
+}

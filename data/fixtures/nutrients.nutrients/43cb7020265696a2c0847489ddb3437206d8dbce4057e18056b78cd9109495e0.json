@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:19:55+00:00",
+  "request_sha256": "43cb7020265696a2c0847489ddb3437206d8dbce4057e18056b78cd9109495e0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lamb, New Zealand, imported, brains, raw",
+    "fdc_id": 174437,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "8.03",
+      "kcal": "118.0",
+      "protein_g": "11.33"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

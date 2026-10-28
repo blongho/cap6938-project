@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:32+00:00",
+  "request_sha256": "3dd001797e4a6c9dd9da57f94f4eaae093a7430f44f87f41539a2be1170e0354",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Protein powder whey based",
+        "fdc_id": 173180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Whey protein powder isolate",
+        "fdc_id": 173177
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ABBOTT, EAS whey protein powder",
+        "fdc_id": 173167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, acid, dried",
+        "fdc_id": 171281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, acid, fluid",
+        "fdc_id": 170885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, sweet, dried",
+        "fdc_id": 171283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, sweet, fluid",
+        "fdc_id": 171282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, UNILEVER, SLIMFAST Shake Mix, high protein, whey powder, 3-2-1 Plan,",
+        "fdc_id": 173174
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baobab powder",
+        "fdc_id": 167806
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, powdered",
+        "fdc_id": 169656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato powder",
+        "fdc_id": 170461
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Lemonade, powder",
+        "fdc_id": 174858
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, powdered",
+        "fdc_id": 171263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dessert topping, powdered",
+        "fdc_id": 170865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg substitute, powder",
+        "fdc_id": 173429
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, chili powder",
+        "fdc_id": 171319
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, curry powder",
+        "fdc_id": 170924
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, garlic powder",
+        "fdc_id": 171325
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, onion powder",
+        "fdc_id": 171327
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Chocolate-flavored drink, whey and milk based",
+        "fdc_id": 167711
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bananas, dehydrated, or banana powder",
+        "fdc_id": 173945
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, powder",
+        "fdc_id": 174122
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, rich chocolate, powder",
+        "fdc_id": 173182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened",
+        "fdc_id": 169593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, flavored, powdered",
+        "fdc_id": 172214
+      }
+    ],
+    "query": "whey powder"
+  }
+}

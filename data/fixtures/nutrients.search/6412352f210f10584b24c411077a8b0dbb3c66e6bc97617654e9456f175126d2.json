@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:25:28+00:00",
+  "request_sha256": "6412352f210f10584b24c411077a8b0dbb3c66e6bc97617654e9456f175126d2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, rum, 80 proof",
+        "fdc_id": 174817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 100 proof",
+        "fdc_id": 173664
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof",
+        "fdc_id": 174815
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 86 proof",
+        "fdc_id": 171919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 90 proof",
+        "fdc_id": 171920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 94 proof",
+        "fdc_id": 173663
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Raisins, dark, seedless",
+        "fdc_id": 2758980
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye flour, dark",
+        "fdc_id": 168885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, dark",
+        "fdc_id": 168836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, SPECIAL DARK Chocolate Bar",
+        "fdc_id": 169592
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cherries, sweet, dark red, raw",
+        "fdc_id": 2346399
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, dark chocolate coated coffee beans",
+        "fdc_id": 169634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chocolate, dark, 45- 59% cacao solids",
+        "fdc_id": 170271
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chocolate, dark, 60-69% cacao solids",
+        "fdc_id": 170272
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chocolate, dark, 70-85% cacao solids",
+        "fdc_id": 170273
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, dark meat, meat and skin, raw",
+        "fdc_id": 171488
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, diced, light and dark meat, seasoned",
+        "fdc_id": 171102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, dark meat, cooked, roasted",
+        "fdc_id": 171091
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, skin (light and dark), raw",
+        "fdc_id": 171482
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, skin (light and dark), roasted",
+        "fdc_id": 171082
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Dark Red Kidney (0% moisture)",
+        "fdc_id": 747440
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, MARS SNACKFOOD US, DOVE Dark Chocolate",
+        "fdc_id": 168805
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, dark meat, meat only, raw",
+        "fdc_id": 173638
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, dark meat, meat only, raw",
+        "fdc_id": 172404
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, dark meat, meat only, raw",
+        "fdc_id": 171090
+      }
+    ],
+    "query": "dark rum"
+  }
+}

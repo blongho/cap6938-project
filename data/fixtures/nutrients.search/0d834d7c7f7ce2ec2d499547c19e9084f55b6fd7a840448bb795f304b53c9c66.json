@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:14:35+00:00",
+  "request_sha256": "0d834d7c7f7ce2ec2d499547c19e9084f55b6fd7a840448bb795f304b53c9c66",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth bouillon and consomme, canned, condensed",
+        "fdc_id": 171548
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth, bouillon, consomme, prepared with equal volume water",
+        "fdc_id": 174557
+      }
+    ],
+    "query": "consomme"
+  }
+}

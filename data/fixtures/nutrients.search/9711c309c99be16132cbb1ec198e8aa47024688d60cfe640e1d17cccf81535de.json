@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:36+00:00",
+  "request_sha256": "9711c309c99be16132cbb1ec198e8aa47024688d60cfe640e1d17cccf81535de",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, beef, home-prepared",
+        "fdc_id": 172883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, chicken, home-prepared",
+        "fdc_id": 172884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, fish, home-prepared",
+        "fdc_id": 172885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom with beef stock, canned, condensed",
+        "fdc_id": 171156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, garden vegetable, strained",
+        "fdc_id": 172284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, mix vegetables junior",
+        "fdc_id": 172283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, mix vegetables strained",
+        "fdc_id": 173515
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom with beef stock, canned, prepared with equal volume water",
+        "fdc_id": 174558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, vegetable chips, made from garden vegetables",
+        "fdc_id": 174796
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, crackers, vegetable",
+        "fdc_id": 170972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, with vegetables",
+        "fdc_id": 169078
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, beef with vegetables",
+        "fdc_id": 172261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, pasta with vegetables",
+        "fdc_id": 172266
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, beets, strained",
+        "fdc_id": 173505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, carrots, junior",
+        "fdc_id": 173507
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, carrots, strained",
+        "fdc_id": 173506
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, peas, strained",
+        "fdc_id": 170939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, squash, junior",
+        "fdc_id": 172275
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, squash, strained",
+        "fdc_id": 172274
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lasagna, Vegetable, frozen, baked",
+        "fdc_id": 172106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni, vegetable, enriched, cooked",
+        "fdc_id": 168904
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni, vegetable, enriched, dry",
+        "fdc_id": 168903
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, vegetable, soybean, refined",
+        "fdc_id": 172370
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, beef and vegetables",
+        "fdc_id": 168072
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, chicken and vegetables",
+        "fdc_id": 167678
+      }
+    ],
+    "query": "vegetable stock"
+  }
+}

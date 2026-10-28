@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:15:51+00:00",
+  "request_sha256": "510aaf8fbe490eb7cb88d69df3698f35b7ce4308d75dacdc7578ef3d0e7f54ca",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Leavening agents, cream of tartar",
+    "fdc_id": 175041,
+    "per_100g": {
+      "carb_g": "61.5",
+      "fat_g": "0.0",
+      "kcal": "258.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "3.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "1.5",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

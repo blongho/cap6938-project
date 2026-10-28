@@ -1,0 +1,105 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:09:31+00:00",
+  "request_sha256": "b22d59cdf71c9b62e57220e3113f480e31da3fa812b02a82c19cef7132b6a1ad",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, bay leaf",
+        "fdc_id": 170917
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, green leaf, raw",
+        "fdc_id": 169249
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, leaf, green, raw",
+        "fdc_id": 2346391
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, leaf, red, raw",
+        "fdc_id": 2346390
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, red leaf, raw",
+        "fdc_id": 168431
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander leaf, dried",
+        "fdc_id": 170921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, scallop, (bay and sea), cooked, steamed",
+        "fdc_id": 167742
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Scallops, bay, Patagonian, frozen, wild caught",
+        "fdc_id": 2747666
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, napa, leaf, destemmed, raw",
+        "fdc_id": 2727583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower leaf-portion), raw",
+        "fdc_id": 169246
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cattail, Narrow Leaf Shoots (Northern Plains Indians)",
+        "fdc_id": 168994
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower-leaf portion), freeze-dried",
+        "fdc_id": 170485
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweetener, herbal extract powder from Stevia leaf",
+        "fdc_id": 170679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, variety meats and by-products, leaf fat, raw",
+        "fdc_id": 167861
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, with salt",
+        "fdc_id": 170124
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, with salt",
+        "fdc_id": 168535
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, without salt",
+        "fdc_id": 169288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, without salt",
+        "fdc_id": 168426
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 169287
+      }
+    ],
+    "query": "Bay leaf"
+  }
+}

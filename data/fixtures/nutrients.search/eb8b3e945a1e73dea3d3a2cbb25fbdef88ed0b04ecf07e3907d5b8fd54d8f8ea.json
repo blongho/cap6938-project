@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:17:11+00:00",
+  "request_sha256": "eb8b3e945a1e73dea3d3a2cbb25fbdef88ed0b04ecf07e3907d5b8fd54d8f8ea",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, fava, in pod, raw",
+        "fdc_id": 168574
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broadbeans (fava beans), mature seeds, canned",
+        "fdc_id": 173754
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broadbeans (fava beans), mature seeds, raw",
+        "fdc_id": 175205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broadbeans (fava beans), mature seeds, cooked, boiled, with salt",
+        "fdc_id": 173798
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broadbeans (fava beans), mature seeds, cooked, boiled, without salt",
+        "fdc_id": 173753
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, liquid from stewed kidney beans",
+        "fdc_id": 169885
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, cannellini, dry",
+        "fdc_id": 2644281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, canned",
+        "fdc_id": 175207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "ON THE BORDER, refried beans",
+        "fdc_id": 169032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yardlong bean, raw",
+        "fdc_id": 169222
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, baked, canned, vegetarian",
+        "fdc_id": 2758983
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with beef",
+        "fdc_id": 175183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with franks",
+        "fdc_id": 175184
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with pork",
+        "fdc_id": 175185
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, home prepared",
+        "fdc_id": 173731
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, microwaved",
+        "fdc_id": 169965
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, snap, green, raw",
+        "fdc_id": 2346400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, green, raw",
+        "fdc_id": 169961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, yellow, raw",
+        "fdc_id": 169320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Burrito, bean and cheese, frozen",
+        "fdc_id": 173336
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Burrito, beef and bean, frozen",
+        "fdc_id": 173335
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Burrito, beef and bean, microwaved",
+        "fdc_id": 172102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, microwavable bowls",
+        "fdc_id": 172110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili, no beans, canned entree",
+        "fdc_id": 172098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dip, bean, original flavor",
+        "fdc_id": 171832
+      }
+    ],
+    "query": "Fava beans"
+  }
+}

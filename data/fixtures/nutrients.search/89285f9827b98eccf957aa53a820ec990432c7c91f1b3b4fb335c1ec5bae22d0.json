@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:56+00:00",
+  "request_sha256": "89285f9827b98eccf957aa53a820ec990432c7c91f1b3b4fb335c1ec5bae22d0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, half and half",
+        "fdc_id": 171255
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, half and half, lowfat",
+        "fdc_id": 171308
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, half and half, fat free",
+        "fdc_id": 172212
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, regular, half the caffeine",
+        "fdc_id": 174126
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Caribou, rump meat, half dried (Alaska Native)",
+        "fdc_id": 167644
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, leg (ham), rump half, separable lean and fat, raw",
+        "fdc_id": 167814
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, leg (ham), shank half, separable lean and fat, raw",
+        "fdc_id": 168226
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, leg (ham), shank half, separable lean only, raw",
+        "fdc_id": 168228
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, breast, plate half, boneless, separable lean and fat, cooked, braised",
+        "fdc_id": 174394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, breast, point half, boneless, separable lean and fat, cooked, braised",
+        "fdc_id": 174395
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, leg (ham), rump half, separable lean and fat, cooked, roasted",
+        "fdc_id": 167815
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, leg (ham), rump half, separable lean only, cooked, roasted",
+        "fdc_id": 167817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, leg (ham), shank half, separable lean and fat, cooked, roasted",
+        "fdc_id": 168227
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, leg (ham), shank half, separable lean only, cooked, roasted",
+        "fdc_id": 168229
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, boneless, separable lean only, trimmed to 0\" fat, choice, raw",
+        "fdc_id": 168657
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, boneless, separable lean only, trimmed to 0\" fat, select, raw",
+        "fdc_id": 168658
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, boneless separable lean only, trimmed to 0\" fat, all grades, raw",
+        "fdc_id": 168656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, boneless, separable lean and fat, trimmed to 0\" fat, choice, raw",
+        "fdc_id": 168743
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, boneless, separable lean and fat, trimmed to 0\" fat, select, raw",
+        "fdc_id": 169570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, separable lean and fat, trimmed to 0\" fat, choice, cooked, braised",
+        "fdc_id": 169440
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, separable lean and fat, trimmed to 0\" fat, select, cooked, braised",
+        "fdc_id": 169555
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, separable lean and fat, trimmed to 1/8\" fat, choice, raw",
+        "fdc_id": 173128
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, separable lean and fat, trimmed to 1/8\" fat, select, raw",
+        "fdc_id": 173129
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, separable lean only, trimmed to 0\" fat, choice, cooked, braised",
+        "fdc_id": 170601
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, separable lean only, trimmed to 0\" fat, select, cooked, braised",
+        "fdc_id": 169469
+      }
+    ],
+    "query": "half-and-half"
+  }
+}

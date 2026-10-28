@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:08:27+00:00",
+  "request_sha256": "ea63801c84f57bed0be8737a6a9fb245cf315264852d5ab6c5735093005d2a8e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Vinegar, cider",
+    "fdc_id": 173469,
+    "per_100g": {
+      "carb_g": "0.93",
+      "fat_g": "0.0",
+      "kcal": "21.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "5.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "14.9",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "239.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

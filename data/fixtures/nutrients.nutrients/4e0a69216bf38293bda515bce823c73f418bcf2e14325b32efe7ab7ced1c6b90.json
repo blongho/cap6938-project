@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:09:35+00:00",
+  "request_sha256": "4e0a69216bf38293bda515bce823c73f418bcf2e14325b32efe7ab7ced1c6b90",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, bay leaf",
+    "fdc_id": 170917,
+    "per_100g": {
+      "carb_g": "74.97",
+      "fat_g": "8.36",
+      "kcal": "313.0",
+      "protein_g": "7.61"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "1.8",
+        "unit": "tbsp, crumbled"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "0.6",
+        "unit": "tsp, crumbled"
+      }
+    ]
+  }
+}

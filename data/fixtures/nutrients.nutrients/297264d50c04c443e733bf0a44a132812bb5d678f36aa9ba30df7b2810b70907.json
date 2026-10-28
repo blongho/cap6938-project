@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:30+00:00",
+  "request_sha256": "297264d50c04c443e733bf0a44a132812bb5d678f36aa9ba30df7b2810b70907",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tortilla, includes plain and from mutton sandwich (Navajo)",
+    "fdc_id": 168041,
+    "per_100g": {
+      "carb_g": "49.94",
+      "fat_g": "0.95",
+      "kcal": "237.0",
+      "protein_g": "7.28"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "197.0",
+        "unit": "serving"
+      }
+    ]
+  }
+}

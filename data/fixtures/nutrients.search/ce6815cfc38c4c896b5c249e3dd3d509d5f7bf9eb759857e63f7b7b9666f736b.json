@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:22:39+00:00",
+  "request_sha256": "ce6815cfc38c4c896b5c249e3dd3d509d5f7bf9eb759857e63f7b7b9666f736b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Mutton, cooked, roasted (Navajo)",
+        "fdc_id": 167634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, dumpling with mutton (Navajo)",
+        "fdc_id": 168042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, hominy with mutton (Navajo)",
+        "fdc_id": 168043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, mutton, corn, squash (Navajo)",
+        "fdc_id": 168044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortilla, includes plain and from mutton sandwich (Navajo)",
+        "fdc_id": 168041
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frog legs, raw",
+        "fdc_id": 168148
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ostrich, inside leg, cooked",
+        "fdc_id": 172840
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ostrich, inside leg, raw",
+        "fdc_id": 172839
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ostrich, outside leg, raw",
+        "fdc_id": 174484
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pheasant, leg, meat only, raw",
+        "fdc_id": 172417
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Snow crab, legs only, frozen",
+        "fdc_id": 2747670
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat and skin, raw",
+        "fdc_id": 172378
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat only, raw",
+        "fdc_id": 173619
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, all classes, leg, meat and skin, raw",
+        "fdc_id": 171493
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat and skin, cooked, roasted",
+        "fdc_id": 173617
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat and skin, cooked, stewed",
+        "fdc_id": 173618
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat only, cooked, fried",
+        "fdc_id": 172379
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat only, cooked, roasted",
+        "fdc_id": 172380
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat only, cooked, stewed",
+        "fdc_id": 172381
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, all classes, leg, meat and skin, cooked, roasted",
+        "fdc_id": 171494
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, leg (top round), separable lean and fat, raw",
+        "fdc_id": 175268
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, leg (top round), separable lean only, raw",
+        "fdc_id": 175269
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, Leg Cap Steak, boneless, separable lean and fat, raw",
+        "fdc_id": 169186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat and skin, cooked, fried, batter",
+        "fdc_id": 173615
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, leg, meat and skin, cooked, fried, flour",
+        "fdc_id": 173616
+      }
+    ],
+    "query": "leg of mutton"
+  }
+}

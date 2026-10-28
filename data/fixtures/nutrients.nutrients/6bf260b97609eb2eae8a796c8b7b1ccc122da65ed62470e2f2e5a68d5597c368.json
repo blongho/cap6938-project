@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:24:39+00:00",
+  "request_sha256": "6bf260b97609eb2eae8a796c8b7b1ccc122da65ed62470e2f2e5a68d5597c368",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pineapple, canned, juice pack, solids and liquids",
+    "fdc_id": 169126,
+    "per_100g": {
+      "carb_g": "15.7",
+      "fat_g": "0.08",
+      "kcal": "60.0",
+      "protein_g": "0.42"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "249.0",
+        "unit": "cup, crushed, sliced, or chunks"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "47.0",
+        "unit": "slice or ring (3\" dia) with liquid"
+      }
+    ]
+  }
+}

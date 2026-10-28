@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:35:32+00:00",
+  "request_sha256": "f380e0fcbc8d5d871d99ba7aed453343a80ae3aaf62b0a4d73eceadcb06f2269",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Lunchmeat, chicken breast, sliced",
+        "fdc_id": 2759004
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken breast tenders, breaded, uncooked",
+        "fdc_id": 171515
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken breast, roll, oven-roasted",
+        "fdc_id": 174608
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Chicken, breast, boneless, skinless, raw",
+        "fdc_id": 2646170
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Chicken, breast, meat and skin, raw",
+        "fdc_id": 2727569
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken breast tenders, breaded, cooked, microwaved",
+        "fdc_id": 171514
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oscar Mayer, Chicken Breast (honey glazed)",
+        "fdc_id": 172945
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken breast, deli, rotisserie seasoned, sliced, prepackaged",
+        "fdc_id": 173874
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken breast, fat-free, mesquite flavor, sliced",
+        "fdc_id": 172962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken breast, oven-roasted, fat-free, sliced",
+        "fdc_id": 172963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broiler, rotisserie, BBQ, breast, meat and skin",
+        "fdc_id": 171125
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broiler, rotisserie, BBQ, breast, meat only",
+        "fdc_id": 171445
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, breast, meat and skin, raw",
+        "fdc_id": 171474
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, breast, meat and skin, cooked, roasted",
+        "fdc_id": 171075
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, breast, meat and skin, cooked, stewed",
+        "fdc_id": 171076
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, breast, meat only, cooked, fried",
+        "fdc_id": 171078
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+        "fdc_id": 171477
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, breast, meat only, cooked, stewed",
+        "fdc_id": 171478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast Foods, Fried Chicken, Breast, meat and skin and breading",
+        "fdc_id": 170756
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "POPEYES, Fried Chicken, Mild, Breast, meat and skin with breading",
+        "fdc_id": 170353
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+        "fdc_id": 171077
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, breast, meat and skin, cooked, fried, batter",
+        "fdc_id": 171475
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, breast, meat and skin, cooked, fried, flour",
+        "fdc_id": 171476
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "KFC, Fried Chicken, EXTRA CRISPY, Breast, meat and skin with breading",
+        "fdc_id": 170348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "KFC, Fried Chicken, ORIGINAL RECIPE, Breast, meat and skin with breading",
+        "fdc_id": 170744
+      }
+    ],
+    "query": "chicken breast"
+  }
+}

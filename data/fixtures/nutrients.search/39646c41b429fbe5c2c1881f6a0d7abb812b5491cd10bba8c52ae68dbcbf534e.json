@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:04+00:00",
+  "request_sha256": "39646c41b429fbe5c2c1881f6a0d7abb812b5491cd10bba8c52ae68dbcbf534e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, paprika",
+        "fdc_id": 171329
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cisco, smoked",
+        "fdc_id": 171954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, haddock, smoked",
+        "fdc_id": 174199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, sablefish, smoked",
+        "fdc_id": 173685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, chopped, cured, smoked",
+        "fdc_id": 170607
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bratwurst, beef and pork, smoked",
+        "fdc_id": 172956
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, smoked",
+        "fdc_id": 173687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, honey, smoked, cooked",
+        "fdc_id": 174611
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Italian, turkey, smoked",
+        "fdc_id": 174604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, hot, smoked",
+        "fdc_id": 174606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, beef sticks, smoked",
+        "fdc_id": 168850
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, sturgeon, mixed species, smoked",
+        "fdc_id": 175149
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, whitefish, mixed species, smoked",
+        "fdc_id": 173712
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kielbasa, Polish, turkey and beef, smoked",
+        "fdc_id": 174607
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pate, goose liver, smoked, canned",
+        "fdc_id": 172929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, beef, cured, cooked, smoked",
+        "fdc_id": 170606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Polish, pork and beef, smoked",
+        "fdc_id": 172954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, smoked link sausage, pork",
+        "fdc_id": 174584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bratwurst, pork, beef and turkey, lite, smoked",
+        "fdc_id": 172958
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, smoked, (lox), regular",
+        "fdc_id": 171985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, smoked, extra lean, low sodium",
+        "fdc_id": 173881
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, chicken, beef, pork, skinless, smoked",
+        "fdc_id": 174605
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, pork and beef, with cheddar cheese, smoked",
+        "fdc_id": 172955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, smoked link sausage, pork and beef",
+        "fdc_id": 174585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Swisswurst, pork and beef, with swiss cheese, smoked",
+        "fdc_id": 174601
+      }
+    ],
+    "query": "smoked paprika"
+  }
+}

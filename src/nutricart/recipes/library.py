@@ -8,14 +8,14 @@ source must carry a license on the allowlist, so nothing non-redistributable is 
 """
 
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Final
 
 from pydantic import ValidationError
 
 from nutricart.domain.errors import ConfigError, validation_messages
-from nutricart.domain.models import IngredientLine, Recipe
+from nutricart.domain.models import IngredientLine, LibraryName, Recipe
 from nutricart.jsonl import read_jsonl
 from nutricart.kg.loader import KnowledgeGraph
 from nutricart.recipes.source import RecipeSourceFile
@@ -23,6 +23,17 @@ from nutricart.yamlio import read_mapping
 
 # Relative to the data directory.
 RECIPES_FILE: Final = Path("recipes/recipes.jsonl")
+ARCHIVE_RECIPES_FILE: Final = Path("recipes/archive/recipes.jsonl")
+# Each library's recipes, relative to the data directory, and its index, relative to the
+# index directory. The project library's index is the index directory itself.
+LIBRARY_RECIPES: Final[Mapping[LibraryName, Path]] = {
+    "project": RECIPES_FILE,
+    "archive": ARCHIVE_RECIPES_FILE,
+}
+LIBRARY_INDEX: Final[Mapping[LibraryName, Path]] = {
+    "project": Path(),
+    "archive": Path("archive"),
+}
 # Licenses that allow committing and redistributing a recipe with attribution at most.
 ALLOWED_LICENSES: Final = frozenset({"CC-BY-4.0", "CC0-1.0", "Unlicense"})
 _INVALID: Final = "A recipe source is invalid. Each entry in errors names a file and recipe."

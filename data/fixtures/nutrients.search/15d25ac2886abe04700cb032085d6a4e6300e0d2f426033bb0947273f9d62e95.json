@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:46:20+00:00",
+  "request_sha256": "15d25ac2886abe04700cb032085d6a4e6300e0d2f426033bb0947273f9d62e95",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, frozen, unprepared",
+        "fdc_id": 170425
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, frozen, unprepared",
+        "fdc_id": 170020
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, frozen, unprepared",
+        "fdc_id": 170012
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170513
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170514
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170105
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170510
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170018
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170021
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170017
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170418
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 170016
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Blackeye pea, dry",
+        "fdc_id": 2644284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, raw",
+        "fdc_id": 170419
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, raw",
+        "fdc_id": 170010
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Loganberries, frozen",
+        "fdc_id": 169088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas and brown rice",
+        "fdc_id": 169865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas, dices, toddler",
+        "fdc_id": 170940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, peas, strained",
+        "fdc_id": 170939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apricots, frozen, sweetened",
+        "fdc_id": 171703
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Asparagus, frozen, unprepared",
+        "fdc_id": 169208
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blackberries, frozen, unsweetened",
+        "fdc_id": 171710
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, frozen, sweetened",
+        "fdc_id": 173951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Boysenberries, frozen, unsweetened",
+        "fdc_id": 171713
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Carrots, frozen, unprepared",
+        "fdc_id": 746764
+      }
+    ],
+    "query": "frozen peas"
+  }
+}

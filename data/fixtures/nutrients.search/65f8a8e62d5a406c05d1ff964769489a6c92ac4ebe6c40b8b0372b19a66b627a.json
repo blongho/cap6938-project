@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:14:59+00:00",
+  "request_sha256": "65f8a8e62d5a406c05d1ff964769489a6c92ac4ebe6c40b8b0372b19a66b627a",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, snack, Goya Crackers",
+        "fdc_id": 167529
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cracker, meal",
+        "fdc_id": 172750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, milk",
+        "fdc_id": 174980
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, multigrain",
+        "fdc_id": 171838
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice crackers",
+        "fdc_id": 173161
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cream, La Moderna Rikis Cream Crackers",
+        "fdc_id": 167531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, crackers, vegetable",
+        "fdc_id": 170972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CRACKER BARREL, coleslaw",
+        "fdc_id": 169843
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cheese, regular",
+        "fdc_id": 174975
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, crispbread, rye",
+        "fdc_id": 172739
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, egg",
+        "fdc_id": 172741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, plain",
+        "fdc_id": 172740
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rusk toast",
+        "fdc_id": 174981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, water biscuits",
+        "fdc_id": 171856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, wheat, regular",
+        "fdc_id": 174985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat",
+        "fdc_id": 172749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, shrimp cracker",
+        "fdc_id": 173160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mary's Gone Crackers, Original Crackers, Organic Gluten Free",
+        "fdc_id": 168004
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CRACKER BARREL, steak fries",
+        "fdc_id": 167669
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cheese, low sodium",
+        "fdc_id": 175060
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cheese, reduced fat",
+        "fdc_id": 167941
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cheese, whole grain",
+        "fdc_id": 174084
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cream, Gamesa Sabrosas",
+        "fdc_id": 167530
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, flavored, fish-shaped",
+        "fdc_id": 174098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, egg and onion",
+        "fdc_id": 172812
+      }
+    ],
+    "query": "Cracker"
+  }
+}

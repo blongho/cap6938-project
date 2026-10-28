@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:52+00:00",
+  "request_sha256": "e1ba8dcb816f8e3afa900a82b4e1bd77946a462da168b79fb65a52e1b20d726f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, whole-wheat",
+        "fdc_id": 174916
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, 100% whole wheat, commercial",
+        "fdc_id": 2758994
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, french or vienna, whole wheat",
+        "fdc_id": 174091
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, whole-wheat, commercially prepared",
+        "fdc_id": 172688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, whole-wheat, commercially prepared, toasted",
+        "fdc_id": 172689
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, whole-wheat, prepared from recipe",
+        "fdc_id": 172690
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat",
+        "fdc_id": 172686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, naan, whole wheat, commercially prepared, refrigerated",
+        "fdc_id": 174077
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, paratha, whole wheat, commercially prepared, frozen",
+        "fdc_id": 174076
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, whole-wheat, prepared from recipe, toasted",
+        "fdc_id": 172691
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cracked-wheat",
+        "fdc_id": 172672
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, sprouted",
+        "fdc_id": 171850
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, toasted",
+        "fdc_id": 172687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, chapati or roti, whole wheat, commercially prepared, frozen",
+        "fdc_id": 174075
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat",
+        "fdc_id": 172749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, whole-grain, soft wheat",
+        "fdc_id": 168944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, wheat",
+        "fdc_id": 174921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, sprouted, toasted",
+        "fdc_id": 171851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flours, bread, unenriched",
+        "fdc_id": 168913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, whole-wheat",
+        "fdc_id": 172742
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, whole wheat, unenriched",
+        "fdc_id": 790085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, whole-wheat",
+        "fdc_id": 172762
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, whole-wheat",
+        "fdc_id": 172794
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, bread, enriched",
+        "fdc_id": 168896
+      }
+    ],
+    "query": "whole wheat bread"
+  }
+}

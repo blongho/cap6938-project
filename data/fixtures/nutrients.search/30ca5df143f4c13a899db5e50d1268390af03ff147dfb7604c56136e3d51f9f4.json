@@ -1,0 +1,130 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:24:27+00:00",
+  "request_sha256": "30ca5df143f4c13a899db5e50d1268390af03ff147dfb7604c56136e3d51f9f4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Eggplant, pickled",
+        "fdc_id": 169892
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sweet (includes bread and butter pickles)",
+        "fdc_id": 169378
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickle relish, hamburger",
+        "fdc_id": 169386
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickle relish, sweet",
+        "fdc_id": 168561
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sour",
+        "fdc_id": 169379
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sweet, low sodium (includes bread and butter pickles)",
+        "fdc_id": 169380
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring, Atlantic, pickled",
+        "fdc_id": 175118
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot pickled, canned",
+        "fdc_id": 169766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickle and pimiento loaf, pork",
+        "fdc_id": 174576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickle relish, hot dog",
+        "fdc_id": 168560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, feet, pickled",
+        "fdc_id": 167870
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, pickled pork hocks",
+        "fdc_id": 169157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Radishes, hawaiian style, pickled",
+        "fdc_id": 169889
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, pickled, canned, solids and liquids",
+        "fdc_id": 170480
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, japanese style, fresh, pickled",
+        "fdc_id": 169890
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Olives, pickled, canned or bottled, green",
+        "fdc_id": 169096
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pickles, cucumber, dill or kosher dill",
+        "fdc_id": 324653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, dill or kosher dill",
+        "fdc_id": 168558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, dill, reduced sodium",
+        "fdc_id": 168563
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, sour, low sodium",
+        "fdc_id": 168562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ginger root, pickled, canned, with artificial sweetener",
+        "fdc_id": 169765
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, chowchow, with cauliflower onion mustard, sweet",
+        "fdc_id": 169397
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, chicken fillet sandwich, plain with pickles",
+        "fdc_id": 170295
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sandwich spread, with chopped pickle, regular, unspecified oils",
+        "fdc_id": 171409
+      }
+    ],
+    "query": "Pickle"
+  }
+}

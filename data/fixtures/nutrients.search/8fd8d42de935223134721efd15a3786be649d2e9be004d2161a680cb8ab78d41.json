@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:11:07+00:00",
+  "request_sha256": "8fd8d42de935223134721efd15a3786be649d2e9be004d2161a680cb8ab78d41",
+  "response": {
+    "candidates": [],
+    "query": "demi-glace"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:27:07+00:00",
+  "request_sha256": "bd41dca41cb67475576e523e63f808e84d95d9265cd5a14e5190ce5a8bb7b8b0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Shortening, household, lard and vegetable oil",
+    "fdc_id": 172327,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "100.0",
+      "kcal": "900.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "205.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "12.8",
+        "unit": "tablespoon"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:18:27+00:00",
+  "request_sha256": "6f1fc1cd19656bb25568a8b60048e7fd24e9ea6ec777319d9228d0aeaa027139",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Fish, haddock, raw",
+        "fdc_id": 333374
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, haddock, raw",
+        "fdc_id": 171964
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, haddock, smoked",
+        "fdc_id": 174199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, haddock, cooked, dry heat",
+        "fdc_id": 174198
+      }
+    ],
+    "query": "Haddock"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:22:51+00:00",
+  "request_sha256": "e8e78a6084302769d9f468884c7ee844d35edb264c45efd9e57b51c3d25cffc7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract",
+        "fdc_id": 173471
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract, imitation, alcohol",
+        "fdc_id": 172235
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract, imitation, no alcohol",
+        "fdc_id": 172236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein concentrate, produced by alcohol extraction",
+        "fdc_id": 172447
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweetener, herbal extract powder from Stevia leaf",
+        "fdc_id": 170679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+        "fdc_id": 174099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, rice flour and rice bran extract, cooked, DE BOLES",
+        "fdc_id": 173264
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Marmalade, orange",
+        "fdc_id": 168819
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sherbet, orange",
+        "fdc_id": 167577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange",
+        "fdc_id": 171354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, orange",
+        "fdc_id": 174854
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange peel, raw",
+        "fdc_id": 169103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, Florida",
+        "fdc_id": 169918
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oranges, raw, navels",
+        "fdc_id": 746771
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, with peel",
+        "fdc_id": 169919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, orange, raw",
+        "fdc_id": 170502
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apple",
+        "fdc_id": 171355
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apricot",
+        "fdc_id": 170961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and banana",
+        "fdc_id": 170962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and pineapple",
+        "fdc_id": 170963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange-carrot",
+        "fdc_id": 169043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, prune and orange",
+        "fdc_id": 171356
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange juice drink",
+        "fdc_id": 169044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry-orange relish, canned",
+        "fdc_id": 173962
+      }
+    ],
+    "query": "Orange extract"
+  }
+}

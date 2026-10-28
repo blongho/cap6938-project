@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:55+00:00",
+  "request_sha256": "996c94af8e49070008747c3dec8b03a64da21d83327649da80accc576ebc1a1c",
+  "response": {
+    "candidates": [],
+    "query": "yoghurt"
+  }
+}

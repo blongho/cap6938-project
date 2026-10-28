@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:08:16+00:00",
+  "request_sha256": "912380bc75364f34815ff461578fd0f8cdde6570a3bfaa5f8a0f4d5e8dad9ca5",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, allspice, ground",
+        "fdc_id": 171315
+      }
+    ],
+    "query": "Allspice"
+  }
+}

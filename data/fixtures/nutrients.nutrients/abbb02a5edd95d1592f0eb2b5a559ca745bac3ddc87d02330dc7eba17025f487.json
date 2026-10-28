@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:40+00:00",
+  "request_sha256": "abbb02a5edd95d1592f0eb2b5a559ca745bac3ddc87d02330dc7eba17025f487",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Rolls, french",
+    "fdc_id": 172795,
+    "per_100g": {
+      "carb_g": "50.2",
+      "fat_g": "4.3",
+      "kcal": "277.0",
+      "protein_g": "8.6"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "38.0",
+        "unit": "roll"
+      }
+    ]
+  }
+}

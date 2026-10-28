@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:56+00:00",
+  "request_sha256": "ecfec1376add4860bbaae6e799a02f3f7ca6d495af375cf6eb882fcb87d759ac",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Rudi's, Gluten-Free Bakery, Original Sandwich Bread",
+        "fdc_id": 167597
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, meatball marinara on white bread",
+        "fdc_id": 170709
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Udi's, Gluten Free, Soft & Delicious White Sandwich Bread",
+        "fdc_id": 167598
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, bacon, lettuce, and tomato on white bread",
+        "fdc_id": 170313
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, ham on white bread with lettuce and tomato",
+        "fdc_id": 170707
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, tuna on white bread with lettuce and tomato",
+        "fdc_id": 170299
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, cold cut on white bread with lettuce and tomato",
+        "fdc_id": 170696
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, roast beef on white bread with lettuce and tomato",
+        "fdc_id": 170298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, turkey breast on white bread with lettuce and tomato",
+        "fdc_id": 170706
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, oven roasted chicken on white bread with lettuce and tomato",
+        "fdc_id": 170309
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, steak and cheese on white bread with cheese, lettuce and tomato",
+        "fdc_id": 170311
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, turkey, roast beef and ham on white bread with lettuce and tomato",
+        "fdc_id": 170308
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream sandwich",
+        "fdc_id": 172226
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, McCHICKEN Sandwich",
+        "fdc_id": 173305
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sandwich spread, meatless",
+        "fdc_id": 169069
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cinnamon",
+        "fdc_id": 171849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, Italian",
+        "fdc_id": 174913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal",
+        "fdc_id": 172678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, potato",
+        "fdc_id": 167943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pumpernickel",
+        "fdc_id": 174918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye",
+        "fdc_id": 172684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat",
+        "fdc_id": 172686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      }
+    ],
+    "query": "sandwich bread"
+  }
+}

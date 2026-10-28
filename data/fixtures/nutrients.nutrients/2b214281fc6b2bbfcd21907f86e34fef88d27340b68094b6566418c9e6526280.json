@@ -1,0 +1,53 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:10:07+00:00",
+  "request_sha256": "2b214281fc6b2bbfcd21907f86e34fef88d27340b68094b6566418c9e6526280",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beets, canned, drained solids",
+    "fdc_id": 169966,
+    "per_100g": {
+      "carb_g": "7.21",
+      "fat_g": "0.14",
+      "kcal": "31.0",
+      "protein_g": "0.91"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "8.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "294.0",
+        "unit": "can (303 x 406)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "24.0",
+        "unit": "beet"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "170.0",
+        "unit": "cup slices"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "195.0",
+        "unit": "cup, shredded"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "163.0",
+        "unit": "cup, whole"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "157.0",
+        "unit": "cup, diced"
+      }
+    ]
+  }
+}

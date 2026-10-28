@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:25:47+00:00",
+  "request_sha256": "3052ab997e06de4be0d3bb88e520c8305cab32742b2f85f627f45e70178ba919",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, saffron",
+    "fdc_id": 170934,
+    "per_100g": {
+      "carb_g": "65.37",
+      "fat_g": "5.85",
+      "kcal": "310.0",
+      "protein_g": "11.43"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "0.7",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.1",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

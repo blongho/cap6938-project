@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:17:59+00:00",
+  "request_sha256": "b04e79ecba226a71b7fb611b309ec0106fa0685f998dbe4dc80a3ec3b11d1d17",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, Clarified butter (ghee)",
+        "fdc_id": 171314
+      }
+    ],
+    "query": "Ghee"
+  }
+}

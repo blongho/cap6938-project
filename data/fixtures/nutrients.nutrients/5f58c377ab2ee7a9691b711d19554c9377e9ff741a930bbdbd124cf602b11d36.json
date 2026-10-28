@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:22:07+00:00",
+  "request_sha256": "5f58c377ab2ee7a9691b711d19554c9377e9ff741a930bbdbd124cf602b11d36",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, pumpkin pie spice",
+    "fdc_id": 171332,
+    "per_100g": {
+      "carb_g": "69.28",
+      "fat_g": "12.6",
+      "kcal": "342.0",
+      "protein_g": "5.76"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "5.6",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "1.7",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

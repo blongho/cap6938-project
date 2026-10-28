@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:17:35+00:00",
+  "request_sha256": "0c85aa951162148e7f7fffcda6705605c5a698d1b18d816780660b4f428de42b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, bluefish, raw",
+    "fdc_id": 171949,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "4.24",
+      "kcal": "124.0",
+      "protein_g": "20.04"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "150.0",
+        "unit": "fillet"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

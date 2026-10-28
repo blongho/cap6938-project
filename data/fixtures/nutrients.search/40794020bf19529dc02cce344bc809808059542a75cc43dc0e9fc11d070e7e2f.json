@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:31:39+00:00",
+  "request_sha256": "40794020bf19529dc02cce344bc809808059542a75cc43dc0e9fc11d070e7e2f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with creme filling",
+        "fdc_id": 172757
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with jelly filling",
+        "fdc_id": 172759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, compressed",
+        "fdc_id": 175042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, active dry",
+        "fdc_id": 175043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, bunuelos (fried yeast bread)",
+        "fdc_id": 168071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+        "fdc_id": 172758
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, unenriched (includes honey buns)",
+        "fdc_id": 175062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, chicory",
+        "fdc_id": 174134
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, with chicory",
+        "fdc_id": 171897
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown instant, dry",
+        "fdc_id": 171588
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, instant beef, dry",
+        "fdc_id": 171589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, instant turkey, dry",
+        "fdc_id": 171590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, decaffeinated, powder",
+        "fdc_id": 174133
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, mocha, sweetened",
+        "fdc_id": 174135
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, regular, powder",
+        "fdc_id": 171893
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, decaffeinated, unsweetened",
+        "fdc_id": 174872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, diet",
+        "fdc_id": 173231
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, unsweetened",
+        "fdc_id": 175088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, unsweetened, powder",
+        "fdc_id": 173230
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, CREAM OF WHEAT, instant, dry",
+        "fdc_id": 171660
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato soup, instant, dry mix",
+        "fdc_id": 171608
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, banana, dry mix, instant",
+        "fdc_id": 169648
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, chocolate, dry mix, instant",
+        "fdc_id": 168779
+      }
+    ],
+    "query": "instant yeast"
+  }
+}

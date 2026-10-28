@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:26:43+00:00",
+  "request_sha256": "0452d22930618e6b844656122b5a9319413c1b4a4630f0e1b1c66072cbd3a343",
+  "response": {
+    "candidates": [],
+    "query": "madeira"
+  }
+}

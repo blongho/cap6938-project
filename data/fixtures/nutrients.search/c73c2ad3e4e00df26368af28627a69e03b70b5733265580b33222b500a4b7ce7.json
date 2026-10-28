@@ -1,0 +1,40 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:18:51+00:00",
+  "request_sha256": "c73c2ad3e4e00df26368af28627a69e03b70b5733265580b33222b500a4b7ce7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Hominy, canned, white",
+        "fdc_id": 169701
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hominy, canned, yellow",
+        "fdc_id": 169752
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, hominy with mutton (Navajo)",
+        "fdc_id": 168043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, pinto bean and hominy, badufsuki (Hopi)",
+        "fdc_id": 169006
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, hominy grits, white, quick, dry",
+        "fdc_id": 174629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, hominy grits, white, regular, dry",
+        "fdc_id": 174630
+      }
+    ],
+    "query": "Hominy"
+  }
+}

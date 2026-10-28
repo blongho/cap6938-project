@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:41+00:00",
+  "request_sha256": "e708a37edd3a9e6d8e2f2390de81e2216670b9fd7c9151af35fa056be95752c6",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Orange peel, raw",
+    "fdc_id": 169103,
+    "per_100g": {
+      "carb_g": "25.0",
+      "fat_g": "0.2",
+      "kcal": "97.0",
+      "protein_g": "1.5"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.0",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

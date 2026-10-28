@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:25:35+00:00",
+  "request_sha256": "d7e7bcd6ff3ab7b655c527d5dd3f0da31e8c5e1e580b6663998a8c1fe2c30e14",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rye",
+        "fdc_id": 2512375
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye flour, dark",
+        "fdc_id": 168885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye flour, light",
+        "fdc_id": 168887
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye flour, medium",
+        "fdc_id": 168886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye",
+        "fdc_id": 172684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye grain",
+        "fdc_id": 168884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye, toasted",
+        "fdc_id": 172685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, crispbread, rye",
+        "fdc_id": 172739
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, rye",
+        "fdc_id": 175029
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, rye",
+        "fdc_id": 174920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rye, wafers, plain",
+        "fdc_id": 172744
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rye, wafers, seasoned",
+        "fdc_id": 172745
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Arrowroot flour",
+        "fdc_id": 170684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carob flour",
+        "fdc_id": 173755
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, 00",
+        "fdc_id": 2003586
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, amaranth",
+        "fdc_id": 2512371
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, barley",
+        "fdc_id": 2512376
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, buckwheat",
+        "fdc_id": 2512374
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, cassava",
+        "fdc_id": 2512377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, chestnut",
+        "fdc_id": 2515377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, potato",
+        "fdc_id": 2261422
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, quinoa",
+        "fdc_id": 2512372
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, sorghum",
+        "fdc_id": 2512373
+      }
+    ],
+    "query": "Rye flour"
+  }
+}

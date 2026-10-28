@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:16:27+00:00",
+  "request_sha256": "70a7135bbfe948f1857e1fd7495f3e1147f7274d8416258a0fad85ea763d5cd0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, bacon, rendered fat, cooked",
+        "fdc_id": 168324
+      }
+    ],
+    "query": "Dripping"
+  }
+}

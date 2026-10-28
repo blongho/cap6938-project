@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:19:31+00:00",
+  "request_sha256": "cc709a9d82beca1e5da3254c34338b33a23e785dba48f71548546cd89ca283eb",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Jams and preserves",
+    "fdc_id": 169641,
+    "per_100g": {
+      "carb_g": "68.86",
+      "fat_g": "0.07",
+      "kcal": "278.0",
+      "protein_g": "0.37"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "14.0",
+        "unit": "packet (0.5 oz)"
+      }
+    ]
+  }
+}

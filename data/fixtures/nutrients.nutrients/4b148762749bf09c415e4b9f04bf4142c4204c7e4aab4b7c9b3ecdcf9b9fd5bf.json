@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:29:11+00:00",
+  "request_sha256": "4b148762749bf09c415e4b9f04bf4142c4204c7e4aab4b7c9b3ecdcf9b9fd5bf",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Turkey, whole, giblets, raw",
+    "fdc_id": 171083,
+    "per_100g": {
+      "carb_g": "0.07",
+      "fat_g": "5.09",
+      "kcal": "124.0",
+      "protein_g": "18.18"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "157.0",
+        "unit": "giblets"
+      },
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:08:20+00:00",
+  "request_sha256": "3cd4a3532911f60fcc5d966f14d28872774fab8eba7a5cde81db82b41f95e775",
+  "response": {
+    "data_type": "Foundation",
+    "description": "Anchovies, canned in olive oil, with salt, drained",
+    "fdc_id": 2747652,
+    "per_100g": {
+      "carb_g": "2.4095",
+      "fat_g": "9.853",
+      "kcal": "206.065",
+      "protein_g": "26.9375"
+    },
+    "portions": []
+  }
+}

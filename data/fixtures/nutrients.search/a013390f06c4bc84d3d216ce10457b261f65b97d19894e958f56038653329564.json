@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:40+00:00",
+  "request_sha256": "a013390f06c4bc84d3d216ce10457b261f65b97d19894e958f56038653329564",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef stew, canned entree",
+        "fdc_id": 173330
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, chuck for stew, separable lean and fat, select, raw",
+        "fdc_id": 170809
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, chuck for stew, separable lean and fat, choice, raw",
+        "fdc_id": 170810
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, meat and skin, cooked, stewed",
+        "fdc_id": 172401
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, meat only, cooked, stewed",
+        "fdc_id": 172403
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, chuck for stew, separable lean and fat, all grades, raw",
+        "fdc_id": 171206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, chuck for stew, separable lean and fat, choice, cooked, braised",
+        "fdc_id": 171205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, chuck for stew, separable lean and fat, select, cooked, braised",
+        "fdc_id": 171204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, chuck for stew, separable lean and fat, all grades, cooked, braised",
+        "fdc_id": 171203
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Acorn stew (Apache)",
+        "fdc_id": 168061
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, dried, stewed",
+        "fdc_id": 174666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, dark meat, meat only, cooked, stewed",
+        "fdc_id": 172405
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, light meat, meat only, cooked, stewed",
+        "fdc_id": 173644
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, meat and skin, and giblets and neck, cooked, stewed",
+        "fdc_id": 172399
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, giblets, raw",
+        "fdc_id": 173641
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, dumpling with mutton (Navajo)",
+        "fdc_id": 168042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, hominy with mutton (Navajo)",
+        "fdc_id": 168043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, moose (Alaska Native)",
+        "fdc_id": 168991
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, steamed corn (Navajo)",
+        "fdc_id": 167637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, chicken stew, toddler",
+        "fdc_id": 173497
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, giblets, cooked, simmered",
+        "fdc_id": 173642
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, meat and skin, raw",
+        "fdc_id": 172400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, meat only, raw",
+        "fdc_id": 172402
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prunes, dehydrated (low-moisture), stewed",
+        "fdc_id": 168161
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, oyster stew, canned, condensed",
+        "fdc_id": 171553
+      }
+    ],
+    "query": "stewing beef"
+  }
+}

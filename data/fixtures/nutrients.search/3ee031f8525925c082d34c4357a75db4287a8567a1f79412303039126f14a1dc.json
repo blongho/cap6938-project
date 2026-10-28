@@ -1,0 +1,130 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:48+00:00",
+  "request_sha256": "3ee031f8525925c082d34c4357a75db4287a8567a1f79412303039126f14a1dc",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lasagna, cheese, frozen, prepared",
+        "fdc_id": 173333
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lasagna, cheese, frozen, unprepared",
+        "fdc_id": 168960
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lasagna, Vegetable, frozen, baked",
+        "fdc_id": 172106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "OLIVE GARDEN, lasagna classico",
+        "fdc_id": 169851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, lasagna with meat",
+        "fdc_id": 169850
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, beef lasagna, toddler",
+        "fdc_id": 173489
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lasagna with meat & sauce, frozen entree",
+        "fdc_id": 173334
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lasagna with meat sauce, frozen, prepared",
+        "fdc_id": 172114
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta mix, Italian lasagna, unprepared",
+        "fdc_id": 168955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lasagna with meat & sauce, low-fat, frozen entree",
+        "fdc_id": 172101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta mix, Italian four cheese lasagna, unprepared",
+        "fdc_id": 168958
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, lasagne",
+        "fdc_id": 169030
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 169738
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, enriched, with added salt",
+        "fdc_id": 169751
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, enriched, without added salt",
+        "fdc_id": 169737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, unenriched, with added salt",
+        "fdc_id": 172014
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, unenriched, without added salt",
+        "fdc_id": 168928
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, enriched",
+        "fdc_id": 169736
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, unenriched",
+        "fdc_id": 168927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, cooked (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, dry (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172025
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, cooked",
+        "fdc_id": 168916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, dry",
+        "fdc_id": 168915
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 168910
+      }
+    ],
+    "query": "lasagna"
+  }
+}

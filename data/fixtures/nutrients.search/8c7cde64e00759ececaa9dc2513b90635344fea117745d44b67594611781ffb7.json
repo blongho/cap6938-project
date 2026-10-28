@@ -1,0 +1,40 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:22:43+00:00",
+  "request_sha256": "8c7cde64e00759ececaa9dc2513b90635344fea117745d44b67594611781ffb7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Okra, raw",
+        "fdc_id": 169260
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Okra, frozen, unprepared",
+        "fdc_id": 169262
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Okra, cooked, boiled, drained, with salt",
+        "fdc_id": 170098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Okra, cooked, boiled, drained, without salt",
+        "fdc_id": 169261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Okra, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Okra, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 169263
+      }
+    ],
+    "query": "Okra"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:07+00:00",
+  "request_sha256": "a8de7fdb95cd508c30e6e2cb5ea58fe290a8e3e07abab112a558daa6dc53af2a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, brick",
+    "fdc_id": 172176,
+    "per_100g": {
+      "carb_g": "2.79",
+      "fat_g": "29.68",
+      "kcal": "371.0",
+      "protein_g": "23.24"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "slice (1 oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "113.0",
+        "unit": "cup, shredded"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "132.0",
+        "unit": "cup, diced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "cubic inch"
+      }
+    ]
+  }
+}

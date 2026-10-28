@@ -1,0 +1,105 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:11+00:00",
+  "request_sha256": "50b4bfb60daa8c6460a0c016b952f8f280cd456d5f1225f7c55183fb5faef2c3",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, grated",
+        "fdc_id": 171247
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, parmesan, grated",
+        "fdc_id": 325036
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, parmesan, grated, refrigerated",
+        "fdc_id": 2259795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, dry grated, reduced fat",
+        "fdc_id": 173452
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, crumbs, dry, grated, plain",
+        "fdc_id": 174928
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, crumbs, dry, grated, seasoned",
+        "fdc_id": 172806
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, hard",
+        "fdc_id": 170848
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, shredded",
+        "fdc_id": 173431
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, low sodium",
+        "fdc_id": 167705
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut cream, raw (liquid expressed from grated meat)",
+        "fdc_id": 170580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Parmesan cheese topping, fat free",
+        "fdc_id": 172206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "PIZZA HUT, breadstick, parmesan garlic",
+        "fdc_id": 170789
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+        "fdc_id": 170173
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut milk, frozen (liquid expressed from grated meat and water)",
+        "fdc_id": 169409
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut milk, raw (liquid expressed from grated meat and water)",
+        "fdc_id": 170172
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, chicken parmesan without pasta",
+        "fdc_id": 168062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepperidge Farm, Goldfish, Baked Snack Crackers, Parmesan",
+        "fdc_id": 167595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, chicken parmesan without cavatappi pasta",
+        "fdc_id": 169857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, breadstick, soft, prepared with garlic and parmesan cheese",
+        "fdc_id": 170788
+      }
+    ],
+    "query": "grated parmesan"
+  }
+}

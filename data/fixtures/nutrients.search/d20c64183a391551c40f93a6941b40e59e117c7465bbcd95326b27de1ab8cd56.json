@@ -1,0 +1,95 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:08+00:00",
+  "request_sha256": "d20c64183a391551c40f93a6941b40e59e117c7465bbcd95326b27de1ab8cd56",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, blue (Navajo)",
+        "fdc_id": 167628
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white (Navajo)",
+        "fdc_id": 168038
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, yellow (Navajo)",
+        "fdc_id": 168039
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, degermed, enriched, white",
+        "fdc_id": 168922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, degermed, enriched, yellow",
+        "fdc_id": 168867
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, degermed, unenriched, white",
+        "fdc_id": 172015
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, degermed, unenriched, yellow",
+        "fdc_id": 168929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, whole-grain, white",
+        "fdc_id": 169750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, whole-grain, yellow",
+        "fdc_id": 169697
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white, self-rising, degermed, enriched",
+        "fdc_id": 168925
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, yellow, self-rising, degermed, enriched",
+        "fdc_id": 168870
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, arepa (unleavened cornmeal bread)",
+        "fdc_id": 168070
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white, self-rising, bolted, plain, enriched",
+        "fdc_id": 168923
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, yellow, self-rising, bolted, plain, enriched",
+        "fdc_id": 168868
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Piki bread, made from blue cornmeal (Hopi)",
+        "fdc_id": 169004
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white, self-rising, bolted, with wheat flour added, enriched",
+        "fdc_id": 168924
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, yellow, self-rising, bolted, with wheat flour added, enriched",
+        "fdc_id": 168869
+      }
+    ],
+    "query": "Cornmeal"
+  }
+}

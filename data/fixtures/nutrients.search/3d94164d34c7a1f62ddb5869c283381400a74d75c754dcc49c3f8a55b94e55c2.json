@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:09:55+00:00",
+  "request_sha256": "3d94164d34c7a1f62ddb5869c283381400a74d75c754dcc49c3f8a55b94e55c2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light",
+        "fdc_id": 168749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beerwurst, beer salami, pork",
+        "fdc_id": 171616
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, root beer",
+        "fdc_id": 171871
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, regular, all",
+        "fdc_id": 168746
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, regular, BUDWEISER",
+        "fdc_id": 168747
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverages, beer, higher alcohol",
+        "fdc_id": 171906
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beerwurst, beer salami, pork and beef",
+        "fdc_id": 172011
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Small Red (0% moisture)",
+        "fdc_id": 747443
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Small White (0% moisture)",
+        "fdc_id": 747442
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, small white, mature seeds, raw",
+        "fdc_id": 173749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, creamed, large or small curd",
+        "fdc_id": 172179
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Olives, ripe, canned (small-extra large)",
+        "fdc_id": 169094
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, BUD LIGHT",
+        "fdc_id": 169572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, BUDWEISER SELECT",
+        "fdc_id": 168748
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, higher alcohol",
+        "fdc_id": 174145
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, low carb",
+        "fdc_id": 169575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, malt beer, hard lemonade",
+        "fdc_id": 174141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Malt beverage, includes non-alcoholic beer",
+        "fdc_id": 174863
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cottage cheese, full fat, large or small curd",
+        "fdc_id": 2346384
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, small white, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175246
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, nonfat, uncreamed, dry, large or small curd",
+        "fdc_id": 172181
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, small white, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 173750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, rib eye, small end (ribs 10-12), separable lean only, trimmed to 0\" fat, select, raw",
+        "fdc_id": 168621
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, rib, eye, small end (ribs 10-12), separable lean and fat, trimmed to 0\" fat, choice, raw",
+        "fdc_id": 168612
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, rib, eye, small end (ribs 10-12), separable lean only, trimmed to 0\" fat, choice, raw",
+        "fdc_id": 169437
+      }
+    ],
+    "query": "small beer"
+  }
+}

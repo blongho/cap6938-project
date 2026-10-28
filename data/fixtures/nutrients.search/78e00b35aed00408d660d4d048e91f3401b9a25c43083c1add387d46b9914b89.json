@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:17:47+00:00",
+  "request_sha256": "78e00b35aed00408d660d4d048e91f3401b9a25c43083c1add387d46b9914b89",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, flatfish (flounder and sole species), raw",
+        "fdc_id": 174196
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, flatfish (flounder and sole species), cooked, dry heat",
+        "fdc_id": 174197
+      }
+    ],
+    "query": "Flounder"
+  }
+}

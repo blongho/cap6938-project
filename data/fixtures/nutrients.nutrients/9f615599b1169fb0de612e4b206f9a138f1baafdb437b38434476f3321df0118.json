@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:15+00:00",
+  "request_sha256": "9f615599b1169fb0de612e4b206f9a138f1baafdb437b38434476f3321df0118",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Goose, domesticated, meat and skin, raw",
+    "fdc_id": 174470,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "33.62",
+      "kcal": "371.0",
+      "protein_g": "15.86"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "1319.0",
+        "unit": "goose"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "320.0",
+        "unit": "unit (yield from 1 lb ready-to-cook goose)"
+      }
+    ]
+  }
+}

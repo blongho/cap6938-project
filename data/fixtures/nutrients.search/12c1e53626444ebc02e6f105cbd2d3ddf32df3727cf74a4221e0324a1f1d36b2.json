@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:41:40+00:00",
+  "request_sha256": "12c1e53626444ebc02e6f105cbd2d3ddf32df3727cf74a4221e0324a1f1d36b2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice, raw",
+        "fdc_id": 167747
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice from concentrate, bottled, REAL LEMON",
+        "fdc_id": 167802
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, ladyfingers, with lemon juice and rind",
+        "fdc_id": 174959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, ladyfingers, without lemon juice and rind",
+        "fdc_id": 172821
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice from concentrate, bottled, CONCORD",
+        "fdc_id": 167801
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice from concentrate, canned or bottled",
+        "fdc_id": 167748
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen novelties, juice type, juice with cream",
+        "fdc_id": 167721
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon peel, raw",
+        "fdc_id": 167749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, BLUE MACHINE",
+        "fdc_id": 168206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, GREEN MACHINE",
+        "fdc_id": 167796
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, MIGHTY MANGO",
+        "fdc_id": 167795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, strawberry banana",
+        "fdc_id": 168214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Danish pastry, lemon, unenriched",
+        "fdc_id": 172827
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon grass (citronella), raw",
+        "fdc_id": 168573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemons, raw, without peel",
+        "fdc_id": 167746
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, fried pies, lemon",
+        "fdc_id": 175064
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, lemon chicken",
+        "fdc_id": 167674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Acerola juice, raw",
+        "fdc_id": 171687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple",
+        "fdc_id": 170959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange",
+        "fdc_id": 171354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, pear",
+        "fdc_id": 167718
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blackberry juice, canned",
+        "fdc_id": 173947
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrot juice, canned",
+        "fdc_id": 170491
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherry juice, tart",
+        "fdc_id": 167807
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry juice, unsweetened",
+        "fdc_id": 168117
+      }
+    ],
+    "query": "lemon juice"
+  }
+}

@@ -85,7 +85,7 @@ def test_each_ingredient_is_linked_and_weighed(kg: KnowledgeGraph, settings: Set
         nutrition(settings),
         Overrides(),
         progress=lambda kg_id, outcome: seen.append((kg_id, outcome)),
-    )
+    ).rows
     by_id = {row.kg_id: row for row in rows}
     assert by_id["chickpea"].fdc_id == 11
     assert by_id["chickpea"].linked_by == "linker"
@@ -102,7 +102,7 @@ def test_a_food_without_complete_nutrients_falls_to_the_next_candidate(
     source.foods[10] = food(10, "Chickpeas, mature seeds, raw", ("can drained", "240"))
     rows = build_nutrition_table(
         kg, [recipe(("1", "can", "chickpea"))], source, nutrition(settings), Overrides()
-    )
+    ).rows
     assert rows[0].fdc_id == 10
 
 
@@ -118,7 +118,7 @@ def test_a_later_candidate_is_used_when_the_first_cannot_weigh_a_unit(
     )
     [row] = build_nutrition_table(
         kg, [recipe(("1", "piece", "leek"))], source, nutrition(settings), Overrides()
-    )
+    ).rows
     assert row.fdc_id == 51
     assert row.unit_weights["piece"].grams == Decimal("89.000")
 
@@ -130,7 +130,7 @@ def test_a_piece_may_be_named_by_the_food_itself(kg: KnowledgeGraph, settings: S
     )
     [row] = build_nutrition_table(
         kg, [recipe(("1", "piece", "leek"))], source, nutrition(settings), Overrides()
-    )
+    ).rows
     assert row.unit_weights["piece"].source == "FDC 50: 1 leek = 89 g"
 
 
@@ -177,7 +177,7 @@ def test_overrides_choose_the_food_and_the_portion(kg: KnowledgeGraph, settings:
         source,
         nutrition(settings),
         overrides,
-    )
+    ).rows
     by_id = {row.kg_id: row for row in rows}
     assert by_id["salt"].linked_by == "override"
     assert by_id["salt"].link_score is None
@@ -225,7 +225,7 @@ def test_the_table_round_trips_through_its_file(
 ) -> None:
     rows = build_nutrition_table(
         kg, [recipe(("1", "can", "chickpea"))], chickpea_source(), nutrition(settings), Overrides()
-    )
+    ).rows
     path = tmp_path / "ingredients.jsonl"
     path.write_text(render_nutrition_table(rows), encoding="utf-8")
     assert load_nutrition_table(path) == {row.kg_id: row for row in rows}
@@ -239,3 +239,36 @@ def test_overrides_load_from_yaml_and_default_to_none(tmp_path: Path) -> None:
     )
     with pytest.raises(ConfigError):
         load_overrides(path)
+
+
+def test_archive_needs_are_optional_and_their_gaps_are_listed(
+    kg: KnowledgeGraph, settings: Settings
+) -> None:
+    built = build_nutrition_table(
+        kg,
+        [recipe(("1", "cup", "chickpea"))],
+        chickpea_source(),
+        nutrition(settings),
+        Overrides(),
+        optional={"chickpea": {"cup", "piece", "g"}, "garlic": {"clove"}, "molasses": {"cup"}},
+    )
+    assert [row.kg_id for row in built.rows] == ["chickpea", "garlic"]
+    chickpea = next(row for row in built.rows if row.kg_id == "chickpea")
+    assert set(chickpea.unit_weights) == {"cup"}
+    assert set(built.gaps) == {"chickpea", "molasses"}
+    assert "piece" in built.gaps["chickpea"][0]
+
+
+def test_an_unweighable_recipe_unit_still_fails_the_build(
+    kg: KnowledgeGraph, settings: Settings
+) -> None:
+    with pytest.raises(ConfigError) as caught:
+        build_nutrition_table(
+            kg,
+            [recipe(("1", "piece", "chickpea"))],
+            chickpea_source(),
+            nutrition(settings),
+            Overrides(),
+            optional={"chickpea": {"cup"}},
+        )
+    assert "chickpea" in caught.value.errors

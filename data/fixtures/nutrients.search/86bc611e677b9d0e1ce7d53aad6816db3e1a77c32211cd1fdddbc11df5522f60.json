@@ -1,0 +1,85 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:24:59+00:00",
+  "request_sha256": "86bc611e677b9d0e1ce7d53aad6816db3e1a77c32211cd1fdddbc11df5522f60",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Prune puree",
+        "fdc_id": 167780
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prune juice, canned",
+        "fdc_id": 167753
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple and prune",
+        "fdc_id": 171353
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, prune and orange",
+        "fdc_id": 171356
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Juice, prune, shelf-stable",
+        "fdc_id": 2727587
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Plums, dried (prunes), uncooked",
+        "fdc_id": 2758978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plums, dried (prunes), uncooked",
+        "fdc_id": 168162
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prunes, dehydrated (low-moisture), stewed",
+        "fdc_id": 168161
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prunes, dehydrated (low-moisture), uncooked",
+        "fdc_id": 168160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, prunes, without vitamin c, strained",
+        "fdc_id": 171340
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plums, dried (prunes), stewed, with added sugar",
+        "fdc_id": 167752
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plums, dried (prunes), stewed, without added sugar",
+        "fdc_id": 167751
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prunes, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 168159
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, prunes with tapioca, without ascorbic acid, junior",
+        "fdc_id": 171339
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, prunes with tapioca, without ascorbic acid, strained",
+        "fdc_id": 170946
+      }
+    ],
+    "query": "Prune"
+  }
+}

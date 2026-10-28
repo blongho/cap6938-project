@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:51+00:00",
+  "request_sha256": "bb4c83e665666a657e063c6eb7c4ab3a764b665a357e0202b94b897d53bfefe0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crustaceans, crab, dungeness, raw",
+    "fdc_id": 171968,
+    "per_100g": {
+      "carb_g": "0.74",
+      "fat_g": "0.97",
+      "kcal": "86.0",
+      "protein_g": "17.41"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "163.0",
+        "unit": "crab"
+      }
+    ]
+  }
+}

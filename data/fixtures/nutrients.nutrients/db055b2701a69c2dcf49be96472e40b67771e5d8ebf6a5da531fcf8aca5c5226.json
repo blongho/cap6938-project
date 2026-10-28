@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:09:27+00:00",
+  "request_sha256": "db055b2701a69c2dcf49be96472e40b67771e5d8ebf6a5da531fcf8aca5c5226",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bamboo shoots, raw",
+    "fdc_id": 169210,
+    "per_100g": {
+      "carb_g": "5.2",
+      "fat_g": "0.3",
+      "kcal": "27.0",
+      "protein_g": "2.6"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "151.0",
+        "unit": "cup (1/2\" slices)"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "76.0",
+        "unit": "cup (1/2\" pieces)"
+      }
+    ]
+  }
+}

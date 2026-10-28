@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:32+00:00",
+  "request_sha256": "6e84f824b881b56bdeee7146197b54f5f29c14218493226207f98f89192d5d48",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, peppercorn dressing, commercial, regular",
+        "fdc_id": 168093
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HORMEL ALWAYS TENDER, Pork Tenderloin, Peppercorn-Flavored",
+        "fdc_id": 168317
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Buckwheat, whole grain",
+        "fdc_id": 2512378
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat",
+        "fdc_id": 172749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, dried",
+        "fdc_id": 172188
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, whole, dried",
+        "fdc_id": 329490
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Millet, whole grain",
+        "fdc_id": 2512379
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, whole grain white",
+        "fdc_id": 174092
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, whole-wheat",
+        "fdc_id": 174916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat flour, whole-groat",
+        "fdc_id": 170687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, whole milk",
+        "fdc_id": 170845
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 746766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 170851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, whole-grain, white",
+        "fdc_id": 169750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, whole-grain, yellow",
+        "fdc_id": 169697
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cheese, whole grain",
+        "fdc_id": 174084
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, whole-wheat",
+        "fdc_id": 172742
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, fried",
+        "fdc_id": 173423
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, omelet",
+        "fdc_id": 172185
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, poached",
+        "fdc_id": 172186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, scrambled",
+        "fdc_id": 172187
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, raw, fresh",
+        "fdc_id": 171287
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, oat, whole grain",
+        "fdc_id": 2261421
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, spelt, whole grain",
+        "fdc_id": 2003587
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, whole wheat, unenriched",
+        "fdc_id": 790085
+      }
+    ],
+    "query": "whole peppercorns"
+  }
+}

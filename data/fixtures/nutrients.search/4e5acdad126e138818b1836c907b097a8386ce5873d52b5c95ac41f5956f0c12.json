@@ -1,0 +1,55 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:31:47+00:00",
+  "request_sha256": "4e5acdad126e138818b1836c907b097a8386ce5873d52b5c95ac41f5956f0c12",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, compressed",
+        "fdc_id": 175042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with creme filling",
+        "fdc_id": 172757
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with jelly filling",
+        "fdc_id": 172759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, active dry",
+        "fdc_id": 175043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, bunuelos (fried yeast bread)",
+        "fdc_id": 168071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+        "fdc_id": 172758
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, unenriched (includes honey buns)",
+        "fdc_id": 175062
+      }
+    ],
+    "query": "compressed yeast"
+  }
+}

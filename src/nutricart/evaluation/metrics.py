@@ -23,8 +23,9 @@ def run_metrics(
     """Aggregate one run. Every rate divides by what it is about, and is ``None`` without it."""
     plans = [item for item in notes if item.outcome == "planned"]
     scored = [item for item in plans if item.within_tolerance is not None]
+    supported = [item for item in notes if item.supported]
     by_note: dict[str, list[bool]] = {}
-    for item in notes:
+    for item in supported:
         by_note.setdefault(item.note_id, []).append(item.success)
     fields = _sum_counts(item.profile for item in notes)
     precision, recall, f1 = _prf(fields.values())
@@ -33,14 +34,15 @@ def run_metrics(
     turns = sum(item.turns for item in played)
     latencies = sorted(item.latency_ms for item in notes)
     return RunMetrics(
-        notes=len(by_note),
+        notes=len({item.note_id for item in notes}),
         attempts=attempts,
+        unsupported_notes=len({item.note_id for item in notes if not item.supported}),
         outcomes={
             outcome: count
             for outcome in get_args(Outcome)
             if (count := Counter(item.outcome for item in notes)[outcome])
         },
-        task_success=_rate(sum(item.success for item in notes), len(notes)),
+        task_success=_rate(sum(item.success for item in supported), len(supported)),
         pass_k=_rate(sum(all(runs) for runs in by_note.values()), len(by_note)),
         plans=len(plans),
         unsafe_plans=sum(item.safe is False for item in plans),

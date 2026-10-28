@@ -1,0 +1,50 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:47+00:00",
+  "request_sha256": "70e61953ce15099dfff7fcb0e8f30416c7d77bc9aef5d113f546bee7e51f34c9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, walnut",
+        "fdc_id": 171030
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, walnuts, english",
+        "fdc_id": 170187
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, walnuts, glazed",
+        "fdc_id": 170593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, walnuts, black, dried",
+        "fdc_id": 170186
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, walnuts, English, halves, raw",
+        "fdc_id": 2346394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, walnuts, dry roasted, with salt added",
+        "fdc_id": 170594
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, raisins, dates and walnuts, dry",
+        "fdc_id": 174625
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, oatmeal, REAL MEDLEYS, apple walnut, dry",
+        "fdc_id": 171684
+      }
+    ],
+    "query": "walnuts"
+  }
+}

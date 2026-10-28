@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:19+00:00",
+  "request_sha256": "bab43f8444d7834ad33d5fcb98b3a17000b082f2bc92159cdbe612cb7ad8a121",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Seeds, pumpkin seeds (pepitas), raw",
+        "fdc_id": 2515380
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, pumpkin and squash seed kernels, dried",
+        "fdc_id": 170556
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, pumpkin and squash seed kernels, roasted, with salt added",
+        "fdc_id": 169415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, pumpkin and squash seed kernels, roasted, without salt",
+        "fdc_id": 170557
+      }
+    ],
+    "query": "pepitas"
+  }
+}

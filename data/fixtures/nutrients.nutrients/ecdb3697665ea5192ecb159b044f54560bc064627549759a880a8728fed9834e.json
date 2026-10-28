@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:19:11+00:00",
+  "request_sha256": "ecdb3697665ea5192ecb159b044f54560bc064627549759a880a8728fed9834e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sauce, peppers, hot, chili, mature red, canned",
+    "fdc_id": 171604,
+    "per_100g": {
+      "carb_g": "3.9",
+      "fat_g": "0.6",
+      "kcal": "21.0",
+      "protein_g": "0.9"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "245.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

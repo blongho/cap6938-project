@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:47+00:00",
+  "request_sha256": "d6eef5603a951c277fdf849cb2e05747f1b907e8655f3a92a152d6a6387ff67d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, Italian",
+        "fdc_id": 174913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salami, Italian, pork",
+        "fdc_id": 174603
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Croutons, seasoned",
+        "fdc_id": 172752
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, lasagne",
+        "fdc_id": 169030
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Focaccia, Italian flatbread, plain",
+        "fdc_id": 167945
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Meatballs, frozen, Italian style",
+        "fdc_id": 171638
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, lasagna with meat",
+        "fdc_id": 169850
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Italian, sweet, links",
+        "fdc_id": 172952
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Italian, turkey, smoked",
+        "fdc_id": 174604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, poultry seasoning",
+        "fdc_id": 171331
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, brown, italian, or crimini, raw",
+        "fdc_id": 168434
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta mix, Italian lasagna, unprepared",
+        "fdc_id": 168955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, spaghetti with meat sauce",
+        "fdc_id": 167680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Italian, pork, mild, raw",
+        "fdc_id": 171631
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rye, wafers, seasoned",
+        "fdc_id": 172745
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, spaghetti with meat sauce",
+        "fdc_id": 168086
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, spaghetti with pomodoro sauce",
+        "fdc_id": 169853
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, cheese ravioli with marinara sauce",
+        "fdc_id": 169038
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, chicken parmesan without pasta",
+        "fdc_id": 168062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, spaghetti with pomodoro sauce (no meat)",
+        "fdc_id": 169033
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Salad dressing, Italian dressing, commercial, regular",
+        "fdc_id": 2758987
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, commercial, regular",
+        "fdc_id": 171019
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, fat-free",
+        "fdc_id": 173590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, reduced calorie",
+        "fdc_id": 168096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, zucchini, italian style, canned",
+        "fdc_id": 168471
+      }
+    ],
+    "query": "italian seasoning"
+  }
+}

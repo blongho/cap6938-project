@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:43+00:00",
+  "request_sha256": "43b4fa48ed112e19a72f9fcac213ae688cfc56e139e880bce3e9a58bc3f513ca",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peppers, chili, green, canned",
+    "fdc_id": 168577,
+    "per_100g": {
+      "carb_g": "4.6",
+      "fat_g": "0.27",
+      "kcal": "21.0",
+      "protein_g": "0.72"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "139.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

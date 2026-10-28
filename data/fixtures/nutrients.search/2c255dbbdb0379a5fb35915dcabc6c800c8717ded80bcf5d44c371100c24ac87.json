@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:44:32+00:00",
+  "request_sha256": "2c255dbbdb0379a5fb35915dcabc6c800c8717ded80bcf5d44c371100c24ac87",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Onions, yellow, raw",
+        "fdc_id": 790646
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, yellow, sauteed",
+        "fdc_id": 170004
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, yellow",
+        "fdc_id": 170288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, yellow (Navajo)",
+        "fdc_id": 168039
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hominy, canned, yellow",
+        "fdc_id": 169752
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": 326698
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": 172234
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peaches, yellow, raw",
+        "fdc_id": 325430
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peaches, yellow, raw",
+        "fdc_id": 169928
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plantains, yellow, baked",
+        "fdc_id": 169131
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plantains, yellow, raw",
+        "fdc_id": 169130
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, yellow, raw",
+        "fdc_id": 170096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, raw",
+        "fdc_id": 170000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, snap, yellow, raw",
+        "fdc_id": 169320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, raw",
+        "fdc_id": 169998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, degermed, enriched, yellow",
+        "fdc_id": 168867
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, degermed, unenriched, yellow",
+        "fdc_id": 168929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, whole-grain, yellow",
+        "fdc_id": 169697
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, yellow, raw",
+        "fdc_id": 2258589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, yellow, raw",
+        "fdc_id": 169383
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, onion rings",
+        "fdc_id": 169844
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, dehydrated flakes",
+        "fdc_id": 170002
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, red, raw",
+        "fdc_id": 790577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, sweet, raw",
+        "fdc_id": 170008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, welsh, raw",
+        "fdc_id": 170007
+      }
+    ],
+    "query": "yellow onion"
+  }
+}

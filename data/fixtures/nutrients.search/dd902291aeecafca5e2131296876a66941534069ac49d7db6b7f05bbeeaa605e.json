@@ -1,0 +1,110 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:36:40+00:00",
+  "request_sha256": "dd902291aeecafca5e2131296876a66941534069ac49d7db6b7f05bbeeaa605e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, cod liver",
+        "fdc_id": 173577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Atlantic, raw",
+        "fdc_id": 171955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Pacific, cooked",
+        "fdc_id": 175178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetarian fillets",
+        "fdc_id": 169068
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Atlantic, dried and salted",
+        "fdc_id": 174190
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cod, Pacific or Alaskan, frozen, wild caught",
+        "fdc_id": 2747654
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Atlantic, canned, solids and liquid",
+        "fdc_id": 174189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Atlantic, cooked, dry heat",
+        "fdc_id": 171956
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, cod, Atlantic, wild caught, raw",
+        "fdc_id": 2684444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, fan fillet, raw",
+        "fdc_id": 174476
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, flat fillet, raw",
+        "fdc_id": 174478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, fan fillet, cooked, broiled",
+        "fdc_id": 174477
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, Homestyle Chicken Fillet Sandwich",
+        "fdc_id": 170723
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, fish fillet, battered or breaded, fried",
+        "fdc_id": 169024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, biscuit, with crispy chicken fillet",
+        "fdc_id": 173268
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Pacific, raw (may have been previously frozen)",
+        "fdc_id": 174191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, chicken fillet sandwich, plain with pickles",
+        "fdc_id": 170295
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, cod, Pacific, cooked, dry heat (may contain additives to retain moisture)",
+        "fdc_id": 171990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, fish fillet, battered or breaded, fried",
+        "fdc_id": 169846
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, loin, tenderloin steak, boneless, separable lean only, trimmed to 0\" fat, all grades, raw",
+        "fdc_id": 171767
+      }
+    ],
+    "query": "cod fillet"
+  }
+}

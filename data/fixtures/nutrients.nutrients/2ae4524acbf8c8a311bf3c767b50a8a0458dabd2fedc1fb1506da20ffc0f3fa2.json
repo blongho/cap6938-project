@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:19:07+00:00",
+  "request_sha256": "2ae4524acbf8c8a311bf3c767b50a8a0458dabd2fedc1fb1506da20ffc0f3fa2",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sauce, hot chile, sriracha",
+    "fdc_id": 171186,
+    "per_100g": {
+      "carb_g": "19.16",
+      "fat_g": "0.93",
+      "kcal": "93.0",
+      "protein_g": "1.93"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.5",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

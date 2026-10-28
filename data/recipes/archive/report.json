@@ -5,32 +5,35 @@
     "license": "Unlicense"
   },
   "read": 19491,
-  "kept": 50,
+  "kept": 649,
   "dropped": {
-    "a line without a quantity": 14874,
-    "an unknown ingredient": 1754,
-    "no meal type": 1843,
-    "no yield, and its energy cannot be computed": 970
+    "a line without a quantity": 14872,
+    "an ingredient the nutrient table cannot weigh": 372,
+    "an unknown ingredient": 1755,
+    "no meal type": 1843
   },
   "kept_by_collection": {
-    "australian-table": 4,
-    "canadian-kitchen": 15,
-    "filipino-kitchen": 1,
-    "indian-kitchen": 1,
-    "jewish-kitchen": 1,
-    "louisiana-creole": 10,
-    "victorian-britain": 5,
-    "ye-old-american": 13
+    "australian-table": 31,
+    "canadian-kitchen": 203,
+    "chinese-kitchen": 7,
+    "filipino-kitchen": 45,
+    "indian-kitchen": 7,
+    "japanese-kitchen": 1,
+    "jewish-kitchen": 34,
+    "louisiana-creole": 107,
+    "victorian-britain": 38,
+    "west-indies": 1,
+    "ye-old-american": 175
   },
   "kept_by_meal_type": {
-    "breakfast": 22,
-    "dinner": 9,
-    "lunch": 8,
-    "snack": 11
+    "breakfast": 155,
+    "dinner": 48,
+    "lunch": 53,
+    "snack": 393
   },
-  "servings_estimated": 47,
-  "amounts_from_method": 1,
-  "kept_recipes_with_amounts_from_method": 1,
+  "servings_estimated": 647,
+  "amounts_from_method": 10,
+  "kept_recipes_with_amounts_from_method": 5,
   "top_unknown_names": [
     [
       "syou",
@@ -651,11 +654,11 @@
       125
     ],
     [
-      "oysters",
-      125
+      "mushrooms",
+      124
     ],
     [
-      "mushrooms",
+      "oysters",
       124
     ],
     [
@@ -703,14 +706,6 @@
       101
     ],
     [
-      "turnips",
-      101
-    ],
-    [
-      "cabbage",
-      100
-    ],
-    [
       "pork",
       100
     ],
@@ -727,7 +722,15 @@
       97
     ],
     [
+      "cabbage",
+      96
+    ],
+    [
       "lettuce leaves",
+      95
+    ],
+    [
+      "turnips",
       95
     ],
     [

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:10:03+00:00",
+  "request_sha256": "29828d8551fe8c84094792b5c4c26ce5faaf2e5d805e522747636c56207fd92c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beets, raw",
+    "fdc_id": 169145,
+    "per_100g": {
+      "carb_g": "9.56",
+      "fat_g": "0.17",
+      "kcal": "43.0",
+      "protein_g": "1.61"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "82.0",
+        "unit": "beet (2\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "136.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:27:31+00:00",
+  "request_sha256": "dd41c69579e456b52d7994403559e4375857c9036c911cb642af207d0f66e4ea",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peas, green, split, mature seeds, raw",
+    "fdc_id": 172428,
+    "per_100g": {
+      "carb_g": "61.63",
+      "fat_g": "3.89",
+      "kcal": "364.0",
+      "protein_g": "23.12"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "196.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

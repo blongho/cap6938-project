@@ -1,0 +1,40 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:07+00:00",
+  "request_sha256": "1d406e69824159731ab337fe9c85e24a9a5fed4cf3395fb88cfaf9a9336d4243",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Pickles, cucumber, dill or kosher dill",
+        "fdc_id": 324653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, dill or kosher dill",
+        "fdc_id": 168558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dill weed, fresh",
+        "fdc_id": 172233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, dill seed",
+        "fdc_id": 170925
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, dill weed, dried",
+        "fdc_id": 171322
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, cucumber, dill, reduced sodium",
+        "fdc_id": 168563
+      }
+    ],
+    "query": "Dill"
+  }
+}

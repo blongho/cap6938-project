@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:59+00:00",
+  "request_sha256": "f0440c279819ab79b6e42d13761483b082d6834e73bef086e28760b0e42b0398",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, enriched, bleached",
+        "fdc_id": 789890
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, enriched, unbleached",
+        "fdc_id": 789951
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, unenriched, unbleached",
+        "fdc_id": 790018
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, unenriched",
+        "fdc_id": 169761
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, enriched, bleached",
+        "fdc_id": 168894
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, enriched, unbleached",
+        "fdc_id": 168936
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, enriched, calcium-fortified",
+        "fdc_id": 169754
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, self-rising, enriched",
+        "fdc_id": 168895
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, soy ( partially hydrogenated), all purpose",
+        "fdc_id": 172362
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, corn, industrial and retail, all purpose salad or cooking",
+        "fdc_id": 171029
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Arrowroot flour",
+        "fdc_id": 170684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carob flour",
+        "fdc_id": 173755
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, 00",
+        "fdc_id": 2003586
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, amaranth",
+        "fdc_id": 2512371
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, barley",
+        "fdc_id": 2512376
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, buckwheat",
+        "fdc_id": 2512374
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, cassava",
+        "fdc_id": 2512377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, chestnut",
+        "fdc_id": 2515377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, potato",
+        "fdc_id": 2261422
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, quinoa",
+        "fdc_id": 2512372
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rye",
+        "fdc_id": 2512375
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, sorghum",
+        "fdc_id": 2512373
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Millet flour",
+        "fdc_id": 172023
+      }
+    ],
+    "query": "all-purpose flour"
+  }
+}

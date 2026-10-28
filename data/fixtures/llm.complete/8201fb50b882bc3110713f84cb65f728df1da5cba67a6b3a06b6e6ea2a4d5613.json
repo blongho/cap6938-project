@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T23:07:05+00:00",
+  "request_sha256": "8201fb50b882bc3110713f84cb65f728df1da5cba67a6b3a06b6e6ea2a4d5613",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Could you specify what you mean by 'healthier'? For example, do you want more protein, less fat, lower calories, or to avoid certain ingredients?\"}",
+    "usage": {
+      "cost_usd": "0.000142425",
+      "tokens_in": 1567,
+      "tokens_out": 83
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:36+00:00",
+  "request_sha256": "5fe01d2e65608614a481176be977186e32c9426a36f00bfed452cc323fad7825",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, whole milk",
+        "fdc_id": 170845
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 746766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 170851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, fluid, whole",
+        "fdc_id": 172225
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, plain, whole milk",
+        "fdc_id": 2259793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, whole milk",
+        "fdc_id": 171284
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, feta, whole milk, crumbled",
+        "fdc_id": 2259796
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, fruit, whole milk",
+        "fdc_id": 170905
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, plain, whole milk",
+        "fdc_id": 2259794
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, plain, whole milk",
+        "fdc_id": 171304
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, barley, prepared with whole milk",
+        "fdc_id": 172296
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, mixed, prepared with whole milk",
+        "fdc_id": 173529
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, prepared with whole milk",
+        "fdc_id": 173531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, rice, prepared with whole milk",
+        "fdc_id": 172299
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate syrup, prepared with whole milk",
+        "fdc_id": 174118
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, whole milk, low moisture",
+        "fdc_id": 170846
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, dry, whole, with added vitamin D",
+        "fdc_id": 170876
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, mashed, prepared from granules, without milk, whole milk and margarine",
+        "fdc_id": 168554
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, high protein, prepared with whole milk",
+        "fdc_id": 173528
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, mixed, with bananas, prepared with whole milk",
+        "fdc_id": 173530
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, mixed, with honey, prepared with whole milk",
+        "fdc_id": 173532
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with bananas, prepared with whole milk",
+        "fdc_id": 172297
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with honey, prepared with whole milk",
+        "fdc_id": 172298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, rice, with bananas, prepared with whole milk",
+        "fdc_id": 173534
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, rice, with honey, prepared with whole milk",
+        "fdc_id": 172300
+      }
+    ],
+    "query": "whole milk"
+  }
+}

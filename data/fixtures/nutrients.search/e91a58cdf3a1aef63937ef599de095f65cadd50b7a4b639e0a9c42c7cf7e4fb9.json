@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:46:16+00:00",
+  "request_sha256": "e91a58cdf3a1aef63937ef599de095f65cadd50b7a4b639e0a9c42c7cf7e4fb9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, raw",
+        "fdc_id": 170419
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, green, canned, condensed",
+        "fdc_id": 171554
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, canned, seasoned, solids and liquids",
+        "fdc_id": 170014
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, cooked, boiled, drained, with salt",
+        "fdc_id": 170102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, split, mature seeds, raw",
+        "fdc_id": 172428
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, canned, no salt added, drained solids",
+        "fdc_id": 170104
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, canned, no salt added, solids and liquids",
+        "fdc_id": 170103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, canned, regular pack, solids and liquids",
+        "fdc_id": 170421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, cooked, boiled, drained, without salt",
+        "fdc_id": 170420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170105
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, canned, drained solids, rinsed in tap water",
+        "fdc_id": 170015
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170017
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, green, canned, prepared with equal volume milk",
+        "fdc_id": 172896
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, green, canned, prepared with equal volume water",
+        "fdc_id": 174561
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green (includes baby and lesuer types), canned, drained solids, unprepared",
+        "fdc_id": 170013
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 170016
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peas, green, sweet, canned, sodium added, sugar added, drained and rinsed",
+        "fdc_id": 2644291
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Blackeye pea, dry",
+        "fdc_id": 2644284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetables, mixed (corn, lima beans, peas, green beans, carrots) canned, no salt added",
+        "fdc_id": 169085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, raw",
+        "fdc_id": 170010
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas and brown rice",
+        "fdc_id": 169865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas, dices, toddler",
+        "fdc_id": 170940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, peas, strained",
+        "fdc_id": 170939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, frozen, unprepared",
+        "fdc_id": 170425
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, frozen, unprepared",
+        "fdc_id": 170020
+      }
+    ],
+    "query": "green peas"
+  }
+}

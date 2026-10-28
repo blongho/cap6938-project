@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:20:39+00:00",
+  "request_sha256": "6ff1a64654bd2e7ccc6d9f4a4f14d4efba1808f6e27d66bb4bc7d6056e877307",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, mace, ground",
+    "fdc_id": 170927,
+    "per_100g": {
+      "carb_g": "50.5",
+      "fat_g": "32.38",
+      "kcal": "475.0",
+      "protein_g": "6.71"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "5.3",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "1.7",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

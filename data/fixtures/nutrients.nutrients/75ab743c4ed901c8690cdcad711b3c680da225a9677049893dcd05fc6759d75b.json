@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:26:03+00:00",
+  "request_sha256": "75ab743c4ed901c8690cdcad711b3c680da225a9677049893dcd05fc6759d75b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pork, cured, salt pork, raw",
+    "fdc_id": 168287,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "80.5",
+      "kcal": "748.0",
+      "protein_g": "5.05"
+    },
+    "portions": [
+      {
+        "amount": "8.0",
+        "gram_weight": "227.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:16:03+00:00",
+  "request_sha256": "46869c2be60deb72c5ffbac9591e5b7e48d31c9d66d3497b702b82f73a53ca5d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Currants, red and white, raw",
+    "fdc_id": 173964,
+    "per_100g": {
+      "carb_g": "13.8",
+      "fat_g": "0.2",
+      "kcal": "56.0",
+      "protein_g": "1.4"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "112.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

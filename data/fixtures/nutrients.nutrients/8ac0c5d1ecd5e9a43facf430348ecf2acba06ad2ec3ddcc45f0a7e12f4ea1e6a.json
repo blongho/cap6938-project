@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:19+00:00",
+  "request_sha256": "8ac0c5d1ecd5e9a43facf430348ecf2acba06ad2ec3ddcc45f0a7e12f4ea1e6a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, cloves, ground",
+    "fdc_id": 171321,
+    "per_100g": {
+      "carb_g": "65.53",
+      "fat_g": "13.0",
+      "kcal": "274.0",
+      "protein_g": "5.97"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.1",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.5",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

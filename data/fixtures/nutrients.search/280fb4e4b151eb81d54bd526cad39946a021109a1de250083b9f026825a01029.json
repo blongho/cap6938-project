@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:43+00:00",
+  "request_sha256": "280fb4e4b151eb81d54bd526cad39946a021109a1de250083b9f026825a01029",
+  "response": {
+    "candidates": [],
+    "query": "aubergine"
+  }
+}

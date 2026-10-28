@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:16+00:00",
+  "request_sha256": "0b5f03417c00d4cda0252b21ddda6a161b730344af34e413209dd73076713c95",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Parsley, fresh",
+        "fdc_id": 170416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Parsley, freeze-dried",
+        "fdc_id": 170486
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, parsley, dried",
+        "fdc_id": 170930
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, flat fillet, raw",
+        "fdc_id": 174478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, bay leaf",
+        "fdc_id": 170917
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander leaf, dried",
+        "fdc_id": 170921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, flat, crunchy, Chinese restaurant",
+        "fdc_id": 169735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, green leaf, raw",
+        "fdc_id": 169249
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, leaf, green, raw",
+        "fdc_id": 2346391
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, leaf, red, raw",
+        "fdc_id": 2346390
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, red leaf, raw",
+        "fdc_id": 168431
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, napa, leaf, destemmed, raw",
+        "fdc_id": 2727583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower leaf-portion), raw",
+        "fdc_id": 169246
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cattail, Narrow Leaf Shoots (Northern Plains Indians)",
+        "fdc_id": 168994
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower-leaf portion), freeze-dried",
+        "fdc_id": 170485
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweetener, herbal extract powder from Stevia leaf",
+        "fdc_id": 170679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, flat, separable lean and fat, raw",
+        "fdc_id": 173103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, flat, separable lean only, raw",
+        "fdc_id": 173080
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, variety meats and by-products, leaf fat, raw",
+        "fdc_id": 167861
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, with salt",
+        "fdc_id": 170124
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, flat, separable lean and fat, cooked, braised",
+        "fdc_id": 174747
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, flat, separable lean only, cooked, braised",
+        "fdc_id": 173079
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, with salt",
+        "fdc_id": 168535
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, without salt",
+        "fdc_id": 169288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, brisket, flat half, boneless, separable lean only, trimmed to 0\" fat, choice, raw",
+        "fdc_id": 168657
+      }
+    ],
+    "query": "flat-leaf parsley"
+  }
+}

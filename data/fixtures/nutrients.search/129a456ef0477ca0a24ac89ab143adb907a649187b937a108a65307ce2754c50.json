@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:48:19+00:00",
+  "request_sha256": "129a456ef0477ca0a24ac89ab143adb907a649187b937a108a65307ce2754c50",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 746766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 170851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, ricotta, part skim milk",
+        "fdc_id": 171248
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese spread, cream cheese base",
+        "fdc_id": 169081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, blue",
+        "fdc_id": 172175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brick",
+        "fdc_id": 172176
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brie",
+        "fdc_id": 172177
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, camembert",
+        "fdc_id": 172178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, caraway",
+        "fdc_id": 173413
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, cheddar",
+        "fdc_id": 328637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheshire",
+        "fdc_id": 173415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, colby",
+        "fdc_id": 173416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream",
+        "fdc_id": 173418
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, edam",
+        "fdc_id": 173419
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, feta",
+        "fdc_id": 173420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, fontina",
+        "fdc_id": 170843
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, gjetost",
+        "fdc_id": 171240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, gouda",
+        "fdc_id": 171241
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, gruyere",
+        "fdc_id": 171242
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, limburger",
+        "fdc_id": 171243
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, monterey",
+        "fdc_id": 170844
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, muenster",
+        "fdc_id": 171245
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, neufchatel",
+        "fdc_id": 171246
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, provolone",
+        "fdc_id": 170850
+      }
+    ],
+    "query": "ricotta cheese"
+  }
+}

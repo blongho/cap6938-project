@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:08:19+00:00",
+  "request_sha256": "d3b5e2293349465c98daa6cc4958ed9ac2ac2852bb6c048b4465422491a65b86",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, anchovy, european, raw",
+        "fdc_id": 174182
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Anchovies, canned in olive oil, with salt, drained",
+        "fdc_id": 2747652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, anchovy, european, canned in oil, drained solids",
+        "fdc_id": 174183
+      }
+    ],
+    "query": "Anchovy"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:43:52+00:00",
+  "request_sha256": "3268d7838f20b6b70587ce5c642ce6c1dd1ba8d3a984854f313252651a642b78",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with creme filling",
+        "fdc_id": 172757
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with jelly filling",
+        "fdc_id": 172759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, compressed",
+        "fdc_id": 175042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, active dry",
+        "fdc_id": 175043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, bunuelos (fried yeast bread)",
+        "fdc_id": 168071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+        "fdc_id": 172758
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, unenriched (includes honey buns)",
+        "fdc_id": 175062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nutritional supplement for people with diabetes, liquid",
+        "fdc_id": 170892
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ABBOTT, ENSURE, Nutritional Shake, Ready-to-Drink",
+        "fdc_id": 174823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, nutritional shake mix, high protein, powder",
+        "fdc_id": 174181
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Child formula, ABBOTT NUTRITION, PEDIASURE, ready-to-feed",
+        "fdc_id": 172313
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, NESTLE, Boost plus, nutritional drink, ready-to-drink",
+        "fdc_id": 173169
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, with iron, powder, not reconstituted",
+        "fdc_id": 173546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Child formula, ABBOTT NUTRITION, PEDIASURE, ready-to-feed, with iron and fiber",
+        "fdc_id": 173550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, ADVANCE, with iron, powder, not reconstituted",
+        "fdc_id": 173561
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, ADVANCE, with iron, ready-to-feed",
+        "fdc_id": 173560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, ALIMENTUM, with iron, ready-to-feed",
+        "fdc_id": 172310
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, ISOMIL, with iron, liquid concentrate",
+        "fdc_id": 173542
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, ISOMIL, with iron, powder, not reconstituted",
+        "fdc_id": 173543
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, ISOMIL, with iron, ready-to-feed",
+        "fdc_id": 173541
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, NEOSURE, powder, with ARA and DHA",
+        "fdc_id": 172324
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC, with iron, liquid concentrate, not reconstituted",
+        "fdc_id": 172312
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Infant formula, ABBOTT NUTRITION, SIMILAC NEOSURE, ready-to-feed, with ARA and DHA",
+        "fdc_id": 172323
+      }
+    ],
+    "query": "Nutritional yeast"
+  }
+}

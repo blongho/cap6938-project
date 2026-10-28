@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:35:44+00:00",
+  "request_sha256": "edef02eef0bc7bca826500ed84174804c1dc7b45dd9e3bb2eecc6ba7a8c2b7f7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, skin (drumsticks and thighs), raw",
+        "fdc_id": 172855
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Chicken, thigh, boneless, skinless, raw",
+        "fdc_id": 2646171
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Chicken, thigh, meat and skin, raw",
+        "fdc_id": 2727567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, thighs, frozen, breaded, reheated",
+        "fdc_id": 168961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, skin (drumsticks and thighs), cooked, braised",
+        "fdc_id": 172854
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, skin (drumsticks and thighs), cooked, roasted",
+        "fdc_id": 174496
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broiler, rotisserie, BBQ, thigh, meat and skin",
+        "fdc_id": 171127
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broiler, rotisserie, BBQ, thigh, meat only",
+        "fdc_id": 171118
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, thigh, meat and skin, raw",
+        "fdc_id": 172385
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, skin (drumsticks and thighs), with added solution, raw",
+        "fdc_id": 174502
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted",
+        "fdc_id": 173625
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, thigh, meat and skin, cooked, stewed",
+        "fdc_id": 173626
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, thigh, meat only, cooked, fried",
+        "fdc_id": 172387
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+        "fdc_id": 172388
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, thigh, meat only, cooked, stewed",
+        "fdc_id": 172389
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, skin (drumsticks and thighs), with added solution, cooked, braised",
+        "fdc_id": 174501
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, skin (drumsticks and thighs), with added solution, cooked, roasted",
+        "fdc_id": 174503
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast Foods, Fried Chicken, Thigh, meat and skin and breading",
+        "fdc_id": 170359
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "POPEYES, Fried Chicken, Mild, Thigh, meat and skin with breading",
+        "fdc_id": 170750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+        "fdc_id": 173627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, thigh, meat and skin, cooked, fried, batter",
+        "fdc_id": 172386
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, thigh, meat and skin, cooked, fried, flour",
+        "fdc_id": 173624
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, dark meat, thigh, meat and skin, with added solution, raw",
+        "fdc_id": 172863
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, dark meat, thigh, meat only, with added solution, raw",
+        "fdc_id": 172859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "KFC, Fried Chicken, EXTRA CRISPY, Thigh, meat and skin with breading",
+        "fdc_id": 170746
+      }
+    ],
+    "query": "chicken thighs"
+  }
+}

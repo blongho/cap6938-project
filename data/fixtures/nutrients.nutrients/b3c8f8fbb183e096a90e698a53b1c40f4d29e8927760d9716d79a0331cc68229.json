@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:23:35+00:00",
+  "request_sha256": "b3c8f8fbb183e096a90e698a53b1c40f4d29e8927760d9716d79a0331cc68229",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Emu, oyster, raw",
+    "fdc_id": 172838,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "4.86",
+      "kcal": "141.0",
+      "protein_g": "22.81"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "300.0",
+        "unit": "steak"
+      }
+    ]
+  }
+}

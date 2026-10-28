@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:30:27+00:00",
+  "request_sha256": "858ababc040739e13d1c8b496c79b92fbd2ec96a2d69bda7751c13687983de94",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Water convolvulus,raw",
+    "fdc_id": 169301,
+    "per_100g": {
+      "carb_g": "3.13",
+      "fat_g": "0.2",
+      "kcal": "19.0",
+      "protein_g": "2.6"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "13.0",
+        "unit": "shoot"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "56.0",
+        "unit": "cup, chopped"
+      }
+    ]
+  }
+}

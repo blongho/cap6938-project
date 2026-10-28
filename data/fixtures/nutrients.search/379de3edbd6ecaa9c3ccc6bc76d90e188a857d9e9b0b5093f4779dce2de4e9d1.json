@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:08:51+00:00",
+  "request_sha256": "379de3edbd6ecaa9c3ccc6bc76d90e188a857d9e9b0b5093f4779dce2de4e9d1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Arrowroot flour",
+        "fdc_id": 170684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Arrowroot, raw",
+        "fdc_id": 168490
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cookies, arrowroot",
+        "fdc_id": 171369
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, animal crackers (includes arrowroot, tea biscuits)",
+        "fdc_id": 168014
+      }
+    ],
+    "query": "Arrowroot"
+  }
+}

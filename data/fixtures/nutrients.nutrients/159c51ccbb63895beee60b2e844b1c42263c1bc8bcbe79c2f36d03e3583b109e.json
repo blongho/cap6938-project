@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:47+00:00",
+  "request_sha256": "159c51ccbb63895beee60b2e844b1c42263c1bc8bcbe79c2f36d03e3583b109e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Corn grain, white",
+    "fdc_id": 168920,
+    "per_100g": {
+      "carb_g": "74.26",
+      "fat_g": "4.74",
+      "kcal": "365.0",
+      "protein_g": "9.42"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "166.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

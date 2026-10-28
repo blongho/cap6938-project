@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:09:11+00:00",
+  "request_sha256": "5ccbef37e8c332de468b5e974c11452c59965d7962b9944fb90e7c6a01308d2e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Asparagus, canned, regular pack, solids and liquids",
+    "fdc_id": 169206,
+    "per_100g": {
+      "carb_g": "2.48",
+      "fat_g": "0.18",
+      "kcal": "15.0",
+      "protein_g": "1.8"
+    },
+    "portions": [
+      {
+        "amount": "0.5",
+        "gram_weight": "122.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "411.0",
+        "unit": "can (300 x 407)"
+      }
+    ]
+  }
+}

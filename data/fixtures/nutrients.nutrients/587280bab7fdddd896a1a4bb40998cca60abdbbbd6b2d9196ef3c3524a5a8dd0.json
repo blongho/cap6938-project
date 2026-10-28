@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:31+00:00",
+  "request_sha256": "587280bab7fdddd896a1a4bb40998cca60abdbbbd6b2d9196ef3c3524a5a8dd0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, haddock, raw",
+    "fdc_id": 171964,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.45",
+      "kcal": "74.0",
+      "protein_g": "16.32"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "193.0",
+        "unit": "fillet"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:20:19+00:00",
+  "request_sha256": "da13d23d7ec30505b14cd406675e611bbdefd7510c837bde1b5cf67f335fbdce",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, raw",
+        "fdc_id": 168396
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, large, mature seeds, canned",
+        "fdc_id": 174254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, large, mature seeds, raw",
+        "fdc_id": 174252
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, frozen, baby, unprepared",
+        "fdc_id": 169955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, frozen, fordhook, unprepared",
+        "fdc_id": 169953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, cooked, boiled, drained, with salt",
+        "fdc_id": 169316
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, large, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 173802
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, thin seeded (baby), mature seeds, raw",
+        "fdc_id": 174255
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetables, mixed (corn, lima beans, peas, green beans, carrots) canned, no salt added",
+        "fdc_id": 169085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, canned, no salt added, solids and liquids",
+        "fdc_id": 169317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, canned, regular pack, solids and liquids",
+        "fdc_id": 169136
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, cooked, boiled, drained, without salt",
+        "fdc_id": 169135
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, large, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 174253
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, frozen, baby, cooked, boiled, drained, with salt",
+        "fdc_id": 169318
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, frozen, fordhook, cooked, boiled, drained, with salt",
+        "fdc_id": 168498
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, thin seeded (baby), mature seeds, cooked, boiled, with salt",
+        "fdc_id": 173803
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), raw",
+        "fdc_id": 169300
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, frozen, baby, cooked, boiled, drained, without salt",
+        "fdc_id": 169956
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, frozen, fordhook, cooked, boiled, drained, without salt",
+        "fdc_id": 169954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, thin seeded (baby), mature seeds, cooked, boiled, without salt",
+        "fdc_id": 172422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), frozen, unprepared",
+        "fdc_id": 168480
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with cream style corn",
+        "fdc_id": 168478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), cooked, boiled, drained, with salt",
+        "fdc_id": 170540
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), cooked, boiled, drained, without salt",
+        "fdc_id": 168477
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170131
+      }
+    ],
+    "query": "Lima beans"
+  }
+}

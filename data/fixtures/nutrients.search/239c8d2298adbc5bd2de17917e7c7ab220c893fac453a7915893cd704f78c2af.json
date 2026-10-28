@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:48:48+00:00",
+  "request_sha256": "239c8d2298adbc5bd2de17917e7c7ab220c893fac453a7915893cd704f78c2af",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, smoked link sausage, pork",
+        "fdc_id": 174584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blood sausage",
+        "fdc_id": 171618
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, meatless",
+        "fdc_id": 174269
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, smoked link sausage, pork and beef",
+        "fdc_id": 174585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, breakfast sausage, beef, pre-cooked, unprepared",
+        "fdc_id": 174616
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sausage, breakfast sausage, beef, pre-cooked, unprepared",
+        "fdc_id": 746779
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Hotcakes and Sausage",
+        "fdc_id": 173310
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Sausage Biscuit",
+        "fdc_id": 172070
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Sausage Burrito",
+        "fdc_id": 172063
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Sausage McGRIDDLES",
+        "fdc_id": 172059
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Sausage McMUFFIN",
+        "fdc_id": 173308
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Polish sausage, pork",
+        "fdc_id": 174577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Braunschweiger (a liver sausage), pork",
+        "fdc_id": 171621
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, biscuit, with sausage",
+        "fdc_id": 172031
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Honey roll sausage, beef",
+        "fdc_id": 172943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Liver sausage, liverwurst, pork",
+        "fdc_id": 173870
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Luncheon sausage, pork and beef",
+        "fdc_id": 174587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Sausage Biscuit with Egg",
+        "fdc_id": 172071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Sausage McMUFFIN with Egg",
+        "fdc_id": 172068
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, beef, fresh, cooked",
+        "fdc_id": 174618
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Berliner, pork, beef",
+        "fdc_id": 171617
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Italian, sweet, links",
+        "fdc_id": 172952
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Italian, turkey, smoked",
+        "fdc_id": 174604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, fresh, cooked",
+        "fdc_id": 173871
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, fresh, raw",
+        "fdc_id": 174617
+      }
+    ],
+    "query": "Sausage"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:20:27+00:00",
+  "request_sha256": "43a3756040ec01a74c4c7958f64fea232ab749f223dde3f7d55d0f0349dbc55f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, lobster, northern, raw",
+        "fdc_id": 174208
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, lobster, northern, cooked, moist heat",
+        "fdc_id": 174209
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, spiny lobster, mixed species, raw",
+        "fdc_id": 174211
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lobster, tail only, frozen, wild caught",
+        "fdc_id": 2747657
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, spiny lobster, mixed species, cooked, moist heat",
+        "fdc_id": 172009
+      }
+    ],
+    "query": "Lobster"
+  }
+}

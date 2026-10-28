@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:43+00:00",
+  "request_sha256": "d0c78ff56ccc03acc26775bb7391610521140f8c2eb10a1c75ecc01a039136a9",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, herring, Pacific, raw",
+    "fdc_id": 173669,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "13.88",
+      "kcal": "195.0",
+      "protein_g": "16.39"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "184.0",
+        "unit": "fillet"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:30:59+00:00",
+  "request_sha256": "312a0cac816d5045de0b9ce366dded096e1863c92ff86d6d13ca6eb612503c7d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, homemade, white, medium",
+        "fdc_id": 174525
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, homemade, white, thick",
+        "fdc_id": 174526
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, white, thin, prepared-from-recipe, with butter",
+        "fdc_id": 174542
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, white, commercial",
+        "fdc_id": 2758993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, white chocolate",
+        "fdc_id": 167571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white (Navajo)",
+        "fdc_id": 168038
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hominy, canned, white",
+        "fdc_id": 169701
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushrooms, white button",
+        "fdc_id": 1999629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, microwaved",
+        "fdc_id": 169402
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, raw",
+        "fdc_id": 169251
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, white, raw",
+        "fdc_id": 1104962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, white",
+        "fdc_id": 170933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, hard white",
+        "fdc_id": 169719
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, soft white",
+        "fdc_id": 169720
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, sweet onion chicken teriyaki sub on white bread with lettuce, tomato and sweet onion sauce",
+        "fdc_id": 170705
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, cheese sauce mix, dry",
+        "fdc_id": 171584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Martha White Foods, Martha White's Buttermilk Biscuit Mix, dry",
+        "fdc_id": 175081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, barbecue",
+        "fdc_id": 174523
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, horseradish",
+        "fdc_id": 171833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, worcestershire",
+        "fdc_id": 171610
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, tomato chili sauce, bottled, with salt",
+        "fdc_id": 171595
+      }
+    ],
+    "query": "White sauce"
+  }
+}

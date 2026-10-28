@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:55+00:00",
+  "request_sha256": "e899635ad285541b59968cadd63a2c44621ffb6aa09d7967625bd35f722c7e8c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Hominy, canned, white",
+    "fdc_id": 169701,
+    "per_100g": {
+      "carb_g": "14.26",
+      "fat_g": "0.88",
+      "kcal": "72.0",
+      "protein_g": "1.48"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "165.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

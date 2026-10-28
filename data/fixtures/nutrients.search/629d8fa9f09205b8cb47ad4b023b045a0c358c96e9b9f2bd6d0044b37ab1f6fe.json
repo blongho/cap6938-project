@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:39:27+00:00",
+  "request_sha256": "629d8fa9f09205b8cb47ad4b023b045a0c358c96e9b9f2bd6d0044b37ab1f6fe",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, Indian Bean Masala",
+        "fdc_id": 171181
+      }
+    ],
+    "query": "Garam masala"
+  }
+}

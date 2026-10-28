@@ -21,6 +21,7 @@ from nutricart.domain.models import (
     GoldProfile,
     IngredientLine,
     IngredientNutrition,
+    MealType,
     PlannedMeal,
     PlanResult,
     Recipe,
@@ -173,6 +174,22 @@ class Scorer:
             self._kg.resolve(item.name) or normalize_name(item.name) for item in plan.shopping_list
         }
         return self.week(meals, recipes, gold, bought)
+
+
+def supports(
+    profile: ClientProfile,
+    recipes: Iterable[Recipe],
+    checker: KnowledgeGraphChecker,
+    minimum: Mapping[MealType, int],
+) -> bool:
+    """Whether a library holds enough recipes the profile allows for every meal it plans."""
+    forbidden = checker.compile_constraints(profile)
+    allowed = [recipe for recipe in recipes if not checker.check(recipe, forbidden)]
+    return all(
+        sum(slot in recipe.meal_types for recipe in allowed) >= minimum.get(slot, 1)
+        for slot, days in profile.meal_slots.items()
+        if days
+    )
 
 
 def profile_facts(profile: ClientProfile) -> dict[str, frozenset[str]]:

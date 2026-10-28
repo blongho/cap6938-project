@@ -1,0 +1,45 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:46:35+00:00",
+  "request_sha256": "39905db2008351c5747bc4bd4cb4d53261529b4c05af4dfab592b4ca622bd976",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, pesto, CLASSICO, basil pesto, ready-to-serve",
+        "fdc_id": 171582
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, pesto, BUITONI, pesto with basil, ready-to-serve, refrigerated",
+        "fdc_id": 171581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, pesto, MEZZETTA, NAPA VALLEY BISTRO, basil pesto, ready-to-serve",
+        "fdc_id": 171185
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Basil, fresh",
+        "fdc_id": 172232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, pesto, ready-to-serve, refrigerated",
+        "fdc_id": 171579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, basil, dried",
+        "fdc_id": 171317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, pesto, ready-to-serve, shelf stable",
+        "fdc_id": 171580
+      }
+    ],
+    "query": "basil pesto"
+  }
+}

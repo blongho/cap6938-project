@@ -1,0 +1,68 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:10:47+00:00",
+  "request_sha256": "79e1f2bf5599960b652c685e205517a3dcf4f13324a54f9dc33952c0dedb5c77",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+    "fdc_id": 174924,
+    "per_100g": {
+      "carb_g": "49.42",
+      "fat_g": "3.33",
+      "kcal": "266.0",
+      "protein_g": "8.85"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "29.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "12.0",
+        "unit": "slice crust not eaten"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "35.0",
+        "unit": "cup, cubes"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "45.0",
+        "unit": "cup, crumbs"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "slice, thin"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "slice, very thin"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "25.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "30.0",
+        "unit": "slice, large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "9.0",
+        "unit": "slice thin, crust not eaten"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

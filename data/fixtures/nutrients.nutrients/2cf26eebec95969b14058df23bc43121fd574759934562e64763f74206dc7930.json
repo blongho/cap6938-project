@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:24:35+00:00",
+  "request_sha256": "2cf26eebec95969b14058df23bc43121fd574759934562e64763f74206dc7930",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pineapple, canned, juice pack, drained",
+    "fdc_id": 167767,
+    "per_100g": {
+      "carb_g": "15.56",
+      "fat_g": "0.11",
+      "kcal": "60.0",
+      "protein_g": "0.51"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "162.0",
+        "unit": "cup, sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "26.0",
+        "unit": "spear"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "181.0",
+        "unit": "cup, chunks"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "195.0",
+        "unit": "cup, crushed"
+      }
+    ]
+  }
+}

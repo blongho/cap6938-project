@@ -1,0 +1,85 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:13:15+00:00",
+  "request_sha256": "c1fe5b5c7a3e7c2abb06a89369f8bce821eabed33aa8daf10464ec59489f6008",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, chestnut",
+        "fdc_id": 2515377
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, chinese, dried",
+        "fdc_id": 170165
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, chinese, raw",
+        "fdc_id": 170164
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, chinese, roasted",
+        "fdc_id": 170573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, roasted",
+        "fdc_id": 170190
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, japanese, dried",
+        "fdc_id": 169408
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, japanese, raw",
+        "fdc_id": 169413
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, japanese, roasted",
+        "fdc_id": 168590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, chinese, boiled and steamed",
+        "fdc_id": 170166
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, boiled and steamed",
+        "fdc_id": 170168
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, dried, peeled",
+        "fdc_id": 170167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, dried, unpeeled",
+        "fdc_id": 170576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, raw, peeled",
+        "fdc_id": 170575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, raw, unpeeled",
+        "fdc_id": 170574
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, japanese, boiled and steamed",
+        "fdc_id": 168589
+      }
+    ],
+    "query": "Chestnut"
+  }
+}

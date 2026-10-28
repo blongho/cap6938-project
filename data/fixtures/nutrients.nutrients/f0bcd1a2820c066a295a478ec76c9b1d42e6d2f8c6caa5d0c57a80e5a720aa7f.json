@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:59+00:00",
+  "request_sha256": "f0bcd1a2820c066a295a478ec76c9b1d42e6d2f8c6caa5d0c57a80e5a720aa7f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Soymilk, chocolate, unfortified",
+    "fdc_id": 174293,
+    "per_100g": {
+      "carb_g": "9.95",
+      "fat_g": "1.53",
+      "kcal": "63.0",
+      "protein_g": "2.26"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "243.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "30.6",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:31:27+00:00",
+  "request_sha256": "e476213b24394fd4682743329489d826697cb7bbd901c736fac63898772ecfce",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sauce, worcestershire",
+    "fdc_id": 171610,
+    "per_100g": {
+      "carb_g": "19.17",
+      "fat_g": "0.0",
+      "kcal": "77.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "275.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

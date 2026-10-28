@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:11+00:00",
+  "request_sha256": "02f3f71549b239e2973df57cf7bec498b4969723b92c3a731186a36eb75b6068",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, brie",
+    "fdc_id": 172177,
+    "per_100g": {
+      "carb_g": "0.45",
+      "fat_g": "27.68",
+      "kcal": "334.0",
+      "protein_g": "20.75"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "240.0",
+        "unit": "cup, melted"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "cubic inch"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "144.0",
+        "unit": "cup, sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "128.0",
+        "unit": "package (4.5 oz)"
+      }
+    ]
+  }
+}

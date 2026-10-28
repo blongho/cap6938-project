@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:19:47+00:00",
+  "request_sha256": "dd9b650a01b93c5dd103b08e261bead4e581e6f20798508bda8bc7e07ca1031c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Catsup",
+    "fdc_id": 168556,
+    "per_100g": {
+      "carb_g": "27.4",
+      "fat_g": "0.1",
+      "kcal": "101.0",
+      "protein_g": "1.04"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "9.0",
+        "unit": "packet"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "240.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

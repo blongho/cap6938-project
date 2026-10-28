@@ -1,0 +1,50 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:14:39+00:00",
+  "request_sha256": "8fe751bec2cee5124f67fef4b810df05a54dffbdcf382403714c5868d3493cb1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth or bouillon, dry",
+        "fdc_id": 171562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth or bouillon, powder, dry",
+        "fdc_id": 171560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth bouillon and consomme, canned, condensed",
+        "fdc_id": 171548
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth or bouillon canned, ready-to-serve",
+        "fdc_id": 171538
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth or bouillon, powder, prepared with water",
+        "fdc_id": 172922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, bouillon cubes and granules, low sodium, dry",
+        "fdc_id": 171613
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth or bouillon, dry, prepared with water",
+        "fdc_id": 172924
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef broth, bouillon, consomme, prepared with equal volume water",
+        "fdc_id": 174557
+      }
+    ],
+    "query": "bouillon"
+  }
+}

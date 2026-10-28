@@ -1,0 +1,115 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:12+00:00",
+  "request_sha256": "6eb0be476b7183175edae988567b9b2f1247dd8de2eaf5808729bd56ac1f92b8",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Broccoli, raw",
+        "fdc_id": 747447
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, raw",
+        "fdc_id": 170379
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli raab, cooked",
+        "fdc_id": 170382
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli raab, raw",
+        "fdc_id": 170381
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, chinese, cooked",
+        "fdc_id": 169392
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, chinese, raw",
+        "fdc_id": 169404
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, leaves, raw",
+        "fdc_id": 169329
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, stalks, raw",
+        "fdc_id": 169331
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, flower clusters, raw",
+        "fdc_id": 169330
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, frozen, chopped, unprepared",
+        "fdc_id": 169968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, broccoli and chicken, junior",
+        "fdc_id": 172288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, cooked, boiled, drained, with salt",
+        "fdc_id": 168510
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, mashed cheddar potatoes and broccoli, toddlers",
+        "fdc_id": 170989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, cooked, boiled, drained, without salt",
+        "fdc_id": 169967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, broccoli cheese, canned, condensed, commercial",
+        "fdc_id": 171178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, frozen, chopped, cooked, boiled, drained, with salt",
+        "fdc_id": 168511
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, frozen, spears, cooked, boiled, drained, with salt",
+        "fdc_id": 168512
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, frozen, chopped, cooked, boiled, drained, without salt",
+        "fdc_id": 169969
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, frozen, spears, cooked, boiled, drained, without salt",
+        "fdc_id": 170380
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, frozen, spears, unprepared (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 169970
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HOT POCKETS, CROISSANT POCKETS Chicken, Broccoli, and Cheddar Stuffed Sandwich, frozen",
+        "fdc_id": 173326
+      }
+    ],
+    "query": "broccoli florets"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:39+00:00",
+  "request_sha256": "73879fb299a6486821ad5c2b933516fc8e2d30cbf6fcc5881cd6ec6ed3412870",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, herring, Atlantic, raw",
+    "fdc_id": 175116,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "9.04",
+      "kcal": "158.0",
+      "protein_g": "17.96"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz, boneless"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "184.0",
+        "unit": "fillet"
+      }
+    ]
+  }
+}

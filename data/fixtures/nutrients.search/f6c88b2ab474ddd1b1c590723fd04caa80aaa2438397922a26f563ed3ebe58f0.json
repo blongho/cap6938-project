@@ -1,0 +1,120 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:10:35+00:00",
+  "request_sha256": "f6c88b2ab474ddd1b1c590723fd04caa80aaa2438397922a26f563ed3ebe58f0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Phyllo dough",
+        "fdc_id": 172791
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, refrigerated dough",
+        "fdc_id": 174961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar, refrigerated dough",
+        "fdc_id": 174972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, mixed grain, refrigerated dough",
+        "fdc_id": 172671
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, chocolate chip, refrigerated dough",
+        "fdc_id": 174953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, refrigerated dough, baked",
+        "fdc_id": 174962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, peanut butter, refrigerated dough",
+        "fdc_id": 172729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar, refrigerated dough, baked",
+        "fdc_id": 172735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, chocolate chip, refrigerated dough, baked",
+        "fdc_id": 174954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, peanut butter, refrigerated dough, baked",
+        "fdc_id": 172730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury Grands, Buttermilk Biscuits, refrigerated dough",
+        "fdc_id": 167921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Chocolate Chip Cookies, refrigerated dough",
+        "fdc_id": 173260
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Cinnamon Rolls with Icing, refrigerated dough",
+        "fdc_id": 167513
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Crusty French Loaf, refrigerated dough",
+        "fdc_id": 173261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cinnamon, refrigerated dough with frosting",
+        "fdc_id": 172798
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, refrigerated dough, higher fat",
+        "fdc_id": 172668
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, refrigerated dough, lower fat",
+        "fdc_id": 174904
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Buttermilk Biscuits, Artificial Flavor, refrigerated dough",
+        "fdc_id": 173259
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cinnamon, refrigerated dough with frosting, baked",
+        "fdc_id": 172799
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, refrigerated dough, higher fat, baked",
+        "fdc_id": 172669
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, refrigerated dough, lower fat, baked",
+        "fdc_id": 174905
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury Golden Layer Buttermilk Biscuits, Artificial Flavor, refrigerated dough",
+        "fdc_id": 167512
+      }
+    ],
+    "query": "dough"
+  }
+}

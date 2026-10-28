@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:09:07+00:00",
+  "request_sha256": "08512b3ab656e82260eb5e4f2aa7fafc3aadc58fb432420127da460d87a1837e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Asparagus, canned, drained solids",
+    "fdc_id": 169207,
+    "per_100g": {
+      "carb_g": "2.46",
+      "fat_g": "0.65",
+      "kcal": "19.0",
+      "protein_g": "2.14"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "242.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "18.0",
+        "unit": "spear (about 5\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "248.0",
+        "unit": "can (300 x 407)"
+      }
+    ]
+  }
+}

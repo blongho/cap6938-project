@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:00+00:00",
+  "request_sha256": "8ceefd2e9bfa686fc64d9dff766c6fbb06025add8245c21c544a07f3902c9fff",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, french or vienna (includes sourdough)",
+        "fdc_id": 172675
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, french or vienna, toasted (includes sourdough)",
+        "fdc_id": 174911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "English muffins, plain, unenriched, with calcium propionate (includes sourdough)",
+        "fdc_id": 172828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, plain, enriched, with ca prop (includes sourdough)",
+        "fdc_id": 174994
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cinnamon",
+        "fdc_id": 171849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, Italian",
+        "fdc_id": 174913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal",
+        "fdc_id": 172678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, potato",
+        "fdc_id": 167943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pumpernickel",
+        "fdc_id": 174918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye",
+        "fdc_id": 172684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat",
+        "fdc_id": 172686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "English muffins, plain, enriched, without calcium propionate(includes sourdough)",
+        "fdc_id": 175063
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "English muffins, plain, unenriched, without calcium propionate (includes sourdough)",
+        "fdc_id": 173238
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, plain, toasted, enriched, with calcium propionate (includes sourdough)",
+        "fdc_id": 174995
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cracked-wheat",
+        "fdc_id": 172672
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, mulitgrain, commercial",
+        "fdc_id": 2758995
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran",
+        "fdc_id": 172676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal, toasted",
+        "fdc_id": 172679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, enriched",
+        "fdc_id": 172680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, unenriched",
+        "fdc_id": 172817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rice bran",
+        "fdc_id": 174923
+      }
+    ],
+    "query": "sourdough bread"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:31:43+00:00",
+  "request_sha256": "40582b4fae53f524e6c812265f3c21ba33de9f366950e11d8c18ce7b0af5f78e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with creme filling",
+        "fdc_id": 172757
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with jelly filling",
+        "fdc_id": 172759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, compressed",
+        "fdc_id": 175042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, active dry",
+        "fdc_id": 175043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, bunuelos (fried yeast bread)",
+        "fdc_id": 168071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+        "fdc_id": 172758
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, unenriched (includes honey buns)",
+        "fdc_id": 175062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, snack cakes, creme-filled, sponge",
+        "fdc_id": 174943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, snack cakes, creme-filled, chocolate with frosting",
+        "fdc_id": 174942
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, fudge, cake-type (includes trolley cakes)",
+        "fdc_id": 174951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, cheese",
+        "fdc_id": 172699
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, coffeecake, fruit",
+        "fdc_id": 174937
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, corn cakes",
+        "fdc_id": 168857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, popcorn, cakes",
+        "fdc_id": 167550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice cake, cracker (include hain mini rice cakes)",
+        "fdc_id": 168107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, angelfood, commercially prepared",
+        "fdc_id": 172694
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, cheesecake, commercially prepared",
+        "fdc_id": 172711
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, fruitcake, commercially prepared",
+        "fdc_id": 174939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, gingerbread, dry mix",
+        "fdc_id": 172701
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, sponge, commercially prepared",
+        "fdc_id": 172706
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, snack cakes, not chocolate, with icing or filling, low-fat, with added fiber",
+        "fdc_id": 171839
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, snack cakes, creme-filled, chocolate with frosting, low-fat, with added fiber",
+        "fdc_id": 174082
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, angelfood, dry mix, prepared",
+        "fdc_id": 172695
+      }
+    ],
+    "query": "yeast cake"
+  }
+}

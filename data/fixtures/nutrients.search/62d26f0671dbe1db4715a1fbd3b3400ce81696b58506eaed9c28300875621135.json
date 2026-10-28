@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:46:11+00:00",
+  "request_sha256": "62d26f0671dbe1db4715a1fbd3b3400ce81696b58506eaed9c28300875621135",
+  "response": {
+    "candidates": [],
+    "query": "groundnuts"
+  }
+}

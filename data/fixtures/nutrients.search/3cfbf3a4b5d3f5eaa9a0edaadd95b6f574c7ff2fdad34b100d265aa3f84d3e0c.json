@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:36+00:00",
+  "request_sha256": "3cfbf3a4b5d3f5eaa9a0edaadd95b6f574c7ff2fdad34b100d265aa3f84d3e0c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Blueberries, raw",
+        "fdc_id": 2346411
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, raw",
+        "fdc_id": 171711
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, dried, sweetened",
+        "fdc_id": 168158
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, frozen, sweetened",
+        "fdc_id": 173951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, blueberry, dry mix",
+        "fdc_id": 172766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, blueberry, toaster-type",
+        "fdc_id": 172767
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie fillings, blueberry, canned",
+        "fdc_id": 167738
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, blueberry, commercially prepared",
+        "fdc_id": 172778
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Blueberry soy yogurt",
+        "fdc_id": 173781
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, Blueberry, CHOBANI",
+        "fdc_id": 170914
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artificial Blueberry Muffin Mix, dry",
+        "fdc_id": 175078
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dessert, blueberry yogurt, strained",
+        "fdc_id": 168134
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, apple and blueberry, junior",
+        "fdc_id": 170958
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, apple and blueberry, strained",
+        "fdc_id": 170957
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, canned, light syrup, drained",
+        "fdc_id": 168179
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, wild, frozen (Alaska Native)",
+        "fdc_id": 169799
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, wild, raw (Alaska Native)",
+        "fdc_id": 167640
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, blueberry, toaster-type, toasted",
+        "fdc_id": 175045
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, blueberry, prepared from recipe",
+        "fdc_id": 172773
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, blueberry, prepared from recipe",
+        "fdc_id": 172779
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, canned, heavy syrup, solids and liquids",
+        "fdc_id": 173948
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, wild, canned, heavy syrup, drained",
+        "fdc_id": 168180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffin, blueberry, commercially prepared, low-fat",
+        "fdc_id": 167929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST SELECTS Blueberry Morning",
+        "fdc_id": 173919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, blueberry, commercially prepared (Includes mini-muffins)",
+        "fdc_id": 172765
+      }
+    ],
+    "query": "blueberries"
+  }
+}

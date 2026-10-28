@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:19+00:00",
+  "request_sha256": "a7f8de6408595ebf2227553147ef7c5d7afec757804938b80b3107f8abddf5ed",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, chestnuts, chinese, raw",
+    "fdc_id": 170164,
+    "per_100g": {
+      "carb_g": "49.07",
+      "fat_g": "1.11",
+      "kcal": "224.0",
+      "protein_g": "4.2"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

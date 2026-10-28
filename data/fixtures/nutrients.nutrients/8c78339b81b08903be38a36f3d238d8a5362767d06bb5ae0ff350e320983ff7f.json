@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:11:23+00:00",
+  "request_sha256": "8c78339b81b08903be38a36f3d238d8a5362767d06bb5ae0ff350e320983ff7f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Brussels sprouts, raw",
+    "fdc_id": 170383,
+    "per_100g": {
+      "carb_g": "8.95",
+      "fat_g": "0.3",
+      "kcal": "43.0",
+      "protein_g": "3.38"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "19.0",
+        "unit": "sprout"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "88.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

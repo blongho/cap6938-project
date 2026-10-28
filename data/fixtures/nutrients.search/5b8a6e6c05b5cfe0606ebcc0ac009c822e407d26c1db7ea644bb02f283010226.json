@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:16+00:00",
+  "request_sha256": "5b8a6e6c05b5cfe0606ebcc0ac009c822e407d26c1db7ea644bb02f283010226",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, corn, yellow, fine meal, enriched",
+        "fdc_id": 790276
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, MALT-O-MEAL, CORN BURSTS",
+        "fdc_id": 173895
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cracker, meal",
+        "fdc_id": 172750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley flour or meal",
+        "fdc_id": 169739
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy meal, defatted, raw",
+        "fdc_id": 172445
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame meal, partially defatted",
+        "fdc_id": 170561
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, corn",
+        "fdc_id": 748323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, yellow",
+        "fdc_id": 170288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, MALT-O-MEAL, chocolate, dry",
+        "fdc_id": 171674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, cottonseed meal, partially defatted (glandless)",
+        "fdc_id": 170147
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, safflower seed meal, partially defatted",
+        "fdc_id": 170559
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with cream style corn",
+        "fdc_id": 168478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Meal supplement drink, canned, peanut flavor",
+        "fdc_id": 171939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, MALT-O-MEAL, original, plain, dry",
+        "fdc_id": 173903
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn bran, crude",
+        "fdc_id": 170289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, dried (Navajo)",
+        "fdc_id": 167631
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, corn and canola",
+        "fdc_id": 169867
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, corn cakes",
+        "fdc_id": 168857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, dark",
+        "fdc_id": 168836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, light",
+        "fdc_id": 168837
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tostada shells, corn",
+        "fdc_id": 167525
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, MALT-O-MEAL, Apple ZINGS",
+        "fdc_id": 174645
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, MALT-O-MEAL, CINNAMON TOASTERS",
+        "fdc_id": 174646
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, MALT-O-MEAL, COCO-ROOS",
+        "fdc_id": 174619
+      }
+    ],
+    "query": "corn meal"
+  }
+}

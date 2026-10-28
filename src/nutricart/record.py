@@ -11,6 +11,7 @@ paces calls for the providers' free plans::
     uv run nox -s record -- explanations    # explanations of the demo scenarios' first plans
     uv run nox -s record -- baseline --split dev   # the A0 baseline's week for each note
     uv run nox -s record -- nutrients       # FoodData Central foods for the nutrient table
+    uv run nox -s record -- links           # the searches for every gold link's ingredient
 
 Each note's outcome is printed by note id only. The fixtures it writes contain responses,
 never keys: credentials travel in request headers, which are not recorded. After recording
@@ -22,16 +23,24 @@ import sys
 from collections.abc import Sequence
 from typing import get_args
 
-from nutricart.benchmark import load_conversations, load_notes
+from nutricart.benchmark import load_conversations, load_gold_links, load_notes
 from nutricart.config import IntakeSettings, LlmSettings, NutritionSettings, Settings, load_settings
 from nutricart.domain.errors import ConfigError, ExternalServiceError, NutriCartError
 from nutricart.domain.models import Split
+from nutricart.evaluation.linking import names as link_names
 from nutricart.kg.loader import load_knowledge_graph
 from nutricart.middleware.nutrients import ManagedNutrients
 from nutricart.middleware.stack import build_cache_store, build_invoker
-from nutricart.nutrition.table import OVERRIDES_FILE, build_nutrition_table, load_overrides
+from nutricart.nutrition.hybrid import SIMILARITY_FILE, load_similarity
+from nutricart.nutrition.table import (
+    OVERRIDES_FILE,
+    build_nutrition_table,
+    load_needs,
+    load_overrides,
+)
 from nutricart.observability.logging import configure_logging
 from nutricart.observability.redaction import Redactor
+from nutricart.recipes.archive import NEEDS_FILE
 from nutricart.recipes.library import RECIPES_FILE, load_recipes
 from nutricart.registry import create_nutrient_source
 from nutricart.scenarios import load_scenarios
@@ -52,7 +61,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "target",
         nargs="?",
-        choices=("intake", "conversations", "explanations", "baseline", "nutrients"),
+        choices=("intake", "conversations", "explanations", "baseline", "nutrients", "links"),
         default="intake",
     )
     parser.add_argument("--split", choices=[*get_args(Split), "all"], default="dev")
@@ -71,6 +80,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         redactor=Redactor(settings.secret_values()),
         static_fields={"service": "nutricart-record", "mode": settings.mode},
     )
+    if args.target == "links":
+        return _record_links(settings)
     if args.target == "nutrients":
         if settings.nutrition != NutritionSettings.model_validate(base["nutrition"]):
             sys.stderr.write(
@@ -222,6 +233,36 @@ def _record_explanations(settings: Settings) -> int:
     return 1 if failures else 0
 
 
+def _record_links(settings: Settings) -> int:
+    """Record the searches for every gold link's ingredient, so linkers can be scored offline.
+
+    Every name the table build could search is recorded, label and aliases, on both splits:
+    a search is input, not a label, so recording the test split's searches reveals nothing.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    kg = load_knowledge_graph(settings.resolve(settings.paths.kg_dir))
+    invoker = build_invoker(
+        settings, "nutrients", tracer=None, cache_store=build_cache_store(settings)
+    )
+    source = ManagedNutrients(create_nutrient_source(settings), invoker)
+    failures = 0
+    for kg_id in sorted(load_gold_links(data_dir)):
+        try:
+            for name in link_names(kg, kg_id):
+                source.search(
+                    name,
+                    limit=settings.nutrition.search_limit,
+                    data_types=settings.nutrition.data_types,
+                )
+        except ExternalServiceError as exc:
+            failures += 1
+            sys.stdout.write(f"{kg_id}: failed ({exc.code})\n")
+            continue
+        sys.stdout.write(f"{kg_id}: recorded\n")
+        sys.stdout.flush()
+    return 1 if failures else 0
+
+
 def _record_nutrients(settings: Settings) -> int:
     """Link every library ingredient live, recording each search and food it fetches."""
     data_dir = settings.resolve(settings.paths.data_dir)
@@ -237,12 +278,14 @@ def _record_nutrients(settings: Settings) -> int:
         sys.stdout.flush()
 
     try:
-        rows = build_nutrition_table(
+        built = build_nutrition_table(
             kg,
             recipes,
             source,
             settings.nutrition,
             load_overrides(data_dir / OVERRIDES_FILE),
+            optional=load_needs(data_dir / NEEDS_FILE),
+            similarity=load_similarity(data_dir / SIMILARITY_FILE),
             progress=report,
         )
     except ExternalServiceError as exc:
@@ -253,8 +296,11 @@ def _record_nutrients(settings: Settings) -> int:
             for message in messages:
                 sys.stdout.write(f"gap {kg_id}: {message}\n")
         return 1
-    overridden = sum(row.linked_by == "override" for row in rows)
-    sys.stdout.write(f"recorded {len(rows)} ingredients, {overridden} by override\n")
+    overridden = sum(row.linked_by == "override" for row in built.rows)
+    sys.stdout.write(
+        f"recorded {len(built.rows)} ingredients, {overridden} by override; "
+        f"{len(built.gaps)} archive ingredient(s) with gaps\n"
+    )
     return 0
 
 

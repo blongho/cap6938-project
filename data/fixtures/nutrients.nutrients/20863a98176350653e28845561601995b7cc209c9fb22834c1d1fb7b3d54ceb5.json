@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:08:20+00:00",
+  "request_sha256": "20863a98176350653e28845561601995b7cc209c9fb22834c1d1fb7b3d54ceb5",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, anchovy, european, raw",
+    "fdc_id": 174182,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "4.84",
+      "kcal": "131.0",
+      "protein_g": "20.35"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

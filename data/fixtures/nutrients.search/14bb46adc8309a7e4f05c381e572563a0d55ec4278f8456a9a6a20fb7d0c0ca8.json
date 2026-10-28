@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:12:43+00:00",
+  "request_sha256": "14bb46adc8309a7e4f05c381e572563a0d55ec4278f8456a9a6a20fb7d0c0ca8",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Celeriac, raw",
+        "fdc_id": 170400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Celeriac, cooked, boiled, drained, with salt",
+        "fdc_id": 169341
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Celeriac, cooked, boiled, drained, without salt",
+        "fdc_id": 169987
+      }
+    ],
+    "query": "Celeriac"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:44:48+00:00",
+  "request_sha256": "6d0aab14926045b5647713b738b48b90e7ae7e5dbfcb6a16f71bf3bc30bab0a8",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange",
+        "fdc_id": 171354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apple",
+        "fdc_id": 171355
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apricot",
+        "fdc_id": 170961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and banana",
+        "fdc_id": 170962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and pineapple",
+        "fdc_id": 170963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange-carrot",
+        "fdc_id": 169043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, prune and orange",
+        "fdc_id": 171356
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange juice drink",
+        "fdc_id": 169044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, canned, unsweetened",
+        "fdc_id": 169099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange Pineapple Juice Blend",
+        "fdc_id": 167792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apple and banana",
+        "fdc_id": 170960
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange juice, light, No pulp",
+        "fdc_id": 173178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen novelties, juice type, orange",
+        "fdc_id": 168113
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, orange and apricot juice drink, canned",
+        "fdc_id": 173223
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, pineapple and orange juice drink, canned",
+        "fdc_id": 173225
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, chilled, includes from concentrate",
+        "fdc_id": 169100
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, frozen concentrate, unsweetened, undiluted",
+        "fdc_id": 169923
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange-grapefruit juice, canned or bottled, unsweetened",
+        "fdc_id": 169104
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tangerines, (mandarin oranges), canned, juice pack",
+        "fdc_id": 169106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, V8 SPLASH Juice Drinks, Orange Pineapple",
+        "fdc_id": 174166
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Orange juice, no pulp, not fortified, from concentrate, refrigerated",
+        "fdc_id": 2003591
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Orange juice, no pulp, not fortified, not from concentrate, refrigerated",
+        "fdc_id": 2003597
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tangerines, (mandarin oranges), canned, juice pack, drained",
+        "fdc_id": 168184
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, chilled, includes from concentrate, with added calcium",
+        "fdc_id": 169920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, frozen concentrate, unsweetened, undiluted, with added calcium",
+        "fdc_id": 169922
+      }
+    ],
+    "query": "orange juice"
+  }
+}

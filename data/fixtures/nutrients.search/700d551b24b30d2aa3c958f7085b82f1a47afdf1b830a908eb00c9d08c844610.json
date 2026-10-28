@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:20+00:00",
+  "request_sha256": "700d551b24b30d2aa3c958f7085b82f1a47afdf1b830a908eb00c9d08c844610",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg whole",
+        "fdc_id": 748967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, dried",
+        "fdc_id": 172188
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, whole, dried",
+        "fdc_id": 329490
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, fried",
+        "fdc_id": 173423
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, omelet",
+        "fdc_id": 172185
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, poached",
+        "fdc_id": 172186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, scrambled",
+        "fdc_id": 172187
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, raw, fresh",
+        "fdc_id": 171287
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, duck, whole, fresh, raw",
+        "fdc_id": 172189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, goose, whole, fresh, raw",
+        "fdc_id": 172190
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, quail, whole, fresh, raw",
+        "fdc_id": 172191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, turkey, whole, fresh, raw",
+        "fdc_id": 172192
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, hard-boiled",
+        "fdc_id": 173424
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, whole, raw, frozen, pasteurized",
+        "fdc_id": 323604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, dried, stabilized, glucose reduced",
+        "fdc_id": 173425
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, raw, frozen, salted, pasteurized",
+        "fdc_id": 170893
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg custards, dry mix, prepared with whole milk",
+        "fdc_id": 168773
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg white",
+        "fdc_id": 747997
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg yolk",
+        "fdc_id": 748236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, egg",
+        "fdc_id": 174901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, raw, frozen, pasteurized (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172202
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, egg",
+        "fdc_id": 172741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg substitute, powder",
+        "fdc_id": 173429
+      }
+    ],
+    "query": "whole egg"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:40+00:00",
+  "request_sha256": "cf2d41593054e307b3e05a0c423c0551d0586462e4ae4ee565a23a62a077daca",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, red, raw",
+        "fdc_id": 2258590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, raw",
+        "fdc_id": 170108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, sauteed",
+        "fdc_id": 168550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, red or cayenne",
+        "fdc_id": 170932
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, raw",
+        "fdc_id": 170106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, freeze-dried",
+        "fdc_id": 169373
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, canned, solids and liquids",
+        "fdc_id": 168546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, frozen, chopped, unprepared",
+        "fdc_id": 168547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn with red and green peppers, canned, solids and liquids",
+        "fdc_id": 169218
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, cooked, boiled, drained, with salt",
+        "fdc_id": 170515
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, peppers, hot, chili, mature red, canned",
+        "fdc_id": 171604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, dehydrated flakes",
+        "fdc_id": 170002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, cooked, boiled, drained, without salt",
+        "fdc_id": 170110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, frozen, chopped, boiled, drained, with salt",
+        "fdc_id": 168549
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, canned, excluding seeds, solids and liquids",
+        "fdc_id": 170107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, frozen, chopped, boiled, drained, without salt",
+        "fdc_id": 168548
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Breakfast bar, corn flake crust with fruit",
+        "fdc_id": 167734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST Bran Flakes",
+        "fdc_id": 173888
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, RALSTON Corn Flakes",
+        "fdc_id": 174648
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, GRAPE-NUTS Flakes",
+        "fdc_id": 171648
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried, flakes, stabilized, glucose reduced",
+        "fdc_id": 173426
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, HEALTH VALLEY, FIBER 7 Flakes",
+        "fdc_id": 172981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, MALT-O-MEAL, Frosted Flakes",
+        "fdc_id": 172990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, OAT BRAN FLAKES, HEALTH VALLEY",
+        "fdc_id": 167725
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, RALSTON Enriched Wheat Bran flakes",
+        "fdc_id": 173002
+      }
+    ],
+    "query": "Red pepper flakes"
+  }
+}

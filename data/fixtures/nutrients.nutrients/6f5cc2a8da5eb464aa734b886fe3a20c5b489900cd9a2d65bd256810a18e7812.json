@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:26:07+00:00",
+  "request_sha256": "6f5cc2a8da5eb464aa734b886fe3a20c5b489900cd9a2d65bd256810a18e7812",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, sardine, Pacific, canned in tomato sauce, drained solids with bone",
+    "fdc_id": 175140,
+    "per_100g": {
+      "carb_g": "0.54",
+      "fat_g": "10.45",
+      "kcal": "185.0",
+      "protein_g": "20.86"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "89.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "38.0",
+        "unit": "sardine"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "370.0",
+        "unit": "can"
+      }
+    ]
+  }
+}

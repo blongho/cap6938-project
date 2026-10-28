@@ -295,6 +295,24 @@ class FdcSettings(Section):
     timeout_s: PositiveFloat
 
 
+class HybridLinkerSettings(Section):
+    """The hybrid linker's weights (ADR-047), tuned on the dev gold links only.
+
+    Attributes:
+        lexical_weight: Weight of the words' match, with the form preference.
+        semantic_weight: Weight of the embeddings' cosine.
+        prior_weight: Weight of the data type's prior.
+        data_type_priors: Each data type's prior, from 0 to 1; one not listed gets 0.
+        min_score: Lowest score kept as a candidate.
+    """
+
+    lexical_weight: Annotated[float, Field(ge=0.0, le=1.0)]
+    semantic_weight: Annotated[float, Field(ge=0.0, le=1.0)]
+    prior_weight: Annotated[float, Field(ge=0.0, le=1.0)]
+    data_type_priors: dict[FdcDataType, Probability]
+    min_score: Annotated[float, Field(ge=0.0, le=1.0)]
+
+
 class NutritionSettings(Section):
     """Linking ingredients to foods, converting units, and checking plans against targets.
 
@@ -313,6 +331,10 @@ class NutritionSettings(Section):
         low_energy_kcal: A daily target below this is planned, with a warning to check it.
         slot_energy_shares: Share of a day's energy each meal slot carries.
         serving_kcal: Plausible energy of one serving per meal type, as [low, high].
+        linker: Which linker builds the nutrient table: ``naive`` (words only, step 6),
+            ``hybrid`` (step 10), or ``cascade``, the naive one with the hybrid one for what
+            it cannot link (ADR-047).
+        hybrid: The hybrid linker's weights.
     """
 
     source: Annotated[str, Field(min_length=1)]
@@ -326,6 +348,8 @@ class NutritionSettings(Section):
     low_energy_kcal: Annotated[int, Field(ge=0, le=4000)]
     slot_energy_shares: dict[MealType, Probability]
     serving_kcal: dict[MealType, tuple[PositiveInt, PositiveInt]]
+    linker: Literal["naive", "hybrid", "cascade"]
+    hybrid: HybridLinkerSettings
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -555,6 +579,9 @@ class EvalSettings(Section):
         reviewer_max_actions: Rejections the simulated reviewer makes at most before it gives
             up on a conversation.
         git_timeout_s: How long the manifest waits for git to name the commit.
+        coverage_min: Compliant recipes a library needs per planned meal type for a note to
+            count as supported (ADR-021, ADR-023); an unsupported note is reported apart and
+            left out of task success.
     """
 
     system: SystemName
@@ -563,6 +590,7 @@ class EvalSettings(Section):
     conversations: bool
     reviewer_max_actions: Annotated[int, Field(ge=0, le=50)]
     git_timeout_s: PositiveFloat
+    coverage_min: dict[MealType, Annotated[int, Field(ge=1, le=100)]]
 
 
 class ArchiveSettings(Section):

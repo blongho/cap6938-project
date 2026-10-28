@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:52+00:00",
+  "request_sha256": "da15660e4d531728a951a049dcc8be53fdf7919a03010f118814bd95dc470463",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, whole-grain, soft wheat",
+        "fdc_id": 168944
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, whole wheat, unenriched",
+        "fdc_id": 790085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flours, bread, unenriched",
+        "fdc_id": 168913
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tortilla, wheat flour, shelf stable",
+        "fdc_id": 2758996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, bread, enriched",
+        "fdc_id": 168896
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, cake, enriched",
+        "fdc_id": 169723
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, enriched, bleached",
+        "fdc_id": 789890
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, enriched, unbleached",
+        "fdc_id": 789951
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, unenriched, unbleached",
+        "fdc_id": 790018
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, unenriched",
+        "fdc_id": 169761
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, tortilla mix, enriched",
+        "fdc_id": 169724
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, enriched, bleached",
+        "fdc_id": 168894
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, enriched, unbleached",
+        "fdc_id": 168936
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 10% protein, bleached, enriched",
+        "fdc_id": 172018
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 10% protein, bleached, unenriched",
+        "fdc_id": 172019
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 10% protein, unbleached, enriched",
+        "fdc_id": 168938
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 11.5% protein, bleached, enriched",
+        "fdc_id": 168939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 11.5% protein, bleached, unenriched",
+        "fdc_id": 168940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 11.5% protein, unbleached, enriched",
+        "fdc_id": 168941
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 13% protein, bleached, enriched",
+        "fdc_id": 168942
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 13% protein, bleached, unenriched",
+        "fdc_id": 172020
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 15% protein, bleached, enriched",
+        "fdc_id": 172021
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 15% protein, bleached, unenriched",
+        "fdc_id": 172022
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 9% protein, bleached, enriched",
+        "fdc_id": 172016
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white (industrial), 9% protein, bleached, unenriched",
+        "fdc_id": 172017
+      }
+    ],
+    "query": "Wheat flour"
+  }
+}

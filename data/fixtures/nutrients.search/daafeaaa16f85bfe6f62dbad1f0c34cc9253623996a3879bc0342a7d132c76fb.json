@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:44:59+00:00",
+  "request_sha256": "daafeaaa16f85bfe6f62dbad1f0c34cc9253623996a3879bc0342a7d132c76fb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, oregano, dried",
+        "fdc_id": 171328
+      }
+    ],
+    "query": "Oregano"
+  }
+}

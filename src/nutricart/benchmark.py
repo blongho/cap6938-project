@@ -16,6 +16,7 @@ from nutricart.domain.models import (
     GoldList,
     GoldProfile,
     HiddenAllergenCase,
+    LibraryName,
     RelevanceJudgments,
     ScriptedConversation,
     Split,
@@ -29,6 +30,11 @@ HIDDEN_ALLERGENS_FILE: Final = "hidden_allergens.jsonl"
 GOLD_FDC_FILE: Final = "gold_fdc.jsonl"
 GOLD_LISTS_FILE: Final = "gold_lists.jsonl"
 RELEVANCE_FILE: Final = "relevance.jsonl"
+ARCHIVE_RELEVANCE_FILE: Final = "relevance_archive.jsonl"
+RELEVANCE_FILES: Final[Mapping[LibraryName, str]] = {
+    "project": RELEVANCE_FILE,
+    "archive": ARCHIVE_RELEVANCE_FILE,
+}
 CONVERSATIONS_FILE: Final = "conversations.jsonl"
 
 
@@ -60,9 +66,11 @@ def load_gold_lists(data_dir: Path) -> tuple[GoldList, ...]:
     return read_jsonl(data_dir / BENCHMARK_DIR / GOLD_LISTS_FILE, GoldList)
 
 
-def load_relevance(data_dir: Path) -> tuple[RelevanceJudgments, ...]:
-    """Graded recipe relevance for one meal type of each judged note."""
-    return read_jsonl(data_dir / BENCHMARK_DIR / RELEVANCE_FILE, RelevanceJudgments)
+def load_relevance(
+    data_dir: Path, library: LibraryName = "project"
+) -> tuple[RelevanceJudgments, ...]:
+    """Graded relevance of one library's recipes for one meal type of each judged note."""
+    return read_jsonl(data_dir / BENCHMARK_DIR / RELEVANCE_FILES[library], RelevanceJudgments)
 
 
 def load_conversations(data_dir: Path) -> tuple[ScriptedConversation, ...]:

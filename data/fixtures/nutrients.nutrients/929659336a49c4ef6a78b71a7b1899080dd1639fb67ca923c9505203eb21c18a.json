@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:40+00:00",
+  "request_sha256": "929659336a49c4ef6a78b71a7b1899080dd1639fb67ca923c9505203eb21c18a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beans, french, mature seeds, raw",
+    "fdc_id": 173738,
+    "per_100g": {
+      "carb_g": "64.11",
+      "fat_g": "2.02",
+      "kcal": "343.0",
+      "protein_g": "18.81"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "184.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

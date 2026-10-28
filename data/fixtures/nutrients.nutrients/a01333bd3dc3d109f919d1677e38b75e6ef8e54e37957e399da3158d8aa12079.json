@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:24:31+00:00",
+  "request_sha256": "a01333bd3dc3d109f919d1677e38b75e6ef8e54e37957e399da3158d8aa12079",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pickles, cucumber, sour",
+    "fdc_id": 169379,
+    "per_100g": {
+      "carb_g": "2.26",
+      "fat_g": "0.2",
+      "kcal": "11.0",
+      "protein_g": "0.33"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "65.0",
+        "unit": "medium (3-3/4\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "135.0",
+        "unit": "large (4\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "30.0",
+        "unit": "spear"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "7.0",
+        "unit": "slice"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "155.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "37.0",
+        "unit": "small"
+      }
+    ]
+  }
+}

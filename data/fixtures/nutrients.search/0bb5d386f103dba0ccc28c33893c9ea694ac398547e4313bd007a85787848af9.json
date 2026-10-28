@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:39+00:00",
+  "request_sha256": "0bb5d386f103dba0ccc28c33893c9ea694ac398547e4313bd007a85787848af9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, brewed, chamomile",
+        "fdc_id": 174156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with herbs and cheese",
+        "fdc_id": 170057
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, other than chamomile, brewed",
+        "fdc_id": 173232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tea, tundra, herb and laborador combination (Alaska Native)",
+        "fdc_id": 167620
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Basil, fresh",
+        "fdc_id": 172232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Capers, canned",
+        "fdc_id": 172238
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dill weed, fresh",
+        "fdc_id": 172233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Horseradish, prepared",
+        "fdc_id": 173472
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": 326698
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": 172234
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppermint, fresh",
+        "fdc_id": 173474
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rosemary, fresh",
+        "fdc_id": 173473
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salt, table",
+        "fdc_id": 173468
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Salt, table, iodized",
+        "fdc_id": 746775
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seasoning mix, dry, chili, original",
+        "fdc_id": 173476
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seasoning mix, dry, sazon, coriander & annatto",
+        "fdc_id": 172242
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seasoning mix, dry, taco, original",
+        "fdc_id": 172243
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spearmint, dried",
+        "fdc_id": 172239
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spearmint, fresh",
+        "fdc_id": 173475
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, allspice, ground",
+        "fdc_id": 171315
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, anise seed",
+        "fdc_id": 171316
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, basil, dried",
+        "fdc_id": 171317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, bay leaf",
+        "fdc_id": 170917
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, caraway seed",
+        "fdc_id": 170918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cardamom",
+        "fdc_id": 170919
+      }
+    ],
+    "query": "fagot of herbs"
+  }
+}

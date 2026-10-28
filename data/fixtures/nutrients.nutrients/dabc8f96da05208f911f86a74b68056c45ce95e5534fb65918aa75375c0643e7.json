@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:57:22+00:00",
+  "request_sha256": "dabc8f96da05208f911f86a74b68056c45ce95e5534fb65918aa75375c0643e7",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, chestnuts, european, raw, unpeeled",
+    "fdc_id": 170574,
+    "per_100g": {
+      "carb_g": "45.54",
+      "fat_g": "2.26",
+      "kcal": "213.0",
+      "protein_g": "2.42"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "145.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:53:03+00:00",
+  "request_sha256": "6e2a0e98ec9f5a6e0041b65f6632c6220823b53fb5898f4338030d0ae72cb257",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, zucchini, baby, raw",
+        "fdc_id": 168565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, zucchini, includes skin, raw",
+        "fdc_id": 169291
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, zucchini, italian style, canned",
+        "fdc_id": 168471
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squash, summer, green, zucchini, includes skin, raw",
+        "fdc_id": 2685568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, zucchini, includes skin, frozen, unprepared",
+        "fdc_id": 168469
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, with salt",
+        "fdc_id": 170534
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",
+        "fdc_id": 169292
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, zucchini, includes skin, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170535
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, summer, zucchini, includes skin, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 168470
+      }
+    ],
+    "query": "Zucchini"
+  }
+}

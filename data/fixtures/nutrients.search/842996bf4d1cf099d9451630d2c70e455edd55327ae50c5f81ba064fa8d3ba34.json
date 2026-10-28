@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:04+00:00",
+  "request_sha256": "842996bf4d1cf099d9451630d2c70e455edd55327ae50c5f81ba064fa8d3ba34",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Pork, loin, boneless, raw",
+        "fdc_id": 2646168
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pork, loin, tenderloin, boneless, raw",
+        "fdc_id": 2646169
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HORMEL ALWAYS TENDER, Boneless Pork Loin, Fresh Pork",
+        "fdc_id": 168320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (roasts), boneless, separable lean and fat, raw",
+        "fdc_id": 168314
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (roasts), boneless, separable lean only, raw",
+        "fdc_id": 168315
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, raw",
+        "fdc_id": 168238
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean only, raw",
+        "fdc_id": 167829
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, raw",
+        "fdc_id": 167839
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (chops), boneless, separable lean only, raw",
+        "fdc_id": 168251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (roasts), boneless, separable lean and fat, cooked, roasted",
+        "fdc_id": 167842
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (roasts), boneless, separable lean only, cooked, roasted",
+        "fdc_id": 168254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (chops), boneless, separable lean and fat, raw",
+        "fdc_id": 168286
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (chops), boneless, separable lean only, raw",
+        "fdc_id": 168263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, cooked, broiled",
+        "fdc_id": 167827
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean only, cooked, broiled",
+        "fdc_id": 168240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, cooked, broiled",
+        "fdc_id": 167841
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (chops), boneless, separable lean only, cooked, broiled",
+        "fdc_id": 168253
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, cooked, braised",
+        "fdc_id": 167826
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean only, cooked, braised",
+        "fdc_id": 168239
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (roasts), bone-in, separable lean and fat, cooked, roasted",
+        "fdc_id": 167828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, center loin (roasts), bone-in, separable lean only, cooked, roasted",
+        "fdc_id": 168241
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, cooked, braised",
+        "fdc_id": 167840
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, top loin (chops), boneless, separable lean only, cooked, braised",
+        "fdc_id": 168252
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, tenderloin, separable lean and fat, raw",
+        "fdc_id": 168312
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+        "fdc_id": 168249
+      }
+    ],
+    "query": "pork loin"
+  }
+}

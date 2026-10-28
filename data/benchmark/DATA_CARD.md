@@ -2,7 +2,7 @@
 
 > **Reference document.** It describes the benchmark files in `data/benchmark/`: what each holds,
 > how it was made, and what it can and cannot show. Whether the files are complete is stated in
-> `docs/STATUS.md`. Edition: 2026-10-19.
+> `docs/STATUS.md`. Edition: 2026-10-28.
 
 ## Summary
 
@@ -14,6 +14,7 @@
 | `gold_fdc.jsonl` | 200 ingredient-to-food links | 67 / 133 | Linker: accuracy@1 and @5 |
 | `gold_lists.jsonl` | 30 fixed weeks and the ingredient totals their lists must cover | 10 / 20 | List builder: item F1 and quantity accuracy |
 | `relevance.jsonl` | 30 notes × every library recipe of one meal type, graded 0–3 | 10 / 20 | Retrieval and reranking: Recall@20, nDCG@10 |
+| `relevance_archive.jsonl` | The same 30 notes × every archive recipe of the same meal type, graded 0–3 | 10 / 20 | Retrieval on the archive library (ADR-023) |
 | `conversations.jsonl` | 30 scripted revision conversations with hidden dislikes | 10 / 20 | Revision agent: final-state success, actions to approval, ask-or-act |
 
 Every row is validated by the models in `src/nutricart/domain/models.py` when it loads. The
@@ -145,6 +146,25 @@ drift.
   judged recipe by recipe, not from the tags, but the two agree often, so the preference
   signal's score on these judgments is partly by construction. The report must say so.
 
+### Archive relevance
+
+- **Same notes, same scale.** The 30 relevance notes are graded again against every recipe of
+  the same meal type in the archive library (48 dinners, 53 lunches). Grade 0 is computed by
+  the knowledge-graph checker; fit (3, 2, 1) was judged per preference from each recipe's
+  title and ingredients, using the project file's grades as calibration.
+- **The archive cannot serve most preferences.** It is 19th-century Anglo-American cooking.
+  No recipe fits Italian, Mexican, Middle Eastern, Mediterranean or East Asian preferences,
+  so 18 of the 30 notes have no recipe graded above 1. Recall@20 is reported over the notes
+  that have at least one relevant recipe, and the report must state how many those are.
+- **Graded by the dish.** Some archive records lost their main ingredient when imported
+  (for example, Chicken Country Captain lists no chicken, and Kangaroo Ham lists only the
+  cure). Fit follows the dish the recipe names, but safety follows its listed ingredients,
+  as the checker sees them.
+- **No tag signal.** Archive recipes carry no tags, so the reranker's preference signal is
+  silent on this library and the limitation noted under "Relevance" does not apply.
+- **Drafted with AI assistance; the author's review is pending** (see "Provenance and
+  licence").
+
 ### Scripted conversations
 
 - **Structure.** Each conversation starts from a note that plans `ok` today. It gives the
@@ -187,5 +207,5 @@ drift.
   only five notes, and households larger than four only in adversarial notes.
 - **The gold lists check arithmetic, not taste.** They do not test whether a dietitian would
   buy the amounts listed.
-- **The archive library is not annotated yet.** The second recipe library (ADR-023) is
-  imported in build step 10. Its gold lists and relevance judgments are added then.
+- **The archive library is only partly annotated.** The second recipe library (ADR-023) has
+  relevance judgments (`relevance_archive.jsonl`) but no gold lists.

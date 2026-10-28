@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:25:03+00:00",
+  "request_sha256": "b5395064e0bdc832dcae896e74dfed5f3f821fb46a4c5203ec8f417216b2d788",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Prunes, canned, heavy syrup pack, solids and liquids",
+    "fdc_id": 168159,
+    "per_100g": {
+      "carb_g": "27.8",
+      "fat_g": "0.2",
+      "kcal": "105.0",
+      "protein_g": "0.87"
+    },
+    "portions": [
+      {
+        "amount": "5.0",
+        "gram_weight": "86.0",
+        "unit": "prunes with liquid"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "234.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

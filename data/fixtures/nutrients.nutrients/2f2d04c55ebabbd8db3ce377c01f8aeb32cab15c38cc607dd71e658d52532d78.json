@@ -1,0 +1,18 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:26:24+00:00",
+  "request_sha256": "2f2d04c55ebabbd8db3ce377c01f8aeb32cab15c38cc607dd71e658d52532d78",
+  "response": {
+    "data_type": "Foundation",
+    "description": "Shallots, bulb, peeled, root removed, raw",
+    "fdc_id": 2727586,
+    "per_100g": null,
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "85.0",
+        "unit": "RACC"
+      }
+    ]
+  }
+}

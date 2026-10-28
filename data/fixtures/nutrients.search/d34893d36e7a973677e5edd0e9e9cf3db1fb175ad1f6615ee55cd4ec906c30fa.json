@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:08+00:00",
+  "request_sha256": "d34893d36e7a973677e5edd0e9e9cf3db1fb175ad1f6615ee55cd4ec906c30fa",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Croissants, apple",
+        "fdc_id": 174988
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Strudel, apple",
+        "fdc_id": 175032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple",
+        "fdc_id": 170959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit butters, apple",
+        "fdc_id": 168816
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rose-apples, raw",
+        "fdc_id": 168171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apples, dried, sulfured, uncooked",
+        "fdc_id": 171691
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Apples, fuji, with skin, raw",
+        "fdc_id": 1750340
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Apples, gala, with skin, raw",
+        "fdc_id": 1750341
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Apples, honeycrisp, with skin, raw",
+        "fdc_id": 1750343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apples, raw, without skin",
+        "fdc_id": 171689
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apple-banana juice",
+        "fdc_id": 171351
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apples with ham, strained",
+        "fdc_id": 173517
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apples, dices, toddler",
+        "fdc_id": 173511
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple - cherry",
+        "fdc_id": 167729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple and grape",
+        "fdc_id": 171381
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple and peach",
+        "fdc_id": 171352
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple and prune",
+        "fdc_id": 171353
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple, with calcium",
+        "fdc_id": 170985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apple",
+        "fdc_id": 171355
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, rice and apples, dry",
+        "fdc_id": 167728
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mammy-apple, (mamey), raw",
+        "fdc_id": 169909
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie fillings, apple, canned",
+        "fdc_id": 168822
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugar-apples, (sweetsop), raw",
+        "fdc_id": 168175
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Apples, granny smith, with skin, raw",
+        "fdc_id": 1750342
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apples, raw, golden delicious, with skin",
+        "fdc_id": 168202
+      }
+    ],
+    "query": "Apple"
+  }
+}

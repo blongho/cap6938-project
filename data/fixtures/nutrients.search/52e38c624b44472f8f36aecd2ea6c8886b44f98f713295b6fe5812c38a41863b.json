@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:49:47+00:00",
+  "request_sha256": "52e38c624b44472f8f36aecd2ea6c8886b44f98f713295b6fe5812c38a41863b",
+  "response": {
+    "candidates": [],
+    "query": "prawns"
+  }
+}

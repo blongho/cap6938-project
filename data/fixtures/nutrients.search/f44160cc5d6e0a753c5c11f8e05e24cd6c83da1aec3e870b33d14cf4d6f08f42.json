@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:29:27+00:00",
+  "request_sha256": "f44160cc5d6e0a753c5c11f8e05e24cd6c83da1aec3e870b33d14cf4d6f08f42",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bratwurst, veal, cooked",
+        "fdc_id": 174595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, ground, raw",
+        "fdc_id": 175290
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, veal, strained",
+        "fdc_id": 172245
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bockwurst, pork, veal, raw",
+        "fdc_id": 171619
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, ground, cooked, broiled",
+        "fdc_id": 175291
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, Australian, separable fat, raw",
+        "fdc_id": 173849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, breast, separable fat, cooked",
+        "fdc_id": 172567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, external fat only, cooked",
+        "fdc_id": 174883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, external fat only, raw",
+        "fdc_id": 174882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, ground, cooked, pan-fried",
+        "fdc_id": 174879
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, seam fat only, cooked",
+        "fdc_id": 172647
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, seam fat only, raw",
+        "fdc_id": 174884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, loin, separable lean and fat, raw",
+        "fdc_id": 173823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, loin, separable lean only, raw",
+        "fdc_id": 173826
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, rib, separable lean and fat, raw",
+        "fdc_id": 175275
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, rib, separable lean only, raw",
+        "fdc_id": 173828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, shank, separable lean and fat, raw",
+        "fdc_id": 172648
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, shank, separable lean only, raw",
+        "fdc_id": 172645
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, sirloin, separable lean and fat, raw",
+        "fdc_id": 175286
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, sirloin, separable lean only, raw",
+        "fdc_id": 173840
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, variety meats and by-products, brain, raw",
+        "fdc_id": 174351
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, variety meats and by-products, heart, raw",
+        "fdc_id": 172529
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, variety meats and by-products, kidneys, raw",
+        "fdc_id": 174356
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, variety meats and by-products, liver, raw",
+        "fdc_id": 172534
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, variety meats and by-products, lungs, raw",
+        "fdc_id": 174361
+      }
+    ],
+    "query": "Veal"
+  }
+}

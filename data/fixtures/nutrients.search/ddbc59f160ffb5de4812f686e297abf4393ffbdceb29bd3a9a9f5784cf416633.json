@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:24+00:00",
+  "request_sha256": "ddbc59f160ffb5de4812f686e297abf4393ffbdceb29bd3a9a9f5784cf416633",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bulgur, cooked",
+        "fdc_id": 170287
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bulgur, dry",
+        "fdc_id": 170688
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bulgur, dry, raw",
+        "fdc_id": 2710820
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, wheat",
+        "fdc_id": 167533
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat",
+        "fdc_id": 172686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, durum",
+        "fdc_id": 169721
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, sprouted",
+        "fdc_id": 169725
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, whole-grain, soft wheat",
+        "fdc_id": 168944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, khorasan, cooked",
+        "fdc_id": 169744
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, khorasan, uncooked",
+        "fdc_id": 169743
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, hamburger or hot dog, wheat/cracked wheat",
+        "fdc_id": 174089
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cracked-wheat",
+        "fdc_id": 172672
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, sprouted",
+        "fdc_id": 171850
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, toasted",
+        "fdc_id": 172687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, wheat, regular",
+        "fdc_id": 174985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat",
+        "fdc_id": 172749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, wheat",
+        "fdc_id": 172761
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, wheat germ",
+        "fdc_id": 171014
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, wheat",
+        "fdc_id": 175030
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vital wheat gluten",
+        "fdc_id": 168147
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat bran, crude",
+        "fdc_id": 169722
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat germ, crude",
+        "fdc_id": 168892
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, hard white",
+        "fdc_id": 169719
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, soft white",
+        "fdc_id": 169720
+      }
+    ],
+    "query": "bulgur wheat"
+  }
+}

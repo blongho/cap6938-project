@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:40:24+00:00",
+  "request_sha256": "862e88280d7cb30416ad3c1a4a7eba1a6ffc3d2280aad118f8b5881560d01be4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Lentils, dry",
+        "fdc_id": 2644283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, raw",
+        "fdc_id": 172420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, raw",
+        "fdc_id": 168427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, pink or red, raw",
+        "fdc_id": 174284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, French Lentil",
+        "fdc_id": 171577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, with salt",
+        "fdc_id": 168551
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, lentil with ham, canned, ready-to-serve",
+        "fdc_id": 171549
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 172421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, without salt",
+        "fdc_id": 168428
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Asparagus, green, raw",
+        "fdc_id": 2710823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beet greens, raw",
+        "fdc_id": 170375
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beet greens, raw",
+        "fdc_id": 2747653
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, green, raw",
+        "fdc_id": 2346407
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, green, raw",
+        "fdc_id": 169389
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicory greens, raw",
+        "fdc_id": 169992
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dandelion greens, raw",
+        "fdc_id": 169226
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Kiwifruit, green, raw",
+        "fdc_id": 327046
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kiwifruit, green, raw",
+        "fdc_id": 168153
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard greens, raw",
+        "fdc_id": 169256
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, raw",
+        "fdc_id": 170419
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plantains, green, boiled",
+        "fdc_id": 168216
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plantains, green, fried",
+        "fdc_id": 168199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plantains, green, raw",
+        "fdc_id": 168215
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soybeans, green, raw",
+        "fdc_id": 169282
+      }
+    ],
+    "query": "Green lentils"
+  }
+}

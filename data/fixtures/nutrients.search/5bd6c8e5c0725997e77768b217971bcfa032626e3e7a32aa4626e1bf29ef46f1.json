@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:56+00:00",
+  "request_sha256": "5bd6c8e5c0725997e77768b217971bcfa032626e3e7a32aa4626e1bf29ef46f1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Sweetened condensed milk",
+        "fdc_id": 2758990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, canned, condensed, sweetened",
+        "fdc_id": 171275
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Soy milk, sweetened, plain, refrigerated",
+        "fdc_id": 2257044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, vanilla flavor, lowfat milk, sweetened with low calorie sweetener",
+        "fdc_id": 173463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, vanilla or lemon flavor, nonfat milk, sweetened with low-calorie sweetener",
+        "fdc_id": 173445
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, ready to drink, milk based, sweetened",
+        "fdc_id": 171880
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, vanilla or lemon flavor, nonfat milk, sweetened with low-calorie sweetener, fortified with vitamin D",
+        "fdc_id": 172220
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink",
+        "fdc_id": 168751
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen yogurts, chocolate, nonfat milk, sweetened without sugar",
+        "fdc_id": 168103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Tomato Soup, condensed",
+        "fdc_id": 174547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cheese, canned, condensed",
+        "fdc_id": 171541
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, minestrone, canned, condensed",
+        "fdc_id": 171153
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, onion, canned, condensed",
+        "fdc_id": 171551
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, canned, condensed",
+        "fdc_id": 172882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coconut milk, sweetened, fortified with calcium, vitamins A, B12, D2",
+        "fdc_id": 174116
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, ready to drink, vanilla, light, milk based, sweetened",
+        "fdc_id": 171877
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, frozen, flavors not chocolate, nonfat milk, with low-calorie sweetener",
+        "fdc_id": 173464
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Chicken Noodle Soup, condensed",
+        "fdc_id": 171556
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Cream of Mushroom Soup, condensed",
+        "fdc_id": 172901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, bean with frankfurters, canned, condensed",
+        "fdc_id": 171143
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, bean with pork, canned, condensed",
+        "fdc_id": 171142
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef mushroom, canned, condensed",
+        "fdc_id": 171175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef noodle, canned, condensed",
+        "fdc_id": 171539
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, black bean, canned, condensed",
+        "fdc_id": 171141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken broth, canned, condensed",
+        "fdc_id": 171542
+      }
+    ],
+    "query": "sweetened condensed milk"
+  }
+}

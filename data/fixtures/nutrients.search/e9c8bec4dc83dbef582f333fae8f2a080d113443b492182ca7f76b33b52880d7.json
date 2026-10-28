@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:56+00:00",
+  "request_sha256": "e9c8bec4dc83dbef582f333fae8f2a080d113443b492182ca7f76b33b52880d7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, canned, red, ripe, diced",
+        "fdc_id": 333281
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, puree, canned",
+        "fdc_id": 2685582
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 170501
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 2685581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with tomato tidbits",
+        "fdc_id": 170463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, canned, condensed",
+        "fdc_id": 172882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce",
+        "fdc_id": 170054
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+        "fdc_id": 170051
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Clam and tomato juice, canned",
+        "fdc_id": 171882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta with tomato sauce, no meat, canned",
+        "fdc_id": 172100
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato bisque, canned, condensed",
+        "fdc_id": 172881
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato rice, canned, condensed",
+        "fdc_id": 171557
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, with meatballs in tomato sauce, canned",
+        "fdc_id": 172099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato juice, canned, with salt added",
+        "fdc_id": 170458
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with mushrooms",
+        "fdc_id": 170055
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with onions",
+        "fdc_id": 170056
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato sauce, canned, no salt added",
+        "fdc_id": 169074
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, sauce, canned, with salt added",
+        "fdc_id": 2685579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, canned, stewed",
+        "fdc_id": 170052
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with pork and tomato sauce",
+        "fdc_id": 173733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato beef with noodle, canned, condensed",
+        "fdc_id": 171160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, canned, condensed, reduced sodium",
+        "fdc_id": 171587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato juice, canned, without salt added",
+        "fdc_id": 170545
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, puree, with salt added",
+        "fdc_id": 170546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, spanish style",
+        "fdc_id": 170085
+      }
+    ],
+    "query": "canned diced tomatoes"
+  }
+}

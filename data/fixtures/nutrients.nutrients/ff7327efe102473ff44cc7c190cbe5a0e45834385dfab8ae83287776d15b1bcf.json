@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:17:43+00:00",
+  "request_sha256": "ff7327efe102473ff44cc7c190cbe5a0e45834385dfab8ae83287776d15b1bcf",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, butterfish, raw",
+    "fdc_id": 171951,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "8.02",
+      "kcal": "146.0",
+      "protein_g": "17.28"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "32.0",
+        "unit": "fillet"
+      }
+    ]
+  }
+}

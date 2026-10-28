@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:27+00:00",
+  "request_sha256": "68db2c37765bc3db55d774db1e5522d0b5b27a7c0c0fc46e3530442dbf36a0a9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg white",
+        "fdc_id": 747997
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg whole",
+        "fdc_id": 748967
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg yolk",
+        "fdc_id": 748236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, egg",
+        "fdc_id": 174901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, creamed, large or small curd",
+        "fdc_id": 172179
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, large, mature seeds, canned",
+        "fdc_id": 174254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, large, mature seeds, raw",
+        "fdc_id": 174252
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Olives, ripe, canned (small-extra large)",
+        "fdc_id": 169094
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, egg",
+        "fdc_id": 172741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg substitute, powder",
+        "fdc_id": 173429
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, dried",
+        "fdc_id": 172188
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, whole, dried",
+        "fdc_id": 329490
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, yolk, dried",
+        "fdc_id": 173428
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, yolk, dried",
+        "fdc_id": 329716
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Egg McMUFFIN",
+        "fdc_id": 173307
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato salad with egg",
+        "fdc_id": 173343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, egg",
+        "fdc_id": 175027
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cottage cheese, full fat, large or small curd",
+        "fdc_id": 2346384
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, cheeseburger; double, large patty; with condiments",
+        "fdc_id": 173320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, cheeseburger; single, large patty; plain",
+        "fdc_id": 170294
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, cheeseburger; single, large patty; with condiments",
+        "fdc_id": 172082
+      }
+    ],
+    "query": "large eggs"
+  }
+}

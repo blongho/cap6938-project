@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:09:03+00:00",
+  "request_sha256": "f7d88a2496869b9f1e8b748e1d8739b0c20d505e35c2aa582d7be6ba210acbd4",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Artichokes, (globe or french), raw",
+    "fdc_id": 169205,
+    "per_100g": {
+      "carb_g": "10.51",
+      "fat_g": "0.15",
+      "kcal": "47.0",
+      "protein_g": "3.27"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "128.0",
+        "unit": "artichoke, medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "162.0",
+        "unit": "artichoke, large"
+      }
+    ]
+  }
+}

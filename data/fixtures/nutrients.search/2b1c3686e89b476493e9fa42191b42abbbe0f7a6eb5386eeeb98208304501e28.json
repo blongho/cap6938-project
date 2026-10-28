@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:48+00:00",
+  "request_sha256": "2b1c3686e89b476493e9fa42191b42abbbe0f7a6eb5386eeeb98208304501e28",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sour cream, light",
+        "fdc_id": 173443
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, light (coffee cream or table cream)",
+        "fdc_id": 170857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, liquid, light",
+        "fdc_id": 168097
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, powdered, light",
+        "fdc_id": 167688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, light whipping",
+        "fdc_id": 170858
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, chocolate, light",
+        "fdc_id": 167585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, vanilla, light",
+        "fdc_id": 167572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Light ice cream, Creamsicle",
+        "fdc_id": 171307
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream sandwich, made with light ice cream, vanilla",
+        "fdc_id": 172229
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream, light, soft serve, chocolate",
+        "fdc_id": 171293
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, chocolate, light, no sugar added",
+        "fdc_id": 169633
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, vanilla, light, no sugar added",
+        "fdc_id": 169631
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, vanilla, light, soft-serve",
+        "fdc_id": 167576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream sandwich, vanilla, light, no sugar added",
+        "fdc_id": 172230
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, BREYERS, All Natural Light Vanilla",
+        "fdc_id": 170261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, BREYERS, All Natural Light French Chocolate",
+        "fdc_id": 170268
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, BREYERS, All Natural Light French Vanilla",
+        "fdc_id": 170660
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Light Ice Cream, soft serve, blended with cookie pieces",
+        "fdc_id": 172085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, vanilla, light, soft-serve ice cream, with cone",
+        "fdc_id": 173274
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, BREYERS, All Natural Light Mint Chocolate Chip",
+        "fdc_id": 170663
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, BREYERS, All Natural Light Vanilla Chocolate Strawberry",
+        "fdc_id": 170662
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Light Ice Cream, soft serve, blended with milk chocolate candies",
+        "fdc_id": 173324
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen novelties, ice cream type, vanilla ice cream, light, no sugar added, chocolate coated",
+        "fdc_id": 167683
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, BUD LIGHT",
+        "fdc_id": 169572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rye flour, light",
+        "fdc_id": 168887
+      }
+    ],
+    "query": "light cream"
+  }
+}

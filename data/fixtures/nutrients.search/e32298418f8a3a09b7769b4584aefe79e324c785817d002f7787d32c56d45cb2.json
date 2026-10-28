@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:48:24+00:00",
+  "request_sha256": "e32298418f8a3a09b7769b4584aefe79e324c785817d002f7787d32c56d45cb2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, salmon",
+        "fdc_id": 172343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, raw",
+        "fdc_id": 173688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, smoked",
+        "fdc_id": 173687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chum, raw",
+        "fdc_id": 173689
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, pink, raw",
+        "fdc_id": 175138
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, sockeye, raw",
+        "fdc_id": 173691
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, Atlantic, farmed, raw",
+        "fdc_id": 175167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, Atlantic, wild, raw",
+        "fdc_id": 173686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, coho, farmed, raw",
+        "fdc_id": 173715
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, coho, wild, raw",
+        "fdc_id": 175136
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salmon nuggets, breaded, frozen, heated",
+        "fdc_id": 173721
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salmon nuggets, cooked as purchased, unheated",
+        "fdc_id": 173722
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, salmon, Atlantic, farm raised, raw",
+        "fdc_id": 2684441
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, cooked, dry heat",
+        "fdc_id": 171999
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chinook, smoked, (lox), regular",
+        "fdc_id": 171985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chum, cooked, dry heat",
+        "fdc_id": 172000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, chum, dried (Alaska Native)",
+        "fdc_id": 168054
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, Salmon, Chum, raw (Alaska Native)",
+        "fdc_id": 168046
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, pink, canned, drained solids",
+        "fdc_id": 175175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, pink, cooked, dry heat",
+        "fdc_id": 172001
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, sockeye, canned, drained solids",
+        "fdc_id": 173693
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, sockeye, cooked, dry heat",
+        "fdc_id": 173692
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, salmon, sockeye, wild caught, raw",
+        "fdc_id": 2684440
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, tipnuk, fermented (Alaska Native)",
+        "fdc_id": 168023
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salmon, sockeye, canned, total can contents",
+        "fdc_id": 175174
+      }
+    ],
+    "query": "Salmon"
+  }
+}

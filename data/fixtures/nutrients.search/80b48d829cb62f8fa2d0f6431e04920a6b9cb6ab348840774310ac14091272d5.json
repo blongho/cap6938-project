@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:56+00:00",
+  "request_sha256": "80b48d829cb62f8fa2d0f6431e04920a6b9cb6ab348840774310ac14091272d5",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, white, unenriched",
+        "fdc_id": 790214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice flour, white, unenriched",
+        "fdc_id": 169714
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, glutinous, unenriched, cooked",
+        "fdc_id": 169711
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, glutinous, unenriched, uncooked",
+        "fdc_id": 168883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, steamed, Chinese restaurant",
+        "fdc_id": 169712
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice mix, white and wild, flavored, unprepared",
+        "fdc_id": 168964
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Rice, white, long grain, unenriched, raw",
+        "fdc_id": 2512381
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, medium-grain, cooked, unenriched",
+        "fdc_id": 168930
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, medium-grain, enriched, cooked",
+        "fdc_id": 168880
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, medium-grain, raw, enriched",
+        "fdc_id": 168879
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, medium-grain, raw, unenriched",
+        "fdc_id": 169760
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, short-grain, cooked, unenriched",
+        "fdc_id": 168932
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, short-grain, enriched, cooked",
+        "fdc_id": 168882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, short-grain, enriched, uncooked",
+        "fdc_id": 168881
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, short-grain, raw, unenriched",
+        "fdc_id": 168931
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+        "fdc_id": 174099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, gluten-free, white, made with rice flour, rice starch, and corn starch",
+        "fdc_id": 171862
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, long-grain, parboiled, enriched, cooked",
+        "fdc_id": 169708
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, long-grain, parboiled, enriched, dry",
+        "fdc_id": 169707
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, long-grain, parboiled, unenriched, cooked",
+        "fdc_id": 169759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, long-grain, parboiled, unenriched, dry",
+        "fdc_id": 169758
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, long-grain, regular, enriched, cooked",
+        "fdc_id": 168878
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, long-grain, regular, raw, enriched",
+        "fdc_id": 168877
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, long-grain, regular, raw, unenriched",
+        "fdc_id": 169756
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, white, long-grain, precooked or instant, enriched, dry",
+        "fdc_id": 169709
+      }
+    ],
+    "query": "white rice"
+  }
+}

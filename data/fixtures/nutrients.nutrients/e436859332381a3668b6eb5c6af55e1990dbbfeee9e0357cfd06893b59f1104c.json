@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:59+00:00",
+  "request_sha256": "e436859332381a3668b6eb5c6af55e1990dbbfeee9e0357cfd06893b59f1104c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Hominy, canned, yellow",
+    "fdc_id": 169752,
+    "per_100g": {
+      "carb_g": "14.26",
+      "fat_g": "0.88",
+      "kcal": "72.0",
+      "protein_g": "1.48"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "160.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

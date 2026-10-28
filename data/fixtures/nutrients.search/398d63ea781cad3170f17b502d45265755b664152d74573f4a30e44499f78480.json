@@ -1,0 +1,105 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:12:03+00:00",
+  "request_sha256": "398d63ea781cad3170f17b502d45265755b664152d74573f4a30e44499f78480",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cucumber, peeled, raw",
+        "fdc_id": 169225
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cucumber, with peel, raw",
+        "fdc_id": 2346406
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cucumber, with peel, raw",
+        "fdc_id": 168409
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon peel, raw",
+        "fdc_id": 167749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange peel, raw",
+        "fdc_id": 169103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, with peel",
+        "fdc_id": 169919
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Rutabaga, peeled, raw",
+        "fdc_id": 2727580
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Avocado, Hass, peeled, raw",
+        "fdc_id": 2710824
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemons, raw, without peel",
+        "fdc_id": 167746
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mandarin, seedless, peeled, raw",
+        "fdc_id": 2710832
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mango, Ataulfo, peeled, raw",
+        "fdc_id": 2710834
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pawpaw, peeled, seeded, raw",
+        "fdc_id": 2727577
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Kiwifruit (kiwi), green, peeled, raw",
+        "fdc_id": 2710831
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mango, Tommy Atkins, peeled, raw",
+        "fdc_id": 2710833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, dried, peeled",
+        "fdc_id": 170167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, raw, peeled",
+        "fdc_id": 170575
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squash, spaghetti, peeled, seeded, raw",
+        "fdc_id": 2727579
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Shallots, bulb, peeled, root removed, raw",
+        "fdc_id": 2727586
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squash, pie pumpkin, peeled, seeded, raw",
+        "fdc_id": 2727578
+      }
+    ],
+    "query": "citron peel"
+  }
+}

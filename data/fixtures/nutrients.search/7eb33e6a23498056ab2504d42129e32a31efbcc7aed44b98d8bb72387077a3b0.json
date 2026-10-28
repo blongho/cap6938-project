@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:27:47+00:00",
+  "request_sha256": "7eb33e6a23498056ab2504d42129e32a31efbcc7aed44b98d8bb72387077a3b0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, variety meats and by-products, suet, raw",
+        "fdc_id": 170193
+      }
+    ],
+    "query": "Suet"
+  }
+}

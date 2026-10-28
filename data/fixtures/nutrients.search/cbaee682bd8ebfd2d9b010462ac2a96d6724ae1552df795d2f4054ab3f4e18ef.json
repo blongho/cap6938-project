@@ -1,0 +1,75 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:07+00:00",
+  "request_sha256": "cbaee682bd8ebfd2d9b010462ac2a96d6724ae1552df795d2f4054ab3f4e18ef",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, anchovy, european, raw",
+        "fdc_id": 174182
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Anchovies, canned in olive oil, with salt, drained",
+        "fdc_id": 2747652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetarian fillets",
+        "fdc_id": 169068
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, anchovy, european, canned in oil, drained solids",
+        "fdc_id": 174183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, fan fillet, raw",
+        "fdc_id": 174476
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, flat fillet, raw",
+        "fdc_id": 174478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, fan fillet, cooked, broiled",
+        "fdc_id": 174477
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, Homestyle Chicken Fillet Sandwich",
+        "fdc_id": 170723
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, fish fillet, battered or breaded, fried",
+        "fdc_id": 169024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, biscuit, with crispy chicken fillet",
+        "fdc_id": 173268
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, chicken fillet sandwich, plain with pickles",
+        "fdc_id": 170295
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, fish fillet, battered or breaded, fried",
+        "fdc_id": 169846
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, loin, tenderloin steak, boneless, separable lean only, trimmed to 0\" fat, all grades, raw",
+        "fdc_id": 171767
+      }
+    ],
+    "query": "anchovy fillets"
+  }
+}

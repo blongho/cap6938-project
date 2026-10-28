@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:20+00:00",
+  "request_sha256": "e3b0cb8e06b6e651e04ff10d444ed4a72aae45c0936f2fb0addaa7eb9c0547fc",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bananas, dehydrated, or banana powder",
+        "fdc_id": 173945
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bananas, raw",
+        "fdc_id": 173944
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bananas, overripe, raw",
+        "fdc_id": 1105073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Melon, banana (Navajo)",
+        "fdc_id": 167629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepper, banana, raw",
+        "fdc_id": 169394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, banana chips",
+        "fdc_id": 168849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apple-banana juice",
+        "fdc_id": 171351
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, banana no tapioca, strained",
+        "fdc_id": 167732
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and banana",
+        "fdc_id": 170962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, banana apple dessert, strained",
+        "fdc_id": 167733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, banana with mixed berries, strained",
+        "fdc_id": 170999
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, mixed, with bananas, dry",
+        "fdc_id": 170965
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with bananas, dry",
+        "fdc_id": 171361
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, rice, with bananas, dry",
+        "fdc_id": 170974
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dessert, banana pudding, strained",
+        "fdc_id": 169872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dessert, banana yogurt, strained",
+        "fdc_id": 168135
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce with banana, junior",
+        "fdc_id": 170951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, banana and strawberry, junior",
+        "fdc_id": 170998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas with tapioca, junior",
+        "fdc_id": 172282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas with tapioca, strained",
+        "fdc_id": 171335
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, GERBER, Banana with orange medley",
+        "fdc_id": 169792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apple and banana",
+        "fdc_id": 170960
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, plums, bananas and rice, strained",
+        "fdc_id": 172285
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bananas, ripe and slightly ripe, raw",
+        "fdc_id": 1105314
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, banana, dry mix, instant",
+        "fdc_id": 169648
+      }
+    ],
+    "query": "bananas"
+  }
+}

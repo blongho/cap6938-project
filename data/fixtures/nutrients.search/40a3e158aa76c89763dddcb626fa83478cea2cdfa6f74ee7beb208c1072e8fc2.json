@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:30:11+00:00",
+  "request_sha256": "40a3e158aa76c89763dddcb626fa83478cea2cdfa6f74ee7beb208c1072e8fc2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, commercial, regular",
+        "fdc_id": 171414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, fat-free",
+        "fdc_id": 171420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, reduced calorie",
+        "fdc_id": 167693
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, reduced fat",
+        "fdc_id": 171404
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french, home recipe",
+        "fdc_id": 171416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, commercial, regular, without salt",
+        "fdc_id": 171020
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, reduced fat, without salt",
+        "fdc_id": 171021
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french, cottonseed, oil, home recipe",
+        "fdc_id": 171419
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, french",
+        "fdc_id": 172795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, russian dressing",
+        "fdc_id": 171005
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, caesar dressing, regular",
+        "fdc_id": 169055
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, ranch dressing, regular",
+        "fdc_id": 173592
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, french fries",
+        "fdc_id": 169009
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, french fries",
+        "fdc_id": 167672
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, french fries",
+        "fdc_id": 170721
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, french fries",
+        "fdc_id": 170726
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Dressing, Ranch",
+        "fdc_id": 2758988
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Salad dressing, Italian dressing, commercial, regular",
+        "fdc_id": 2758987
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, commercial, regular",
+        "fdc_id": 171019
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, fat-free",
+        "fdc_id": 173590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, italian dressing, reduced calorie",
+        "fdc_id": 168096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, peppercorn dressing, commercial, regular",
+        "fdc_id": 168093
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, ranch dressing, fat-free",
+        "fdc_id": 173591
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, ranch dressing, reduced fat",
+        "fdc_id": 173593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, russian dressing, low calorie",
+        "fdc_id": 171007
+      }
+    ],
+    "query": "french dressing"
+  }
+}

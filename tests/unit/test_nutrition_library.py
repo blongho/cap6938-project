@@ -29,7 +29,8 @@ def test_the_table_covers_every_ingredient_and_unit_the_library_uses(
     recipes: tuple[Recipe, ...], table: dict[str, IngredientNutrition]
 ) -> None:
     used = units_by_ingredient(recipes)
-    assert set(table) == set(used)
+    # The table also holds the archive's needs it could meet (ADR-047).
+    assert set(used) <= set(table)
     missing = sorted(
         f"{kg_id}: {unit}"
         for kg_id, units in used.items()

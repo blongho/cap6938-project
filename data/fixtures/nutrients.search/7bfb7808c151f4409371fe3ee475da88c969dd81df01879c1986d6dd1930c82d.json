@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:43:35+00:00",
+  "request_sha256": "7bfb7808c151f4409371fe3ee475da88c969dd81df01879c1986d6dd1930c82d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, mussel, blue, raw",
+        "fdc_id": 174216
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, mussel, blue, cooked, moist heat",
+        "fdc_id": 174217
+      }
+    ],
+    "query": "mussels"
+  }
+}

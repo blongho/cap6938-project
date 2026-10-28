@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:20:03+00:00",
+  "request_sha256": "3fd1dcd585c8f7a9c18ee5639129e5e449efd5a76c1dcd7965f30e1ac0860903",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lard",
+    "fdc_id": 171401,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "100.0",
+      "kcal": "902.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "12.8",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "205.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

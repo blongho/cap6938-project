@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:24:23+00:00",
+  "request_sha256": "5d4127910953adde030df85b7898467f0b14bcb3de29d98d3f178a987ad98a38",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peas, mature seeds, sprouted, raw",
+    "fdc_id": 170422,
+    "per_100g": {
+      "carb_g": "27.11",
+      "fat_g": "0.68",
+      "kcal": "124.0",
+      "protein_g": "8.8"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "120.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

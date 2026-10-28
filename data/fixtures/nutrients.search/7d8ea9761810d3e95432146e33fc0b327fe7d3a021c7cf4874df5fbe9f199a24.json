@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:30:51+00:00",
+  "request_sha256": "7d8ea9761810d3e95432146e33fc0b327fe7d3a021c7cf4874df5fbe9f199a24",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, white",
+        "fdc_id": 170933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepper, banana, raw",
+        "fdc_id": 169394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, ancho, dried",
+        "fdc_id": 169396
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hungarian, raw",
+        "fdc_id": 168578
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, jalapeno, raw",
+        "fdc_id": 168576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, pasilla, dried",
+        "fdc_id": 168579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, serrano, raw",
+        "fdc_id": 169395
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, black",
+        "fdc_id": 170931
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppered loaf, pork, beef",
+        "fdc_id": 174574
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, green, raw",
+        "fdc_id": 2258588
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, orange, raw",
+        "fdc_id": 2258591
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, red, raw",
+        "fdc_id": 2258590
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, yellow, raw",
+        "fdc_id": 2258589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, chili, green, canned",
+        "fdc_id": 168577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot pickled, canned",
+        "fdc_id": 169766
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, jalapeno, seeded, raw",
+        "fdc_id": 2747661
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, poblano, seeded, raw",
+        "fdc_id": 2747662
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, serrano, seeded, raw",
+        "fdc_id": 2747663
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, green, raw",
+        "fdc_id": 170427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, green, sauteed",
+        "fdc_id": 170024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, raw",
+        "fdc_id": 170108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, sauteed",
+        "fdc_id": 168550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, yellow, raw",
+        "fdc_id": 169383
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, red or cayenne",
+        "fdc_id": 170932
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      }
+    ],
+    "query": "White pepper"
+  }
+}

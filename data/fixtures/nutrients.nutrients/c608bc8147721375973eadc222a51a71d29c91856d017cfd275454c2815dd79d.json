@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:27+00:00",
+  "request_sha256": "c608bc8147721375973eadc222a51a71d29c91856d017cfd275454c2815dd79d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "SILK Coffee, soymilk",
+    "fdc_id": 175224,
+    "per_100g": {
+      "carb_g": "10.29",
+      "fat_g": "1.44",
+      "kcal": "62.0",
+      "protein_g": "2.06"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "243.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:09:15+00:00",
+  "request_sha256": "7f5893002379ee49431d36c2509c23bd34302bf1171321bf3a55ce1ce8a8d15f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, baking soda",
+        "fdc_id": 175040
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puff pastry, frozen, ready-to-bake, baked",
+        "fdc_id": 172738
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plantains, yellow, baked",
+        "fdc_id": 169131
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taco shells, baked",
+        "fdc_id": 172800
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, club soda",
+        "fdc_id": 174842
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, grape soda",
+        "fdc_id": 173203
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carbonated beverage, cream soda",
+        "fdc_id": 173199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie crust, standard-type, frozen, ready-to-bake, enriched, baked",
+        "fdc_id": 175025
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baking chocolate, mexican, squares",
+        "fdc_id": 167999
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baking chocolate, unsweetened, liquid",
+        "fdc_id": 167567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baking chocolate, unsweetened, squares",
+        "fdc_id": 167568
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, baked, canned, vegetarian",
+        "fdc_id": 2758983
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with beef",
+        "fdc_id": 175183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with franks",
+        "fdc_id": 175184
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, canned, with pork",
+        "fdc_id": 175185
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, baked, home prepared",
+        "fdc_id": 173731
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lasagna, Vegetable, frozen, baked",
+        "fdc_id": 172106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, conch, baked or broiled",
+        "fdc_id": 173720
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, baked, flesh, with salt",
+        "fdc_id": 170112
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carbonated beverage, chocolate-flavored soda",
+        "fdc_id": 171921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, lemon-lime soda, no caffeine",
+        "fdc_id": 173205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, frozen, baked",
+        "fdc_id": 172667
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, refrigerated dough, baked",
+        "fdc_id": 174962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar, refrigerated dough, baked",
+        "fdc_id": 172735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie crust, refrigerated, regular, baked",
+        "fdc_id": 167930
+      }
+    ],
+    "query": "Baking soda"
+  }
+}

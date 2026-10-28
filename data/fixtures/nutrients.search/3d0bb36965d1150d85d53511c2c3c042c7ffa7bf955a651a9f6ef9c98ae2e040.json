@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:20+00:00",
+  "request_sha256": "3d0bb36965d1150d85d53511c2c3c042c7ffa7bf955a651a9f6ef9c98ae2e040",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Mayonnaise, Regular",
+        "fdc_id": 2758986
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise and mayonnaise-type, low calorie",
+        "fdc_id": 168112
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mayonnaise dressing, no cholesterol",
+        "fdc_id": 167736
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mayonnaise, made with tofu",
+        "fdc_id": 167695
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise, light",
+        "fdc_id": 173594
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise, regular",
+        "fdc_id": 171009
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mayonnaise, reduced fat, with olive oil",
+        "fdc_id": 171443
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, McCHICKEN Sandwich (without mayonnaise)",
+        "fdc_id": 173306
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise, imitation, soybean",
+        "fdc_id": 171406
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise-type, light",
+        "fdc_id": 171444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mayonnaise, low sodium, low calorie or diet",
+        "fdc_id": 168115
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mayonnaise, reduced-calorie or diet, cholesterol-free",
+        "fdc_id": 168094
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, KRAFT Mayo Light Mayonnaise",
+        "fdc_id": 171002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise type, regular, with salt",
+        "fdc_id": 171403
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise, imitation, milk cream",
+        "fdc_id": 171407
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad Dressing, mayonnaise-like, fat-free",
+        "fdc_id": 167700
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise, imitation, soybean without cholesterol",
+        "fdc_id": 171408
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise, soybean and safflower oil, with salt",
+        "fdc_id": 171010
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, mayonnaise, soybean oil, without salt",
+        "fdc_id": 171418
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast Foods, crispy chicken filet sandwich, with lettuce and mayonnaise",
+        "fdc_id": 170318
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, KRAFT Mayo Fat Free Mayonnaise Dressing",
+        "fdc_id": 171003
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast Foods, cheeseburger; double, large patty; with condiments, vegetables and mayonnaise",
+        "fdc_id": 172083
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, cheeseburger; single, large patty; with condiments, vegetables and mayonnaise",
+        "fdc_id": 172081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, hamburger; double, large patty; with condiments, vegetables and mayonnaise",
+        "fdc_id": 172080
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, hamburger; single, large patty; with condiments, vegetables and mayonnaise",
+        "fdc_id": 173317
+      }
+    ],
+    "query": "Mayonnaise"
+  }
+}

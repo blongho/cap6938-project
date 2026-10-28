@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:16+00:00",
+  "request_sha256": "d633bbacbcbec48846e0ac93f4d40bb43fa9f0364d9147906e2240a630cf43c0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, light, canned in oil, drained solids",
+        "fdc_id": 173708
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, tuna, light, canned in water, drained solids",
+        "fdc_id": 334194
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, white, canned in oil, drained solids",
+        "fdc_id": 175157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, white, canned in water, drained solids",
+        "fdc_id": 175158
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, light, canned in oil, without salt, drained solids",
+        "fdc_id": 174227
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, light, canned in water, without salt, drained solids",
+        "fdc_id": 171986
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, white, canned in oil, without salt, drained solids",
+        "fdc_id": 171987
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, white, canned in water, without salt, drained solids",
+        "fdc_id": 171988
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 173709
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butterbur, canned",
+        "fdc_id": 170387
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Capers, canned",
+        "fdc_id": 172238
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pimento, canned",
+        "fdc_id": 168559
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salmon, sockeye, canned, total can contents",
+        "fdc_id": 175174
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna salad",
+        "fdc_id": 175160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, salmon, pink, canned, total can contents",
+        "fdc_id": 173690
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blackberry juice, canned",
+        "fdc_id": 173947
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrot juice, canned",
+        "fdc_id": 170491
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, canned, no broth",
+        "fdc_id": 171110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, canned",
+        "fdc_id": 175207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Grape leaves, canned",
+        "fdc_id": 169393
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, mushroom, canned",
+        "fdc_id": 171170
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Guanabana nectar, canned",
+        "fdc_id": 168196
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, chopped, canned",
+        "fdc_id": 171626
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, chopped, not canned",
+        "fdc_id": 171627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hearts of palm, canned",
+        "fdc_id": 168569
+      }
+    ],
+    "query": "canned tuna"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:52+00:00",
+  "request_sha256": "744914742c970aab7f2b66528160501df0337b9d5effbc97172295296a23b05e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Double Cheeseburger",
+        "fdc_id": 172065
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, Double Crunch Shrimp",
+        "fdc_id": 169008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, Double Cheeseburger",
+        "fdc_id": 170374
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, CLASSIC DOUBLE, with cheese",
+        "fdc_id": 170325
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, Double Stack, with cheese",
+        "fdc_id": 170784
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, DOUBLE WHOPPER, no cheese",
+        "fdc_id": 170729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, DOUBLE WHOPPER, with cheese",
+        "fdc_id": 170730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, DOUBLE QUARTER POUNDER with Cheese",
+        "fdc_id": 172066
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, cheeseburger; double, regular patty; double decker bun with condiments and special sauce",
+        "fdc_id": 172084
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, cheeseburger; double, large patty; with condiments",
+        "fdc_id": 173320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, cheeseburger; double, regular patty; with condiments",
+        "fdc_id": 173319
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, light (coffee cream or table cream)",
+        "fdc_id": 170857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, cheeseburger, double, regular patty and bun, with condiments",
+        "fdc_id": 170293
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, baking powder, double-acting, straight phosphate",
+        "fdc_id": 172804
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, whipped, cream topping, pressurized",
+        "fdc_id": 170860
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast Foods, cheeseburger; double, large patty; with condiments, vegetables and mayonnaise",
+        "fdc_id": 172083
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, hamburger; double, large patty; with condiments, vegetables and mayonnaise",
+        "fdc_id": 172080
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate",
+        "fdc_id": 172803
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream",
+        "fdc_id": 173418
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cream, heavy",
+        "fdc_id": 2346386
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cream, La Moderna Rikis Cream Crackers",
+        "fdc_id": 167531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream puff, eclair, custard or cream filled, iced",
+        "fdc_id": 167534
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, powdered",
+        "fdc_id": 171263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, sour, cultured",
+        "fdc_id": 171257
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream sandwich",
+        "fdc_id": 172226
+      }
+    ],
+    "query": "double cream"
+  }
+}

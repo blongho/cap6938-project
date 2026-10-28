@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:34+00:00",
+  "request_sha256": "3e34132a1c7d422b1c6873f0e3a4891c32b3d3a72315d092764db3ba2a5eae0b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Oranges, raw, with peel",
+    "fdc_id": 169919,
+    "per_100g": {
+      "carb_g": "15.5",
+      "fat_g": "0.3",
+      "kcal": "63.0",
+      "protein_g": "1.3"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "159.0",
+        "unit": "fruit without seeds"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "170.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

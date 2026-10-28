@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:28:07+00:00",
+  "request_sha256": "1ee739d4afae9d87f222a56e5613afde142a406ca44ccb14c8c65127e14e6b20",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sugars, granulated",
+    "fdc_id": 169655,
+    "per_100g": {
+      "carb_g": "99.98",
+      "fat_g": "0.0",
+      "kcal": "387.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "200.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.3",
+        "unit": "serving 1 cube"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.2",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.8",
+        "unit": "serving packet"
+      }
+    ]
+  }
+}

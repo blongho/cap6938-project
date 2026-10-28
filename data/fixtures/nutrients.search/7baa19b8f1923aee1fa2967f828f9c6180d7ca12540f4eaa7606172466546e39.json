@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:25:43+00:00",
+  "request_sha256": "7baa19b8f1923aee1fa2967f828f9c6180d7ca12540f4eaa7606172466546e39",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, saffron",
+        "fdc_id": 170934
+      }
+    ],
+    "query": "Saffron"
+  }
+}

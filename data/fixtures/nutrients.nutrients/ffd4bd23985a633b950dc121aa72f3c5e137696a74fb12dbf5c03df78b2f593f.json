@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:25:55+00:00",
+  "request_sha256": "ffd4bd23985a633b950dc121aa72f3c5e137696a74fb12dbf5c03df78b2f593f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pumpkin, canned, with salt",
+    "fdc_id": 170527,
+    "per_100g": {
+      "carb_g": "8.09",
+      "fat_g": "0.28",
+      "kcal": "34.0",
+      "protein_g": "1.1"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "245.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

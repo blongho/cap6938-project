@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:25:16+00:00",
+  "request_sha256": "8a4959e1d50a9888342cc7796a69d5351e052fab7261279c69fd11864b7c0d12",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, brown",
+        "fdc_id": 1104812
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, glutinous",
+        "fdc_id": 1104867
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice flour, brown",
+        "fdc_id": 168898
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, white, unenriched",
+        "fdc_id": 790214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice flour, white, unenriched",
+        "fdc_id": 169714
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, corn and rice flour, cooked",
+        "fdc_id": 173265
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, gluten-free, white, made with brown rice flour, tapioca starch, and sorghum flour",
+        "fdc_id": 171863
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+        "fdc_id": 174099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, rice flour and rice bran extract, cooked, DE BOLES",
+        "fdc_id": 173264
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, gluten-free, white, made with rice flour, rice starch, and corn starch",
+        "fdc_id": 171862
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, brown rice flour, cooked, TINKYADA",
+        "fdc_id": 172026
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pan Dulce, La Ricura, Salpora de Arroz con Azucar, cookie-like, contains wheat flour and rice flour",
+        "fdc_id": 167938
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Arrowroot flour",
+        "fdc_id": 170684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carob flour",
+        "fdc_id": 173755
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, 00",
+        "fdc_id": 2003586
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, amaranth",
+        "fdc_id": 2512371
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, barley",
+        "fdc_id": 2512376
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, buckwheat",
+        "fdc_id": 2512374
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, cassava",
+        "fdc_id": 2512377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, chestnut",
+        "fdc_id": 2515377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, potato",
+        "fdc_id": 2261422
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, quinoa",
+        "fdc_id": 2512372
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rye",
+        "fdc_id": 2512375
+      }
+    ],
+    "query": "Rice flour"
+  }
+}

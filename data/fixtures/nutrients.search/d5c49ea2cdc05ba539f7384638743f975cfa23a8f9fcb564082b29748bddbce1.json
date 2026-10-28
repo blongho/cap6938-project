@@ -1,0 +1,85 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:36:11+00:00",
+  "request_sha256": "d5c49ea2cdc05ba539f7384638743f975cfa23a8f9fcb564082b29748bddbce1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Clam and tomato juice, canned",
+        "fdc_id": 171882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, clam, mixed species, raw",
+        "fdc_id": 174214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S CHUNKY, New England Clam Chowder",
+        "fdc_id": 174556
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, clam, mixed species, canned, liquid",
+        "fdc_id": 171977
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, clam chowder, manhattan, canned, condensed",
+        "fdc_id": 171152
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, clam, mixed species, canned, drained solids",
+        "fdc_id": 171976
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, clam, mixed species, cooked, breaded and fried",
+        "fdc_id": 171974
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, clam, mixed species, cooked, moist heat",
+        "fdc_id": 171975
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, clam chowder, new england, canned, condensed",
+        "fdc_id": 171547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, clam chowder, new england, canned, ready-to-serve",
+        "fdc_id": 174062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, clam chowder, manhattan style, canned, chunky, ready-to-serve",
+        "fdc_id": 171151
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, clam chowder, manhattan, canned, prepared with equal volume water",
+        "fdc_id": 174554
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, clam chowder, new england, canned, prepared with equal volume water",
+        "fdc_id": 174555
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, clam chowder, new england, reduced sodium, canned, ready-to-serve",
+        "fdc_id": 174063
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, clam chowder, new england, canned, prepared with equal volume low fat (2%) milk",
+        "fdc_id": 174539
+      }
+    ],
+    "query": "Clam"
+  }
+}

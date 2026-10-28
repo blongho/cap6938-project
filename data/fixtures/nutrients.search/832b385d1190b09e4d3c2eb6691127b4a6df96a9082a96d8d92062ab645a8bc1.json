@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:13:39+00:00",
+  "request_sha256": "832b385d1190b09e4d3c2eb6691127b4a6df96a9082a96d8d92062ab645a8bc1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, chili, green, canned",
+        "fdc_id": 168577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, green, raw",
+        "fdc_id": 170497
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, raw",
+        "fdc_id": 170106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, chili, peppers, hot, immature green, canned",
+        "fdc_id": 171605
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, peppers, hot, chili, mature red, canned",
+        "fdc_id": 171604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, canned, excluding seeds, solids and liquids",
+        "fdc_id": 170107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, green, canned, pods, excluding seeds, solids and liquids",
+        "fdc_id": 170426
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, chili",
+        "fdc_id": 169018
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, canned",
+        "fdc_id": 175207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, chili powder",
+        "fdc_id": 171319
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, microwavable bowls",
+        "fdc_id": 172110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili, no beans, canned entree",
+        "fdc_id": 172098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seasoning mix, dry, chili, original",
+        "fdc_id": 173476
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chili beef, canned, condensed",
+        "fdc_id": 171150
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepper, banana, raw",
+        "fdc_id": 169394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, ancho, dried",
+        "fdc_id": 169396
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hungarian, raw",
+        "fdc_id": 168578
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, jalapeno, raw",
+        "fdc_id": 168576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, pasilla, dried",
+        "fdc_id": 168579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, serrano, raw",
+        "fdc_id": 169395
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, black",
+        "fdc_id": 170931
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, white",
+        "fdc_id": 170933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, chili, barbecue, ranch style, cooked",
+        "fdc_id": 169065
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili con carne with beans, canned entree",
+        "fdc_id": 172097
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, chili with meat and beans",
+        "fdc_id": 169028
+      }
+    ],
+    "query": "Chili pepper"
+  }
+}

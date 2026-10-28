@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:19:43+00:00",
+  "request_sha256": "aab6616860f4210965d65bc3a0f4adfe67c4393f20da0d908a67506e53b0959b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Catsup",
+        "fdc_id": 168556
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Catsup, low sodium",
+        "fdc_id": 169381
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Ketchup, restaurant",
+        "fdc_id": 747693
+      }
+    ],
+    "query": "catsup"
+  }
+}

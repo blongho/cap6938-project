@@ -1,0 +1,58 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:23:55+00:00",
+  "request_sha256": "a2d31a339f00a9db0685b0a51bb23a6c5aba050cce5e8487ba608aafab3b103b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pasta, dry, unenriched",
+    "fdc_id": 168927,
+    "per_100g": {
+      "carb_g": "74.67",
+      "fat_g": "1.51",
+      "kcal": "371.0",
+      "protein_g": "13.04"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "96.0",
+        "unit": "cup rotini"
+      },
+      {
+        "amount": "2.0",
+        "gram_weight": "57.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "90.0",
+        "unit": "cup lasagna"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "81.0",
+        "unit": "cup farfalle"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "64.0",
+        "unit": "cup shells"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "122.0",
+        "unit": "cup elbows"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "91.0",
+        "unit": "cup spaghetti"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "95.0",
+        "unit": "cup penne"
+      }
+    ]
+  }
+}

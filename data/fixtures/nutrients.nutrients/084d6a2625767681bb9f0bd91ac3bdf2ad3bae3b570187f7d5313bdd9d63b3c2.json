@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:24:55+00:00",
+  "request_sha256": "084d6a2625767681bb9f0bd91ac3bdf2ad3bae3b570187f7d5313bdd9d63b3c2",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sugars, powdered",
+    "fdc_id": 169656,
+    "per_100g": {
+      "carb_g": "99.77",
+      "fat_g": "0.0",
+      "kcal": "389.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "100.0",
+        "unit": "cup sifted"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.5",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "8.0",
+        "unit": "tbsp unsifted"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "120.0",
+        "unit": "cup unsifted"
+      }
+    ]
+  }
+}

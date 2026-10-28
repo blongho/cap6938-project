@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:15:43+00:00",
+  "request_sha256": "d9100d0e8da4adc043a99854e5aa0fdef3c5fc228c09d839740be6305b10435a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crustaceans, crayfish, mixed species, wild, raw",
+    "fdc_id": 174206,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.95",
+      "kcal": "77.0",
+      "protein_g": "15.97"
+    },
+    "portions": [
+      {
+        "amount": "8.0",
+        "gram_weight": "27.0",
+        "unit": "crayfish"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

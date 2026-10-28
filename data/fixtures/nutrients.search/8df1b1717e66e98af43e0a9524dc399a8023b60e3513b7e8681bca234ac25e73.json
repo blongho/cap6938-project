@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:47+00:00",
+  "request_sha256": "8df1b1717e66e98af43e0a9524dc399a8023b60e3513b7e8681bca234ac25e73",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, worcestershire",
+        "fdc_id": 171610
+      }
+    ],
+    "query": "worcestershire"
+  }
+}

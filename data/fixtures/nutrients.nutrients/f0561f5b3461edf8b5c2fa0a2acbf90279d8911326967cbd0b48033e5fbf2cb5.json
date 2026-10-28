@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:43+00:00",
+  "request_sha256": "f0561f5b3461edf8b5c2fa0a2acbf90279d8911326967cbd0b48033e5fbf2cb5",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Corn, sweet, yellow, raw",
+    "fdc_id": 169998,
+    "per_100g": {
+      "carb_g": "18.7",
+      "fat_g": "1.35",
+      "kcal": "86.0",
+      "protein_g": "3.27"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "102.0",
+        "unit": "ear, medium (6-3/4\" to 7-1/2\" long) yields"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "145.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "73.0",
+        "unit": "ear, small (5-1/2\" to 6-1/2\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "143.0",
+        "unit": "ear, large (7-3/4\" to 9\" long) yields"
+      }
+    ]
+  }
+}

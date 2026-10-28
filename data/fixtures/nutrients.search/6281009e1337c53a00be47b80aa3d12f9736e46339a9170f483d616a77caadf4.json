@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:15+00:00",
+  "request_sha256": "6281009e1337c53a00be47b80aa3d12f9736e46339a9170f483d616a77caadf4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, brewed, chamomile",
+        "fdc_id": 174156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with herbs and cheese",
+        "fdc_id": 170057
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, other than chamomile, brewed",
+        "fdc_id": 173232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tea, tundra, herb and laborador combination (Alaska Native)",
+        "fdc_id": 167620
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spanish rice mix, dry mix, unprepared",
+        "fdc_id": 168959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice mix, cheese flavor, dry mix, unprepared",
+        "fdc_id": 169778
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa mix, NESTLE, Rich Chocolate Hot Cocoa Mix",
+        "fdc_id": 171887
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cornbread, dry mix, enriched (includes corn muffin mix)",
+        "fdc_id": 174908
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cornbread, dry mix, unenriched (includes corn muffin mix)",
+        "fdc_id": 172815
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, mixed fruit",
+        "fdc_id": 171357
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, powder",
+        "fdc_id": 174122
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, stuffing, dry mix",
+        "fdc_id": 174930
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, gingerbread, dry mix",
+        "fdc_id": 172701
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, dry mix",
+        "fdc_id": 174960
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg custards, dry mix",
+        "fdc_id": 168772
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gelatin desserts, dry mix",
+        "fdc_id": 168775
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, onion, dry, mix",
+        "fdc_id": 171172
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, blueberry, dry mix",
+        "fdc_id": 172766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pectin, unsweetened, dry mix",
+        "fdc_id": 168821
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Popovers, dry mix, enriched",
+        "fdc_id": 172792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Popovers, dry mix, unenriched",
+        "fdc_id": 175066
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, rice, dry mix",
+        "fdc_id": 168783
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, tapioca, dry mix",
+        "fdc_id": 169606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin pie mix, canned",
+        "fdc_id": 169273
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, alfredo mix, dry",
+        "fdc_id": 171603
+      }
+    ],
+    "query": "Mixed herbs"
+  }
+}

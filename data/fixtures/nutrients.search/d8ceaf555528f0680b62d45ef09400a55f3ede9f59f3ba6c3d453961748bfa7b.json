@@ -1,0 +1,40 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:25:31+00:00",
+  "request_sha256": "d8ceaf555528f0680b62d45ef09400a55f3ede9f59f3ba6c3d453961748bfa7b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, rum, 80 proof",
+        "fdc_id": 174817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 100 proof",
+        "fdc_id": 173664
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof",
+        "fdc_id": 174815
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 86 proof",
+        "fdc_id": 171919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 90 proof",
+        "fdc_id": 171920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 94 proof",
+        "fdc_id": 173663
+      }
+    ],
+    "query": "jamaica rum"
+  }
+}

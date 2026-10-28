@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:50:20+00:00",
+  "request_sha256": "9efac78aa408a6d9494bd4a538272b89520fd17c213f70feaf45010d8a73cdd5",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugar, turbinado",
+        "fdc_id": 170674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, brown",
+        "fdc_id": 168833
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sugars, granulated",
+        "fdc_id": 746784
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, granulated",
+        "fdc_id": 169655
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, maple",
+        "fdc_id": 169658
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, powdered",
+        "fdc_id": 169656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar wafer, with creme filling, sugar free",
+        "fdc_id": 174970
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, sugar free",
+        "fdc_id": 169878
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sugar-coated almonds",
+        "fdc_id": 170656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar, refrigerated dough",
+        "fdc_id": 174972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut spread, reduced sugar",
+        "fdc_id": 172457
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rhubarb, frozen, cooked, with sugar",
+        "fdc_id": 168169
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugar-apples, (sweetsop), raw",
+        "fdc_id": 168175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, white, commercial",
+        "fdc_id": 2758993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, white chocolate",
+        "fdc_id": 167571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white (Navajo)",
+        "fdc_id": 168038
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hominy, canned, white",
+        "fdc_id": 169701
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushrooms, white button",
+        "fdc_id": 1999629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, microwaved",
+        "fdc_id": 169402
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, raw",
+        "fdc_id": 169251
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, white, raw",
+        "fdc_id": 1104962
+      }
+    ],
+    "query": "white sugar"
+  }
+}

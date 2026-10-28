@@ -1,0 +1,80 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:43+00:00",
+  "request_sha256": "d241ffd07555ef35220994119908a113f90dd5234738005b1967875250502987",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Beets, raw",
+        "fdc_id": 2685576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, raw",
+        "fdc_id": 169145
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beet greens, raw",
+        "fdc_id": 170375
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beet greens, raw",
+        "fdc_id": 2747653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, beets, strained",
+        "fdc_id": 173505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, canned, drained solids",
+        "fdc_id": 169966
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, cooked, boiled, drained",
+        "fdc_id": 169146
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, cooked, boiled. drained, with salt",
+        "fdc_id": 168506
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, harvard, canned, solids and liquids",
+        "fdc_id": 170479
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, pickled, canned, solids and liquids",
+        "fdc_id": 170480
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beet greens, cooked, boiled, drained, with salt",
+        "fdc_id": 168508
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, canned, no salt added, solids and liquids",
+        "fdc_id": 168507
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beets, canned, regular pack, solids and liquids",
+        "fdc_id": 169147
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beet greens, cooked, boiled, drained, without salt",
+        "fdc_id": 170376
+      }
+    ],
+    "query": "beets"
+  }
+}

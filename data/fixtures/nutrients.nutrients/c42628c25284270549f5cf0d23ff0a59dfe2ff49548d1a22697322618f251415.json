@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:20:23+00:00",
+  "request_sha256": "c42628c25284270549f5cf0d23ff0a59dfe2ff49548d1a22697322618f251415",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lima beans, immature seeds, raw",
+    "fdc_id": 168396,
+    "per_100g": {
+      "carb_g": "20.17",
+      "fat_g": "0.86",
+      "kcal": "113.0",
+      "protein_g": "6.84"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "156.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:15:19+00:00",
+  "request_sha256": "2731d075f682d433ec8fdc4b8adaf32a44bfa3c7b0715aa7648699b8d07a6473",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, snack, Goya Crackers",
+        "fdc_id": 167529
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, french",
+        "fdc_id": 172795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, pumpernickel",
+        "fdc_id": 168126
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, TOOTSIE ROLL, chocolate-flavor roll",
+        "fdc_id": 167971
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cracker, meal",
+        "fdc_id": 172750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, milk",
+        "fdc_id": 174980
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, multigrain",
+        "fdc_id": 171838
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice crackers",
+        "fdc_id": 173161
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cream, La Moderna Rikis Cream Crackers",
+        "fdc_id": 167531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, egg",
+        "fdc_id": 175027
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, rye",
+        "fdc_id": 175029
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, sweet",
+        "fdc_id": 174107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, wheat",
+        "fdc_id": 175030
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cheese",
+        "fdc_id": 175033
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, crackers, vegetable",
+        "fdc_id": 170972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CRACKER BARREL, coleslaw",
+        "fdc_id": 169843
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cheese, regular",
+        "fdc_id": 174975
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, crispbread, rye",
+        "fdc_id": 172739
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, egg",
+        "fdc_id": 172741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, plain",
+        "fdc_id": 172740
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rusk toast",
+        "fdc_id": 174981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, water biscuits",
+        "fdc_id": 171856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, wheat, regular",
+        "fdc_id": 174985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat",
+        "fdc_id": 172749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, shrimp cracker",
+        "fdc_id": 173160
+      }
+    ],
+    "query": "rolled crackers"
+  }
+}

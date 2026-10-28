@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:49:52+00:00",
+  "request_sha256": "dc79fadf371f08c76466aea8a6f9da45f3de0b5992fdb02d1d0c839efdc3c5f3",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, imitation, non-soy",
+        "fdc_id": 167730
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Soy milk, sweetened, plain, refrigerated",
+        "fdc_id": 2257044
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Soy milk, unsweetened, plain, shelf stable",
+        "fdc_id": 1999630
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy sauce made from soy (tamari)",
+        "fdc_id": 174278
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy sauce made from soy and wheat (shoyu)",
+        "fdc_id": 174277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate drink, milk and soy based, ready to drink, fortified",
+        "fdc_id": 171873
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, soy, defatted",
+        "fdc_id": 1104705
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy flour, defatted",
+        "fdc_id": 174275
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein isolate",
+        "fdc_id": 174276
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy sauce made from soy and wheat (shoyu), low sodium",
+        "fdc_id": 172473
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, soy, full-fat",
+        "fdc_id": 1104766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Blueberry soy yogurt",
+        "fdc_id": 173781
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Peach soy yogurt",
+        "fdc_id": 173779
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plain soy yogurt",
+        "fdc_id": 175227
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Raspberry soy yogurt",
+        "fdc_id": 173778
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Strawberry soy yogurt",
+        "fdc_id": 175228
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy flour, low-fat",
+        "fdc_id": 172444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy meal, defatted, raw",
+        "fdc_id": 172445
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vermicelli, made from soy",
+        "fdc_id": 169884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, soy (partially hydrogenated ) and soy (winterized), pourable clear fry",
+        "fdc_id": 172363
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine, industrial, soy and partially hydrogenated soy oil, use for baking, sauces and candy",
+        "fdc_id": 172369
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Protein powder soy based",
+        "fdc_id": 173181
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, soy, fully hydrogenated",
+        "fdc_id": 171440
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, soy, low linolenic",
+        "fdc_id": 171438
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Banana-Strawberry soy yogurt",
+        "fdc_id": 175230
+      }
+    ],
+    "query": "Soy milk"
+  }
+}

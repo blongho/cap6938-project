@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:28:27+00:00",
+  "request_sha256": "58db239aa3e0be64dc046f0e53952c9744ce77aab9b49242e841f620fd0401fd",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Tapioca, pearl, dry",
+        "fdc_id": 169717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, banana no tapioca, strained",
+        "fdc_id": 167732
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, tapioca, dry mix",
+        "fdc_id": 169606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, tapioca, ready-to-eat",
+        "fdc_id": 169614
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit dessert, mango with tapioca",
+        "fdc_id": 171341
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, apricot with tapioca, junior",
+        "fdc_id": 170942
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, apricot with tapioca, strained",
+        "fdc_id": 172279
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas with tapioca, junior",
+        "fdc_id": 172282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas with tapioca, strained",
+        "fdc_id": 171335
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas and pineapple with tapioca, junior",
+        "fdc_id": 170953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas and pineapple with tapioca, strained",
+        "fdc_id": 170954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, guava and papaya with tapioca, strained",
+        "fdc_id": 171348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, papaya and applesauce with tapioca, strained",
+        "fdc_id": 171350
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, tapioca, dry mix, with no added salt",
+        "fdc_id": 170243
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, tapioca, ready-to-eat, fat free",
+        "fdc_id": 168798
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, tapioca, dry mix, prepared with 2% milk",
+        "fdc_id": 169612
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, tapioca, dry mix, prepared with whole milk",
+        "fdc_id": 169607
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, plums with tapioca, without ascorbic acid, junior",
+        "fdc_id": 170945
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, plums with tapioca, without ascorbic acid, strained",
+        "fdc_id": 170944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, prunes with tapioca, without ascorbic acid, junior",
+        "fdc_id": 171339
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, prunes with tapioca, without ascorbic acid, strained",
+        "fdc_id": 170946
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with rice flour, corn starch, and/or tapioca",
+        "fdc_id": 174100
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with tapioca starch and brown rice flour",
+        "fdc_id": 174101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, whole grain, made with tapioca starch and brown rice flour",
+        "fdc_id": 174102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, gluten-free, whole grain, made with tapioca starch and brown rice flour",
+        "fdc_id": 171864
+      }
+    ],
+    "query": "Tapioca"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:20+00:00",
+  "request_sha256": "5fb127a7d815e441bca689282d5a95d6456f44785eb5bda2aa365b8fe482549d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, spaghetti and meatballs",
+        "fdc_id": 169845
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, spinach, cooked",
+        "fdc_id": 168912
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, spinach, dry",
+        "fdc_id": 168911
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pasta, dry, enriched, spaghetti",
+        "fdc_id": 2758998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, spaghetti, raw",
+        "fdc_id": 169298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "OLIVE GARDEN, spaghetti with meat sauce",
+        "fdc_id": 168085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "OLIVE GARDEN, spaghetti with pomodoro sauce",
+        "fdc_id": 169852
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pasta, dry, whole grain, spaghetti",
+        "fdc_id": 2759000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, spaghetti and meatballs",
+        "fdc_id": 169029
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, spaghetti with meat sauce",
+        "fdc_id": 167680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti with meat sauce, frozen entree",
+        "fdc_id": 172089
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, with meatballs in tomato sauce, canned",
+        "fdc_id": 172099
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squash, spaghetti, peeled, seeded, raw",
+        "fdc_id": 2727579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, spaghetti and tomato and meat, junior",
+        "fdc_id": 173492
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, spaghetti and tomato and meat, toddler",
+        "fdc_id": 173493
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, spaghetti with meat sauce",
+        "fdc_id": 168086
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, spaghetti with pomodoro sauce",
+        "fdc_id": 169853
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, spaghetti with pomodoro sauce (no meat)",
+        "fdc_id": 169033
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+        "fdc_id": 332282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+        "fdc_id": 171192
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve, low sodium",
+        "fdc_id": 171597
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, protein-fortified, cooked, enriched (n x 6.25)",
+        "fdc_id": 168934
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, protein-fortified, dry, enriched (n x 6.25)",
+        "fdc_id": 168937
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, spaghetti, cooked, boiled, drained, or baked, with salt",
+        "fdc_id": 170539
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, winter, spaghetti, cooked, boiled, drained, or baked, without salt",
+        "fdc_id": 169299
+      }
+    ],
+    "query": "spaghetti"
+  }
+}

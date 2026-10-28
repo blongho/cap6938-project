@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:16:31+00:00",
+  "request_sha256": "4e0990338a8aefed411308deb40109d01901dc60d134c167df73274d650ecfd1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, bacon, rendered fat, cooked",
+        "fdc_id": 168324
+      }
+    ],
+    "query": "drippings"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:28:55+00:00",
+  "request_sha256": "16de3a67c28e58dded3cdfd453adaf486bca9d5ed74213bbef071741871a86e5",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Caribou, tongue, raw (Alaska Native)",
+        "fdc_id": 168985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, variety meats and by-products, tongue, raw",
+        "fdc_id": 170196
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, tongue, raw",
+        "fdc_id": 174366
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, variety meats and by-products, tongue, raw",
+        "fdc_id": 174368
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, variety meats and by-products, tongue, cooked, simmered",
+        "fdc_id": 170598
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, variety meats and by-products, tongue, cooked, braised",
+        "fdc_id": 174367
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, variety meats and by-products, tongue, raw",
+        "fdc_id": 168275
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, variety meats and by-products, tongue, cooked, braised",
+        "fdc_id": 174369
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, tongue - swiss cut, raw",
+        "fdc_id": 172621
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, variety meats and by-products, tongue, cooked, braised",
+        "fdc_id": 168276
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, variety meats and by-products, tongue, raw",
+        "fdc_id": 174738
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, variety meats and by-products, tongue, cooked, boiled",
+        "fdc_id": 174737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, tongue - swiss cut, cooked, soaked and simmered",
+        "fdc_id": 172620
+      }
+    ],
+    "query": "Tongue"
+  }
+}

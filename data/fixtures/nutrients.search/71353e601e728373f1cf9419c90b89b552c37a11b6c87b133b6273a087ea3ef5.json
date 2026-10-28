@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:10:55+00:00",
+  "request_sha256": "71353e601e728373f1cf9419c90b89b552c37a11b6c87b133b6273a087ea3ef5",
+  "response": {
+    "candidates": [],
+    "query": "espagnole"
+  }
+}

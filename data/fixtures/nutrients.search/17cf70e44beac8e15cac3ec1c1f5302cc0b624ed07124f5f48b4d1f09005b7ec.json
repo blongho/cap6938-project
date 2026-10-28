@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:10:15+00:00",
+  "request_sha256": "17cf70e44beac8e15cac3ec1c1f5302cc0b624ed07124f5f48b4d1f09005b7ec",
+  "response": {
+    "candidates": [],
+    "query": "cognac"
+  }
+}

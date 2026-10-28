@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:10:43+00:00",
+  "request_sha256": "7d04793434ce66b3c11c3cf7fbab7feaa6e4413725f6578764f7def3f5a9f513",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bread, crumbs, dry, grated, seasoned",
+    "fdc_id": 172806,
+    "per_100g": {
+      "carb_g": "68.49",
+      "fat_g": "5.48",
+      "kcal": "383.0",
+      "protein_g": "14.13"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "120.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

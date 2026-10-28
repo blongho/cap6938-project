@@ -16,6 +16,9 @@ Build it with ``uv run nox -s index``, which downloads the pinned models on firs
                                 against each recipe row, squashed into [0, 1]
     data/index/manifest.json    models, revisions, recipe ids in row order, and hashes
 
+The archive library's index has the same files under ``data/index/archive/``
+(``--library archive``).
+
 A test compares the manifest's hash of ``recipes.jsonl`` with the current file, so a recipe
 change without a rebuild fails CI. It compares hashes, not vectors, because floating-point
 results differ slightly between CPUs.
@@ -292,13 +295,15 @@ def main(argv: Sequence[str] | None = None) -> int:  # pragma: no cover - downlo
     """Build and write the index from the normalized recipes."""
     from nutricart.adapters.embeddings.fastembed import create, create_cross_encoder
     from nutricart.config import load_settings
-    from nutricart.recipes.library import RECIPES_FILE, load_recipes
+    from nutricart.recipes.library import LIBRARY_INDEX, LIBRARY_RECIPES, load_recipes
 
-    argparse.ArgumentParser(
+    parser = argparse.ArgumentParser(
         prog="python -m nutricart.retrieval.index", description=__doc__
-    ).parse_args(argv)
+    )
+    parser.add_argument("--library", choices=sorted(LIBRARY_RECIPES), default="project")
+    args = parser.parse_args(argv)
     settings = load_settings(mode="offline")
-    recipes_path = settings.resolve(settings.paths.data_dir) / RECIPES_FILE
+    recipes_path = settings.resolve(settings.paths.data_dir) / LIBRARY_RECIPES[args.library]
     recipes = load_recipes(recipes_path)
     vectors, queries, manifest, relevance = build_index(
         recipes,
@@ -308,7 +313,7 @@ def main(argv: Sequence[str] | None = None) -> int:  # pragma: no cover - downlo
         scorer=create_cross_encoder(settings),
         rerank=settings.rerank,
     )
-    directory = settings.resolve(settings.paths.index_dir)
+    directory = settings.resolve(settings.paths.index_dir) / LIBRARY_INDEX[args.library]
     write_index(directory, vectors, queries, manifest, relevance)
     sys.stdout.write(
         f"indexed {len(recipes)} recipes and {len(queries)} queries "

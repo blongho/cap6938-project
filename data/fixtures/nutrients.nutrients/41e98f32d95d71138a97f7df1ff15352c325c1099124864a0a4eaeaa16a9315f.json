@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:17:15+00:00",
+  "request_sha256": "41e98f32d95d71138a97f7df1ff15352c325c1099124864a0a4eaeaa16a9315f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beans, fava, in pod, raw",
+    "fdc_id": 168574,
+    "per_100g": {
+      "carb_g": "17.63",
+      "fat_g": "0.73",
+      "kcal": "88.0",
+      "protein_g": "7.92"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.1",
+        "unit": "pod"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "126.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:44+00:00",
+  "request_sha256": "001deb66370183fc3b37c5646520170e1d62f66680c798e067d2610ddf74d448",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, dehydrated flakes",
+        "fdc_id": 170002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, chili",
+        "fdc_id": 169018
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, canned",
+        "fdc_id": 175207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, chili powder",
+        "fdc_id": 171319
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Breakfast bar, corn flake crust with fruit",
+        "fdc_id": 167734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST Bran Flakes",
+        "fdc_id": 173888
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, RALSTON Corn Flakes",
+        "fdc_id": 174648
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, microwavable bowls",
+        "fdc_id": 172110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili, no beans, canned entree",
+        "fdc_id": 172098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, chili, green, canned",
+        "fdc_id": 168577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, GRAPE-NUTS Flakes",
+        "fdc_id": 171648
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried, flakes, stabilized, glucose reduced",
+        "fdc_id": 173426
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, HEALTH VALLEY, FIBER 7 Flakes",
+        "fdc_id": 172981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, MALT-O-MEAL, Frosted Flakes",
+        "fdc_id": 172990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, OAT BRAN FLAKES, HEALTH VALLEY",
+        "fdc_id": 167725
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, RALSTON Enriched Wheat Bran flakes",
+        "fdc_id": 173002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, dried (desiccated), sweetened, flaked, canned",
+        "fdc_id": 170578
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged",
+        "fdc_id": 170577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, mashed, dehydrated, flakes without milk, dry form",
+        "fdc_id": 170445
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, green, raw",
+        "fdc_id": 170497
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, raw",
+        "fdc_id": 170106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seasoning mix, dry, chili, original",
+        "fdc_id": 173476
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chili beef, canned, condensed",
+        "fdc_id": 171150
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, sandwich steaks, flaked, chopped, formed and thinly sliced, raw",
+        "fdc_id": 170600
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, NATURE'S PATH, Organic FLAX PLUS flakes",
+        "fdc_id": 173017
+      }
+    ],
+    "query": "chili flakes"
+  }
+}

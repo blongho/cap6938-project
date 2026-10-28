@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:48:35+00:00",
+  "request_sha256": "93b7d51b4d76a6c1c41af78913b8cce3d86a571e6b449b4183c404ef7a3d17a1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, salted",
+        "fdc_id": 173410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salt, table",
+        "fdc_id": 173468
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Scallops, sea, frozen, wild caught",
+        "fdc_id": 2747667
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sea cucumber, yane (Alaska Native)",
+        "fdc_id": 167618
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, salted",
+        "fdc_id": 790508
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, whipped, with salt",
+        "fdc_id": 173411
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, without salt",
+        "fdc_id": 173430
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, mustard, salted",
+        "fdc_id": 169891
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, mackerel, salted",
+        "fdc_id": 168149
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellyfish, dried, salted",
+        "fdc_id": 168129
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin, canned, with salt",
+        "fdc_id": 170527
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Salt, table, iodized",
+        "fdc_id": 746775
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro, cooked, with salt",
+        "fdc_id": 170543
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, sea bass, mixed species, raw",
+        "fdc_id": 175142
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, scallop, (bay and sea), cooked, steamed",
+        "fdc_id": 167742
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sea bass, Chilean, frozen, wild caught",
+        "fdc_id": 2747668
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sea lion, Steller, fat (Alaska Native)",
+        "fdc_id": 169825
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sea lion, Steller, heart (Alaska Native)",
+        "fdc_id": 169002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sea lion, Steller, kidney (Alaska Native)",
+        "fdc_id": 169001
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sea lion, Steller, liver (Alaska Native)",
+        "fdc_id": 169000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sea lion, Steller, meat (Alaska Native)",
+        "fdc_id": 169003
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sea lion, Steller, meat with fat (Alaska Native)",
+        "fdc_id": 169824
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Applesauce, canned, sweetened, with salt",
+        "fdc_id": 167773
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, light, stick, with salt",
+        "fdc_id": 173581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cauliflower, green, cooked, with salt",
+        "fdc_id": 169391
+      }
+    ],
+    "query": "sea salt"
+  }
+}

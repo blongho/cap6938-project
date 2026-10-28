@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:07+00:00",
+  "request_sha256": "6f3a0cb90c64dd06551eb8cacc22f2189a43670304d95c6e044e3eb0f390f2b3",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, grated",
+        "fdc_id": 171247
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, parmesan, grated",
+        "fdc_id": 325036
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, hard",
+        "fdc_id": 170848
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, shredded",
+        "fdc_id": 173431
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, parmesan, grated, refrigerated",
+        "fdc_id": 2259795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, low sodium",
+        "fdc_id": 167705
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Parmesan cheese topping, fat free",
+        "fdc_id": 172206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, dry grated, reduced fat",
+        "fdc_id": 173452
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, breadstick, soft, prepared with garlic and parmesan cheese",
+        "fdc_id": 170788
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "PIZZA HUT, breadstick, parmesan garlic",
+        "fdc_id": 170789
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Italian, chicken parmesan without pasta",
+        "fdc_id": 168062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepperidge Farm, Goldfish, Baked Snack Crackers, Parmesan",
+        "fdc_id": 167595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, chicken parmesan without cavatappi pasta",
+        "fdc_id": 169857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese spread, cream cheese base",
+        "fdc_id": 169081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, blue",
+        "fdc_id": 172175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brick",
+        "fdc_id": 172176
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brie",
+        "fdc_id": 172177
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, camembert",
+        "fdc_id": 172178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, caraway",
+        "fdc_id": 173413
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, cheddar",
+        "fdc_id": 328637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheshire",
+        "fdc_id": 173415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, colby",
+        "fdc_id": 173416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream",
+        "fdc_id": 173418
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, edam",
+        "fdc_id": 173419
+      }
+    ],
+    "query": "parmesan cheese"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:57:18+00:00",
+  "request_sha256": "737a246a0cab19dc144a50ce53647b18ea44bba40b5d3b3291e2c21c931d6d9d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Candies, M&M MARS 3 MUSKETEERS Truffle Crisp",
+    "fdc_id": 170676,
+    "per_100g": {
+      "carb_g": "63.15",
+      "fat_g": "28.85",
+      "kcal": "538.0",
+      "protein_g": "6.41"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "31.0",
+        "unit": "serving"
+      }
+    ]
+  }
+}

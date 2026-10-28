@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:10:51+00:00",
+  "request_sha256": "150627711cac5b4f0249916161c733946041fe966d919bdeccade4cba0a54074",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, hash brown, frozen, with butter sauce, prepared",
+        "fdc_id": 170046
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, hash brown, frozen, with butter sauce, unprepared",
+        "fdc_id": 170045
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, brown",
+        "fdc_id": 168833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, hash browns",
+        "fdc_id": 169025
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, brown",
+        "fdc_id": 1104812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown, dry",
+        "fdc_id": 171565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Hash Brown",
+        "fdc_id": 173298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice flour, brown",
+        "fdc_id": 168898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas and brown rice",
+        "fdc_id": 169865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, boston brown, canned",
+        "fdc_id": 174907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CHICK-FIL-A, hash browns",
+        "fdc_id": 170304
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown instant, dry",
+        "fdc_id": 171588
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, brown rice chips",
+        "fdc_id": 173155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, hash brown, home-prepared",
+        "fdc_id": 170036
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetable and brown rice, strained",
+        "fdc_id": 169864
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Brown (0% moisture)",
+        "fdc_id": 747433
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, Hash Brown Rounds",
+        "fdc_id": 172078
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, brown, italian, or crimini, raw",
+        "fdc_id": 168434
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, hash brown, refrigerated, unprepared",
+        "fdc_id": 167604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, hash browns",
+        "fdc_id": 169848
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweeteners, sugar substitute, granulated, brown",
+        "fdc_id": 170675
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toaster pastries, brown-sugar-cinnamon",
+        "fdc_id": 172801
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, hash brown, frozen, plain, unprepared",
+        "fdc_id": 170043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, brown rice, dry, instant",
+        "fdc_id": 169048
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, ground, crumbles, cooked, pan-browned",
+        "fdc_id": 171117
+      }
+    ],
+    "query": "Brown sauce"
+  }
+}

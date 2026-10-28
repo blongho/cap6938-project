@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:46+00:00",
+  "request_sha256": "53ec1c81099b4207e9253fc62803a8e29e687d7329d6311daa8f539f3d558597",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beef, variety meats and by-products, mechanically separated beef, raw",
+    "fdc_id": 168630,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "23.52",
+      "kcal": "276.0",
+      "protein_g": "14.97"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "8.0",
+        "gram_weight": "227.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

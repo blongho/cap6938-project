@@ -1,0 +1,65 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:35:11+00:00",
+  "request_sha256": "b75dc7e7b305d0fb70fe379213ddf8f43262da5953c3e9a454fcf385b6595425",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Broccoli, stalks, raw",
+        "fdc_id": 169331
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Rhubarb, stalk, raw",
+        "fdc_id": 2758975
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Celery, raw",
+        "fdc_id": 2346405
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Celery, raw",
+        "fdc_id": 169988
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, celery seed",
+        "fdc_id": 170920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Celery, cooked, boiled, drained, with salt",
+        "fdc_id": 169342
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of celery, canned, condensed",
+        "fdc_id": 171540
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Celery, cooked, boiled, drained, without salt",
+        "fdc_id": 169989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of celery, canned, prepared with equal volume milk",
+        "fdc_id": 172893
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of celery, canned, prepared with equal volume water",
+        "fdc_id": 172907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with onions, green peppers, and celery",
+        "fdc_id": 170462
+      }
+    ],
+    "query": "celery stalks"
+  }
+}

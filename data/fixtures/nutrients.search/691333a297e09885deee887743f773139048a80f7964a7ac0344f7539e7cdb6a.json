@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:40:40+00:00",
+  "request_sha256": "691333a297e09885deee887743f773139048a80f7964a7ac0344f7539e7cdb6a",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, minced",
+        "fdc_id": 173865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, mince, prepared from recipe",
+        "fdc_id": 175019
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Luncheon meat, pork and chicken, minced, canned, includes Spam Lite",
+        "fdc_id": 174594
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Luncheon meat, pork with ham, minced, canned, includes Spam (Hormel)",
+        "fdc_id": 172951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, corned beef, canned",
+        "fdc_id": 170602
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, corned beef, brisket, cooked",
+        "fdc_id": 170200
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, corned beef, brisket, raw",
+        "fdc_id": 170199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, beef",
+        "fdc_id": 172012
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bologna, beef",
+        "fdc_id": 2758991
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, corned beef hash, with potato, canned",
+        "fdc_id": 173332
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, manufacturing beef, raw",
+        "fdc_id": 173086
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, manufacturing beef, cooked, boiled",
+        "fdc_id": 174730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, variety meats and by-products, mechanically separated beef, raw",
+        "fdc_id": 168630
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon and beef sticks",
+        "fdc_id": 174602
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, dried",
+        "fdc_id": 170604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, pastrami",
+        "fdc_id": 170204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beerwurst, pork and beef",
+        "fdc_id": 172961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, beef and pork",
+        "fdc_id": 172013
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, beef tallow",
+        "fdc_id": 171400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, beef, heated",
+        "fdc_id": 174614
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Frankfurter, beef, unheated",
+        "fdc_id": 323121
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, beef, unheated",
+        "fdc_id": 173862
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lebanon bologna, beef",
+        "fdc_id": 173868
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mortadella, beef, pork",
+        "fdc_id": 174573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Roast beef spread",
+        "fdc_id": 174597
+      }
+    ],
+    "query": "minced beef"
+  }
+}

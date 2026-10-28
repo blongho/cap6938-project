@@ -1,0 +1,120 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:26:55+00:00",
+  "request_sha256": "c78dea04bc1e3a330ffb45a084e60e692f3f33f500021385ec33f4be90e3fc11",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, industrial, soy (partially hydrogenated), pourable liquid fry shortening",
+        "fdc_id": 173597
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, confectionery, fractionated palm",
+        "fdc_id": 172334
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, vegetable, household, composite",
+        "fdc_id": 173584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening bread, soybean (hydrogenated) and cottonseed",
+        "fdc_id": 172329
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening household soybean (hydrogenated) and palm",
+        "fdc_id": 172332
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening industrial, lard and vegetable oil",
+        "fdc_id": 173566
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening industrial, soybean (hydrogenated) and cottonseed",
+        "fdc_id": 173569
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, household, lard and vegetable oil",
+        "fdc_id": 172327
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening frying (heavy duty), palm (hydrogenated)",
+        "fdc_id": 172331
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, multipurpose, soybean (hydrogenated) and palm (hydrogenated)",
+        "fdc_id": 173579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening cake mix, soybean (hydrogenated) and cottonseed (hydrogenated)",
+        "fdc_id": 172330
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening confectionery, coconut (hydrogenated) and or palm kernel (hydrogenated)",
+        "fdc_id": 173568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening frying (heavy duty), beef tallow and cottonseed",
+        "fdc_id": 173567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, industrial, soy (partially hydrogenated ) and corn for frying",
+        "fdc_id": 173606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, industrial, soy (partially hydrogenated ) for baking and confections",
+        "fdc_id": 173607
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, special purpose for cakes and frostings, soybean (hydrogenated)",
+        "fdc_id": 173574
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Agutuk, fish with shortening (Alaskan ice cream) (Alaska Native)",
+        "fdc_id": 169823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, household, soybean (partially hydrogenated)-cottonseed (partially hydrogenated)",
+        "fdc_id": 171011
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, special purpose for baking, soybean (hydrogenated) palm and cottonseed",
+        "fdc_id": 173575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, soy (partially hydrogenated)  and cottonseed, principal use as a tortilla shortening",
+        "fdc_id": 172364
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening frying (heavy duty), soybean (hydrogenated), linoleic (less than 1%)",
+        "fdc_id": 172333
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like shortening, industrial, soy (partially hydrogenated), cottonseed, and soy, principal use flaky pastries",
+        "fdc_id": 173599
+      }
+    ],
+    "query": "Shortening"
+  }
+}

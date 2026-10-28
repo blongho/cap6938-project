@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:50:07+00:00",
+  "request_sha256": "d12957f375e6d9cd359984d4706137e8332b19830b6056ddfe99cf69b432a33d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Squid (calamari), frozen, tubes only",
+        "fdc_id": 2747671
+      }
+    ],
+    "query": "calamari"
+  }
+}

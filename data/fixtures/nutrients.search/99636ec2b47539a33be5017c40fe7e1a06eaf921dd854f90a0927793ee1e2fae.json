@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:03+00:00",
+  "request_sha256": "99636ec2b47539a33be5017c40fe7e1a06eaf921dd854f90a0927793ee1e2fae",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, pretzels, hard, plain, made with enriched flour, unsalted",
+        "fdc_id": 170249
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, pretzels, hard, plain, made with unenriched flour, salted",
+        "fdc_id": 170650
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, pretzels, hard, plain, made with unenriched flour, unsalted",
+        "fdc_id": 170651
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Croutons, plain",
+        "fdc_id": 172751
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Arrowroot flour",
+        "fdc_id": 170684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carob flour",
+        "fdc_id": 173755
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, 00",
+        "fdc_id": 2003586
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, amaranth",
+        "fdc_id": 2512371
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, barley",
+        "fdc_id": 2512376
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, buckwheat",
+        "fdc_id": 2512374
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, cassava",
+        "fdc_id": 2512377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, chestnut",
+        "fdc_id": 2515377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, potato",
+        "fdc_id": 2261422
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, quinoa",
+        "fdc_id": 2512372
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rye",
+        "fdc_id": 2512375
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, sorghum",
+        "fdc_id": 2512373
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Millet flour",
+        "fdc_id": 172023
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato flour",
+        "fdc_id": 168446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, sticks, plain",
+        "fdc_id": 174929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, halavah, plain",
+        "fdc_id": 167996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, plain",
+        "fdc_id": 172740
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Hotcakes (plain)",
+        "fdc_id": 173299
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plain, soymilk",
+        "fdc_id": 175218
+      }
+    ],
+    "query": "plain flour"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:13:51+00:00",
+  "request_sha256": "e9825d7eeccdd4cc2627200c3ae1ce65d8614f5e72528225ecd0c963fc9473a7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, chocolate syrup",
+        "fdc_id": 174117
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate",
+        "fdc_id": 167587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, semisweet chocolate",
+        "fdc_id": 167976
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sweet chocolate",
+        "fdc_id": 167977
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, white chocolate",
+        "fdc_id": 167571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, chocolate wafers",
+        "fdc_id": 172714
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen yogurts, chocolate",
+        "fdc_id": 168104
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, chocolate",
+        "fdc_id": 168809
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Chocolate, soymilk",
+        "fdc_id": 173770
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soymilk, chocolate, unfortified",
+        "fdc_id": 174293
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrup, NESTLE, chocolate",
+        "fdc_id": 170681
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, chocolate, commercially prepared with chocolate frosting, in-store bakery",
+        "fdc_id": 174934
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, chocolate sandwich, with creme filling, regular, chocolate-coated",
+        "fdc_id": 172719
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, chocolate, HERSHEY'S Genuine Chocolate Flavored Lite Syrup",
+        "fdc_id": 168834
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baking chocolate, mexican, squares",
+        "fdc_id": 167999
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baking chocolate, unsweetened, liquid",
+        "fdc_id": 167567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baking chocolate, unsweetened, squares",
+        "fdc_id": 167568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, rich chocolate, powder",
+        "fdc_id": 173182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, KRACKEL Chocolate Bar",
+        "fdc_id": 167993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate, with almonds",
+        "fdc_id": 168754
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chocolate-flavored hazelnut spread",
+        "fdc_id": 168000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookie, chocolate, with icing or coating",
+        "fdc_id": 174080
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, chocolate, light",
+        "fdc_id": 167585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, chocolate, rich",
+        "fdc_id": 168136
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk shakes, thick chocolate",
+        "fdc_id": 170883
+      }
+    ],
+    "query": "Chocolate"
+  }
+}

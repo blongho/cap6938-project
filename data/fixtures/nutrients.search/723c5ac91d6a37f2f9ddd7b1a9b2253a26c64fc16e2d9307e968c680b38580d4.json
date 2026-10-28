@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:12+00:00",
+  "request_sha256": "723c5ac91d6a37f2f9ddd7b1a9b2253a26c64fc16e2d9307e968c680b38580d4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, whole wheat, unenriched",
+        "fdc_id": 790085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, whole-grain, soft wheat",
+        "fdc_id": 168944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flours, bread, unenriched",
+        "fdc_id": 168913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 168893
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tortilla, wheat flour, shelf stable",
+        "fdc_id": 2758996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, bread, enriched",
+        "fdc_id": 168896
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, cake, enriched",
+        "fdc_id": 169723
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat flour, whole-groat",
+        "fdc_id": 170687
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, oat, whole grain",
+        "fdc_id": 2261421
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, spelt, whole grain",
+        "fdc_id": 2003587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sorghum flour, whole-grain",
+        "fdc_id": 168943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Triticale flour, whole-grain",
+        "fdc_id": 168888
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat",
+        "fdc_id": 172749
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, enriched, bleached",
+        "fdc_id": 789890
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, enriched, unbleached",
+        "fdc_id": 789951
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, wheat, all-purpose, unenriched, unbleached",
+        "fdc_id": 790018
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, unenriched",
+        "fdc_id": 169761
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, tortilla mix, enriched",
+        "fdc_id": 169724
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn flour, whole-grain, white",
+        "fdc_id": 169748
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn flour, whole-grain, yellow",
+        "fdc_id": 170290
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, whole-wheat",
+        "fdc_id": 174916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, whole-wheat",
+        "fdc_id": 172742
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, whole-wheat",
+        "fdc_id": 172762
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, whole-wheat",
+        "fdc_id": 172794
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, all-purpose, enriched, bleached",
+        "fdc_id": 168894
+      }
+    ],
+    "query": "whole wheat flour"
+  }
+}

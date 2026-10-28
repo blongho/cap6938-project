@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:44:20+00:00",
+  "request_sha256": "a1c8a7e5e3eca3f159f86f2141df0a59f0bbe9d655aede093d9316eb5d75dea8",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Oil, olive, extra virgin",
+        "fdc_id": 748608
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, olive, extra light",
+        "fdc_id": 1750351
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, corn, peanut, and olive",
+        "fdc_id": 167737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, olive, salad or cooking",
+        "fdc_id": 171413
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mayonnaise, reduced fat, with olive oil",
+        "fdc_id": 171443
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Olives, ripe, canned (small-extra large)",
+        "fdc_id": 169094
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Anchovies, canned in olive oil, with salt, drained",
+        "fdc_id": 2747652
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, canola",
+        "fdc_id": 748278
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, canola",
+        "fdc_id": 172336
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, almond",
+        "fdc_id": 171031
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, avocado",
+        "fdc_id": 173573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, babassu",
+        "fdc_id": 171428
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, coconut",
+        "fdc_id": 171412
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, coconut",
+        "fdc_id": 330458
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, corn",
+        "fdc_id": 748323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, grapeseed",
+        "fdc_id": 171028
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, hazelnut",
+        "fdc_id": 171427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, mustard",
+        "fdc_id": 172337
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, oat",
+        "fdc_id": 173576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, palm",
+        "fdc_id": 171015
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, peanut",
+        "fdc_id": 1750348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, poppyseed",
+        "fdc_id": 171423
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, safflower",
+        "fdc_id": 1750350
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, sheanut",
+        "fdc_id": 171429
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, soybean",
+        "fdc_id": 748366
+      }
+    ],
+    "query": "extra virgin olive oil"
+  }
+}

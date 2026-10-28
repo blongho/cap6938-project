@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:30:19+00:00",
+  "request_sha256": "eb57666dee976fb219619ec47285a17ad4b6eaefdaa68fbc0faa9f72bedec8ab",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Salad dressing, french, home recipe",
+    "fdc_id": 171416,
+    "per_100g": {
+      "carb_g": "3.4",
+      "fat_g": "70.2",
+      "kcal": "631.0",
+      "protein_g": "0.1"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "14.0",
+        "unit": "tablespoon"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "220.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

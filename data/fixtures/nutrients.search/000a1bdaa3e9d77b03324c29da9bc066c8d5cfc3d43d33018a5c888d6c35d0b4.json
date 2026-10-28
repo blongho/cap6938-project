@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:15:48+00:00",
+  "request_sha256": "000a1bdaa3e9d77b03324c29da9bc066c8d5cfc3d43d33018a5c888d6c35d0b4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, cream of tartar",
+        "fdc_id": 175041
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, tartar, ready-to-serve",
+        "fdc_id": 171826
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, fish sandwich, with tartar sauce",
+        "fdc_id": 170296
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, fish sandwich, with tartar sauce and cheese",
+        "fdc_id": 170297
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, FILET-O-FISH (without tartar sauce)",
+        "fdc_id": 173314
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, light (coffee cream or table cream)",
+        "fdc_id": 170857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, whipped, cream topping, pressurized",
+        "fdc_id": 170860
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream",
+        "fdc_id": 173418
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cream, heavy",
+        "fdc_id": 2346386
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cream, La Moderna Rikis Cream Crackers",
+        "fdc_id": 167531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream puff, eclair, custard or cream filled, iced",
+        "fdc_id": 167534
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, powdered",
+        "fdc_id": 171263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, sour, cultured",
+        "fdc_id": 171257
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream sandwich",
+        "fdc_id": 172226
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, chocolate",
+        "fdc_id": 168809
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, strawberry",
+        "fdc_id": 168810
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, vanilla",
+        "fdc_id": 167575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sour cream, light",
+        "fdc_id": 173443
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toppings, marshmallow cream",
+        "fdc_id": 169664
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice cream sandwich, made with light ice cream, vanilla",
+        "fdc_id": 172229
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carbonated beverage, cream soda",
+        "fdc_id": 173199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, CREAM OF RICE, dry",
+        "fdc_id": 173900
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, creamed, with fruit",
+        "fdc_id": 172180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream, fat free",
+        "fdc_id": 172207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream, low fat",
+        "fdc_id": 169079
+      }
+    ],
+    "query": "Cream of tartar"
+  }
+}

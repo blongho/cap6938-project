@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:31:35+00:00",
+  "request_sha256": "d8e42083afb07fd545974c763c853e57408267517d96ca60c22e1e07967bb2e7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, active dry",
+        "fdc_id": 175043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with creme filling",
+        "fdc_id": 172757
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with jelly filling",
+        "fdc_id": 172759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, compressed",
+        "fdc_id": 175042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, bunuelos (fried yeast bread)",
+        "fdc_id": 168071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bulgur, dry",
+        "fdc_id": 170688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Couscous, dry",
+        "fdc_id": 169699
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lentils, dry",
+        "fdc_id": 2644283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+        "fdc_id": 172758
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, unenriched (includes honey buns)",
+        "fdc_id": 175062
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, cannellini, dry",
+        "fdc_id": 2644281
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Blackeye pea, dry",
+        "fdc_id": 2644284
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bulgur, dry, raw",
+        "fdc_id": 2710820
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, WHEATENA, dry",
+        "fdc_id": 171665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown, dry",
+        "fdc_id": 171565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, chicken, dry",
+        "fdc_id": 171567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, turkey, dry",
+        "fdc_id": 171569
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, enriched",
+        "fdc_id": 169736
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, unenriched",
+        "fdc_id": 168927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice noodles, dry",
+        "fdc_id": 169742
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, spinach, dry",
+        "fdc_id": 168911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tapioca, pearl, dry",
+        "fdc_id": 169717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, rice and apples, dry",
+        "fdc_id": 167728
+      }
+    ],
+    "query": "active dry yeast"
+  }
+}

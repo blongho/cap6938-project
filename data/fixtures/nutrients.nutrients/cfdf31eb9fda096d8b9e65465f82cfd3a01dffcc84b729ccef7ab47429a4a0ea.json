@@ -1,0 +1,38 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:18+00:00",
+  "request_sha256": "cfdf31eb9fda096d8b9e65465f82cfd3a01dffcc84b729ccef7ab47429a4a0ea",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mushrooms, enoki, raw",
+    "fdc_id": 169382,
+    "per_100g": {
+      "carb_g": "7.81",
+      "fat_g": "0.29",
+      "kcal": "37.0",
+      "protein_g": "2.66"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "5.0",
+        "unit": "large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "3.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "65.0",
+        "unit": "cup sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "64.0",
+        "unit": "cup whole"
+      }
+    ]
+  }
+}

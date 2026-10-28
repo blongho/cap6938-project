@@ -1,0 +1,100 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:43:44+00:00",
+  "request_sha256": "ddc41769e8f78374f798f4455f57e669f05dfabd4510a3532908ceae34bdf723",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, mustard",
+        "fdc_id": 172337
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, mustard, salted",
+        "fdc_id": 169891
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard greens, raw",
+        "fdc_id": 169256
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": 326698
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": 172234
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard greens, frozen, unprepared",
+        "fdc_id": 169258
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard spinach, (tendergreen), raw",
+        "fdc_id": 168438
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, mustard seed, ground",
+        "fdc_id": 170929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dressing, honey mustard, fat-free",
+        "fdc_id": 171046
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, honey mustard, regular",
+        "fdc_id": 171043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard greens, cooked, boiled, drained, with salt",
+        "fdc_id": 170503
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickles, chowchow, with cauliflower onion mustard, sweet",
+        "fdc_id": 169397
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard greens, cooked, boiled, drained, without salt",
+        "fdc_id": 169257
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard greens, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170504
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard spinach, (tendergreen), cooked, boiled, drained, with salt",
+        "fdc_id": 170505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, honey mustard dressing, reduced calorie",
+        "fdc_id": 171034
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard greens, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 169259
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard spinach, (tendergreen), cooked, boiled, drained, without salt",
+        "fdc_id": 168439
+      }
+    ],
+    "query": "dijon mustard"
+  }
+}

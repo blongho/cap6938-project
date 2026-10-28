@@ -1,0 +1,65 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:16:07+00:00",
+  "request_sha256": "a502952155bdd4f93cd3a178b6435cd72c66dfc06f63a34d38076fbe72c2be59",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, zante, dried",
+        "fdc_id": 171724
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, european black, raw",
+        "fdc_id": 173963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, red and white, raw",
+        "fdc_id": 173964
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellies",
+        "fdc_id": 169642
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corned beef loaf, jellied",
+        "fdc_id": 173860
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, luncheon meat, jellied",
+        "fdc_id": 170202
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, gumdrops, starch jelly pieces",
+        "fdc_id": 167989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with jelly filling",
+        "fdc_id": 172759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellies, reduced sugar, home preserved",
+        "fdc_id": 168145
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry sauce, jellied, canned, OCEAN SPRAY",
+        "fdc_id": 167804
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellies, no sugar (with sodium saccharin), any flavors",
+        "fdc_id": 169879
+      }
+    ],
+    "query": "Currant jelly"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:12+00:00",
+  "request_sha256": "4f9f626ec9f0f522ce5cfffb7c3cb285c66e81591db5f0880194091ccf5182a6",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon, meatless",
+        "fdc_id": 172439
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon and beef sticks",
+        "fdc_id": 174602
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon bits, meatless",
+        "fdc_id": 169893
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon, turkey, microwaved",
+        "fdc_id": 171639
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon, turkey, unprepared",
+        "fdc_id": 174592
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Canadian bacon, unprepared",
+        "fdc_id": 167869
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, bacon, rendered fat, cooked",
+        "fdc_id": 168324
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Animal fat, bacon grease",
+        "fdc_id": 172345
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon, turkey, low sodium",
+        "fdc_id": 171640
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HORMEL Canadian Style Bacon",
+        "fdc_id": 167911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, bacon, unprepared",
+        "fdc_id": 168277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, bacon and tomato",
+        "fdc_id": 167704
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Canadian bacon, cooked, pan-fried",
+        "fdc_id": 168383
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, biscuit, with egg and bacon",
+        "fdc_id": 173266
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Bacon Egg & Cheese Biscuit",
+        "fdc_id": 172069
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Bacon, Egg & Cheese McGRIDDLES",
+        "fdc_id": 173300
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, bacon, cooked, baked",
+        "fdc_id": 167914
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, bacon, cooked, microwaved",
+        "fdc_id": 168321
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pork, cured, bacon, cooked, restaurant",
+        "fdc_id": 749420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, egg yolks and bacon, junior",
+        "fdc_id": 171366
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, biscuit, with egg, cheese, and bacon",
+        "fdc_id": 172029
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, croissant, with egg, cheese, and bacon",
+        "fdc_id": 173269
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S Bacon Ranch Salad with Crispy Chicken",
+        "fdc_id": 172072
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Bacon Ranch Salad with Grilled Chicken",
+        "fdc_id": 173312
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Bacon Ranch Salad without chicken",
+        "fdc_id": 172073
+      }
+    ],
+    "query": "Bacon"
+  }
+}

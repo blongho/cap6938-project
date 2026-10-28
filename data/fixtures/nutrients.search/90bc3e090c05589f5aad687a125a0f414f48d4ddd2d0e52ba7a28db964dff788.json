@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:23:47+00:00",
+  "request_sha256": "90bc3e090c05589f5aad687a125a0f414f48d4ddd2d0e52ba7a28db964dff788",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, oyster",
+        "fdc_id": 1999627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, oyster stew, canned, prepared with equal volume water",
+        "fdc_id": 174560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, oyster, raw",
+        "fdc_id": 172838
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, king oyster",
+        "fdc_id": 2003599
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, oyster, raw",
+        "fdc_id": 168580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ostrich, oyster, cooked",
+        "fdc_id": 172843
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ostrich, oyster, raw",
+        "fdc_id": 174487
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, eastern, canned",
+        "fdc_id": 171981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, Pacific, raw",
+        "fdc_id": 174219
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salsify, (vegetable oyster), raw",
+        "fdc_id": 169277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, oyster, ready-to-serve",
+        "fdc_id": 174529
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, eastern, farmed, raw",
+        "fdc_id": 175172
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, eastern, wild, raw",
+        "fdc_id": 171978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, oyster stew, canned, condensed",
+        "fdc_id": 171553
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, saltines (includes oyster, soda, soup)",
+        "fdc_id": 172746
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, eastern, cooked, breaded and fried",
+        "fdc_id": 171979
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, Pacific, cooked, moist heat",
+        "fdc_id": 174250
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, eastern, farmed, cooked, dry heat",
+        "fdc_id": 175173
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, eastern, wild, cooked, dry heat",
+        "fdc_id": 175171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mollusks, oyster, eastern, wild, cooked, moist heat",
+        "fdc_id": 171980
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, saltines, low salt (includes oyster, soda, soup)",
+        "fdc_id": 175056
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, saltines, unsalted tops (includes oyster, soda, soup)",
+        "fdc_id": 175057
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, oyster stew, canned, prepared with equal volume milk",
+        "fdc_id": 172895
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, oyster blade, separable lean and fat, raw",
+        "fdc_id": 174735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, oyster blade, separable lean only, raw",
+        "fdc_id": 173088
+      }
+    ],
+    "query": "oyster water"
+  }
+}

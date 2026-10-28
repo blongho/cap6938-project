@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:08:31+00:00",
+  "request_sha256": "a13f0a1da4914e9073f68384986b1cbac430c94a2f363f0a902c7d7ad743aa51",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, cider",
+        "fdc_id": 173469
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, balsamic",
+        "fdc_id": 172241
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, distilled",
+        "fdc_id": 172237
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, AMBER, hard cider",
+        "fdc_id": 174146
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, red wine",
+        "fdc_id": 172240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Croissants, apple",
+        "fdc_id": 174988
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Strudel, apple",
+        "fdc_id": 175032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, home recipe, vinegar and oil",
+        "fdc_id": 171417
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple",
+        "fdc_id": 170959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit butters, apple",
+        "fdc_id": 168816
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rose-apples, raw",
+        "fdc_id": 168171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apples, dried, sulfured, uncooked",
+        "fdc_id": 171691
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Apples, fuji, with skin, raw",
+        "fdc_id": 1750340
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Apples, gala, with skin, raw",
+        "fdc_id": 1750341
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Apples, honeycrisp, with skin, raw",
+        "fdc_id": 1750343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apples, raw, without skin",
+        "fdc_id": 171689
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apple-banana juice",
+        "fdc_id": 171351
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apples with ham, strained",
+        "fdc_id": 173517
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apples, dices, toddler",
+        "fdc_id": 173511
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple - cherry",
+        "fdc_id": 167729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple and grape",
+        "fdc_id": 171381
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple and peach",
+        "fdc_id": 171352
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple and prune",
+        "fdc_id": 171353
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple, with calcium",
+        "fdc_id": 170985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apple",
+        "fdc_id": 171355
+      }
+    ],
+    "query": "Apple cider vinegar"
+  }
+}

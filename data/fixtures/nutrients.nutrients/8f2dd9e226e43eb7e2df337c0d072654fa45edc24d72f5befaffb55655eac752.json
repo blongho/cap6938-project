@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:50+00:00",
+  "request_sha256": "8f2dd9e226e43eb7e2df337c0d072654fa45edc24d72f5befaffb55655eac752",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Alcoholic beverage, distilled, rum, 80 proof",
+    "fdc_id": 174817,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.0",
+      "kcal": "231.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "27.8",
+        "unit": "fl oz"
+      },
+      {
+        "amount": "1.5",
+        "gram_weight": "42.0",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

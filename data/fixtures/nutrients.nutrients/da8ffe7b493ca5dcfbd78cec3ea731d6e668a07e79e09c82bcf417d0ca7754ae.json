@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:28:31+00:00",
+  "request_sha256": "da8ffe7b493ca5dcfbd78cec3ea731d6e668a07e79e09c82bcf417d0ca7754ae",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tapioca, pearl, dry",
+    "fdc_id": 169717,
+    "per_100g": {
+      "carb_g": "88.69",
+      "fat_g": "0.02",
+      "kcal": "358.0",
+      "protein_g": "0.19"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "152.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

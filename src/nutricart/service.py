@@ -78,7 +78,7 @@ from nutricart.pipeline import Pipeline
 from nutricart.planner.propose import Planner, StepScope, base_recipe
 from nutricart.ports.commerce import CommercePort
 from nutricart.ports.llm import LLMProvider
-from nutricart.recipes.library import RECIPES_FILE, load_recipes
+from nutricart.recipes.library import LIBRARY_INDEX, LIBRARY_RECIPES, load_recipes
 from nutricart.registry import create_commerce, create_llm_provider
 from nutricart.retrieval.dense import DenseRetriever
 from nutricart.retrieval.index import RecipeIndex, load_index
@@ -660,8 +660,13 @@ class NutriCartService:
         llm = ManagedLLM(self._llm or create_llm_provider(settings), invoker)
         parser = IntakeParser(llm, kg, intake=settings.intake, llm_settings=settings.llm)
         data_dir = settings.resolve(settings.paths.data_dir)
-        recipes = {recipe.id: recipe for recipe in load_recipes(data_dir / RECIPES_FILE)}
-        index = load_index(settings.resolve(settings.paths.index_dir))
+        # The library to plan from is an evaluation setting: the demo and the API always plan
+        # from the project library, and only an evaluation run may name the archive.
+        library = settings.eval.library
+        recipes = {
+            recipe.id: recipe for recipe in load_recipes(data_dir / LIBRARY_RECIPES[library])
+        }
+        index = load_index(settings.resolve(settings.paths.index_dir) / LIBRARY_INDEX[library])
         table = load_nutrition_table(data_dir / NUTRITION_FILE)
         planner = build_planner(
             settings, kg, recipes, index, table, step=lambda name: _step(tracer, name)

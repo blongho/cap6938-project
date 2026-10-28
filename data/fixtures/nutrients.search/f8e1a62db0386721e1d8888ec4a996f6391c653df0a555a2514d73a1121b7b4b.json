@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:41:24+00:00",
+  "request_sha256": "f8e1a62db0386721e1d8888ec4a996f6391c653df0a555a2514d73a1121b7b4b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, liquid from stewed kidney beans",
+        "fdc_id": 169885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, mature seeds, sprouted, raw",
+        "fdc_id": 169213
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, red, mature seeds, raw",
+        "fdc_id": 173744
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Dark Red Kidney (0% moisture)",
+        "fdc_id": 747440
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Light Red Kidney (0% moisture)",
+        "fdc_id": 747438
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, all types, mature seeds, canned",
+        "fdc_id": 173741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, all types, mature seeds, raw",
+        "fdc_id": 175193
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, california red, mature seeds, raw",
+        "fdc_id": 173742
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, royal red, mature seeds, raw",
+        "fdc_id": 175196
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, red, mature seeds, canned, drained solids",
+        "fdc_id": 174285
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, red, mature seeds, canned, solids and liquids",
+        "fdc_id": 175195
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, red, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175242
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, all types, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 173792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, california red, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 173793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, mature seeds, sprouted, cooked, boiled, drained, with salt",
+        "fdc_id": 169315
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 175194
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, royal red, mature seeds, cooked, boiled with salt",
+        "fdc_id": 175244
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, all types, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 173740
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, california red, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 173743
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, mature seeds, sprouted, cooked, boiled, drained, without salt",
+        "fdc_id": 168395
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, red, mature seeds, canned, solids and liquid, low sodium",
+        "fdc_id": 175245
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, royal red, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 175197
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, kidney, dark red, canned, sodium added, sugar added, drained and rinsed",
+        "fdc_id": 2644289
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, kidney, light red, canned, sodium added, sugar added, drained and rinsed",
+        "fdc_id": 2644290
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+        "fdc_id": 175243
+      }
+    ],
+    "query": "kidney bean"
+  }
+}

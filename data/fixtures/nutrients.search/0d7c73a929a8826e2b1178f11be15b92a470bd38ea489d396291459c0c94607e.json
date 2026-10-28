@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:04+00:00",
+  "request_sha256": "0d7c73a929a8826e2b1178f11be15b92a470bd38ea489d396291459c0c94607e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds",
+        "fdc_id": 170567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, almond",
+        "fdc_id": 171031
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond butter, creamy",
+        "fdc_id": 2262074
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, nougat, with almonds",
+        "fdc_id": 169060
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond paste",
+        "fdc_id": 170160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds, blanched",
+        "fdc_id": 170568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate, with almonds",
+        "fdc_id": 168754
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sugar-coated almonds",
+        "fdc_id": 170656
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, almonds, whole, raw",
+        "fdc_id": 2346393
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond milk, unsweetened, plain, refrigerated",
+        "fdc_id": 2257045
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, ALMOND JOY Candy Bar",
+        "fdc_id": 167562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, HERSHEY'S GOLDEN ALMOND SOLITAIRES",
+        "fdc_id": 167979
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, HERSHEY'S, ALMOND JOY BITES",
+        "fdc_id": 169627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds, honey roasted, unblanched",
+        "fdc_id": 168592
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, crisped rice bar, almond",
+        "fdc_id": 169673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, granola bars, hard, almond",
+        "fdc_id": 167543
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond milk, unsweetened, plain, shelf stable",
+        "fdc_id": 1999631
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, almond milk, chocolate, ready-to-drink",
+        "fdc_id": 174820
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, almond milk, unsweetened, shelf stable",
+        "fdc_id": 174832
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, HERSHEY'S MILK CHOCOLATE WITH ALMOND BITES",
+        "fdc_id": 169622
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, HERSHEY'S POT OF GOLD Almond Bar",
+        "fdc_id": 169579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond butter, plain, with salt added",
+        "fdc_id": 168603
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds, dry roasted, with salt added",
+        "fdc_id": 168596
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, almonds, dry roasted, with salt added",
+        "fdc_id": 323294
+      }
+    ],
+    "query": "almonds"
+  }
+}

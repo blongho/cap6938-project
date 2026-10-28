@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:32+00:00",
+  "request_sha256": "c6e837d6b00c91c0ad3a0b1f378528b9861dab4e65f4fae3aba2242c613bbb7a",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, unsalted",
+        "fdc_id": 789828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pretzels, soft, unsalted",
+        "fdc_id": 174790
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, popcorn, air-popped (Unsalted)",
+        "fdc_id": 170246
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, potato chips, plain, unsalted",
+        "fdc_id": 170649
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, sweet potato chips, unsalted",
+        "fdc_id": 174783
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, trail mix, regular, unsalted",
+        "fdc_id": 170654
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, corn-based, extruded, chips, unsalted",
+        "fdc_id": 168127
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, sesame sticks, wheat-based, unsalted",
+        "fdc_id": 170653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, low fat, unsalted",
+        "fdc_id": 170254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, unsalted, white corn",
+        "fdc_id": 168116
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, popcorn, home-prepared, oil-popped, unsalted",
+        "fdc_id": 169861
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat, unsalted",
+        "fdc_id": 170251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, multigrain, unsalted",
+        "fdc_id": 170252
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, plain, unsalted",
+        "fdc_id": 170250
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, Clarified butter (ghee)",
+        "fdc_id": 171314
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, saltines, unsalted tops (includes oyster, soda, soup)",
+        "fdc_id": 175057
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, pretzels, hard, plain, made with enriched flour, unsalted",
+        "fdc_id": 170249
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, pretzels, hard, plain, made with unenriched flour, unsalted",
+        "fdc_id": 170651
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, sesame seed, unsalted",
+        "fdc_id": 170652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, pretzels, hard, whole-wheat including both salted and unsalted",
+        "fdc_id": 167965
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, trail mix, regular, with chocolate chips, unsalted nuts and seeds",
+        "fdc_id": 170655
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, salted",
+        "fdc_id": 173410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Croissants, butter",
+        "fdc_id": 174987
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, potato chips, plain, made with partially hydrogenated soybean oil, unsalted",
+        "fdc_id": 170648
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond butter, creamy",
+        "fdc_id": 2262074
+      }
+    ],
+    "query": "unsalted butter"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:22:47+00:00",
+  "request_sha256": "8c690416e09627cd480786845b41addf6dfbc7c6a9aa3e377c9de738288d953b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Okra, raw",
+    "fdc_id": 169260,
+    "per_100g": {
+      "carb_g": "7.45",
+      "fat_g": "0.19",
+      "kcal": "33.0",
+      "protein_g": "1.93"
+    },
+    "portions": [
+      {
+        "amount": "8.0",
+        "gram_weight": "95.0",
+        "unit": "pods (3\" long)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "100.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

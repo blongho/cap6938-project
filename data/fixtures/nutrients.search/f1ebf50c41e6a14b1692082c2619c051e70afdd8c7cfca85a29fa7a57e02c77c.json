@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:00+00:00",
+  "request_sha256": "f1ebf50c41e6a14b1692082c2619c051e70afdd8c7cfca85a29fa7a57e02c77c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Tortilla, corn, shelf stable",
+        "fdc_id": 2758997
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corned beef and potatoes in tortilla (Apache)",
+        "fdc_id": 167656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortilla, blue corn, Sakwavikaviki (Hopi)",
+        "fdc_id": 169829
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortillas, ready-to-bake or -fry, corn",
+        "fdc_id": 175036
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, unsalted, white corn",
+        "fdc_id": 168116
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, plain, white corn, salted",
+        "fdc_id": 167558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortillas, ready-to-bake or -fry, corn, without added salt",
+        "fdc_id": 173241
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, corn",
+        "fdc_id": 748323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, yellow",
+        "fdc_id": 170288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with cream style corn",
+        "fdc_id": 168478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn bran, crude",
+        "fdc_id": 170289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, dried (Navajo)",
+        "fdc_id": 167631
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, corn and canola",
+        "fdc_id": 169867
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, corn cakes",
+        "fdc_id": 168857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, dark",
+        "fdc_id": 168836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, light",
+        "fdc_id": 168837
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tostada shells, corn",
+        "fdc_id": 167525
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, nacho cheese",
+        "fdc_id": 167559
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, ranch-flavor",
+        "fdc_id": 167560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, taco-flavor",
+        "fdc_id": 167970
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortilla chips, yellow, plain, salted",
+        "fdc_id": 173143
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tortilla, wheat flour, shelf stable",
+        "fdc_id": 2758996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with whole kernel corn, solids and liquids",
+        "fdc_id": 168479
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, low fat, unsalted",
+        "fdc_id": 170254
+      }
+    ],
+    "query": "Corn tortilla"
+  }
+}

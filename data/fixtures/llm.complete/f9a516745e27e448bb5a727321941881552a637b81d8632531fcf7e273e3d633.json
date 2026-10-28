@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T21:58:12+00:00",
+  "request_sha256": "f9a516745e27e448bb5a727321941881552a637b81d8632531fcf7e273e3d633",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":2300,\"diets\":[],\"allergies\":[\"penicillin\",\"latex gloves\"],\"avoid\":[],\"likes\":[],\"meals\":{\"breakfast\":7,\"lunch\":null,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.00014385",
+      "tokens_in": 1354,
+      "tokens_out": 141
+    }
+  }
+}

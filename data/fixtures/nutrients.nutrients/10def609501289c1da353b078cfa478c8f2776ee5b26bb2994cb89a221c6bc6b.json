@@ -1,0 +1,17 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:11:39+00:00",
+  "request_sha256": "10def609501289c1da353b078cfa478c8f2776ee5b26bb2994cb89a221c6bc6b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Butter, Clarified butter (ghee)",
+    "fdc_id": 171314,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "100.0",
+      "kcal": "900.0",
+      "protein_g": "0.0"
+    },
+    "portions": []
+  }
+}

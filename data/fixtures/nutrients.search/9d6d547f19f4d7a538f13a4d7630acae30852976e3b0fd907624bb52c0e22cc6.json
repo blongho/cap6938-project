@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:28+00:00",
+  "request_sha256": "9d6d547f19f4d7a538f13a4d7630acae30852976e3b0fd907624bb52c0e22cc6",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, macaroni and cheese, toddler",
+        "fdc_id": 172259
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni and Cheese, canned entree",
+        "fdc_id": 173325
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni and Cheese, canned, microwavable",
+        "fdc_id": 173337
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni and cheese, frozen entree",
+        "fdc_id": 173342
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni, vegetable, enriched, cooked",
+        "fdc_id": 168904
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni, vegetable, enriched, dry",
+        "fdc_id": 168903
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CRACKER BARREL, macaroni n' cheese",
+        "fdc_id": 169849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, macaroni and cheese, junior",
+        "fdc_id": 172270
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, macaroni and cheese, strained",
+        "fdc_id": 173503
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni or noodles with cheese, microwaveable, unprepared",
+        "fdc_id": 169776
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, macaroni and tomato and beef, junior",
+        "fdc_id": 173491
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, macaroni and tomato and beef, strained",
+        "fdc_id": 173490
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, macaroni & cheese, from kid's menu",
+        "fdc_id": 168078
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni and cheese loaf, chicken, pork and beef",
+        "fdc_id": 172965
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta mix, classic cheeseburger macaroni, unprepared",
+        "fdc_id": 168953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "T.G.I. FRIDAY'S, macaroni & cheese, from kid's menu",
+        "fdc_id": 169835
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, KRAFT, Macaroni & Cheese, from kid's menu",
+        "fdc_id": 169010
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, macaroni, beef and tomato sauce, toddler",
+        "fdc_id": 168125
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni and cheese, box mix with cheese sauce, prepared",
+        "fdc_id": 169770
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni and cheese, box mix with cheese sauce, unprepared",
+        "fdc_id": 169769
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef macaroni with tomato sauce, frozen entree, reduced fat",
+        "fdc_id": 172090
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni and cheese dinner with dry sauce mix, boxed, uncooked",
+        "fdc_id": 173340
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, macaroni & cheese, from kids' menu",
+        "fdc_id": 169839
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CRACKER BARREL, macaroni n' cheese plate, from kid's menu",
+        "fdc_id": 167671
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni or noodles with cheese, made from reduced fat packaged mix, unprepared",
+        "fdc_id": 169774
+      }
+    ],
+    "query": "macaroni"
+  }
+}

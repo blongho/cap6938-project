@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:46:04+00:00",
+  "request_sha256": "aa1da8ace1e8a09533e5caf499ae0cd035933a40b9a790e8246da048332ad086",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Oil, peanut",
+        "fdc_id": 1750348
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peanuts, raw",
+        "fdc_id": 2515376
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, peanut bar",
+        "fdc_id": 169585
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peanut butter, creamy",
+        "fdc_id": 2262072
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peanut butter, Creamy",
+        "fdc_id": 2758989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut flour, defatted",
+        "fdc_id": 174267
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanuts, spanish, raw",
+        "fdc_id": 174263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanuts, valencia, raw",
+        "fdc_id": 172432
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanuts, virginia, raw",
+        "fdc_id": 172434
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, peanut, made from coconut, water, sugar, peanuts",
+        "fdc_id": 171575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, peanut, made from peanut butter, water, soy sauce",
+        "fdc_id": 174070
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, corn, peanut, and olive",
+        "fdc_id": 167737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, peanut, salad or cooking",
+        "fdc_id": 171410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut butter, reduced sodium",
+        "fdc_id": 169869
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut flour, low fat",
+        "fdc_id": 172435
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut spread, reduced sugar",
+        "fdc_id": 172457
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanuts, all types, raw",
+        "fdc_id": 172430
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, confectioner's coating, peanut butter",
+        "fdc_id": 167570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, honey-combed, with peanut butter",
+        "fdc_id": 167546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate coated peanuts",
+        "fdc_id": 168001
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, REESE'S Peanut Butter Cups",
+        "fdc_id": 168763
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, peanut butter sandwich, regular",
+        "fdc_id": 174965
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, peanut butter, refrigerated dough",
+        "fdc_id": 172729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut butter with omega-3, creamy",
+        "fdc_id": 172471
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut butter, chunk style, with salt",
+        "fdc_id": 174265
+      }
+    ],
+    "query": "peanuts"
+  }
+}

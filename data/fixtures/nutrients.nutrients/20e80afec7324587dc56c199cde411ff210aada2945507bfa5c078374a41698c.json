@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:17:27+00:00",
+  "request_sha256": "20e80afec7324587dc56c199cde411ff210aada2945507bfa5c078374a41698c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Figs, canned, water pack, solids and liquids",
+    "fdc_id": 173022,
+    "per_100g": {
+      "carb_g": "13.99",
+      "fat_g": "0.1",
+      "kcal": "53.0",
+      "protein_g": "0.4"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "248.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "27.0",
+        "unit": "fig with liquid"
+      }
+    ]
+  }
+}

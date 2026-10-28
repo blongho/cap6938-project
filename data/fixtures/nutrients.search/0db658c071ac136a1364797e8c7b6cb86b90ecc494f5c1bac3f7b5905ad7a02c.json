@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:20:07+00:00",
+  "request_sha256": "0db658c071ac136a1364797e8c7b6cb86b90ecc494f5c1bac3f7b5905ad7a02c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract",
+        "fdc_id": 173471
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract, imitation, alcohol",
+        "fdc_id": 172235
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract, imitation, no alcohol",
+        "fdc_id": 172236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein concentrate, produced by alcohol extraction",
+        "fdc_id": 172447
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweetener, herbal extract powder from Stevia leaf",
+        "fdc_id": 170679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+        "fdc_id": 174099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, rice flour and rice bran extract, cooked, DE BOLES",
+        "fdc_id": 173264
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice from concentrate, bottled, REAL LEMON",
+        "fdc_id": 167802
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice, raw",
+        "fdc_id": 167747
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon peel, raw",
+        "fdc_id": 167749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Danish pastry, lemon, unenriched",
+        "fdc_id": 172827
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon grass (citronella), raw",
+        "fdc_id": 168573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemons, raw, without peel",
+        "fdc_id": 167746
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, fried pies, lemon",
+        "fdc_id": 175064
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, lemon chicken",
+        "fdc_id": 167674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, diet",
+        "fdc_id": 173231
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, unsweetened",
+        "fdc_id": 175088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, gluten-free, lemon wafer",
+        "fdc_id": 171859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, ladyfingers, with lemon juice and rind",
+        "fdc_id": 174959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, lemon meringue, commercially prepared",
+        "fdc_id": 172785
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, lemon, dry mix, instant",
+        "fdc_id": 169654
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, lemon, dry mix, regular",
+        "fdc_id": 168831
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Frosty Lemon",
+        "fdc_id": 173248
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ARIZONA, tea, ready-to-drink, lemon",
+        "fdc_id": 175110
+      }
+    ],
+    "query": "Lemon extract"
+  }
+}

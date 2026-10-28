@@ -11,8 +11,10 @@ Artifact                               Source
 ``docs/api/error-codes.md``             ``domain/errors.py`` and the API status map
 ``data/kg/kg.ttl``                      every ``data/kg/*.yaml`` file
 ``data/recipes/recipes.jsonl``          ``data/recipes/*/*.yaml``, resolved through the KG
-``data/nutrition/ingredients.jsonl``    recorded FoodData Central fixtures, the recipes and
-                                       ``data/nutrition/overrides.yaml``
+``data/nutrition/ingredients.jsonl``    recorded FoodData Central fixtures, the recipes,
+                                       ``data/nutrition/overrides.yaml`` and the archive's
+                                       ``data/recipes/archive/needs.json``
+``data/nutrition/gaps.json``            the same build: archive needs it could not meet
 ``data/fixtures/commerce.search/``      ``data/commerce/products.yaml`` (a whole directory:
                                        one fixture per search term)
 =====================================  ===============================================
@@ -22,15 +24,19 @@ list stale ones. Tests fail on drift, so a forgotten regeneration cannot be merg
 """
 
 import argparse
+import functools
 import json
 import sys
 from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
 from nutricart.domain.kg_schema import AllergenCatalog, DietCatalog
 from nutricart.domain.tag_schema import TagCatalog
 from nutricart.yamlio import read_mapping
+
+if TYPE_CHECKING:
+    from nutricart.nutrition.table import NutritionBuild
 
 VOCABULARY_PATH: Final = Path("src/nutricart/domain/vocabulary.py")
 TAGS_PATH: Final = Path("data/recipes/tags.yaml")
@@ -39,6 +45,8 @@ ERROR_CODES_PATH: Final = Path("docs/api/error-codes.md")
 KG_TURTLE_PATH: Final = Path("data/kg/kg.ttl")
 RECIPES_PATH: Final = Path("data/recipes/recipes.jsonl")
 NUTRITION_PATH: Final = Path("data/nutrition/ingredients.jsonl")
+GAPS_PATH: Final = Path("data/nutrition/gaps.json")
+NEEDS_PATH: Final = Path("data/recipes/archive/needs.json")
 COMMERCE_FIXTURES_PATH: Final = Path("data/fixtures/commerce.search")
 _FIXTURE_GLOB: Final = "*.json"
 
@@ -170,18 +178,20 @@ def render_recipe_library(root: Path) -> str:
     return render_recipes(build_recipes(root / RECIPES_PATH.parent, kg))
 
 
-def render_nutrition(root: Path) -> str:
-    """Render the nutrient table by replaying the committed FoodData Central fixtures."""
+@functools.cache
+def _nutrition_build(root: Path) -> "NutritionBuild":
+    """Build the nutrient table once per run by replaying the committed fixtures."""
     from nutricart.config import load_settings
     from nutricart.domain.errors import CacheMiss, ConfigError
     from nutricart.kg.loader import load_knowledge_graph
     from nutricart.middleware.nutrients import ManagedNutrients
     from nutricart.middleware.stack import build_fixture_store, build_invoker
+    from nutricart.nutrition.hybrid import SIMILARITY_FILE, load_similarity
     from nutricart.nutrition.table import (
         OVERRIDES_FILE,
         build_nutrition_table,
+        load_needs,
         load_overrides,
-        render_nutrition_table,
     )
     from nutricart.recipes.library import build_recipes
     from nutricart.registry import create_nutrient_source
@@ -195,13 +205,34 @@ def render_nutrition(root: Path) -> str:
     source = ManagedNutrients(create_nutrient_source(settings), invoker)
     overrides = load_overrides(root / "data" / OVERRIDES_FILE)
     try:
-        rows = build_nutrition_table(kg, recipes, source, settings.nutrition, overrides)
+        return build_nutrition_table(
+            kg,
+            recipes,
+            source,
+            settings.nutrition,
+            overrides,
+            optional=load_needs(root / NEEDS_PATH),
+            similarity=load_similarity(root / "data" / SIMILARITY_FILE),
+        )
     except CacheMiss:
         raise ConfigError(
             "A FoodData Central response the nutrient table needs is not recorded. "
             "Run `uv run nox -s record -- nutrients` with FDC_API_KEY set."
         ) from None
-    return render_nutrition_table(rows)
+
+
+def render_nutrition(root: Path) -> str:
+    """Render the nutrient table."""
+    from nutricart.nutrition.table import render_nutrition_table
+
+    return render_nutrition_table(_nutrition_build(root).rows)
+
+
+def render_nutrition_gaps(root: Path) -> str:
+    """Render the archive needs the nutrient table could not meet."""
+    from nutricart.nutrition.table import render_gaps
+
+    return render_gaps(_nutrition_build(root).gaps)
 
 
 def render_commerce_fixtures(root: Path) -> Mapping[str, str]:
@@ -227,6 +258,7 @@ def targets(root: Path) -> Mapping[Path, Callable[[], str]]:
         KG_TURTLE_PATH: lambda: render_kg_turtle(root / "data" / "kg"),
         RECIPES_PATH: lambda: render_recipe_library(root),
         NUTRITION_PATH: lambda: render_nutrition(root),
+        GAPS_PATH: lambda: render_nutrition_gaps(root),
     }
 
 

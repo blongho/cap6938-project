@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:36:36+00:00",
+  "request_sha256": "de408020d985292534083eb3edaa7d123008da92d76b86beab58bbd7da7db792",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut cream, canned, sweetened",
+        "fdc_id": 170171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, dried (desiccated), creamed",
+        "fdc_id": 168585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, instant",
+        "fdc_id": 168826
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, regular",
+        "fdc_id": 168828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, coconut cream, prepared from mix, no-bake type",
+        "fdc_id": 175017
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut cream, raw (liquid expressed from grated meat)",
+        "fdc_id": 170580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, instant, prepared with 2% milk",
+        "fdc_id": 168781
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, instant, prepared with whole milk",
+        "fdc_id": 168827
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, regular, prepared with 2% milk",
+        "fdc_id": 169615
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, regular, prepared with whole milk",
+        "fdc_id": 168829
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, coconut, confection fat, typical basis for ice cream coatings",
+        "fdc_id": 172365
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, coconut",
+        "fdc_id": 171412
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, coconut",
+        "fdc_id": 330458
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut water (liquid from coconuts)",
+        "fdc_id": 170174
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, coconut macaroon",
+        "fdc_id": 171847
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, light (coffee cream or table cream)",
+        "fdc_id": 170857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, raw",
+        "fdc_id": 170169
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, whipped, cream topping, pressurized",
+        "fdc_id": 170860
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, coconut bar, not chocolate covered",
+        "fdc_id": 170282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frostings, coconut-nut, ready-to-eat",
+        "fdc_id": 169618
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, coconut creme, commercially prepared",
+        "fdc_id": 175016
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, coconut custard, commercially prepared",
+        "fdc_id": 172782
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, Thai Coconut Curry",
+        "fdc_id": 171183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream",
+        "fdc_id": 173418
+      }
+    ],
+    "query": "coconut cream"
+  }
+}

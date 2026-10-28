@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:28+00:00",
+  "request_sha256": "936f0d6e9f1df0b7c8ed3316a456c20dc55379dd8272ac9f0cdfead5f8ada456",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey breast, sliced, prepackaged",
+        "fdc_id": 172941
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, breast, meat only, raw",
+        "fdc_id": 171098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, all classes, breast, meat and skin, raw",
+        "fdc_id": 171093
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, retail parts, breast, meat and skin, raw",
+        "fdc_id": 171528
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, retail parts, breast, meat only, raw",
+        "fdc_id": 174515
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, breast, meat only, cooked, roasted",
+        "fdc_id": 171496
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, turkey breast sub on white bread with lettuce and tomato",
+        "fdc_id": 170711
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+        "fdc_id": 174572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey breast, pre-basted, meat and skin, cooked, roasted",
+        "fdc_id": 171501
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, all classes, breast, meat and skin, cooked, roasted",
+        "fdc_id": 171492
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, retail parts, breast, meat and skin, cooked, roasted",
+        "fdc_id": 171529
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, retail parts, breast, meat only, cooked, roasted",
+        "fdc_id": 174516
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, breast, smoked, lemon pepper flavor, 97% fat-free",
+        "fdc_id": 174612
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, retail parts, breast, meat and skin, with added solution, raw",
+        "fdc_id": 171130
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, retail parts, breast, meat only, with added solution, raw",
+        "fdc_id": 174513
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, turkey breast on white bread with lettuce and tomato",
+        "fdc_id": 170706
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, breast, from whole bird, meat only, with added solution, raw",
+        "fdc_id": 172876
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, breast, from whole bird, meat only, with added solution, roasted",
+        "fdc_id": 174519
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, retail parts, breast, meat only, with added solution, cooked, roasted",
+        "fdc_id": 174514
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, turkey",
+        "fdc_id": 173857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, turkey",
+        "fdc_id": 173571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, turkey",
+        "fdc_id": 171625
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pastrami, turkey",
+        "fdc_id": 172927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, mechanically deboned, from turkey frames, raw",
+        "fdc_id": 171504
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bacon, turkey, microwaved",
+        "fdc_id": 171639
+      }
+    ],
+    "query": "turkey breast"
+  }
+}

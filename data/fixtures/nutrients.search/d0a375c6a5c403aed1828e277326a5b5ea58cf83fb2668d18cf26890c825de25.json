@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:23:11+00:00",
+  "request_sha256": "d0a375c6a5c403aed1828e277326a5b5ea58cf83fb2668d18cf26890c825de25",
+  "response": {
+    "candidates": [],
+    "query": "rosewater"
+  }
+}

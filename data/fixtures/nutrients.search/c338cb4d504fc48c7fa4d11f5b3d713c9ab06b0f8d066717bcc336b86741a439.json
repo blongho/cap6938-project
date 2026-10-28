@@ -1,0 +1,65 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:18:35+00:00",
+  "request_sha256": "c338cb4d504fc48c7fa4d11f5b3d713c9ab06b0f8d066717bcc336b86741a439",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish oil, herring",
+        "fdc_id": 172340
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring, Atlantic, kippered",
+        "fdc_id": 173668
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring, Atlantic, pickled",
+        "fdc_id": 175118
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring, Atlantic, raw",
+        "fdc_id": 175116
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring, Pacific, raw",
+        "fdc_id": 173669
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring, Atlantic, cooked, dry heat",
+        "fdc_id": 175117
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring, Pacific, cooked, dry heat",
+        "fdc_id": 174233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring eggs, Pacific, dry (Alaska Native)",
+        "fdc_id": 168990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring eggs, Pacific, plain (Alaska Native)",
+        "fdc_id": 169806
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring eggs on giant kelp, Pacific (Alaska Native)",
+        "fdc_id": 168989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, herring, Pacific, flesh, air-dried, packed in oil (Alaska Native)",
+        "fdc_id": 169807
+      }
+    ],
+    "query": "Herring"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:22:03+00:00",
+  "request_sha256": "73f649988202f23addf459fd10d7b8829d023415aac40aaa1f68fd92c7d966d4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pumpkin pie spice",
+        "fdc_id": 171332
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, pumpkin, commercially prepared",
+        "fdc_id": 172787
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin pie mix, canned",
+        "fdc_id": 169273
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, pumpkin, prepared from recipe",
+        "fdc_id": 172788
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Squash, pie pumpkin, peeled, seeded, raw",
+        "fdc_id": 2727578
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin, raw",
+        "fdc_id": 168448
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cardamom",
+        "fdc_id": 170919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, paprika",
+        "fdc_id": 171329
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, saffron",
+        "fdc_id": 170934
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, peach",
+        "fdc_id": 175020
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin flowers, raw",
+        "fdc_id": 169270
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin leaves, raw",
+        "fdc_id": 169272
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pumpkin, canned, with salt",
+        "fdc_id": 170527
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, allspice, ground",
+        "fdc_id": 171315
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, anise seed",
+        "fdc_id": 171316
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, basil, dried",
+        "fdc_id": 171317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, bay leaf",
+        "fdc_id": 170917
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, caraway seed",
+        "fdc_id": 170918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, celery seed",
+        "fdc_id": 170920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, chervil, dried",
+        "fdc_id": 171318
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, chili powder",
+        "fdc_id": 171319
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cinnamon, ground",
+        "fdc_id": 171320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cloves, ground",
+        "fdc_id": 171321
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander seed",
+        "fdc_id": 170922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cumin seed",
+        "fdc_id": 170923
+      }
+    ],
+    "query": "pumpkin pie spice"
+  }
+}

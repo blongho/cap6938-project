@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:26:00+00:00",
+  "request_sha256": "67283cc7a40e585884ac8141f4fc07b7f525214208e0dc279a540aeca62dbefc",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, salt pork, raw",
+        "fdc_id": 168287
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, pickled pork hocks",
+        "fdc_id": 169157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, pork",
+        "fdc_id": 173856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, pork",
+        "fdc_id": 172964
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Headcheese, pork",
+        "fdc_id": 171630
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Scrapple, pork",
+        "fdc_id": 172969
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pork, ground, raw",
+        "fdc_id": 2514745
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HORMEL ALWAYS TENDER, Boneless Pork Loin, Fresh Pork",
+        "fdc_id": 168320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beerwurst, pork and beef",
+        "fdc_id": 172961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, beef and pork",
+        "fdc_id": 172013
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, chicken, pork",
+        "fdc_id": 173873
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bratwurst, pork, cooked",
+        "fdc_id": 171620
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Liver cheese, pork",
+        "fdc_id": 173869
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Luxury loaf, pork",
+        "fdc_id": 172931
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mortadella, beef, pork",
+        "fdc_id": 174573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mother's loaf, pork",
+        "fdc_id": 172932
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Olive loaf, pork",
+        "fdc_id": 172926
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Polish sausage, pork",
+        "fdc_id": 174577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salami, Italian, pork",
+        "fdc_id": 174603
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pork, belly, with skin, raw",
+        "fdc_id": 2727576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, bacon, unprepared",
+        "fdc_id": 168277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, feet, pickled",
+        "fdc_id": 167870
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, backfat, raw",
+        "fdc_id": 167811
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, belly, raw",
+        "fdc_id": 167812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, ground, cooked",
+        "fdc_id": 167903
+      }
+    ],
+    "query": "Salt pork"
+  }
+}

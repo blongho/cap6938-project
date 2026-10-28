@@ -1,0 +1,17 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:10+00:00",
+  "request_sha256": "29bfc12ac5eda5409d2dfaa8fecd0fac9e82669113deef7644cb55d3e1b883f9",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tea, tundra, herb and laborador combination (Alaska Native)",
+    "fdc_id": 167620,
+    "per_100g": {
+      "carb_g": "0.2",
+      "fat_g": "0.0",
+      "kcal": "1.0",
+      "protein_g": "0.0"
+    },
+    "portions": []
+  }
+}

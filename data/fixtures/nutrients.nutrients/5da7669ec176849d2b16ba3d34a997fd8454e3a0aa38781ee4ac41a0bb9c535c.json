@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:54+00:00",
+  "request_sha256": "5da7669ec176849d2b16ba3d34a997fd8454e3a0aa38781ee4ac41a0bb9c535c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Alcoholic beverage, wine, table, white, Riesling",
+    "fdc_id": 173200,
+    "per_100g": {
+      "carb_g": "3.74",
+      "fat_g": "0.0",
+      "kcal": "80.0",
+      "protein_g": "0.07"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "148.0",
+        "unit": "serving (5 fl oz)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "29.6",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

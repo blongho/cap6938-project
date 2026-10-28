@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:42+00:00",
+  "request_sha256": "bde48fa0e5d3d0c16100382d054e344fc76b20f616008b554cb56f20cf6a4314",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crackers, cream, La Moderna Rikis Cream Crackers",
+    "fdc_id": 167531,
+    "per_100g": {
+      "carb_g": "64.88",
+      "fat_g": "19.5",
+      "kcal": "464.0",
+      "protein_g": "7.19"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "3.1",
+        "unit": "cracker"
+      },
+      {
+        "amount": "10.0",
+        "gram_weight": "32.0",
+        "unit": "crackers (1 NLEA serving)"
+      }
+    ]
+  }
+}

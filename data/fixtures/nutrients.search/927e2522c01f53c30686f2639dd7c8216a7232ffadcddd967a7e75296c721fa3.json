@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:35:28+00:00",
+  "request_sha256": "927e2522c01f53c30686f2639dd7c8216a7232ffadcddd967a7e75296c721fa3",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken spread",
+        "fdc_id": 173858
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, meatless",
+        "fdc_id": 169886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, chicken",
+        "fdc_id": 173564
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, chicken",
+        "fdc_id": 171624
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, chicken tenders",
+        "fdc_id": 173321
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, chicken, pork",
+        "fdc_id": 173873
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bratwurst, chicken, cooked",
+        "fdc_id": 172957
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, canned, no broth",
+        "fdc_id": 171110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, feet, boiled",
+        "fdc_id": 171119
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, ground, raw",
+        "fdc_id": 171116
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, chicken strips",
+        "fdc_id": 169022
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, CAMPBELL'S, chicken",
+        "fdc_id": 171600
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, chicken, dry",
+        "fdc_id": 171567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "KFC, Popcorn Chicken",
+        "fdc_id": 170737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Chicken McNUGGETS",
+        "fdc_id": 173297
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, Chicken Nuggets",
+        "fdc_id": 170725
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, chicken tenders platter",
+        "fdc_id": 169841
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, chicken and rice",
+        "fdc_id": 169054
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, chicken, junior",
+        "fdc_id": 172248
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, chicken, strained",
+        "fdc_id": 173483
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, chicken, pork, beef",
+        "fdc_id": 173872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, chicken, turkey, pork",
+        "fdc_id": 172970
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, Chicken Strips",
+        "fdc_id": 170731
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CHICK-FIL-A, chicken sandwich",
+        "fdc_id": 170790
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken patty, frozen, cooked",
+        "fdc_id": 171513
+      }
+    ],
+    "query": "Chicken"
+  }
+}

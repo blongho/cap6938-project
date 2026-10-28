@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:11:27+00:00",
+  "request_sha256": "2c86339ab086235c32331b82a4a0738bed74837b318ea836254b5335415a76cb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, buckwheat",
+        "fdc_id": 2512374
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat flour, whole-groat",
+        "fdc_id": 170687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat",
+        "fdc_id": 170286
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Buckwheat, whole grain",
+        "fdc_id": 2512378
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat groats, roasted, cooked",
+        "fdc_id": 170686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat groats, roasted, dry",
+        "fdc_id": 170685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, buckwheat, dry mix, incomplete",
+        "fdc_id": 172774
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat",
+        "fdc_id": 167967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat, unsalted",
+        "fdc_id": 170251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Arrowroot flour",
+        "fdc_id": 170684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carob flour",
+        "fdc_id": 173755
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, 00",
+        "fdc_id": 2003586
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, amaranth",
+        "fdc_id": 2512371
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, barley",
+        "fdc_id": 2512376
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, cassava",
+        "fdc_id": 2512377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, chestnut",
+        "fdc_id": 2515377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, potato",
+        "fdc_id": 2261422
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, quinoa",
+        "fdc_id": 2512372
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rye",
+        "fdc_id": 2512375
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, sorghum",
+        "fdc_id": 2512373
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Millet flour",
+        "fdc_id": 172023
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato flour",
+        "fdc_id": 168446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley flour or meal",
+        "fdc_id": 169739
+      }
+    ],
+    "query": "Buckwheat flour"
+  }
+}

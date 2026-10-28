@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:24+00:00",
+  "request_sha256": "3ab8e49a0f40a1f0f7dd10236e8138eaf6fbf47fef8ba3a690987dc36f9cdde4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Raisins, seeded",
+        "fdc_id": 168166
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, cinnamon-raisin",
+        "fdc_id": 172664
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, enriched",
+        "fdc_id": 172680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, unenriched",
+        "fdc_id": 172817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, with raisins",
+        "fdc_id": 174963
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Raisins, dark, seedless",
+        "fdc_id": 2758980
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raisins, golden, seedless",
+        "fdc_id": 168164
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Raisins, golden, seedless",
+        "fdc_id": 2758979
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, cinnamon-raisin, toasted",
+        "fdc_id": 172665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, enriched, toasted",
+        "fdc_id": 172681
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cookies, oatmeal, soft, with raisins",
+        "fdc_id": 333008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, raisin, soft-type",
+        "fdc_id": 174966
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate coated raisins",
+        "fdc_id": 169576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Oatmeal Raisin",
+        "fdc_id": 175075
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, NESTLE, RAISINETS Chocolate Covered Raisins",
+        "fdc_id": 169587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, granola bars, soft, uncoated, raisin",
+        "fdc_id": 167544
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cinnamon, commercially prepared with raisins",
+        "fdc_id": 175034
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST Raisin Bran Cereal",
+        "fdc_id": 171650
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, Raisin and Spice, dry",
+        "fdc_id": 172991
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, prepared from recipe, without raisins",
+        "fdc_id": 172807
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, raisin-cinnamon (includes apple-cinnamon)",
+        "fdc_id": 174997
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, wheat bran, toaster-type with raisins, toasted",
+        "fdc_id": 175046
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, granola bars, soft, uncoated, nut and raisin",
+        "fdc_id": 169676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, instant, fortified, with raisins and spice, prepared with water",
+        "fdc_id": 173908
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, raisins, dates and walnuts, dry",
+        "fdc_id": 174625
+      }
+    ],
+    "query": "Raisin"
+  }
+}

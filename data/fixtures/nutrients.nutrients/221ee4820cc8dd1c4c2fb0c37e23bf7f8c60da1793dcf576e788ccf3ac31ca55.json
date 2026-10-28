@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:26:59+00:00",
+  "request_sha256": "221ee4820cc8dd1c4c2fb0c37e23bf7f8c60da1793dcf576e788ccf3ac31ca55",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Shortening, confectionery, fractionated palm",
+    "fdc_id": 172334,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "100.0",
+      "kcal": "884.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "218.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "13.6",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

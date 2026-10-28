@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:23:04+00:00",
+  "request_sha256": "7e7d75659ef3b7a69843c1b46344a0d0002189309117f56fb09c60b3177cfdb9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, orange-flavor drink, breakfast type, powder, prepared with water",
+        "fdc_id": 173236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, frozen concentrate, unsweetened, diluted with 3 volume water",
+        "fdc_id": 169102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange drink, breakfast type, with juice and pulp, frozen concentrate, prepared with water",
+        "fdc_id": 175101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange-flavor drink, breakfast type, with pulp, frozen concentrate, prepared with water",
+        "fdc_id": 173652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, frozen concentrate, unsweetened, diluted with 3 volume water, with added calcium",
+        "fdc_id": 169921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Marmalade, orange",
+        "fdc_id": 168819
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sherbet, orange",
+        "fdc_id": 167577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water convolvulus,raw",
+        "fdc_id": 169301
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange",
+        "fdc_id": 171354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, orange",
+        "fdc_id": 174854
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange peel, raw",
+        "fdc_id": 169103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, Florida",
+        "fdc_id": 169918
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oranges, raw, navels",
+        "fdc_id": 746771
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oranges, raw, with peel",
+        "fdc_id": 169919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, orange, raw",
+        "fdc_id": 170502
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, water biscuits",
+        "fdc_id": 171856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water, bottled, generic",
+        "fdc_id": 174158
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apple",
+        "fdc_id": 171355
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and apricot",
+        "fdc_id": 170961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and banana",
+        "fdc_id": 170962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange and pineapple",
+        "fdc_id": 170963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange-carrot",
+        "fdc_id": 169043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, prune and orange",
+        "fdc_id": 171356
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Orange juice drink",
+        "fdc_id": 169044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry-orange relish, canned",
+        "fdc_id": 173962
+      }
+    ],
+    "query": "orange blossom water"
+  }
+}

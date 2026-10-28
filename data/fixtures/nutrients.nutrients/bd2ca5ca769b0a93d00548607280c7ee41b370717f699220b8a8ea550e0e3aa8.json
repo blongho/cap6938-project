@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:03+00:00",
+  "request_sha256": "bd2ca5ca769b0a93d00548607280c7ee41b370717f699220b8a8ea550e0e3aa8",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, blue",
+    "fdc_id": 172175,
+    "per_100g": {
+      "carb_g": "2.34",
+      "fat_g": "28.74",
+      "kcal": "353.0",
+      "protein_g": "21.4"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "cubic inch"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "135.0",
+        "unit": "cup, crumbled, not packed"
+      }
+    ]
+  }
+}

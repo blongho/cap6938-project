@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:29:51+00:00",
+  "request_sha256": "f06c9ef3527b9826e9a42fd1758862e31960d8aa9be7e9c9497b4698ce83572f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Game meat, deer, raw",
+    "fdc_id": 173855,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "2.42",
+      "kcal": "120.0",
+      "protein_g": "22.96"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "453.6",
+        "unit": "lb"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

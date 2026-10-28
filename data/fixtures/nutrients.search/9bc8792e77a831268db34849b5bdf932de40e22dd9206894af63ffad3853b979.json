@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:20:35+00:00",
+  "request_sha256": "9bc8792e77a831268db34849b5bdf932de40e22dd9206894af63ffad3853b979",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, mace, ground",
+        "fdc_id": 170927
+      }
+    ],
+    "query": "Mace"
+  }
+}

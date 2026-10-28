@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:25:07+00:00",
+  "request_sha256": "ebb0bb55c3eb4892e413222c19e92c874959c966df7f1ceec28eb5586c88cc0e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, rabbit, wild, raw",
+        "fdc_id": 174347
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, rabbit, wild, cooked, stewed",
+        "fdc_id": 174348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, rabbit, domesticated, composite of cuts, raw",
+        "fdc_id": 172521
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, rabbit, domesticated, composite of cuts, cooked, roasted",
+        "fdc_id": 172522
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, rabbit, domesticated, composite of cuts, cooked, stewed",
+        "fdc_id": 174346
+      }
+    ],
+    "query": "Rabbit"
+  }
+}

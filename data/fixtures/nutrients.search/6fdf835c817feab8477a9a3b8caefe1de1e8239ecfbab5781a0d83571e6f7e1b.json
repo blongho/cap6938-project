@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:10:27+00:00",
+  "request_sha256": "6fdf835c817feab8477a9a3b8caefe1de1e8239ecfbab5781a0d83571e6f7e1b",
+  "response": {
+    "candidates": [],
+    "query": "kirschwasser"
+  }
+}

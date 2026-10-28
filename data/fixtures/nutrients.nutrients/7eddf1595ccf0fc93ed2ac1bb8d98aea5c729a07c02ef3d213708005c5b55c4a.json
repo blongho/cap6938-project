@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:41+00:00",
+  "request_sha256": "7eddf1595ccf0fc93ed2ac1bb8d98aea5c729a07c02ef3d213708005c5b55c4a",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Soup, beef broth bouillon and consomme, canned, condensed",
+    "fdc_id": 171548,
+    "per_100g": {
+      "carb_g": "0.32",
+      "fat_g": "0.0",
+      "kcal": "11.0",
+      "protein_g": "2.52"
+    },
+    "portions": [
+      {
+        "amount": "0.5",
+        "gram_weight": "124.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "310.0",
+        "unit": "can (10.5 oz)"
+      }
+    ]
+  }
+}

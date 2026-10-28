@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:36+00:00",
+  "request_sha256": "1c6b62b7988097686578a080a647c81bc9884ea7a5ef17e47d70dac60c76f59d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, salted",
+        "fdc_id": 173410
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, salted",
+        "fdc_id": 790508
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, whipped, with salt",
+        "fdc_id": 173411
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, without salt",
+        "fdc_id": 173430
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, light, stick, with salt",
+        "fdc_id": 173581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, light, stick, without salt",
+        "fdc_id": 172344
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut butter, chunk style, with salt",
+        "fdc_id": 174265
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond butter, plain, with salt added",
+        "fdc_id": 168603
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew butter, plain, with salt added",
+        "fdc_id": 168597
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut butter, chunk style, without salt",
+        "fdc_id": 172469
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut butter, smooth style, without salt",
+        "fdc_id": 172470
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sunflower seed butter, without salt",
+        "fdc_id": 170155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond butter, plain, without salt added",
+        "fdc_id": 168588
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew butter, plain, without salt added",
+        "fdc_id": 170163
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil-butter spread, tub, with salt",
+        "fdc_id": 173580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, butter-margarine blend, 80% fat, stick, without salt",
+        "fdc_id": 169052
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine-like, vegetable oil-butter spread, reduced calorie, tub, with salt",
+        "fdc_id": 169053
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, Clarified butter (ghee)",
+        "fdc_id": 171314
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 174266
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sunflower seed butter, with salt added (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 168595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Croissants, butter",
+        "fdc_id": 174987
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salt, table",
+        "fdc_id": 173468
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond butter, creamy",
+        "fdc_id": 2262074
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter oil, anhydrous",
+        "fdc_id": 173412
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, unsalted",
+        "fdc_id": 789828
+      }
+    ],
+    "query": "salted butter"
+  }
+}

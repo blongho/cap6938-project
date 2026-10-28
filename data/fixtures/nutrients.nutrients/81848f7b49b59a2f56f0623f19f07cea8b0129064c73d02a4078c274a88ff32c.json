@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:12:47+00:00",
+  "request_sha256": "81848f7b49b59a2f56f0623f19f07cea8b0129064c73d02a4078c274a88ff32c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Celeriac, raw",
+    "fdc_id": 170400,
+    "per_100g": {
+      "carb_g": "9.2",
+      "fat_g": "0.3",
+      "kcal": "42.0",
+      "protein_g": "1.5"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "156.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

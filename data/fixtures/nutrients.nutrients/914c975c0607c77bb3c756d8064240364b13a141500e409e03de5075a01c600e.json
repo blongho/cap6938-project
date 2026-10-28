@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:11+00:00",
+  "request_sha256": "914c975c0607c77bb3c756d8064240364b13a141500e409e03de5075a01c600e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cinnamon buns, frosted (includes honey buns)",
+    "fdc_id": 167940,
+    "per_100g": {
+      "carb_g": "48.6",
+      "fat_g": "26.61",
+      "kcal": "452.0",
+      "protein_g": "4.45"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "65.0",
+        "unit": "bun"
+      }
+    ]
+  }
+}

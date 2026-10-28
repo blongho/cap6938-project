@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:43:08+00:00",
+  "request_sha256": "badcd62063b42643cb167c981125414e7c015457f0c5e86e31e6f8276c361762",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Miso",
+        "fdc_id": 172442
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, white, commercial",
+        "fdc_id": 2758993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, white chocolate",
+        "fdc_id": 167571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white (Navajo)",
+        "fdc_id": 168038
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hominy, canned, white",
+        "fdc_id": 169701
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushrooms, white button",
+        "fdc_id": 1999629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, microwaved",
+        "fdc_id": 169402
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, raw",
+        "fdc_id": 169251
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, white, raw",
+        "fdc_id": 1104962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, white",
+        "fdc_id": 170933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, hard white",
+        "fdc_id": 169719
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, soft white",
+        "fdc_id": 169720
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Martha White Foods, Martha White's Buttermilk Biscuit Mix, dry",
+        "fdc_id": 175081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, whole grain white",
+        "fdc_id": 174092
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, white, enriched",
+        "fdc_id": 174915
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, white, unenriched",
+        "fdc_id": 172816
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, white",
+        "fdc_id": 174922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, white, queso blanco",
+        "fdc_id": 172224
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, raw",
+        "fdc_id": 168538
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, white, steamed (Navajo)",
+        "fdc_id": 168037
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, degermed, enriched, white",
+        "fdc_id": 168922
+      }
+    ],
+    "query": "white miso"
+  }
+}

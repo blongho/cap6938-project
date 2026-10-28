@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:22:31+00:00",
+  "request_sha256": "9e34bd071817bc0e3f1413b1ea5789ad077dbbe1c71cbcdf2c33a2853dd8ec20",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, mustard seed, ground",
+    "fdc_id": 170929,
+    "per_100g": {
+      "carb_g": "28.09",
+      "fat_g": "36.24",
+      "kcal": "508.0",
+      "protein_g": "26.08"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.3",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "2.0",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

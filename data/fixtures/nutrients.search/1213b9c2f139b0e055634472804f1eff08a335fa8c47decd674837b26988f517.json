@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:23+00:00",
+  "request_sha256": "1213b9c2f139b0e055634472804f1eff08a335fa8c47decd674837b26988f517",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, peppercorn dressing, commercial, regular",
+        "fdc_id": 168093
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HORMEL ALWAYS TENDER, Pork Tenderloin, Peppercorn-Flavored",
+        "fdc_id": 168317
+      }
+    ],
+    "query": "peppercorns"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:27:11+00:00",
+  "request_sha256": "ff15ce5f68f8d1199b5d5a02611b4978b2b6e937a4a5f56c75e8a0125da4339f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crustaceans, shrimp, mixed species, canned",
+    "fdc_id": 171972,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "1.36",
+      "kcal": "100.0",
+      "protein_g": "20.42"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "128.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "128.0",
+        "unit": "can (4.5 oz), drained"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "10.0",
+        "gram_weight": "32.0",
+        "unit": "shrimp"
+      }
+    ]
+  }
+}

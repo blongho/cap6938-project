@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:48:55+00:00",
+  "request_sha256": "09d7eec07d517f0617dffdf33bd39b440db68ec2e8e774aaf658195fd5641717",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, spring or scallions (includes tops and bulb), raw",
+        "fdc_id": 170005
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Green onion, (scallion), bulb and greens, root removed, raw",
+        "fdc_id": 2727585
+      }
+    ],
+    "query": "Scallion"
+  }
+}

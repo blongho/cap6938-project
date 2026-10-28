@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:11:31+00:00",
+  "request_sha256": "0157f873e19ea8f630b72a108f37b50af9cbb7ec72e4b5d7422d177b29a79772",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Buckwheat flour, whole-groat",
+    "fdc_id": 170687,
+    "per_100g": {
+      "carb_g": "70.59",
+      "fat_g": "3.1",
+      "kcal": "335.0",
+      "protein_g": "12.62"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "120.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

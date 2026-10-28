@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:09+00:00",
+  "request_sha256": "ef6c124989e111d637d939bb8e56fc68abd7471ae30847569b682bff2c0dbb60",
+  "response": {
+    "candidates": [],
+    "query": "rocket"
+  }
+}

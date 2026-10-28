@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:16+00:00",
+  "request_sha256": "4c16b20ff4619c1f09920b6aa5b54fba8e7175afe45506047c38e837dad898ec",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, brown",
+        "fdc_id": 1104812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice flour, brown",
+        "fdc_id": 168898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat",
+        "fdc_id": 167967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, corn",
+        "fdc_id": 169679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, multigrain",
+        "fdc_id": 169680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, rye",
+        "fdc_id": 168855
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cracker brown rice, plain",
+        "fdc_id": 167966
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas and brown rice",
+        "fdc_id": 169865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, brown rice chips",
+        "fdc_id": 173155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat, unsalted",
+        "fdc_id": 170251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, multigrain, unsalted",
+        "fdc_id": 170252
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, plain, unsalted",
+        "fdc_id": 170250
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, sesame seed",
+        "fdc_id": 167557
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetable and brown rice, strained",
+        "fdc_id": 169864
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, sesame seed, unsalted",
+        "fdc_id": 170652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, brown rice, dry, instant",
+        "fdc_id": 169048
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Rice, brown, long grain, unenriched, raw",
+        "fdc_id": 2512380
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, brown, parboiled, cooked, UNCLE BENS",
+        "fdc_id": 173263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, brown, parboiled, dry, UNCLE BEN'S",
+        "fdc_id": 168876
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork sausage rice links, brown and serve, cooked",
+        "fdc_id": 167698
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, brown rice flour, cooked, TINKYADA",
+        "fdc_id": 172026
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with tapioca starch and brown rice flour",
+        "fdc_id": 174101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, brown",
+        "fdc_id": 168833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, whole grain, made with tapioca starch and brown rice flour",
+        "fdc_id": 174102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 169704
+      }
+    ],
+    "query": "Brown rice"
+  }
+}

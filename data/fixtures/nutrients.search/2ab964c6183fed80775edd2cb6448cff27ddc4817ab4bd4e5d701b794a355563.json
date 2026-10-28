@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:52+00:00",
+  "request_sha256": "2ab964c6183fed80775edd2cb6448cff27ddc4817ab4bd4e5d701b794a355563",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, Frosty Dairy Dessert",
+        "fdc_id": 170326
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Malted drink mix, natural, powder, dairy based.",
+        "fdc_id": 173220
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, vanilla, sweetened, decaffeinated, with non dairy creamer",
+        "fdc_id": 174154
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, palm kernel (hydrogenated) , used for whipped toppings, non-dairy",
+        "fdc_id": 172366
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, soy (partially hydrogenated), multiuse for non-dairy butter flavor",
+        "fdc_id": 172361
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Dairy drink mix, chocolate, reduced calorie, with low-calorie sweeteners, powder",
+        "fdc_id": 173649
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Margarine, industrial, non-dairy, cottonseed, soy oil (partially hydrogenated ), for flaky pastries",
+        "fdc_id": 173605
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, dairy drink mix, chocolate, reduced calorie, with aspartame, powder, prepared with water and ice",
+        "fdc_id": 173650
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverage, instant breakfast powder, chocolate, not reconstituted",
+        "fdc_id": 169073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverage, instant breakfast powder, chocolate, sugar-free, not reconstituted",
+        "fdc_id": 169897
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter oil, anhydrous",
+        "fdc_id": 173412
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, Clarified butter (ghee)",
+        "fdc_id": 171314
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, salted",
+        "fdc_id": 173410
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, salted",
+        "fdc_id": 790508
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Butter, stick, unsalted",
+        "fdc_id": 789828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, whipped, with salt",
+        "fdc_id": 173411
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Butter, without salt",
+        "fdc_id": 173430
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Buttermilk, low fat",
+        "fdc_id": 2259792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese food, cold pack, American",
+        "fdc_id": 170856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese food, pasteurized process, American, vitamin D fortified",
+        "fdc_id": 171252
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese food, pasteurized process, American, without added vitamin D",
+        "fdc_id": 171291
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese food, pasteurized process, swiss",
+        "fdc_id": 171253
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese product, pasteurized process, American, reduced fat, fortified with vitamin D",
+        "fdc_id": 173455
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese product, pasteurized process, American, vitamin D fortified",
+        "fdc_id": 171289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese sauce, prepared from recipe",
+        "fdc_id": 172200
+      }
+    ],
+    "query": "dairy"
+  }
+}

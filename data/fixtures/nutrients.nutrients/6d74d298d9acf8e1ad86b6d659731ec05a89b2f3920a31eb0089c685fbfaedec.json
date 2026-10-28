@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:27:03+00:00",
+  "request_sha256": "6d74d298d9acf8e1ad86b6d659731ec05a89b2f3920a31eb0089c685fbfaedec",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Shortening, vegetable, household, composite",
+    "fdc_id": 173584,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "99.97",
+      "kcal": "884.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "12.8",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "205.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

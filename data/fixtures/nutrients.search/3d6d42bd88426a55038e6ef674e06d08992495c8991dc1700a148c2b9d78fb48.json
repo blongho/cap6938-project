@@ -1,0 +1,110 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:29:19+00:00",
+  "request_sha256": "3d6d42bd88426a55038e6ef674e06d08992495c8991dc1700a148c2b9d78fb48",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens and turnips, frozen, unprepared",
+        "fdc_id": 170470
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnips, raw",
+        "fdc_id": 170465
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Turnips, raw",
+        "fdc_id": 2747674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens, raw",
+        "fdc_id": 170061
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnips, frozen, unprepared",
+        "fdc_id": 170059
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens and turnips, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens and turnips, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens, frozen, unprepared",
+        "fdc_id": 170468
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens, canned, no salt added",
+        "fdc_id": 168119
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens, canned, solids and liquids",
+        "fdc_id": 170467
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnips, cooked, boiled, drained, with salt",
+        "fdc_id": 170547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prairie Turnips, boiled (Northern Plains Indians)",
+        "fdc_id": 168996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prairie Turnips, raw (Northern Plains Indians)",
+        "fdc_id": 169818
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens, cooked, boiled, drained, with salt",
+        "fdc_id": 170139
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnips, cooked, boiled, drained, without salt",
+        "fdc_id": 170058
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnips, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170548
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens, cooked, boiled, drained, without salt",
+        "fdc_id": 170466
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 170140
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnips, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170060
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnip greens, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 170469
+      }
+    ],
+    "query": "Turnip"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:17:19+00:00",
+  "request_sha256": "a423842fcd8c6a018a62bd197e8952a6d22eedc2501e0cc15a8662991f7ff9ac",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, raw",
+        "fdc_id": 173021
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, fig bars",
+        "fdc_id": 172721
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, dried, stewed",
+        "fdc_id": 174666
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Figs, dried, uncooked",
+        "fdc_id": 746768
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, dried, uncooked",
+        "fdc_id": 174665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, canned, water pack, solids and liquids",
+        "fdc_id": 173022
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 173024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, canned, light syrup pack, solids and liquids",
+        "fdc_id": 173023
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, canned, extra heavy syrup pack, solids and liquids",
+        "fdc_id": 173025
+      }
+    ],
+    "query": "Fig"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:26:19+00:00",
+  "request_sha256": "450fc74b417305f2011cae6406bef40f3655e8d6e8fe8573055ca1b10af3e780",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Semolina, enriched",
+    "fdc_id": 169715,
+    "per_100g": {
+      "carb_g": "72.83",
+      "fat_g": "1.05",
+      "kcal": "360.0",
+      "protein_g": "12.68"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "167.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

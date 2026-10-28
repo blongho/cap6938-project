@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:26:47+00:00",
+  "request_sha256": "75379a4905efea10bfd8b080223728834ea21394bb087c8455cbf4270a78b9d3",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, red wine",
+        "fdc_id": 172240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, cooking",
+        "fdc_id": 169070
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, light",
+        "fdc_id": 169071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverages, wine, rose",
+        "fdc_id": 171908
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Wine, non-alcoholic",
+        "fdc_id": 174157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, dessert, dry",
+        "fdc_id": 175112
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, dessert, sweet",
+        "fdc_id": 173176
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, table, all",
+        "fdc_id": 173185
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, table, red",
+        "fdc_id": 173190
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, table, white",
+        "fdc_id": 174837
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Barbera",
+        "fdc_id": 173191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Burgundy",
+        "fdc_id": 173208
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Carignane",
+        "fdc_id": 174840
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Claret",
+        "fdc_id": 173194
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Gamay",
+        "fdc_id": 171872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Lemberger",
+        "fdc_id": 174838
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Merlot",
+        "fdc_id": 171925
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Mouvedre",
+        "fdc_id": 174109
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Sangiovese",
+        "fdc_id": 174839
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Syrah",
+        "fdc_id": 174836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic Beverage, wine, table, red, Zinfandel",
+        "fdc_id": 173192
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, table, white, Chardonnay",
+        "fdc_id": 174110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, table, white, Gewurztraminer",
+        "fdc_id": 174843
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, table, white, Muscat",
+        "fdc_id": 174849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, table, white, Riesling",
+        "fdc_id": 173200
+      }
+    ],
+    "query": "madeira wine"
+  }
+}

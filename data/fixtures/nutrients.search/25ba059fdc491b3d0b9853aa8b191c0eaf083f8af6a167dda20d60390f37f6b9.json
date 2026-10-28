@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:24+00:00",
+  "request_sha256": "25ba059fdc491b3d0b9853aa8b191c0eaf083f8af6a167dda20d60390f37f6b9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, Ground, cooked",
+        "fdc_id": 171506
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, Ground, raw",
+        "fdc_id": 171505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, fat free, raw",
+        "fdc_id": 172847
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, fat free, patties, broiled",
+        "fdc_id": 172849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, 85% lean, 15% fat, raw",
+        "fdc_id": 174493
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, 93% lean, 7% fat, raw",
+        "fdc_id": 172850
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Turkey, ground, 93% lean/ 7% fat, raw",
+        "fdc_id": 2514747
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, fat free, pan-broiled crumbles",
+        "fdc_id": 172848
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, 85% lean, 15% fat, patties, broiled",
+        "fdc_id": 174495
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, 93% lean, 7% fat, patties, broiled",
+        "fdc_id": 174492
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, 85% lean, 15% fat, pan-broiled crumbles",
+        "fdc_id": 174494
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, ground, 93% lean, 7% fat, pan-broiled crumbles",
+        "fdc_id": 172851
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Turkey, ground, 93% lean, 7% fat, pan-broiled crumbles",
+        "fdc_id": 746785
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flaxseed, ground",
+        "fdc_id": 2262075
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bison, ground, raw",
+        "fdc_id": 2727571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, ground, raw",
+        "fdc_id": 171116
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, ground, raw",
+        "fdc_id": 172832
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, ground, raw",
+        "fdc_id": 174370
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lamb, ground, raw",
+        "fdc_id": 2727570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ostrich, ground, raw",
+        "fdc_id": 174481
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pork, ground, raw",
+        "fdc_id": 2514745
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, allspice, ground",
+        "fdc_id": 171315
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cinnamon, ground",
+        "fdc_id": 171320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cloves, ground",
+        "fdc_id": 171321
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, ginger, ground",
+        "fdc_id": 170926
+      }
+    ],
+    "query": "ground turkey"
+  }
+}

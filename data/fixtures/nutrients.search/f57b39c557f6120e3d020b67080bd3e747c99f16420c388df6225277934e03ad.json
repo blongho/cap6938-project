@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:11:19+00:00",
+  "request_sha256": "f57b39c557f6120e3d020b67080bd3e747c99f16420c388df6225277934e03ad",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Brussels sprouts, raw",
+        "fdc_id": 2685575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Brussels sprouts, raw",
+        "fdc_id": 170383
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Brussels sprouts, frozen, unprepared",
+        "fdc_id": 169972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Brussels sprouts, cooked, boiled, drained, with salt",
+        "fdc_id": 168513
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Brussels sprouts, cooked, boiled, drained, without salt",
+        "fdc_id": 169971
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Brussels sprouts, frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 169332
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Brussels sprouts, frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 169973
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, sprouted",
+        "fdc_id": 169725
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, sprouted",
+        "fdc_id": 171850
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, raw",
+        "fdc_id": 168427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alfalfa seeds, sprouted, raw",
+        "fdc_id": 168384
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, sprouted, toasted",
+        "fdc_id": 171851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Radish seeds, sprouted, raw",
+        "fdc_id": 170095
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, mature seeds, sprouted, raw",
+        "fdc_id": 170422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soybeans, mature seeds, sprouted, raw",
+        "fdc_id": 169284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, kidney, mature seeds, sprouted, raw",
+        "fdc_id": 169213
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, navy, mature seeds, sprouted, raw",
+        "fdc_id": 169139
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, pinto, mature seeds, sprouted, raw",
+        "fdc_id": 170086
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, with salt",
+        "fdc_id": 168551
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mung beans, mature seeds, sprouted, raw",
+        "fdc_id": 169957
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soybeans, mature seeds, sprouted, cooked, steamed",
+        "fdc_id": 168460
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, without salt",
+        "fdc_id": 168428
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soybeans, mature seeds, sprouted, cooked, steamed, with salt",
+        "fdc_id": 169369
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soybeans, mature seeds, sprouted, cooked, stir-fried",
+        "fdc_id": 168461
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, mung, mature seeds, sprouted, canned, drained solids",
+        "fdc_id": 170079
+      }
+    ],
+    "query": "Brussels sprouts"
+  }
+}

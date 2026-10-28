@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:10:39+00:00",
+  "request_sha256": "61df26deca9b6d371c320dc612e8ddae2b20d45774def1a7b3a81cab1f5eeffa",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Phyllo dough",
+    "fdc_id": 172791,
+    "per_100g": {
+      "carb_g": "52.6",
+      "fat_g": "6.0",
+      "kcal": "299.0",
+      "protein_g": "7.1"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "19.0",
+        "unit": "sheet dough"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

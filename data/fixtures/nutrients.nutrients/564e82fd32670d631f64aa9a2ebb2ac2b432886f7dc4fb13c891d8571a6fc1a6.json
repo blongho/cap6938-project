@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:28:51+00:00",
+  "request_sha256": "564e82fd32670d631f64aa9a2ebb2ac2b432886f7dc4fb13c891d8571a6fc1a6",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Tomato sauce, canned, no salt added",
+    "fdc_id": 169074,
+    "per_100g": {
+      "carb_g": "5.31",
+      "fat_g": "0.3",
+      "kcal": "24.0",
+      "protein_g": "1.2"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "245.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

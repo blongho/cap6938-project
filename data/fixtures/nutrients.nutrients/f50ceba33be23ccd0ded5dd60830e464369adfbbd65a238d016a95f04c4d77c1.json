@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:12:27+00:00",
+  "request_sha256": "f50ceba33be23ccd0ded5dd60830e464369adfbbd65a238d016a95f04c4d77c1",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, caraway seed",
+    "fdc_id": 170918,
+    "per_100g": {
+      "carb_g": "49.9",
+      "fat_g": "14.59",
+      "kcal": "333.0",
+      "protein_g": "19.77"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.1",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.7",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:31:11+00:00",
+  "request_sha256": "28cb5fb327c3ec2963eb82e6954e77cacc4e61d1a6afb6218e307757b36a9936",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sauce, homemade, white, thick",
+    "fdc_id": 174526,
+    "per_100g": {
+      "carb_g": "11.61",
+      "fat_g": "13.83",
+      "kcal": "186.0",
+      "protein_g": "3.99"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "250.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "125.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:23+00:00",
+  "request_sha256": "e15dcd942c6c5c66a6dfb04f23f349e26ff7c0e268f2ce6bd43f2df5a6e65d01",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Gravy, mushroom, canned",
+    "fdc_id": 171170,
+    "per_100g": {
+      "carb_g": "5.47",
+      "fat_g": "2.71",
+      "kcal": "50.0",
+      "protein_g": "1.26"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "298.0",
+        "unit": "can"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "238.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

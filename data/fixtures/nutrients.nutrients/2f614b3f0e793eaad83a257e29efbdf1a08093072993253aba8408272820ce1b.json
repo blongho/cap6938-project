@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:25:11+00:00",
+  "request_sha256": "2f614b3f0e793eaad83a257e29efbdf1a08093072993253aba8408272820ce1b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Game meat, rabbit, wild, raw",
+    "fdc_id": 174347,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "2.32",
+      "kcal": "114.0",
+      "protein_g": "21.79"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "453.6",
+        "unit": "lb"
+      }
+    ]
+  }
+}

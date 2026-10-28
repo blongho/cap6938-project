@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:44+00:00",
+  "request_sha256": "863f1cf8ee06c43bbed080af41fac374716144e2e114aa825f1adf1d9541a758",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Great Northern (0% moisture)",
+        "fdc_id": 747446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, great northern, mature seeds, canned",
+        "fdc_id": 175192
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, great northern, canned, sodium added, drained and rinsed",
+        "fdc_id": 2644294
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, great northern, mature seeds, canned, low sodium",
+        "fdc_id": 173791
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, great northern, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 173790
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, great northern, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 175191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, great northern, mature seeds, raw (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 175190
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, lobster, northern, raw",
+        "fdc_id": 174208
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, pike, northern, raw",
+        "fdc_id": 173680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hazelnuts, beaked (Northern Plains Indians)",
+        "fdc_id": 169827
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lambsquarters, raw (Northern Plains Indians)",
+        "fdc_id": 168995
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lambsquarters, steamed (Northern Plains Indians)",
+        "fdc_id": 169815
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plums, wild (Northern Plains Indians)",
+        "fdc_id": 169820
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, wild (Northern Plains Indians)",
+        "fdc_id": 168997
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chokecherries, raw, pitted (Northern Plains Indians)",
+        "fdc_id": 168999
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, dried, yellow (Northern Plains Indians)",
+        "fdc_id": 167653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, lobster, northern, cooked, moist heat",
+        "fdc_id": 174209
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, pike, northern, cooked, dry heat",
+        "fdc_id": 175127
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, pike, northern, liver (Alaska Native)",
+        "fdc_id": 168021
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prairie Turnips, boiled (Northern Plains Indians)",
+        "fdc_id": 168996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prairie Turnips, raw (Northern Plains Indians)",
+        "fdc_id": 169818
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prickly pears, broiled (Northern Plains Indians)",
+        "fdc_id": 169817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prickly pears, raw (Northern Plains Indians)",
+        "fdc_id": 169816
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rose Hips, wild (Northern Plains Indians)",
+        "fdc_id": 168998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stinging Nettles, blanched (Northern Plains Indians)",
+        "fdc_id": 169819
+      }
+    ],
+    "query": "great northern beans"
+  }
+}

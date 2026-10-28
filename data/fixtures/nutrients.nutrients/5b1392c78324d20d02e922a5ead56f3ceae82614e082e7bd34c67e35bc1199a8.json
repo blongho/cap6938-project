@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:23:59+00:00",
+  "request_sha256": "5b1392c78324d20d02e922a5ead56f3ceae82614e082e7bd34c67e35bc1199a8",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pasta, fresh-refrigerated, plain, as purchased",
+    "fdc_id": 169727,
+    "per_100g": {
+      "carb_g": "54.73",
+      "fat_g": "2.3",
+      "kcal": "288.0",
+      "protein_g": "11.31"
+    },
+    "portions": [
+      {
+        "amount": "4.5",
+        "gram_weight": "128.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

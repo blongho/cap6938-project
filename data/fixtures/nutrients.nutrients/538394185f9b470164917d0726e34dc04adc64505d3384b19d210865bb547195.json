@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:07+00:00",
+  "request_sha256": "538394185f9b470164917d0726e34dc04adc64505d3384b19d210865bb547195",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Bread, cinnamon",
+    "fdc_id": 171849,
+    "per_100g": {
+      "carb_g": "44.38",
+      "fat_g": "5.29",
+      "kcal": "253.0",
+      "protein_g": "7.05"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "slice 1 serving"
+      }
+    ]
+  }
+}

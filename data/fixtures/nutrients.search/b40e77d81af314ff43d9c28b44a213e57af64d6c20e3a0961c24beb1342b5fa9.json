@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:32+00:00",
+  "request_sha256": "b40e77d81af314ff43d9c28b44a213e57af64d6c20e3a0961c24beb1342b5fa9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, blue, crab cakes, home recipe",
+        "fdc_id": 171967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, blue, canned",
+        "fdc_id": 171966
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, blue, raw",
+        "fdc_id": 174204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, dungeness, raw",
+        "fdc_id": 171968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, queen, raw",
+        "fdc_id": 171969
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, alaska king, raw",
+        "fdc_id": 175164
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Snow crab, legs only, frozen",
+        "fdc_id": 2747670
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, meat sticks, junior",
+        "fdc_id": 173486
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, meat",
+        "fdc_id": 172968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Meat extender",
+        "fdc_id": 174268
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, dark meat, meat and skin, raw",
+        "fdc_id": 171488
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, blue, cooked, moist heat",
+        "fdc_id": 174205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, dungeness, cooked, moist heat",
+        "fdc_id": 172007
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, queen, cooked, moist heat",
+        "fdc_id": 172008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, dark meat, meat only, raw",
+        "fdc_id": 173638
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, light meat, meat only, raw",
+        "fdc_id": 172398
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, dark meat, meat only, raw",
+        "fdc_id": 172404
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, light meat, meat only, raw",
+        "fdc_id": 173643
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, dark meat, meat only, raw",
+        "fdc_id": 171090
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, light meat, meat and skin, raw",
+        "fdc_id": 171088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crab, alaska king, cooked, moist heat",
+        "fdc_id": 174202
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Crustaceans, crab, blue swimming, lump, pasteurized, refrigerated",
+        "fdc_id": 2684446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, meat and poultry",
+        "fdc_id": 171637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, meat, heated",
+        "fdc_id": 174615
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, dark meat, meat and skin, raw",
+        "fdc_id": 171463
+      }
+    ],
+    "query": "crab meat"
+  }
+}

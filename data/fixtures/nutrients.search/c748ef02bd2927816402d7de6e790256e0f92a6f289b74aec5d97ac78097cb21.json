@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:39:56+00:00",
+  "request_sha256": "c748ef02bd2927816402d7de6e790256e0f92a6f289b74aec5d97ac78097cb21",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, gluten-free, chocolate wafer",
+        "fdc_id": 171858
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, gluten-free, lemon wafer",
+        "fdc_id": 171859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, corn, cooked",
+        "fdc_id": 168900
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, corn, dry",
+        "fdc_id": 168899
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Schar, Gluten-Free, Wheat-Free, Classic White Bread",
+        "fdc_id": 168009
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Andrea's, Gluten Free Soft Dinner Roll",
+        "fdc_id": 167590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, gluten-free, multi-seeded and multigrain",
+        "fdc_id": 174104
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Glutino, Gluten Free Cookies, Vanilla Creme",
+        "fdc_id": 167593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Glutino, Gluten Free Wafers, Lemon Flavored",
+        "fdc_id": 168002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Glutino, Gluten Free Wafers, Milk Chocolate",
+        "fdc_id": 168003
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, gluten-free, frozen, ready-to-heat",
+        "fdc_id": 174106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Schar, Gluten-Free, Classic White Rolls",
+        "fdc_id": 168008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Van's, Gluten Free, Totally Original Pancakes",
+        "fdc_id": 167601
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Van's, Gluten Free, Totally Original Waffles",
+        "fdc_id": 168011
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Waffles, gluten-free, frozen, ready-to-heat",
+        "fdc_id": 174105
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, gluten-free, chocolate sandwich, with creme filling",
+        "fdc_id": 171857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, gluten-free, vanilla sandwich, with creme filling",
+        "fdc_id": 171860
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Glutino, Gluten Free Cookies, Chocolate Vanilla Creme",
+        "fdc_id": 167592
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, corn and rice flour, cooked",
+        "fdc_id": 173265
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rudi's, Gluten-Free Bakery, Original Sandwich Bread",
+        "fdc_id": 167597
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sage Valley, Gluten Free Vanilla Sandwich Cookies",
+        "fdc_id": 168007
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Udi's, Gluten Free, Classic French Dinner Rolls",
+        "fdc_id": 168010
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Udi's, Gluten Free, Whole Grain Dinner Rolls",
+        "fdc_id": 167600
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crunchmaster, Multi-Grain Crisps, Snack Crackers, Gluten-Free",
+        "fdc_id": 167591
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mary's Gone Crackers, Original Crackers, Organic Gluten Free",
+        "fdc_id": 168004
+      }
+    ],
+    "query": "gluten-free oats"
+  }
+}

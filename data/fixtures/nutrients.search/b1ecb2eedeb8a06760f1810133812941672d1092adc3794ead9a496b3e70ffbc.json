@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:48+00:00",
+  "request_sha256": "b1ecb2eedeb8a06760f1810133812941672d1092adc3794ead9a496b3e70ffbc",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, canned, evaporated, with added vitamin A",
+        "fdc_id": 172194
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, canned, evaporated, nonfat, with added vitamin A and vitamin D",
+        "fdc_id": 170878
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, evaporated, 2% fat, with added vitamin A and vitamin D",
+        "fdc_id": 171302
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, canned, evaporated, with added vitamin D and without added vitamin A",
+        "fdc_id": 171276
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, milk",
+        "fdc_id": 174980
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk dessert, frozen, milk-fat free, chocolate",
+        "fdc_id": 167686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Protein supplement, milk based, Muscle Milk, powder",
+        "fdc_id": 173459
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, rice milk, unsweetened",
+        "fdc_id": 171942
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate",
+        "fdc_id": 167587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk and cereal bar",
+        "fdc_id": 174650
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, dried",
+        "fdc_id": 171274
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, sheep, fluid",
+        "fdc_id": 170882
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sweetened condensed milk",
+        "fdc_id": 2758990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk dessert bar, frozen, made from lowfat milk",
+        "fdc_id": 170890
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Protein supplement, milk based, Muscle Milk Light, powder",
+        "fdc_id": 173460
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate, with almonds",
+        "fdc_id": 168754
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, whole milk",
+        "fdc_id": 170845
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 746766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 170851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk shakes, thick chocolate",
+        "fdc_id": 170883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk shakes, thick vanilla",
+        "fdc_id": 170884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, fluid, whole",
+        "fdc_id": 172225
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, canned, condensed, sweetened",
+        "fdc_id": 171275
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, imitation, non-soy",
+        "fdc_id": 167730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, indian buffalo, fluid",
+        "fdc_id": 171280
+      }
+    ],
+    "query": "Evaporated milk"
+  }
+}

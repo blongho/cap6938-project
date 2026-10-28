@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:19:15+00:00",
+  "request_sha256": "1db448b34e604360a38e2d0a23b88e1c46fda7ee4ead2228551b762589748f9c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sauce, hot chile, sriracha, TUONG OT SRIRACHA",
+    "fdc_id": 171188,
+    "per_100g": {
+      "carb_g": "15.87",
+      "fat_g": "0.9",
+      "kcal": "79.0",
+      "protein_g": "1.86"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.2",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

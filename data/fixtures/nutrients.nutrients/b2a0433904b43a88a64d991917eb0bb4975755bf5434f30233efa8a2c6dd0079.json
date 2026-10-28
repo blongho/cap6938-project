@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:20:51+00:00",
+  "request_sha256": "b2a0433904b43a88a64d991917eb0bb4975755bf5434f30233efa8a2c6dd0079",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Frankfurter, meat",
+    "fdc_id": 172968,
+    "per_100g": {
+      "carb_g": "4.17",
+      "fat_g": "25.76",
+      "kcal": "290.0",
+      "protein_g": "10.26"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "52.0",
+        "unit": "serving (1 hot dog)"
+      }
+    ]
+  }
+}

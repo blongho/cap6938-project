@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:28+00:00",
+  "request_sha256": "68206b265bd290ae7483cf792ead9516ad2f1d270c22e2f9dad413bc5c23feaa",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Basil, fresh",
+        "fdc_id": 172232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, basil, dried",
+        "fdc_id": 171317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Parsley, fresh",
+        "fdc_id": 170416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppermint, fresh",
+        "fdc_id": 173474
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rosemary, fresh",
+        "fdc_id": 173473
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spearmint, fresh",
+        "fdc_id": 173475
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Thyme, fresh",
+        "fdc_id": 173470
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dill weed, fresh",
+        "fdc_id": 172233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, fresh, queso fresco",
+        "fdc_id": 172223
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, raw, fresh",
+        "fdc_id": 172183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, raw, fresh",
+        "fdc_id": 171287
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, yolk, raw, fresh",
+        "fdc_id": 172184
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jujube, Chinese, fresh, dried",
+        "fdc_id": 168152
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, backfat, raw",
+        "fdc_id": 167811
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, belly, raw",
+        "fdc_id": 167812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, ground, cooked",
+        "fdc_id": 167903
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, ground, raw",
+        "fdc_id": 167902
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, beef, fresh, cooked",
+        "fdc_id": 174618
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, fresh, cooked",
+        "fdc_id": 173871
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, fresh, raw",
+        "fdc_id": 174617
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, japanese style, fresh, pickled",
+        "fdc_id": 169890
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, duck, whole, fresh, raw",
+        "fdc_id": 172189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, goose, whole, fresh, raw",
+        "fdc_id": 172190
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, quail, whole, fresh, raw",
+        "fdc_id": 172191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, turkey, whole, fresh, raw",
+        "fdc_id": 172192
+      }
+    ],
+    "query": "fresh basil"
+  }
+}

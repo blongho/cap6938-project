@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:59+00:00",
+  "request_sha256": "819a4a20bf633d4864f199a0f0089eaf0881d3a76cd93b3a683b83b573ce9ce7",
+  "response": {
+    "candidates": [],
+    "query": "rigatoni"
+  }
+}

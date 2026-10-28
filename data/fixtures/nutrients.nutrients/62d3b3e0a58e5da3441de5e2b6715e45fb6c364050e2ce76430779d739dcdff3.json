@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:16:51+00:00",
+  "request_sha256": "62d3b3e0a58e5da3441de5e2b6715e45fb6c364050e2ce76430779d739dcdff3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Duck, domesticated, meat and skin, raw",
+    "fdc_id": 172408,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "39.34",
+      "kcal": "404.0",
+      "protein_g": "11.49"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "287.0",
+        "unit": "unit (yield from 1 lb ready-to-cook duck)"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "634.0",
+        "unit": "duck"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

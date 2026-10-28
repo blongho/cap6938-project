@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:04+00:00",
+  "request_sha256": "5a793398ae099eeffd5071382a80a58259f5b316ac85df653216655a15fbcdf4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal, toasted",
+        "fdc_id": 172679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye, toasted",
+        "fdc_id": 172685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, toasted",
+        "fdc_id": 172687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rusk toast",
+        "fdc_id": 174981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, cinnamon-raisin, toasted",
+        "fdc_id": 172665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran, toasted",
+        "fdc_id": 172677
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, enriched, toasted",
+        "fdc_id": 172681
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rice bran, toasted",
+        "fdc_id": 175044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, sprouted, toasted",
+        "fdc_id": 171851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, melba toast, plain",
+        "fdc_id": 174977
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, melba toast, wheat",
+        "fdc_id": 174979
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, protein, (includes gluten), toasted",
+        "fdc_id": 172809
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white, commercially prepared, toasted",
+        "fdc_id": 174925
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, french toast sticks",
+        "fdc_id": 172077
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, toast thins, low sodium",
+        "fdc_id": 171854
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, french toast sticks",
+        "fdc_id": 172035
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "French toast, frozen, ready-to-heat",
+        "fdc_id": 172763
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, blueberry, toaster-type, toasted",
+        "fdc_id": 175045
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, french or vienna, toasted (includes sourdough)",
+        "fdc_id": 174911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, oat bran, toasted",
+        "fdc_id": 172683
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, whole-wheat, commercially prepared, toasted",
+        "fdc_id": 172689
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, melba toast, plain, without salt",
+        "fdc_id": 172822
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, melba toast, rye (includes pumpernickel)",
+        "fdc_id": 174978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, dried (desiccated), toasted",
+        "fdc_id": 170579
+      }
+    ],
+    "query": "toast"
+  }
+}

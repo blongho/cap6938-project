@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:39+00:00",
+  "request_sha256": "c33c442907929bd0e471b45f231625cc60c5b1df9ddf07e2e995107e3a43dd95",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Alcoholic beverage, beer, regular, BUDWEISER",
+    "fdc_id": 168747,
+    "per_100g": {
+      "carb_g": "2.97",
+      "fat_g": "0.0",
+      "kcal": "41.0",
+      "protein_g": "0.36"
+    },
+    "portions": [
+      {
+        "amount": "12.0",
+        "gram_weight": "357.0",
+        "unit": "fl oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "29.8",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

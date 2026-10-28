@@ -1,0 +1,70 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:23+00:00",
+  "request_sha256": "f580e55727896c9e9da81bd8bc2156b55e7f4765991dc71a96784a4e7a69f37e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 169738
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, enriched, with added salt",
+        "fdc_id": 169751
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, enriched, without added salt",
+        "fdc_id": 169737
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, unenriched, with added salt",
+        "fdc_id": 172014
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, cooked, unenriched, without added salt",
+        "fdc_id": 168928
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, enriched",
+        "fdc_id": 169736
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, unenriched",
+        "fdc_id": 168927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, cooked (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, dry (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172025
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, cooked",
+        "fdc_id": 168916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, dry",
+        "fdc_id": 168915
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 168910
+      }
+    ],
+    "query": "penne"
+  }
+}

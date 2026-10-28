@@ -1,0 +1,100 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:32+00:00",
+  "request_sha256": "bb04a210f0f0ccde45c7c97057a2ffe4689d43b057b299f34fae4470f504dae9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Raspberries, raw",
+        "fdc_id": 2346410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, raw",
+        "fdc_id": 167755
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, puree, seedless",
+        "fdc_id": 167808
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, puree, with seeds",
+        "fdc_id": 167809
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberry juice concentrate",
+        "fdc_id": 168217
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Danish pastry, raspberry, unenriched",
+        "fdc_id": 175061
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, frozen, red, sweetened",
+        "fdc_id": 167757
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, frozen, red, unsweetened",
+        "fdc_id": 168209
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Raspberry soy yogurt",
+        "fdc_id": 173778
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, apple and raspberry, junior",
+        "fdc_id": 171346
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, apple and raspberry, strained",
+        "fdc_id": 171345
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, wild (Northern Plains Indians)",
+        "fdc_id": 168997
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, raspberry, CHOBANI",
+        "fdc_id": 171313
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Raspberry Filled",
+        "fdc_id": 173253
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, OCEAN SPRAY, Cran Raspberry Juice Drink",
+        "fdc_id": 171899
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, OCEAN SPRAY, Light Cranberry and Raspberry Flavored Juice",
+        "fdc_id": 174136
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, canned, red, heavy syrup pack, solids and liquids",
+        "fdc_id": 167756
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Danish pastry, fruit, enriched (includes apple, cinnamon, raisin, lemon, raspberry, strawberry)",
+        "fdc_id": 172755
+      }
+    ],
+    "query": "raspberries"
+  }
+}

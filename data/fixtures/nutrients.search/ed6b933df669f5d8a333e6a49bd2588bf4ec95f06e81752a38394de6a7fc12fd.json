@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:08:17+00:00",
+  "request_sha256": "ed6b933df669f5d8a333e6a49bd2588bf4ec95f06e81752a38394de6a7fc12fd",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract",
+        "fdc_id": 173471
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract, imitation, alcohol",
+        "fdc_id": 172235
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vanilla extract, imitation, no alcohol",
+        "fdc_id": 172236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein concentrate, produced by alcohol extraction",
+        "fdc_id": 172447
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweetener, herbal extract powder from Stevia leaf",
+        "fdc_id": 170679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+        "fdc_id": 174099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, rice flour and rice bran extract, cooked, DE BOLES",
+        "fdc_id": 173264
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds",
+        "fdc_id": 170567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, almond",
+        "fdc_id": 171031
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond butter, creamy",
+        "fdc_id": 2262074
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, nougat, with almonds",
+        "fdc_id": 169060
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond paste",
+        "fdc_id": 170160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds, blanched",
+        "fdc_id": 170568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate, with almonds",
+        "fdc_id": 168754
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sugar-coated almonds",
+        "fdc_id": 170656
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, almonds, whole, raw",
+        "fdc_id": 2346393
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond milk, unsweetened, plain, refrigerated",
+        "fdc_id": 2257045
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, ALMOND JOY Candy Bar",
+        "fdc_id": 167562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, HERSHEY'S GOLDEN ALMOND SOLITAIRES",
+        "fdc_id": 167979
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, HERSHEY'S, ALMOND JOY BITES",
+        "fdc_id": 169627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds, honey roasted, unblanched",
+        "fdc_id": 168592
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, crisped rice bar, almond",
+        "fdc_id": 169673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, granola bars, hard, almond",
+        "fdc_id": 167543
+      }
+    ],
+    "query": "Almond extract"
+  }
+}

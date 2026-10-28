@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:34:51+00:00",
+  "request_sha256": "59b74e08b5eeded35da7a29abeb02b9ab49399c88ad2b5599c864e67e901ddd2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 170501
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 2685581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato powder",
+        "fdc_id": 170461
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, roma",
+        "fdc_id": 1999634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with tomato tidbits",
+        "fdc_id": 170463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+        "fdc_id": 170051
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, puree, canned",
+        "fdc_id": 2685582
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, grape, raw",
+        "fdc_id": 321360
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, green, raw",
+        "fdc_id": 170456
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, orange, raw",
+        "fdc_id": 170502
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, sun-dried",
+        "fdc_id": 168567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, yellow, raw",
+        "fdc_id": 170096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, canned, packed in tomato juice, no salt added",
+        "fdc_id": 170138
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Tomato Soup, condensed",
+        "fdc_id": 174547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, bacon and tomato",
+        "fdc_id": 167704
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, steak, tomato based",
+        "fdc_id": 171825
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, canned, condensed",
+        "fdc_id": 172882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce",
+        "fdc_id": 170054
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, cooked",
+        "fdc_id": 170050
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Clam and tomato juice, canned",
+        "fdc_id": 171882
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta with tomato sauce, no meat, canned",
+        "fdc_id": 172100
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato bisque, canned, condensed",
+        "fdc_id": 172881
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato rice, canned, condensed",
+        "fdc_id": 171557
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, low sodium, with water",
+        "fdc_id": 171591
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, with meatballs in tomato sauce, canned",
+        "fdc_id": 172099
+      }
+    ],
+    "query": "crushed tomatoes"
+  }
+}

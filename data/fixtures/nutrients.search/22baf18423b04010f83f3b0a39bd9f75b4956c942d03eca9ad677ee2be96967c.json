@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:53:07+00:00",
+  "request_sha256": "22baf18423b04010f83f3b0a39bd9f75b4956c942d03eca9ad677ee2be96967c",
+  "response": {
+    "candidates": [],
+    "query": "courgette"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:29:07+00:00",
+  "request_sha256": "c80d1daf55a19ce967d7d6a9eb800d96cec4448b1c1a73a7a04008a6e42f4820",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pate, truffle flavor",
+        "fdc_id": 172967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, truffles, prepared-from-recipe",
+        "fdc_id": 169580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, M&M MARS 3 MUSKETEERS Truffle Crisp",
+        "fdc_id": 170676
+      }
+    ],
+    "query": "truffles"
+  }
+}

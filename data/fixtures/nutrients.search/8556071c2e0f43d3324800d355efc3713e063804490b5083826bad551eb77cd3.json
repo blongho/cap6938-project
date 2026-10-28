@@ -1,0 +1,75 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:09:39+00:00",
+  "request_sha256": "8556071c2e0f43d3324800d355efc3713e063804490b5083826bad551eb77cd3",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light",
+        "fdc_id": 168749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beerwurst, beer salami, pork",
+        "fdc_id": 171616
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, root beer",
+        "fdc_id": 171871
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, regular, all",
+        "fdc_id": 168746
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, regular, BUDWEISER",
+        "fdc_id": 168747
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverages, beer, higher alcohol",
+        "fdc_id": 171906
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beerwurst, beer salami, pork and beef",
+        "fdc_id": 172011
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, BUD LIGHT",
+        "fdc_id": 169572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, BUDWEISER SELECT",
+        "fdc_id": 168748
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, higher alcohol",
+        "fdc_id": 174145
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, beer, light, low carb",
+        "fdc_id": 169575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, malt beer, hard lemonade",
+        "fdc_id": 174141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Malt beverage, includes non-alcoholic beer",
+        "fdc_id": 174863
+      }
+    ],
+    "query": "Beer"
+  }
+}

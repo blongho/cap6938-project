@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:27:27+00:00",
+  "request_sha256": "1add2505107fe39e8e07a76e7a97f361c207f7043a5d4a0cf26e20fe897ba0bb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, split, mature seeds, raw",
+        "fdc_id": 172428
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, split with ham, canned, condensed",
+        "fdc_id": 171157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, split, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175257
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, split, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 172429
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, split with ham, canned, chunky, ready-to-serve",
+        "fdc_id": 171555
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, split with ham, canned, prepared with equal volume water",
+        "fdc_id": 172916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Split pea soup, canned, reduced sodium, prepared with water or ready-to serve",
+        "fdc_id": 174534
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Split pea with ham soup, canned, reduced sodium, prepared with water or ready-to-serve",
+        "fdc_id": 174535
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Blackeye pea, dry",
+        "fdc_id": 2644284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, raw",
+        "fdc_id": 170419
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, raw",
+        "fdc_id": 170010
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas and brown rice",
+        "fdc_id": 169865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas, dices, toddler",
+        "fdc_id": 170940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, peas, strained",
+        "fdc_id": 170939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and carrots, frozen, unprepared",
+        "fdc_id": 170425
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, frozen, unprepared",
+        "fdc_id": 170020
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, frozen, unprepared",
+        "fdc_id": 170012
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas and onions, canned, solids and liquids",
+        "fdc_id": 170019
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, mature seeds, sprouted, raw",
+        "fdc_id": 170422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, Moroccan Chick Pea",
+        "fdc_id": 171182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, peas, roasted, wasabi-flavored",
+        "fdc_id": 173157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, green, canned, condensed",
+        "fdc_id": 171554
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, canned, seasoned, solids and liquids",
+        "fdc_id": 170014
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, green, cooked, boiled, drained, with salt",
+        "fdc_id": 170102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peas, edible-podded, boiled, drained, without salt",
+        "fdc_id": 170011
+      }
+    ],
+    "query": "Split peas"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:16:11+00:00",
+  "request_sha256": "fcee5e272388deafccfc118c2e23a7ea0599a9c9f58109d136603ff53d5bbe4a",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, red and white, raw",
+        "fdc_id": 173964
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, zante, dried",
+        "fdc_id": 171724
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, european black, raw",
+        "fdc_id": 173963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellies",
+        "fdc_id": 169642
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corned beef loaf, jellied",
+        "fdc_id": 173860
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, luncheon meat, jellied",
+        "fdc_id": 170202
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, gumdrops, starch jelly pieces",
+        "fdc_id": 167989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with jelly filling",
+        "fdc_id": 172759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellies, reduced sugar, home preserved",
+        "fdc_id": 168145
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry sauce, jellied, canned, OCEAN SPRAY",
+        "fdc_id": 167804
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellies, no sugar (with sodium saccharin), any flavors",
+        "fdc_id": 169879
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, red, raw",
+        "fdc_id": 2346408
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, red, raw",
+        "fdc_id": 169977
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, red, raw",
+        "fdc_id": 790577
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Radishes, red, raw",
+        "fdc_id": 2747665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, red wine",
+        "fdc_id": 172240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherries, sour, red, raw",
+        "fdc_id": 173954
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Grapes, red, seedless, raw",
+        "fdc_id": 2346412
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, pink or red, raw",
+        "fdc_id": 174284
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, leaf, red, raw",
+        "fdc_id": 2346390
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, red leaf, raw",
+        "fdc_id": 168431
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, raw, red anjou",
+        "fdc_id": 167777
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, red, raw",
+        "fdc_id": 2258590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, raw",
+        "fdc_id": 170108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, sauteed",
+        "fdc_id": 168550
+      }
+    ],
+    "query": "red currant jelly"
+  }
+}

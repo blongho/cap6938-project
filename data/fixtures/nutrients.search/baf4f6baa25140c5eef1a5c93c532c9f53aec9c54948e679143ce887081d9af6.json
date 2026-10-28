@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:40:52+00:00",
+  "request_sha256": "baf4f6baa25140c5eef1a5c93c532c9f53aec9c54948e679143ce887081d9af6",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, minced",
+        "fdc_id": 173865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham and cheese spread",
+        "fdc_id": 171629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham salad spread",
+        "fdc_id": 173866
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, chopped, canned",
+        "fdc_id": 171626
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, chopped, not canned",
+        "fdc_id": 171627
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Ham, sliced, restaurant",
+        "fdc_id": 746952
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, apples with ham, strained",
+        "fdc_id": 173517
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, ham, junior",
+        "fdc_id": 173480
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, ham, strained",
+        "fdc_id": 172247
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, biscuit, with ham",
+        "fdc_id": 172030
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham and cheese loaf or roll",
+        "fdc_id": 171628
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, honey, smoked, cooked",
+        "fdc_id": 174611
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HORMEL, Cure 81 Ham",
+        "fdc_id": 167909
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, biscuit, with egg and ham",
+        "fdc_id": 173267
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "LEAN POCKETS, Ham N Cheddar",
+        "fdc_id": 172108
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lunchmeat, ham, black forest, sliced",
+        "fdc_id": 2759002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, ham, patties, unheated",
+        "fdc_id": 167873
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, croissant, with egg, cheese, and ham",
+        "fdc_id": 173270
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, sliced, regular (approximately 11% fat)",
+        "fdc_id": 173864
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, smoked, extra lean, low sodium",
+        "fdc_id": 173881
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oscar Mayer, Ham (chopped with natural juice)",
+        "fdc_id": 172946
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, lentil with ham, canned, ready-to-serve",
+        "fdc_id": 171549
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, pea, split with ham, canned, condensed",
+        "fdc_id": 171157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham, turkey, sliced, extra lean, prepackaged or deli",
+        "fdc_id": 168092
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, ham, separable fat, boneless, heated",
+        "fdc_id": 169155
+      }
+    ],
+    "query": "Ham"
+  }
+}

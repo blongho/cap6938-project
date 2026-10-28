@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:23+00:00",
+  "request_sha256": "8ae822a9362a5b1f022403aa59c54cae00c192297cf903de852d7a746b5b06b5",
+  "response": {
+    "candidates": [],
+    "query": "cornflour"
+  }
+}

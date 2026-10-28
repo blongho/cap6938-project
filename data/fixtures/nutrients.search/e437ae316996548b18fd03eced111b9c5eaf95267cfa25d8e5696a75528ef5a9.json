@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:24:47+00:00",
+  "request_sha256": "e437ae316996548b18fd03eced111b9c5eaf95267cfa25d8e5696a75528ef5a9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, port de salut",
+        "fdc_id": 170849
+      }
+    ],
+    "query": "port"
+  }
+}

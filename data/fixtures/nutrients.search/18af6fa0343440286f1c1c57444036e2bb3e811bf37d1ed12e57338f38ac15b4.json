@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:16:15+00:00",
+  "request_sha256": "18af6fa0343440286f1c1c57444036e2bb3e811bf37d1ed12e57338f38ac15b4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Dates, medjool",
+        "fdc_id": 168191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dates, deglet noor",
+        "fdc_id": 171726
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Date Filled Oatmeal",
+        "fdc_id": 173246
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, raisins, dates and walnuts, dry",
+        "fdc_id": 174625
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, GREAT GRAINS, Raisin, Date & Pecan",
+        "fdc_id": 169041
+      }
+    ],
+    "query": "Date"
+  }
+}

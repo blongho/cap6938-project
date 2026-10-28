@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:50:28+00:00",
+  "request_sha256": "8bb2183c51222dfae1611e6f3a624062f21f3e55f0c56804ebb14515e9890132",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato leaves, raw",
+        "fdc_id": 169303
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, canned, mashed",
+        "fdc_id": 169305
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, corn and sweet potatoes, strained",
+        "fdc_id": 172317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple-sweet potato",
+        "fdc_id": 169042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, sweet potatoes strained",
+        "fdc_id": 172276
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, sweet potatoes, junior",
+        "fdc_id": 172277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, sweet potato chips, unsalted",
+        "fdc_id": 174783
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet Potato puffs, frozen, unprepared",
+        "fdc_id": 168016
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, canned, vacuum pack",
+        "fdc_id": 168485
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, sweet potatoes and chicken, strained",
+        "fdc_id": 173521
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit and vegetable, apple and sweet potato",
+        "fdc_id": 170952
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato leaves, cooked, steamed, with salt",
+        "fdc_id": 170133
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, cooked, boiled, without skin",
+        "fdc_id": 168484
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, cooked, candied, home-prepared",
+        "fdc_id": 170088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, frozen, cooked, baked, with salt",
+        "fdc_id": 170542
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato leaves, cooked, steamed, without salt",
+        "fdc_id": 169304
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, canned, syrup pack, drained solids",
+        "fdc_id": 170084
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, canned, syrup pack, solids and liquids",
+        "fdc_id": 170083
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, cooked, baked in skin, flesh, with salt",
+        "fdc_id": 170134
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, cooked, boiled, without skin, with salt",
+        "fdc_id": 170541
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, frozen, cooked, baked, without salt",
+        "fdc_id": 169307
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet Potatoes, french fried, crosscut, frozen, unprepared",
+        "fdc_id": 168015
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sweet potatoes, orange flesh, without skin, raw",
+        "fdc_id": 2346404
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+        "fdc_id": 168483
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet Potatoes, french fried, frozen as packaged, salt added in processing",
+        "fdc_id": 167606
+      }
+    ],
+    "query": "Sweet potato"
+  }
+}

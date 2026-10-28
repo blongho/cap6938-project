@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:24:19+00:00",
+  "request_sha256": "4a00e57d222574f47b2dbb82980349153dddd35a6a543830c2eb8e51c9af11ab",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peas, green, canned, seasoned, solids and liquids",
+    "fdc_id": 170014,
+    "per_100g": {
+      "carb_g": "9.25",
+      "fat_g": "0.27",
+      "kcal": "50.0",
+      "protein_g": "3.09"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "227.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "114.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

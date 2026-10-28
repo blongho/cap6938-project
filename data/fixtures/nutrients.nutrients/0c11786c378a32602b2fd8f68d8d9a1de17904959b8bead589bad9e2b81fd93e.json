@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:30:15+00:00",
+  "request_sha256": "0c11786c378a32602b2fd8f68d8d9a1de17904959b8bead589bad9e2b81fd93e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Salad dressing, french dressing, commercial, regular",
+    "fdc_id": 171414,
+    "per_100g": {
+      "carb_g": "18.79",
+      "fat_g": "39.07",
+      "kcal": "419.0",
+      "protein_g": "0.87"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "12.3",
+        "unit": "individual packet"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "250.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "16.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

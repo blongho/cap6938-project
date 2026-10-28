@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:40+00:00",
+  "request_sha256": "cd53243ff58e544648423e1fdab8e3d705ea5e35ca24a5208ddde8873fdb9bec",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, cooked",
+        "fdc_id": 168916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, dry",
+        "fdc_id": 168915
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat",
+        "fdc_id": 172749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, whole-grain, soft wheat",
+        "fdc_id": 168944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 168910
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 169738
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, whole-wheat",
+        "fdc_id": 174916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, whole-wheat",
+        "fdc_id": 172742
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, whole wheat, unenriched",
+        "fdc_id": 790085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, English, whole-wheat",
+        "fdc_id": 172762
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, whole-wheat",
+        "fdc_id": 172794
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, 100% whole wheat, commercial",
+        "fdc_id": 2758994
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, french or vienna, whole wheat",
+        "fdc_id": 174091
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, whole-wheat, commercially prepared",
+        "fdc_id": 172688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat, low salt",
+        "fdc_id": 172823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, whole-wheat, reduced fat",
+        "fdc_id": 167933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, cooked (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, dry (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172025
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pasta, dry, whole grain, spaghetti",
+        "fdc_id": 2759000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, whole-wheat, commercially prepared, toasted",
+        "fdc_id": 172689
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, whole-wheat, prepared from recipe",
+        "fdc_id": 172690
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, standard snack-type, with whole wheat",
+        "fdc_id": 171846
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, whole wheat, dry mix, incomplete",
+        "fdc_id": 171853
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, whole-wheat, dry mix, incomplete",
+        "fdc_id": 172776
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, hamburger or hot dog, whole wheat",
+        "fdc_id": 174090
+      }
+    ],
+    "query": "whole wheat pasta"
+  }
+}

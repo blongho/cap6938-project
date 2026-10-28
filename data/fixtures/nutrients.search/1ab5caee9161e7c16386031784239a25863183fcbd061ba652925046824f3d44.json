@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:11+00:00",
+  "request_sha256": "1ab5caee9161e7c16386031784239a25863183fcbd061ba652925046824f3d44",
+  "response": {
+    "candidates": [],
+    "query": "polenta"
+  }
+}

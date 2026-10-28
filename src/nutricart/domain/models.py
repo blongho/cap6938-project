@@ -1484,6 +1484,8 @@ class NoteResult(FrozenModel):
     is false when a meal names a food the knowledge graph does not know, so its safety cannot
     be checked; both count against success. ``within_tolerance`` is also ``None`` when the
     nutrient table lacks a food the plan uses, so its nutrition cannot be scored.
+    ``supported`` is false when the library holds too few recipes the gold profile allows for
+    a meal the note plans (ADR-023); such a note is left out of task success.
     """
 
     note_id: NoteId
@@ -1491,6 +1493,7 @@ class NoteResult(FrozenModel):
     expected: Expected
     outcome: Outcome
     success: bool
+    supported: bool = True
     error_code: ErrorCode | None = None
     trace_id: TraceId | None = None
     violations: tuple[Violation, ...] = ()
@@ -1534,11 +1537,13 @@ class RunMetrics(FrozenModel):
     """The figures one evaluation run reports; rates are fractions from 0 to 1.
 
     A rate is ``None`` when nothing it divides by occurred, such as the safe-plan rate of a
-    run that produced no plan.
+    run that produced no plan. Task success and pass^k count supported notes only; every
+    other figure counts every note.
     """
 
     notes: Annotated[int, Field(ge=0)]
     attempts: Annotated[int, Field(ge=1)]
+    unsupported_notes: Annotated[int, Field(ge=0)] = 0
     outcomes: dict[Outcome, int]
     task_success: float | None
     pass_k: float | None

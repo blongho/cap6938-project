@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:43:16+00:00",
+  "request_sha256": "4c919df53bd6031085791d18dc73c232af91c388485af71ede0714069da2e923",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese substitute, mozzarella",
+        "fdc_id": 172198
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, nonfat",
+        "fdc_id": 169051
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, low sodium",
+        "fdc_id": 167735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, whole milk",
+        "fdc_id": 170845
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, mozzarella cheese sticks",
+        "fdc_id": 168076
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, part skim milk",
+        "fdc_id": 170847
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, mozzarella, low moisture, part-skim",
+        "fdc_id": 329370
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, low moisture, part-skim",
+        "fdc_id": 171244
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, whole milk, low moisture",
+        "fdc_id": 170846
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, low moisture, part-skim, shredded",
+        "fdc_id": 170900
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, mozzarella sticks",
+        "fdc_id": 169011
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lean Pockets, Meatballs & Mozzarella",
+        "fdc_id": 172109
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "T.G.I. FRIDAY'S, fried mozzarella",
+        "fdc_id": 169834
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, fried mozzarella sticks",
+        "fdc_id": 169015
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HOT POCKETS, meatballs & mozzarella stuffed sandwich, frozen",
+        "fdc_id": 172107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese spread, cream cheese base",
+        "fdc_id": 169081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, blue",
+        "fdc_id": 172175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brick",
+        "fdc_id": 172176
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brie",
+        "fdc_id": 172177
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, camembert",
+        "fdc_id": 172178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, caraway",
+        "fdc_id": 173413
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, cheddar",
+        "fdc_id": 328637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheshire",
+        "fdc_id": 173415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, colby",
+        "fdc_id": 173416
+      }
+    ],
+    "query": "mozzarella cheese"
+  }
+}

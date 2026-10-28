@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:22:35+00:00",
+  "request_sha256": "631d9a5b428c7b0bcc8f9c81bdd4ad414109754bd885564312211abb0b86a9b7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Mutton, cooked, roasted (Navajo)",
+        "fdc_id": 167634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, dumpling with mutton (Navajo)",
+        "fdc_id": 168042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, hominy with mutton (Navajo)",
+        "fdc_id": 168043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Stew, mutton, corn, squash (Navajo)",
+        "fdc_id": 168044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortilla, includes plain and from mutton sandwich (Navajo)",
+        "fdc_id": 168041
+      }
+    ],
+    "query": "Mutton"
+  }
+}

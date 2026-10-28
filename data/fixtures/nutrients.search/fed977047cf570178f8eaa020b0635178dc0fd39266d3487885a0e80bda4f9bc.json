@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:43:28+00:00",
+  "request_sha256": "fed977047cf570178f8eaa020b0635178dc0fd39266d3487885a0e80bda4f9bc",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, beech",
+        "fdc_id": 2003603
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, crimini",
+        "fdc_id": 2003601
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, enoki",
+        "fdc_id": 2003600
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, maitake",
+        "fdc_id": 2003602
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, oyster",
+        "fdc_id": 1999627
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, pioppini",
+        "fdc_id": 2003604
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, portabella",
+        "fdc_id": 2003598
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushrooms, shiitake",
+        "fdc_id": 1999628
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, mushroom, canned",
+        "fdc_id": 171170
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, king oyster",
+        "fdc_id": 2003599
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushroom, lion's mane",
+        "fdc_id": 1999626
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, Chanterelle, raw",
+        "fdc_id": 168422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, enoki, raw",
+        "fdc_id": 169382
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, maitake, raw",
+        "fdc_id": 169403
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, morel, raw",
+        "fdc_id": 168423
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, oyster, raw",
+        "fdc_id": 168580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, portabella, grilled",
+        "fdc_id": 169243
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, portabella, raw",
+        "fdc_id": 169255
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, shiitake, dried",
+        "fdc_id": 168436
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, shiitake, raw",
+        "fdc_id": 169242
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushrooms, white button",
+        "fdc_id": 1999629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, microwaved",
+        "fdc_id": 169402
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, raw",
+        "fdc_id": 169251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, mushroom, dry, powder",
+        "fdc_id": 171171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, canned, drained solids",
+        "fdc_id": 169254
+      }
+    ],
+    "query": "cremini mushrooms"
+  }
+}

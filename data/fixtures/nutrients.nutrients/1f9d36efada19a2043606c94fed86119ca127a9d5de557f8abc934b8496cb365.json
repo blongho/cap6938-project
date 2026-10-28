@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:25:19+00:00",
+  "request_sha256": "1f9d36efada19a2043606c94fed86119ca127a9d5de557f8abc934b8496cb365",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Rice flour, brown",
+    "fdc_id": 168898,
+    "per_100g": {
+      "carb_g": "76.48",
+      "fat_g": "2.78",
+      "kcal": "363.0",
+      "protein_g": "7.23"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "158.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:15:11+00:00",
+  "request_sha256": "5d391a5f84e139c483e91897bf87803b3084cc00cd9e70ff623192c725257893",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crackers, multigrain",
+    "fdc_id": 171838,
+    "per_100g": {
+      "carb_g": "67.6",
+      "fat_g": "20.4",
+      "kcal": "482.0",
+      "protein_g": "7.1"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "14.0",
+        "unit": "crackers"
+      }
+    ]
+  }
+}

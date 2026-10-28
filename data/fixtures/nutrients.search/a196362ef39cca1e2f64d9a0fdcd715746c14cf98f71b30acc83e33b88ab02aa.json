@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:50:04+00:00",
+  "request_sha256": "a196362ef39cca1e2f64d9a0fdcd715746c14cf98f71b30acc83e33b88ab02aa",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Spinach, baby",
+        "fdc_id": 1999632
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach souffle",
+        "fdc_id": 170494
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Spinach, mature",
+        "fdc_id": 1999633
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, raw",
+        "fdc_id": 168462
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Arugula, baby, raw",
+        "fdc_id": 2710822
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Carrots, baby, raw",
+        "fdc_id": 2258587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrots, baby, raw",
+        "fdc_id": 168568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Malabar spinach, cooked",
+        "fdc_id": 169400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, spinach, cooked",
+        "fdc_id": 168912
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, spinach, dry",
+        "fdc_id": 168911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cookie, baby, fruit",
+        "fdc_id": 171368
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Squash, zucchini, baby, raw",
+        "fdc_id": 168565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard spinach, (tendergreen), raw",
+        "fdc_id": 168438
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "New Zealand spinach, raw",
+        "fdc_id": 168440
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, NESTLE, BABY RUTH Bar",
+        "fdc_id": 167582
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, vegetables, spinach, creamed, strained",
+        "fdc_id": 170941
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, Baby MUM MUM Rice Biscuits",
+        "fdc_id": 171001
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, spinach, enriched, cooked",
+        "fdc_id": 169734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, spinach, enriched, dry",
+        "fdc_id": 169733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, fresh-refrigerated, spinach, as purchased",
+        "fdc_id": 169729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, fresh-refrigerated, spinach, cooked",
+        "fdc_id": 169730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, cooked, boiled, drained, with salt",
+        "fdc_id": 170531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, barbecue, SWEET BABY RAY'S, original",
+        "fdc_id": 171827
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lima beans, immature seeds, frozen, baby, unprepared",
+        "fdc_id": 169955
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spinach, canned, no salt added, solids and liquids",
+        "fdc_id": 170123
+      }
+    ],
+    "query": "baby spinach"
+  }
+}

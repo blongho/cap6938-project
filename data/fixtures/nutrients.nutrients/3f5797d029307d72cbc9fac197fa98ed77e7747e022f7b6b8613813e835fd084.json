@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:06+00:00",
+  "request_sha256": "3f5797d029307d72cbc9fac197fa98ed77e7747e022f7b6b8613813e835fd084",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beverages, tea, herb, other than chamomile, brewed",
+    "fdc_id": 173232,
+    "per_100g": {
+      "carb_g": "0.2",
+      "fat_g": "0.0",
+      "kcal": "1.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "29.6",
+        "unit": "fl oz"
+      },
+      {
+        "amount": "6.0",
+        "gram_weight": "178.0",
+        "unit": "fl oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "237.0",
+        "unit": "cup (8 fl oz)"
+      }
+    ]
+  }
+}

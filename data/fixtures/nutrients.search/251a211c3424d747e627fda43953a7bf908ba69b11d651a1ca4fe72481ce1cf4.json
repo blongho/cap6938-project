@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:13:32+00:00",
+  "request_sha256": "251a211c3424d747e627fda43953a7bf908ba69b11d651a1ca4fe72481ce1cf4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, chicken",
+        "fdc_id": 173564
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, separable fat, raw",
+        "fdc_id": 171468
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken breast, fat-free, mesquite flavor, sliced",
+        "fdc_id": 172962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken breast, oven-roasted, fat-free, sliced",
+        "fdc_id": 172963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turnover, chicken- or turkey-, and vegetable-filled, reduced fat, frozen",
+        "fdc_id": 169780
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, goose",
+        "fdc_id": 173572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, turkey",
+        "fdc_id": 173571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortilla chips, low fat, baked without fat",
+        "fdc_id": 168859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, beef tallow",
+        "fdc_id": 171400
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Buttermilk, low fat",
+        "fdc_id": 2259792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Animal fat, bacon grease",
+        "fdc_id": 172345
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken spread",
+        "fdc_id": 173858
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, meatless",
+        "fdc_id": 169886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, chicken",
+        "fdc_id": 171624
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, beef, low fat",
+        "fdc_id": 168101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream, fat free",
+        "fdc_id": 172207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream, low fat",
+        "fdc_id": 169079
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, monterey, low fat",
+        "fdc_id": 168098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, muenster, low fat",
+        "fdc_id": 169050
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, provolone, reduced fat",
+        "fdc_id": 172215
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, swiss, low fat",
+        "fdc_id": 168141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, reduced fat",
+        "fdc_id": 171865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, shortbread, reduced fat",
+        "fdc_id": 174087
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, cheese, reduced fat",
+        "fdc_id": 167941
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, wheat, reduced fat",
+        "fdc_id": 167934
+      }
+    ],
+    "query": "Chicken fat"
+  }
+}

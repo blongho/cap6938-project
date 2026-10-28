@@ -1,0 +1,80 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:16:43+00:00",
+  "request_sha256": "a4f0861240df46813ad210e5dbe9851f6b1bcf6ff9ac8412319a10fb4eae62e5",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, domesticated, liver, raw",
+        "fdc_id": 174467
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, duck, ready-to-serve",
+        "fdc_id": 171823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, domesticated, meat and skin, raw",
+        "fdc_id": 172408
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, domesticated, meat only, raw",
+        "fdc_id": 172410
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, wild, meat and skin, raw",
+        "fdc_id": 174468
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, duck, whole, fresh, raw",
+        "fdc_id": 172189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, domesticated, meat and skin, cooked, roasted",
+        "fdc_id": 172409
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, domesticated, meat only, cooked, roasted",
+        "fdc_id": 172411
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, wild, breast, meat only, raw",
+        "fdc_id": 174469
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, scoter, white-winged, meat (Alaska Native)",
+        "fdc_id": 167617
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, young duckling, domesticated, White Pekin, breast, meat and skin, boneless, cooked, roasted",
+        "fdc_id": 171510
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, young duckling, domesticated, White Pekin, leg, meat and skin, bone in, cooked, roasted",
+        "fdc_id": 171112
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, young duckling, domesticated, White Pekin, breast, meat only, boneless, cooked without skin, broiled",
+        "fdc_id": 171511
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Duck, young duckling, domesticated, White Pekin, leg, meat only, bone in, cooked without skin, braised",
+        "fdc_id": 171113
+      }
+    ],
+    "query": "Duck"
+  }
+}

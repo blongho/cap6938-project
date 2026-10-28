@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:39:12+00:00",
+  "request_sha256": "729f743e73f8ec6b2fb7fc1232e011e3689381ea066bb6b151a78d19ba051367",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flaxseed, ground",
+        "fdc_id": 2262075
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, flaxseed",
+        "fdc_id": 169414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, flaxseed, contains added sliced flaxseed",
+        "fdc_id": 171442
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, flaxseed, cold pressed",
+        "fdc_id": 167702
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bison, ground, raw",
+        "fdc_id": 2727571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, ground, raw",
+        "fdc_id": 171116
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Emu, ground, raw",
+        "fdc_id": 172832
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, ground, raw",
+        "fdc_id": 174370
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lamb, ground, raw",
+        "fdc_id": 2727570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ostrich, ground, raw",
+        "fdc_id": 174481
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pork, ground, raw",
+        "fdc_id": 2514745
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, allspice, ground",
+        "fdc_id": 171315
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cinnamon, ground",
+        "fdc_id": 171320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cloves, ground",
+        "fdc_id": 171321
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, ginger, ground",
+        "fdc_id": 170926
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, mace, ground",
+        "fdc_id": 170927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, nutmeg, ground",
+        "fdc_id": 171326
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, sage, ground",
+        "fdc_id": 170935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, savory, ground",
+        "fdc_id": 170936
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, turmeric, ground",
+        "fdc_id": 172231
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, Ground, cooked",
+        "fdc_id": 171506
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, Ground, raw",
+        "fdc_id": 171505
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Veal, ground, raw",
+        "fdc_id": 175290
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Chicken, ground, with additives, raw",
+        "fdc_id": 2514746
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, ground, cooked, broiled",
+        "fdc_id": 172544
+      }
+    ],
+    "query": "ground flaxseed"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:39+00:00",
+  "request_sha256": "332b31cda6e0dabd7cdac8393573ac32f573ed7a3bc19dd9a7ebb604e57dd295",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, balsamic",
+        "fdc_id": 172241
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, cider",
+        "fdc_id": 173469
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, distilled",
+        "fdc_id": 172237
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, red wine",
+        "fdc_id": 172240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, home recipe, vinegar and oil",
+        "fdc_id": 171417
+      }
+    ],
+    "query": "Vinegar"
+  }
+}

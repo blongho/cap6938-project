@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:36:56+00:00",
+  "request_sha256": "bc9981257a53e83293383fb286e1c7d65c3dfc3924ef600cdeca174050a2bf02",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, yellow, whole kernel, frozen, microwaved",
+        "fdc_id": 169217
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with whole kernel corn, solids and liquids",
+        "fdc_id": 168479
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels on cob, unprepared",
+        "fdc_id": 169365
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Corn, sweet, yellow and white kernels,  fresh, raw",
+        "fdc_id": 2710826
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, frozen, kernels on cob, unprepared",
+        "fdc_id": 168400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, whole kernel, drained solids",
+        "fdc_id": 169361
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, canned, whole kernel, drained solids",
+        "fdc_id": 169214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels cut off cob, unprepared",
+        "fdc_id": 168544
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, whole kernel, no salt added, solids and liquids",
+        "fdc_id": 169360
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, whole kernel, regular pack, solids and liquids",
+        "fdc_id": 168541
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels on cob, cooked, boiled, drained, with salt",
+        "fdc_id": 169367
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, frozen, kernels on cob, cooked, boiled, drained, with salt",
+        "fdc_id": 169349
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, apricot kernel",
+        "fdc_id": 171032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels cut off cob, boiled, drained, with salt",
+        "fdc_id": 169364
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels on cob, cooked, boiled, drained, without salt",
+        "fdc_id": 169366
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, frozen, kernels on cob, cooked, boiled, drained, without salt",
+        "fdc_id": 168401
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, frozen, kernels, cut off cob, boiled, drained, with salt",
+        "fdc_id": 169348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels cut off cob, boiled, drained, without salt",
+        "fdc_id": 168545
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, frozen, kernels cut off cob, boiled, drained, without salt",
+        "fdc_id": 168399
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vegetable oil, palm kernel",
+        "fdc_id": 171422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, cottonseed kernels, roasted (glandless)",
+        "fdc_id": 170596
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, safflower seed kernels, dried",
+        "fdc_id": 170558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sunflower seed kernels, dried",
+        "fdc_id": 170562
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Seeds, sunflower seed, kernel, raw",
+        "fdc_id": 2515381
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, watermelon seed kernels, dried",
+        "fdc_id": 169407
+      }
+    ],
+    "query": "corn kernels"
+  }
+}

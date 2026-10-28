@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:11+00:00",
+  "request_sha256": "30259a5c90645d091eb2fa33e3ac759cccd1b5f9b29ac255d534e035c66a38cb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, potato",
+        "fdc_id": 167943
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, potato",
+        "fdc_id": 2261422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato flour",
+        "fdc_id": 168446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato pancakes",
+        "fdc_id": 170092
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, potatoes, toddler",
+        "fdc_id": 173508
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato salad with egg",
+        "fdc_id": 173343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, raw, skin",
+        "fdc_id": 170032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, potato sticks",
+        "fdc_id": 168854
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snack, potato chips, made from dried potatoes, plain",
+        "fdc_id": 168853
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, potato chips, made from dried potatoes (preformed), multigrain",
+        "fdc_id": 174804
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, potato chips, made from dried potatoes, cheese-flavor",
+        "fdc_id": 169678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, potato chips, made from dried potatoes, reduced fat",
+        "fdc_id": 167553
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, hash brown, home-prepared",
+        "fdc_id": 170036
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, potato, mashed",
+        "fdc_id": 170699
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato puffs, frozen, unprepared",
+        "fdc_id": 170047
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato salad, home-prepared",
+        "fdc_id": 169269
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, baked, flesh, with salt",
+        "fdc_id": 170112
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, canned, drained solids",
+        "fdc_id": 170444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, canned, solids and liquids",
+        "fdc_id": 170443
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, flesh and skin, raw",
+        "fdc_id": 170026
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, mashed, ready-to-eat",
+        "fdc_id": 169768
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, o'brien, frozen, prepared",
+        "fdc_id": 170454
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, o'brien, frozen, unprepared",
+        "fdc_id": 170453
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, o'brien, home-prepared",
+        "fdc_id": 170498
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato leaves, raw",
+        "fdc_id": 169303
+      }
+    ],
+    "query": "potatoes"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:04+00:00",
+  "request_sha256": "732c1d5e76c272d7f951fc305bdd43bc8d799ae1997b0578677de3b2b73f5d69",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lime juice, raw",
+        "fdc_id": 168156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lime juice, canned or bottled, unsweetened",
+        "fdc_id": 168157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Limes, raw",
+        "fdc_id": 168155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen novelties, juice type, juice with cream",
+        "fdc_id": 167721
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, BLUE MACHINE",
+        "fdc_id": 168206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, GREEN MACHINE",
+        "fdc_id": 167796
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, MIGHTY MANGO",
+        "fdc_id": 167795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit juice smoothie, NAKED JUICE, strawberry banana",
+        "fdc_id": 168214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen novelties, ice type, lime",
+        "fdc_id": 169638
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Key Lime soy yogurt",
+        "fdc_id": 175229
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Acerola juice, raw",
+        "fdc_id": 171687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple",
+        "fdc_id": 170959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, orange",
+        "fdc_id": 171354
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, pear",
+        "fdc_id": 167718
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blackberry juice, canned",
+        "fdc_id": 173947
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carrot juice, canned",
+        "fdc_id": 170491
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherry juice, tart",
+        "fdc_id": 167807
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry juice, unsweetened",
+        "fdc_id": 168117
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice, raw",
+        "fdc_id": 167747
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pomegranate juice, bottled",
+        "fdc_id": 167787
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prune juice, canned",
+        "fdc_id": 167753
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberry juice concentrate",
+        "fdc_id": 168217
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tangerine juice, raw",
+        "fdc_id": 169925
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, vegetable and fruit juice blend, 100% juice, with added vitamins A, C, E",
+        "fdc_id": 174175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, lemon-lime soda, no caffeine",
+        "fdc_id": 173205
+      }
+    ],
+    "query": "lime juice"
+  }
+}

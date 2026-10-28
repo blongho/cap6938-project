@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:24:15+00:00",
+  "request_sha256": "2133fa827413dfbd0adcdeff2d42d99b4f2743114424f83507c619f4698ccaa6",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pears, raw",
+    "fdc_id": 169118,
+    "per_100g": {
+      "carb_g": "15.23",
+      "fat_g": "0.14",
+      "kcal": "57.0",
+      "protein_g": "0.36"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "178.0",
+        "unit": "medium"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "230.0",
+        "unit": "large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "166.0",
+        "unit": "NLEA serving"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "161.0",
+        "unit": "cup, cubes"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "148.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "140.0",
+        "unit": "cup, slices"
+      }
+    ]
+  }
+}

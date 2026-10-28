@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:44:03+00:00",
+  "request_sha256": "f08f7396f5e30033791c38d3babd370ed8d0a1da8f9b25dee782e31c11aa096c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal",
+        "fdc_id": 172678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal, toasted",
+        "fdc_id": 172679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, with raisins",
+        "fdc_id": 174963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, oatmeal",
+        "fdc_id": 174919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, dry mix",
+        "fdc_id": 174960
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, reduced fat",
+        "fdc_id": 171865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, refrigerated dough",
+        "fdc_id": 174961
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cookies, oatmeal, soft, with raisins",
+        "fdc_id": 333008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Oatmeal",
+        "fdc_id": 175074
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, dry fortified",
+        "fdc_id": 171360
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with bananas, dry",
+        "fdc_id": 171361
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with honey, dry",
+        "fdc_id": 170968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal sandwich, with creme filling",
+        "fdc_id": 171842
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, commercially prepared, regular",
+        "fdc_id": 172725
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, refrigerated dough, baked",
+        "fdc_id": 174962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal Organic, Regular",
+        "fdc_id": 174660
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Iced Oatmeal",
+        "fdc_id": 175072
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Oatmeal Raisin",
+        "fdc_id": 175075
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, prepared with whole milk",
+        "fdc_id": 173531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with applesauce and bananas, strained",
+        "fdc_id": 171362
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, QUAKER, Oatmeal Squares",
+        "fdc_id": 174622
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, QUAKER MultiGrain Oatmeal, dry",
+        "fdc_id": 172972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, commercially prepared, soft-type",
+        "fdc_id": 172726
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, commercially prepared, special dietary",
+        "fdc_id": 172734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Date Filled Oatmeal",
+        "fdc_id": 173246
+      }
+    ],
+    "query": "oatmeal"
+  }
+}

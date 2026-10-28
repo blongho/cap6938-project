@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:08:47+00:00",
+  "request_sha256": "4262b0d1999e30770cf76bedf75257bfe13386e62f477f4f76c9423982c1efb0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Applesauce, canned, sweetened, with salt",
+    "fdc_id": 167773,
+    "per_100g": {
+      "carb_g": "19.91",
+      "fat_g": "0.18",
+      "kcal": "76.0",
+      "protein_g": "0.18"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "255.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

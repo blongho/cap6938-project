@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:00+00:00",
+  "request_sha256": "070bf8bf558d6bbe608e50c0c0a7606c3243c7a07f8d3eedd41eb7655f958fca",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, red, raw",
+        "fdc_id": 2258590
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, green, raw",
+        "fdc_id": 2258588
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, orange, raw",
+        "fdc_id": 2258591
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, yellow, raw",
+        "fdc_id": 2258589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, raw",
+        "fdc_id": 170108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, sauteed",
+        "fdc_id": 168550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, red or cayenne",
+        "fdc_id": 170932
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, raw",
+        "fdc_id": 170106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, freeze-dried",
+        "fdc_id": 169373
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, canned, solids and liquids",
+        "fdc_id": 168546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, frozen, chopped, unprepared",
+        "fdc_id": 168547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Nachos",
+        "fdc_id": 170336
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn with red and green peppers, canned, solids and liquids",
+        "fdc_id": 169218
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, cooked, boiled, drained, with salt",
+        "fdc_id": 170515
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, peppers, hot, chili, mature red, canned",
+        "fdc_id": 171604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Bean Burrito",
+        "fdc_id": 170734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Nachos Supreme",
+        "fdc_id": 170337
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Taco Salad",
+        "fdc_id": 170736
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, cooked, boiled, drained, without salt",
+        "fdc_id": 170110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, frozen, chopped, boiled, drained, with salt",
+        "fdc_id": 168549
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, BURRITO SUPREME with beef",
+        "fdc_id": 170735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, BURRITO SUPREME with chicken",
+        "fdc_id": 170334
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, BURRITO SUPREME with steak",
+        "fdc_id": 170335
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Soft Taco with steak",
+        "fdc_id": 170733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, canned, excluding seeds, solids and liquids",
+        "fdc_id": 170107
+      }
+    ],
+    "query": "red bell pepper"
+  }
+}

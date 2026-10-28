@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:25:39+00:00",
+  "request_sha256": "f341dff0608b4d254a5dbac50f446db92c247458439a2cc032dd66d354a4b010",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Rye flour, dark",
+    "fdc_id": 168885,
+    "per_100g": {
+      "carb_g": "68.63",
+      "fat_g": "2.22",
+      "kcal": "325.0",
+      "protein_g": "15.91"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "128.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

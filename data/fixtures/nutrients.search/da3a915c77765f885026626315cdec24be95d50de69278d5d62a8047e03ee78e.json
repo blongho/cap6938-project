@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:15:31+00:00",
+  "request_sha256": "da3a915c77765f885026626315cdec24be95d50de69278d5d62a8047e03ee78e",
+  "response": {
+    "candidates": [],
+    "query": "Crawfish"
+  }
+}

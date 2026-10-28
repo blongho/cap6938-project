@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:20:31+00:00",
+  "request_sha256": "f537b6e060a30eecffca05d95e3aa8034c59c053ed2af2dbe0b7addd3a8504a0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crustaceans, lobster, northern, raw",
+    "fdc_id": 174208,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.75",
+      "kcal": "77.0",
+      "protein_g": "16.52"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "150.0",
+        "unit": "lobster"
+      }
+    ]
+  }
+}

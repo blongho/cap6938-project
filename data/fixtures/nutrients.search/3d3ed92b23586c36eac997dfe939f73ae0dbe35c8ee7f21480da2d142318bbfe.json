@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:23:23+00:00",
+  "request_sha256": "3d3ed92b23586c36eac997dfe939f73ae0dbe35c8ee7f21480da2d142318bbfe",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Lobster, tail only, frozen, wild caught",
+        "fdc_id": 2747657
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, variety meats and by-products, tail, raw",
+        "fdc_id": 168291
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, variety meats and by-products, tail, cooked, simmered",
+        "fdc_id": 167881
+      }
+    ],
+    "query": "ox tails"
+  }
+}

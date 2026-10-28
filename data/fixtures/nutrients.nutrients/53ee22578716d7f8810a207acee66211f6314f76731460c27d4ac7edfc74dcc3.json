@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:57:14+00:00",
+  "request_sha256": "53ee22578716d7f8810a207acee66211f6314f76731460c27d4ac7edfc74dcc3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Candies, truffles, prepared-from-recipe",
+    "fdc_id": 169580,
+    "per_100g": {
+      "carb_g": "44.88",
+      "fat_g": "33.76",
+      "kcal": "510.0",
+      "protein_g": "6.21"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "612.0",
+        "unit": "recipe yield, recipe makes 49     1 \" x 1\"     pieces"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "12.0",
+        "unit": "piece"
+      }
+    ]
+  }
+}

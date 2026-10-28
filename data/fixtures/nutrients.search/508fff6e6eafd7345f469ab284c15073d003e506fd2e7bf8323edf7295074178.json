@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:30:43+00:00",
+  "request_sha256": "508fff6e6eafd7345f469ab284c15073d003e506fd2e7bf8323edf7295074178",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat bran, crude",
+        "fdc_id": 169722
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, wheat bran, dry mix",
+        "fdc_id": 172770
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, wheat bran, toaster-type with raisins, toasted",
+        "fdc_id": 175046
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, RALSTON Enriched Wheat Bran flakes",
+        "fdc_id": 173002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, wheat and bran, presweetened with nuts and fruits",
+        "fdc_id": 169077
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, SUN COUNTRY, KRETSCHMER Toasted Wheat Bran",
+        "fdc_id": 174635
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, Shredded Wheat n' Bran, spoon-size",
+        "fdc_id": 167715
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, oat bran",
+        "fdc_id": 172666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran",
+        "fdc_id": 172676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rice bran",
+        "fdc_id": 174923
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn bran, crude",
+        "fdc_id": 170289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, oat bran",
+        "fdc_id": 172769
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat bran, cooked",
+        "fdc_id": 168873
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat bran, raw",
+        "fdc_id": 168872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, rice bran",
+        "fdc_id": 171013
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice bran, crude",
+        "fdc_id": 169713
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, dry",
+        "fdc_id": 174626
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran, toasted",
+        "fdc_id": 172677
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rice bran, toasted",
+        "fdc_id": 175044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, oat bran",
+        "fdc_id": 175028
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, Oat Bran, QUAKER, QUAKER/MOTHER'S Oat Bran, prepared with water, salt",
+        "fdc_id": 172978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, prepared with water, no salt",
+        "fdc_id": 174627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, oat bran",
+        "fdc_id": 172682
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, oat bran, toasted",
+        "fdc_id": 172683
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST Bran Flakes",
+        "fdc_id": 173888
+      }
+    ],
+    "query": "Wheat bran"
+  }
+}

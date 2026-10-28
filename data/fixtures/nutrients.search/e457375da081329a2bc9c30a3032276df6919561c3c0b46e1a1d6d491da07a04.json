@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:35+00:00",
+  "request_sha256": "e457375da081329a2bc9c30a3032276df6919561c3c0b46e1a1d6d491da07a04",
+  "response": {
+    "candidates": [],
+    "query": "linguine"
+  }
+}

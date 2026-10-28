@@ -1,0 +1,60 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:18:07+00:00",
+  "request_sha256": "1c3fbc69d746bb5daeda94479b4d530938a0d0504befa56e77275fbb193bd2de",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fat, goose",
+        "fdc_id": 173572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Goose, liver, raw",
+        "fdc_id": 172415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, goose, whole, fresh, raw",
+        "fdc_id": 172190
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Goose, domesticated, meat and skin, raw",
+        "fdc_id": 174470
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Goose, domesticated, meat only, raw",
+        "fdc_id": 172413
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pate, goose liver, smoked, canned",
+        "fdc_id": 172929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Goose, domesticated, meat and skin, cooked, roasted",
+        "fdc_id": 172412
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Goose, domesticated, meat only, cooked, roasted",
+        "fdc_id": 172414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Canada Goose, breast meat only, skinless, raw",
+        "fdc_id": 173634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pate de foie gras, canned (goose liver pate), smoked",
+        "fdc_id": 171100
+      }
+    ],
+    "query": "Goose"
+  }
+}

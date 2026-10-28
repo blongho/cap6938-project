@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:36+00:00",
+  "request_sha256": "5ef26b9742cfdc944328f0e928de778ea8d73c1e5dc593c677fc42bd629fac64",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Beef, tenderloin steak, raw",
+        "fdc_id": 2727573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CRACKER BARREL, steak fries",
+        "fdc_id": 167669
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, top sirloin steak",
+        "fdc_id": 167673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salisbury steak with gravy, frozen",
+        "fdc_id": 168965
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, steak, tomato based",
+        "fdc_id": 171825
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beef, top sirloin steak, raw",
+        "fdc_id": 2727574
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CRACKER BARREL, grilled sirloin steak",
+        "fdc_id": 167670
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, sirloin steak",
+        "fdc_id": 169016
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, BURRITO SUPREME with steak",
+        "fdc_id": 170335
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Soft Taco with steak",
+        "fdc_id": 170733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, 9 oz house sirloin steak",
+        "fdc_id": 169831
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beef, flank, steak, boneless, choice, raw",
+        "fdc_id": 2646175
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beef, ribeye, steak, boneless, choice, raw",
+        "fdc_id": 2646172
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beef, short loin (NY strip steak), raw",
+        "fdc_id": 2727572
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HUNGRY MAN, Salisbury Steak With Gravy, frozen, unprepared",
+        "fdc_id": 169782
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "T.G.I. FRIDAY'S, classic sirloin steak (10 oz)",
+        "fdc_id": 169014
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BANQUET, Salisbury Steak With Gravy, family size, frozen, unprepared",
+        "fdc_id": 169783
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, grass-fed, strip steaks, lean only, raw",
+        "fdc_id": 169429
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, bagel, with breakfast steak, egg, cheese, and condiments",
+        "fdc_id": 173323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, ham, steak, boneless, extra lean, unheated",
+        "fdc_id": 167874
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, Leg Cap Steak, boneless, separable lean and fat, raw",
+        "fdc_id": 169186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, sandwich steaks, flaked, chopped, formed and thinly sliced, raw",
+        "fdc_id": 170600
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buffalo, free range, top round steak, cooked (Shoshone Bannock)",
+        "fdc_id": 167651
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buffalo, free range, top round steak, raw (Shoshone Bannock)",
+        "fdc_id": 167649
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, french fried, steak cut, salt not added in processing, frozen, unprepared",
+        "fdc_id": 168947
+      }
+    ],
+    "query": "steak"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:22:15+00:00",
+  "request_sha256": "2d86206603960893bd35b4432cbc66b1c3f5b26d9372051a4b1457475e5cfcdf",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Molasses",
+    "fdc_id": 168820,
+    "per_100g": {
+      "carb_g": "74.73",
+      "fat_g": "0.1",
+      "kcal": "290.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "serving 1 tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "337.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

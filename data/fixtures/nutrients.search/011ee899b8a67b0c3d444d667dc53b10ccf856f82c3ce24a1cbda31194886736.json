@@ -1,0 +1,80 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:46:23+00:00",
+  "request_sha256": "011ee899b8a67b0c3d444d667dc53b10ccf856f82c3ce24a1cbda31194886736",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pecans",
+        "fdc_id": 170182
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, pecans, halves, raw",
+        "fdc_id": 2346395
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, pecan, commercially prepared",
+        "fdc_id": 175021
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, shortbread, commercially prepared, pecan",
+        "fdc_id": 174968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, pecan, prepared from recipe",
+        "fdc_id": 172786
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pecans, dry roasted, with salt added",
+        "fdc_id": 169424
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pecans, oil roasted, with salt added",
+        "fdc_id": 169425
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, BREYERS, No Sugar Added, Butter Pecan",
+        "fdc_id": 170262
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pecans, dry roasted, without salt added",
+        "fdc_id": 170183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pecans, oil roasted, without salt added",
+        "fdc_id": 170589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST SELECTS Maple Pecan Crunch",
+        "fdc_id": 174653
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, GREAT GRAINS Crunchy Pecan Cereal",
+        "fdc_id": 169862
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, GREAT GRAINS, Raisin, Date & Pecan",
+        "fdc_id": 169041
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, HONEY BUNCHES OF OATS, pecan bunches",
+        "fdc_id": 174663
+      }
+    ],
+    "query": "Pecan"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:42+00:00",
+  "request_sha256": "8feb57e931e7200668b1daf49b488bd809b888458411af55dcccec189ab5afc2",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mollusks, oyster, eastern, wild, raw",
+    "fdc_id": 171978,
+    "per_100g": {
+      "carb_g": "2.72",
+      "fat_g": "1.71",
+      "kcal": "51.0",
+      "protein_g": "5.71"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "248.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "6.0",
+        "gram_weight": "84.0",
+        "unit": "medium"
+      }
+    ]
+  }
+}

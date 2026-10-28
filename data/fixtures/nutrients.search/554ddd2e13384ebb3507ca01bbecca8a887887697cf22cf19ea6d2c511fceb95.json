@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:36:24+00:00",
+  "request_sha256": "554ddd2e13384ebb3507ca01bbecca8a887887697cf22cf19ea6d2c511fceb95",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened",
+        "fdc_id": 169593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened, HERSHEY'S European Style Cocoa",
+        "fdc_id": 168774
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened, processed with alkali",
+        "fdc_id": 169594
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blackberries, frozen, unsweetened",
+        "fdc_id": 171710
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Boysenberries, frozen, unsweetened",
+        "fdc_id": 171713
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, carob, unsweetened",
+        "fdc_id": 167973
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry juice, unsweetened",
+        "fdc_id": 168117
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nance, frozen, unsweetened",
+        "fdc_id": 167789
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Unsweetened, soymilk",
+        "fdc_id": 175223
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, cocoa butter",
+        "fdc_id": 171421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa mix, NESTLE, Rich Chocolate Hot Cocoa Mix",
+        "fdc_id": 171887
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baking chocolate, unsweetened, liquid",
+        "fdc_id": 167567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Baking chocolate, unsweetened, squares",
+        "fdc_id": 167568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, rice milk, unsweetened",
+        "fdc_id": 171942
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Desserts, rennin, tablets, unsweetened",
+        "fdc_id": 168794
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gelatins, dry powder, unsweetened",
+        "fdc_id": 169599
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Orange juice, canned, unsweetened",
+        "fdc_id": 169099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pectin, unsweetened, dry mix",
+        "fdc_id": 168821
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, frozen, red, unsweetened",
+        "fdc_id": 168209
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, powder",
+        "fdc_id": 174122
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, NESTLE, Hot Cocoa Mix Rich Chocolate With Marshmallows",
+        "fdc_id": 174124
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Almond milk, unsweetened, plain, refrigerated",
+        "fdc_id": 2257045
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Applesauce, unsweetened, with added vitamin C",
+        "fdc_id": 2346414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, decaffeinated, unsweetened",
+        "fdc_id": 174872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, unsweetened",
+        "fdc_id": 175088
+      }
+    ],
+    "query": "unsweetened cocoa"
+  }
+}

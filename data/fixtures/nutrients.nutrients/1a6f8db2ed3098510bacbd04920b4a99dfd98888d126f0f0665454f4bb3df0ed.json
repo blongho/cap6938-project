@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:58+00:00",
+  "request_sha256": "1a6f8db2ed3098510bacbd04920b4a99dfd98888d126f0f0665454f4bb3df0ed",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Alcoholic beverage, wine, table, white, Chardonnay",
+    "fdc_id": 174110,
+    "per_100g": {
+      "carb_g": "2.16",
+      "fat_g": "0.0",
+      "kcal": "84.0",
+      "protein_g": "0.07"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "29.3",
+        "unit": "fl oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "147.0",
+        "unit": "serving 5 fl oz"
+      }
+    ]
+  }
+}

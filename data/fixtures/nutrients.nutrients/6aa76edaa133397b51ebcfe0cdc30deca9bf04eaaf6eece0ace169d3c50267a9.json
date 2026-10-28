@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:30:47+00:00",
+  "request_sha256": "6aa76edaa133397b51ebcfe0cdc30deca9bf04eaaf6eece0ace169d3c50267a9",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Wheat bran, crude",
+    "fdc_id": 169722,
+    "per_100g": {
+      "carb_g": "64.51",
+      "fat_g": "4.25",
+      "kcal": "216.0",
+      "protein_g": "15.55"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "58.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

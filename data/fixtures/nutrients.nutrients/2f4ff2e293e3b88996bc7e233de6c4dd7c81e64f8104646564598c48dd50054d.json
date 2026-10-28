@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:20:55+00:00",
+  "request_sha256": "2f4ff2e293e3b88996bc7e233de6c4dd7c81e64f8104646564598c48dd50054d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Meat extender",
+    "fdc_id": 174268,
+    "per_100g": {
+      "carb_g": "34.71",
+      "fat_g": "2.97",
+      "kcal": "311.0",
+      "protein_g": "41.71"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "88.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

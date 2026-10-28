@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:15:07+00:00",
+  "request_sha256": "1c27963e4a3bb60405f562270b99cfee5b5badc4d50dd2fdd9835e9aaecdbb68",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crackers, milk",
+    "fdc_id": 174980,
+    "per_100g": {
+      "carb_g": "71.73",
+      "fat_g": "13.77",
+      "kcal": "446.0",
+      "protein_g": "7.6"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "11.0",
+        "unit": "cracker"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "14.2",
+        "unit": "oz"
+      }
+    ]
+  }
+}

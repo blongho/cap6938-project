@@ -1,0 +1,48 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:28:23+00:00",
+  "request_sha256": "d81721ab815df6e2b5caa93bb83b94de8df33ba7dc8e537ee8651d46cef3762f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, swiss",
+    "fdc_id": 171251,
+    "per_100g": {
+      "carb_g": "1.44",
+      "fat_g": "30.99",
+      "kcal": "393.0",
+      "protein_g": "26.96"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "244.0",
+        "unit": "cup, melted"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "108.0",
+        "unit": "cup, shredded"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "cubic inch"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "132.0",
+        "unit": "cup, diced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.0",
+        "unit": "slice (1 oz)"
+      }
+    ]
+  }
+}

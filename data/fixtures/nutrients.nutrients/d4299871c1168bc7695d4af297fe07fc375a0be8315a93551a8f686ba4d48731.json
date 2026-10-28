@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:57:26+00:00",
+  "request_sha256": "d4299871c1168bc7695d4af297fe07fc375a0be8315a93551a8f686ba4d48731",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Yeast extract spread",
+    "fdc_id": 167717,
+    "per_100g": {
+      "carb_g": "20.42",
+      "fat_g": "0.9",
+      "kcal": "185.0",
+      "protein_g": "23.88"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

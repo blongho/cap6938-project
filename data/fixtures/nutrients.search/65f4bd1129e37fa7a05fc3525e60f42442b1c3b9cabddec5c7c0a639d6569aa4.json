@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:11:43+00:00",
+  "request_sha256": "65f4bd1129e37fa7a05fc3525e60f42442b1c3b9cabddec5c7c0a639d6569aa4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Buttermilk, low fat",
+        "fdc_id": 2259792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, dried",
+        "fdc_id": 171274
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, fluid, whole",
+        "fdc_id": 172225
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, buttermilk, lite",
+        "fdc_id": 169895
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, dry mix",
+        "fdc_id": 174902
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, frozen, baked",
+        "fdc_id": 172667
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, fluid, cultured, lowfat",
+        "fdc_id": 170874
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, buttermilk, prepared from recipe",
+        "fdc_id": 175047
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Waffles, buttermilk, frozen, ready-to-heat",
+        "fdc_id": 167516
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, dry mix, prepared",
+        "fdc_id": 174903
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, prepared from recipe",
+        "fdc_id": 172670
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, fluid, cultured, reduced fat",
+        "fdc_id": 167697
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury Grands, Buttermilk Biscuits, refrigerated dough",
+        "fdc_id": 167921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Waffle, buttermilk, frozen, ready-to-heat, microwaved",
+        "fdc_id": 167518
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Waffle, buttermilk, frozen, ready-to-heat, toasted",
+        "fdc_id": 167517
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, refrigerated dough, higher fat",
+        "fdc_id": 172668
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, refrigerated dough, lower fat",
+        "fdc_id": 174904
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes plain, frozen, ready-to-heat (includes buttermilk)",
+        "fdc_id": 172771
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, plain, dry mix, complete (includes buttermilk)",
+        "fdc_id": 172772
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, plain, dry mix, incomplete (includes buttermilk)",
+        "fdc_id": 175007
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Buttermilk Biscuits, Artificial Flavor, refrigerated dough",
+        "fdc_id": 173259
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, refrigerated dough, higher fat, baked",
+        "fdc_id": 172669
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, plain or buttermilk, refrigerated dough, lower fat, baked",
+        "fdc_id": 174905
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, plain, frozen, ready-to-heat, microwave (includes buttermilk)",
+        "fdc_id": 167926
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Creamy dressing, made with sour cream and/or buttermilk and oil, reduced calorie",
+        "fdc_id": 167684
+      }
+    ],
+    "query": "Buttermilk"
+  }
+}

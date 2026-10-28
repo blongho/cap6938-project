@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:27+00:00",
+  "request_sha256": "db72a7f2284378b95cd1933849c0409f307b08cf2f73429bf2cc92ea0299ab20",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, brewed, chamomile",
+        "fdc_id": 174156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with herbs and cheese",
+        "fdc_id": 170057
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, other than chamomile, brewed",
+        "fdc_id": 173232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tea, tundra, herb and laborador combination (Alaska Native)",
+        "fdc_id": 167620
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sweet chocolate",
+        "fdc_id": 167977
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherries, sweet, raw",
+        "fdc_id": 171719
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Onions, sweet, raw",
+        "fdc_id": 170008
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickle relish, sweet",
+        "fdc_id": 168561
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, sweet",
+        "fdc_id": 174107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cheese",
+        "fdc_id": 175033
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, sweet, dried",
+        "fdc_id": 171283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, sweet, fluid",
+        "fdc_id": 171282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, raw",
+        "fdc_id": 168538
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, raw",
+        "fdc_id": 169998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, green, raw",
+        "fdc_id": 170427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, green, sauteed",
+        "fdc_id": 170024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, raw",
+        "fdc_id": 170108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, sauteed",
+        "fdc_id": 168550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, yellow, raw",
+        "fdc_id": 169383
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, sweet and sour",
+        "fdc_id": 169875
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Italian, sweet, links",
+        "fdc_id": 172952
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato leaves, raw",
+        "fdc_id": 169303
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet potato, canned, mashed",
+        "fdc_id": 169305
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sweet chocolate coated fondant",
+        "fdc_id": 167978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, wine, dessert, sweet",
+        "fdc_id": 173176
+      }
+    ],
+    "query": "sweet herbs"
+  }
+}

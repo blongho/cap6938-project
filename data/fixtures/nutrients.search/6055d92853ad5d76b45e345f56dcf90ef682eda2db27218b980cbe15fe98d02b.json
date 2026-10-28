@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:53:00+00:00",
+  "request_sha256": "6055d92853ad5d76b45e345f56dcf90ef682eda2db27218b980cbe15fe98d02b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, plain, nonfat",
+        "fdc_id": 2647437
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plain soy yogurt",
+        "fdc_id": 175227
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, plain, lowfat",
+        "fdc_id": 170903
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, plain, nonfat",
+        "fdc_id": 330137
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, low fat",
+        "fdc_id": 170886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, skim milk",
+        "fdc_id": 170887
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, plain, whole milk",
+        "fdc_id": 2259793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, whole milk",
+        "fdc_id": 171284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, plain, CHOBANI",
+        "fdc_id": 171312
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, plain, whole milk",
+        "fdc_id": 2259794
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, plain, whole milk",
+        "fdc_id": 171304
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, whole, plain, CHOBANI",
+        "fdc_id": 171309
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Croutons, plain",
+        "fdc_id": 172751
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 170894
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, sticks, plain",
+        "fdc_id": 174929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, halavah, plain",
+        "fdc_id": 167996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, plain",
+        "fdc_id": 172740
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Hotcakes (plain)",
+        "fdc_id": 173299
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plain, soymilk",
+        "fdc_id": 175218
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, melba toast, plain",
+        "fdc_id": 174977
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rye, wafers, plain",
+        "fdc_id": 172744
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Focaccia, Italian flatbread, plain",
+        "fdc_id": 167945
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Kefir, lowfat, plain, LIFEWAY",
+        "fdc_id": 170904
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pancakes, plain, reduced fat",
+        "fdc_id": 174086
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, hamburger or hotdog, plain",
+        "fdc_id": 172796
+      }
+    ],
+    "query": "plain yogurt"
+  }
+}

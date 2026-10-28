@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:29:55+00:00",
+  "request_sha256": "3df221dc48bb187c9902d30966022ad91487a2aff45a64c4790f39752f1f4783",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Game meat, deer, ground, raw",
+    "fdc_id": 172602,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "7.13",
+      "kcal": "157.0",
+      "protein_g": "21.78"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "85.0",
+        "unit": "patty (cooked from 4 oz raw)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

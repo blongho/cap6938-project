@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:26:35+00:00",
+  "request_sha256": "8ddd6eca4a5609669d8ad4f2fd9f707e581b3c5e051510b6957ba1f7b0480dd8",
+  "response": {
+    "candidates": [],
+    "query": "pale sherry"
+  }
+}

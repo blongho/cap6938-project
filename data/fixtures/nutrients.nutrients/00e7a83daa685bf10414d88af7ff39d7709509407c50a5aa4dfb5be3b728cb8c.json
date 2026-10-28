@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:55+00:00",
+  "request_sha256": "00e7a83daa685bf10414d88af7ff39d7709509407c50a5aa4dfb5be3b728cb8c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "SILK Chocolate, soymilk",
+    "fdc_id": 173770,
+    "per_100g": {
+      "carb_g": "9.47",
+      "fat_g": "1.44",
+      "kcal": "58.0",
+      "protein_g": "2.06"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "243.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

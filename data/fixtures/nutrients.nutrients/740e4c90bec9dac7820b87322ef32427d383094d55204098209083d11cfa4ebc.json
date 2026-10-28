@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:57:30+00:00",
+  "request_sha256": "740e4c90bec9dac7820b87322ef32427d383094d55204098209083d11cfa4ebc",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Leavening agents, yeast, baker's, compressed",
+    "fdc_id": 175042,
+    "per_100g": {
+      "carb_g": "18.1",
+      "fat_g": "1.9",
+      "kcal": "105.0",
+      "protein_g": "8.4"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "17.0",
+        "unit": "cake (0.6 oz)"
+      }
+    ]
+  }
+}

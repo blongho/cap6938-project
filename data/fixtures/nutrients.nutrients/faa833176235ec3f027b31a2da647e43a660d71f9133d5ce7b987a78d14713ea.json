@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:57:06+00:00",
+  "request_sha256": "faa833176235ec3f027b31a2da647e43a660d71f9133d5ce7b987a78d14713ea",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lamb, New Zealand, imported, sweetbread, raw",
+    "fdc_id": 174446,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "3.16",
+      "kcal": "72.0",
+      "protein_g": "11.0"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

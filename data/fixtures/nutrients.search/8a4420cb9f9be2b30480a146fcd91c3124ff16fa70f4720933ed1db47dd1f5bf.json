@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:44:16+00:00",
+  "request_sha256": "8a4420cb9f9be2b30480a146fcd91c3124ff16fa70f4720933ed1db47dd1f5bf",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Quick Oats, Dry",
+        "fdc_id": 172989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Quick Oats with Iron, Dry",
+        "fdc_id": 174640
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, regular and quick, not fortified, dry",
+        "fdc_id": 173904
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, regular and quick and instant, unenriched, cooked with water (includes boiling and microwaving), with salt",
+        "fdc_id": 171675
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+        "fdc_id": 173905
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, oat",
+        "fdc_id": 173576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, hominy grits, white, quick, dry",
+        "fdc_id": 174629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, oat bran",
+        "fdc_id": 172666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran",
+        "fdc_id": 172676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, oat bran",
+        "fdc_id": 172769
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat bran, cooked",
+        "fdc_id": 168873
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat bran, raw",
+        "fdc_id": 168872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, corn grits, white, regular and quick, enriched, dry",
+        "fdc_id": 171654
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, corn grits, yellow, regular and quick, unenriched, dry",
+        "fdc_id": 171670
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, dry",
+        "fdc_id": 174626
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran, toasted",
+        "fdc_id": 172677
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, oat, whole grain",
+        "fdc_id": 2261421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat flour, partially debranned",
+        "fdc_id": 169741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, oat bran",
+        "fdc_id": 175028
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, Oat Bran, QUAKER, QUAKER/MOTHER'S Oat Bran, prepared with water, salt",
+        "fdc_id": 172978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, prepared with water, no salt",
+        "fdc_id": 174627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, corn grits, white, regular and quick, enriched, cooked with water, with salt",
+        "fdc_id": 171671
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, corn grits, yellow, regular, quick, enriched, cooked with water, with salt",
+        "fdc_id": 171673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, oat bran",
+        "fdc_id": 172682
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oat milk, unsweetened, plain, refrigerated",
+        "fdc_id": 2257046
+      }
+    ],
+    "query": "quick oats"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:26:51+00:00",
+  "request_sha256": "90175e6806f469256ec83067e1a36ccf4783d2a041242ef0e8f10b394d585558",
+  "response": {
+    "candidates": [],
+    "query": "marsala"
+  }
+}

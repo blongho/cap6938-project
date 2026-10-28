@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:12+00:00",
+  "request_sha256": "166ba9fcb7c7df2cce448972e0a92c5dc394cb52d6d5e7af160b95f69ac19085",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black, mature seeds, raw",
+        "fdc_id": 173734
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Black (0% moisture)",
+        "fdc_id": 747444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, black bean soup",
+        "fdc_id": 168068
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, black bean, canned, condensed",
+        "fdc_id": 171141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black turtle, mature seeds, canned",
+        "fdc_id": 175188
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black turtle, mature seeds, raw",
+        "fdc_id": 175186
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, black, canned, sodium added, drained and rinsed",
+        "fdc_id": 2644285
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black, mature seeds, canned, low sodium",
+        "fdc_id": 175238
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175237
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black turtle, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175239
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 173735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, black bean, canned, prepared with equal volume water",
+        "fdc_id": 172903
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black turtle, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 175187
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, Arroz con frijoles negros (rice and black beans)",
+        "fdc_id": 168064
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, black",
+        "fdc_id": 170931
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, liquid from stewed kidney beans",
+        "fdc_id": 169885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, european black, raw",
+        "fdc_id": 173963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, walnuts, black, dried",
+        "fdc_id": 170186
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Plum, black, with skin, raw",
+        "fdc_id": 2710837
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Rice, black, unenriched, raw",
+        "fdc_id": 2710825
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, cannellini, dry",
+        "fdc_id": 2644281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chili with beans, canned",
+        "fdc_id": 175207
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "ON THE BORDER, refried beans",
+        "fdc_id": 169032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yardlong bean, raw",
+        "fdc_id": 169222
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bear, black, meat (Alaska Native)",
+        "fdc_id": 169793
+      }
+    ],
+    "query": "black bean"
+  }
+}

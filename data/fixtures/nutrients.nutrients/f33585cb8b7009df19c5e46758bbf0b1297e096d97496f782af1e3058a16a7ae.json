@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:55+00:00",
+  "request_sha256": "f33585cb8b7009df19c5e46758bbf0b1297e096d97496f782af1e3058a16a7ae",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Crustaceans, crab, queen, raw",
+    "fdc_id": 171969,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "1.18",
+      "kcal": "90.0",
+      "protein_g": "18.5"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

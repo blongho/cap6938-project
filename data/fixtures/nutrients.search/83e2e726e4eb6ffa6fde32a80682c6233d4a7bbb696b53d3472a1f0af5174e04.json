@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:30:07+00:00",
+  "request_sha256": "83e2e726e4eb6ffa6fde32a80682c6233d4a7bbb696b53d3472a1f0af5174e04",
+  "response": {
+    "candidates": [],
+    "query": "Vinaigrette"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:12:32+00:00",
+  "request_sha256": "5ed2b0a92d64582cf19fb3aa2a38829c391f9b3c101af81daba2e2ed05a750fb",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cheese, caraway",
+    "fdc_id": 173413,
+    "per_100g": {
+      "carb_g": "3.06",
+      "fat_g": "29.2",
+      "kcal": "376.0",
+      "protein_g": "25.18"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

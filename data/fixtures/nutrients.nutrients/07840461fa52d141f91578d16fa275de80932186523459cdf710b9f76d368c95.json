@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:47+00:00",
+  "request_sha256": "07840461fa52d141f91578d16fa275de80932186523459cdf710b9f76d368c95",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peppers, hot chili, green, raw",
+    "fdc_id": 170497,
+    "per_100g": {
+      "carb_g": "9.46",
+      "fat_g": "0.2",
+      "kcal": "40.0",
+      "protein_g": "2.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "45.0",
+        "unit": "pepper"
+      },
+      {
+        "amount": "0.5",
+        "gram_weight": "75.0",
+        "unit": "cup, chopped or diced"
+      }
+    ]
+  }
+}

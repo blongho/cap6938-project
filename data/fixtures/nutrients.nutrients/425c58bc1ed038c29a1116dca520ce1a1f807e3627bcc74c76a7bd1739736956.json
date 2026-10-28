@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:50+00:00",
+  "request_sha256": "425c58bc1ed038c29a1116dca520ce1a1f807e3627bcc74c76a7bd1739736956",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, flatfish (flounder and sole species), raw",
+    "fdc_id": 174196,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "1.93",
+      "kcal": "70.0",
+      "protein_g": "12.41"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "163.0",
+        "unit": "fillet"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz, boneless"
+      },
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

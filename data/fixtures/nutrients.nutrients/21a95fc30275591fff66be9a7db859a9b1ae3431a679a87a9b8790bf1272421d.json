@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:41+00:00",
+  "request_sha256": "21a95fc30275591fff66be9a7db859a9b1ae3431a679a87a9b8790bf1272421d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Lemon peel, raw",
+    "fdc_id": 167749,
+    "per_100g": {
+      "carb_g": "16.0",
+      "fat_g": "0.3",
+      "kcal": "47.0",
+      "protein_g": "1.5"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "2.0",
+        "unit": "tsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "6.0",
+        "unit": "tbsp"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:43+00:00",
+  "request_sha256": "149695771af482f45116e2eb44465e420f987d0370d8d0ded41a4578c9fd6589",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, balsamic",
+        "fdc_id": 172241
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, cider",
+        "fdc_id": 173469
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, distilled",
+        "fdc_id": 172237
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, red wine",
+        "fdc_id": 172240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, home recipe, vinegar and oil",
+        "fdc_id": 171417
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, white, commercial",
+        "fdc_id": 2758993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, white chocolate",
+        "fdc_id": 167571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cornmeal, white (Navajo)",
+        "fdc_id": 168038
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hominy, canned, white",
+        "fdc_id": 169701
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mushrooms, white button",
+        "fdc_id": 1999629
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, microwaved",
+        "fdc_id": 169402
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, white, raw",
+        "fdc_id": 169251
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, white, raw",
+        "fdc_id": 1104962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, white",
+        "fdc_id": 170933
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, hard white",
+        "fdc_id": 169719
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat, soft white",
+        "fdc_id": 169720
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Martha White Foods, Martha White's Buttermilk Biscuit Mix, dry",
+        "fdc_id": 175081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, whole grain white",
+        "fdc_id": 174092
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, white, enriched",
+        "fdc_id": 174915
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pita, white, unenriched",
+        "fdc_id": 172816
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, white",
+        "fdc_id": 174922
+      }
+    ],
+    "query": "white vinegar"
+  }
+}

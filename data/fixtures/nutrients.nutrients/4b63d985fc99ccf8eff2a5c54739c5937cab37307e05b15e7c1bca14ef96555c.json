@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:29:39+00:00",
+  "request_sha256": "4b63d985fc99ccf8eff2a5c54739c5937cab37307e05b15e7c1bca14ef96555c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Veal, external fat only, raw",
+    "fdc_id": 174882,
+    "per_100g": {
+      "carb_g": "0.89",
+      "fat_g": "51.6",
+      "kcal": "503.0",
+      "protein_g": "8.85"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

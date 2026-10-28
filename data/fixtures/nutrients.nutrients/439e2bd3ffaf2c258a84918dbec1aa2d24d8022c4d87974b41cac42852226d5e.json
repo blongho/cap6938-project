@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:43+00:00",
+  "request_sha256": "439e2bd3ffaf2c258a84918dbec1aa2d24d8022c4d87974b41cac42852226d5e",
+  "response": {
+    "data_type": "Foundation",
+    "description": "Beef, tenderloin steak, raw",
+    "fdc_id": 2727573,
+    "per_100g": {
+      "carb_g": "0.18025",
+      "fat_g": "6.456",
+      "kcal": "149.001",
+      "protein_g": "21.09375"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "114.0",
+        "unit": "RACC"
+      }
+    ]
+  }
+}

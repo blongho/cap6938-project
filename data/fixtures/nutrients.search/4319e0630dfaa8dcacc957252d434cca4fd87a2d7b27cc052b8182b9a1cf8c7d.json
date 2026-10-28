@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:48+00:00",
+  "request_sha256": "4319e0630dfaa8dcacc957252d434cca4fd87a2d7b27cc052b8182b9a1cf8c7d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Buttermilk, low fat",
+        "fdc_id": 2259792
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, beef, low fat",
+        "fdc_id": 168101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream, low fat",
+        "fdc_id": 169079
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, monterey, low fat",
+        "fdc_id": 168098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, muenster, low fat",
+        "fdc_id": 169050
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, swiss, low fat",
+        "fdc_id": 168141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, beef, low fat",
+        "fdc_id": 167696
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peanut flour, low fat",
+        "fdc_id": 172435
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy flour, low-fat",
+        "fdc_id": 172444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tart, breakfast, low fat",
+        "fdc_id": 175069
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, low fat",
+        "fdc_id": 170886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, vanilla, low fat.",
+        "fdc_id": 170888
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortilla chips, low fat, baked without fat",
+        "fdc_id": 168859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cornbread, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 174910
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 174927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "French toast, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 174998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, blueberry, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 172768
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, corn, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 175005
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, plain, prepared from recipe, made with low fat (2%) milk",
+        "fdc_id": 172764
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, canned, prepared with equal volume low fat (2%) milk",
+        "fdc_id": 174546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, beef and pork, low fat",
+        "fdc_id": 167685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, low fat, cheddar or colby",
+        "fdc_id": 173439
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, meat and poultry, low fat",
+        "fdc_id": 169866
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Popcorn, microwave, low fat and sodium",
+        "fdc_id": 168139
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame flour, low-fat",
+        "fdc_id": 170560
+      }
+    ],
+    "query": "low-fat milk"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:51+00:00",
+  "request_sha256": "d3e88ec38b31e2a2d44c972ee5285d06c8a9b22fcbd8d7771ec2ad7a06c59e3e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Dulce de Leche",
+        "fdc_id": 173461
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, port de salut",
+        "fdc_id": 170849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pastry, Pastelitos de Guava (guava pastries)",
+        "fdc_id": 167528
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, creme de menthe, 72 proof",
+        "fdc_id": 173168
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Flor de Mayo (0% moisture)",
+        "fdc_id": 747432
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, brewed, chamomile",
+        "fdc_id": 174156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pound cake type, pan de torta salvadoran",
+        "fdc_id": 167527
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn flour, whole-grain, blue (harina de maiz morado)",
+        "fdc_id": 168921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pate de foie gras, canned (goose liver pate), smoked",
+        "fdc_id": 171100
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with herbs and cheese",
+        "fdc_id": 170057
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, herb, other than chamomile, brewed",
+        "fdc_id": 173232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tea, tundra, herb and laborador combination (Alaska Native)",
+        "fdc_id": 167620
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, gluten-free, rice flour and rice bran extract, cooked, DE BOLES",
+        "fdc_id": 173264
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pan Dulce, La Ricura, Salpora de Arroz con Azucar, cookie-like, contains wheat flour and rice flour",
+        "fdc_id": 167938
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plantains, green, fried",
+        "fdc_id": 168199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Basil, fresh",
+        "fdc_id": 172232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Capers, canned",
+        "fdc_id": 172238
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dill weed, fresh",
+        "fdc_id": 172233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Horseradish, prepared",
+        "fdc_id": 173472
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": 326698
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": 172234
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppermint, fresh",
+        "fdc_id": 173474
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rosemary, fresh",
+        "fdc_id": 173473
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salt, table",
+        "fdc_id": 173468
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Salt, table, iodized",
+        "fdc_id": 746775
+      }
+    ],
+    "query": "herbes de provence"
+  }
+}

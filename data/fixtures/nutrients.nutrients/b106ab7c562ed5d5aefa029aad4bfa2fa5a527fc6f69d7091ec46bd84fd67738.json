@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:08:55+00:00",
+  "request_sha256": "b106ab7c562ed5d5aefa029aad4bfa2fa5a527fc6f69d7091ec46bd84fd67738",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Arrowroot, raw",
+    "fdc_id": 168490,
+    "per_100g": {
+      "carb_g": "13.39",
+      "fat_g": "0.2",
+      "kcal": "65.0",
+      "protein_g": "4.24"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "120.0",
+        "unit": "cup, sliced"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "33.0",
+        "unit": "root"
+      }
+    ]
+  }
+}

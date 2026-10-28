@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:23+00:00",
+  "request_sha256": "5bcec20ea6f449fbd0367343d668439736307885c8854f1314264820f03c974a",
+  "response": {
+    "candidates": [],
+    "query": "bouquet garni"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:40:47+00:00",
+  "request_sha256": "f5e6d0022b2651ce71982ad54934e974053904589bdf8b1dbf84f494705ac23a",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, halibut, Greenland, raw",
+        "fdc_id": 171965
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Halibut, frozen, wild caught",
+        "fdc_id": 2747656
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, halibut, Atlantic and Pacific, raw",
+        "fdc_id": 174200
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, halibut, cooked, with skin (Alaska Native)",
+        "fdc_id": 169812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, halibut, greenland, cooked, dry heat",
+        "fdc_id": 174232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, halibut, raw, with skin (Alaska Native)",
+        "fdc_id": 167638
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, halibut, Atlantic and Pacific, cooked, dry heat",
+        "fdc_id": 174201
+      }
+    ],
+    "query": "Halibut"
+  }
+}

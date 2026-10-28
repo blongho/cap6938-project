@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:00+00:00",
+  "request_sha256": "ebb9376e72dff410293e95a0b12db9b074966454a8b2922ec855e8066e04fa9c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato powder",
+        "fdc_id": 170461
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, roma",
+        "fdc_id": 1999634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, sauce, with tomato tidbits",
+        "fdc_id": 170463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+        "fdc_id": 170051
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherries, sweet, raw",
+        "fdc_id": 171719
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherry juice, tart",
+        "fdc_id": 167807
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, puree, canned",
+        "fdc_id": 2685582
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 170501
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 2685581
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, grape, raw",
+        "fdc_id": 321360
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, green, raw",
+        "fdc_id": 170456
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, orange, raw",
+        "fdc_id": 170502
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, sun-dried",
+        "fdc_id": 168567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, yellow, raw",
+        "fdc_id": 170096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, red, ripe, canned, packed in tomato juice, no salt added",
+        "fdc_id": 170138
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cherry cobbler, junior",
+        "fdc_id": 170978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, apple - cherry",
+        "fdc_id": 167729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, TWIZZLERS CHERRY BITES",
+        "fdc_id": 167563
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherries, sour, red, raw",
+        "fdc_id": 173954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Maraschino cherries, canned, drained",
+        "fdc_id": 167766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie fillings, canned, cherry",
+        "fdc_id": 168824
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, cherry, commercially prepared",
+        "fdc_id": 172780
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, fried pies, cherry",
+        "fdc_id": 173240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pitanga, (surinam-cherry), raw",
+        "fdc_id": 169129
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Tomato Soup, condensed",
+        "fdc_id": 174547
+      }
+    ],
+    "query": "cherry tomatoes"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:26:11+00:00",
+  "request_sha256": "3a78e927ad70e53b4af40bcc7a6a32234882a1eed698730b3c0759e9dd7c6d38",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Squash, summer, scallop, raw",
+    "fdc_id": 169289,
+    "per_100g": {
+      "carb_g": "3.84",
+      "fat_g": "0.2",
+      "kcal": "18.0",
+      "protein_g": "1.2"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "130.0",
+        "unit": "cup slices"
+      }
+    ]
+  }
+}

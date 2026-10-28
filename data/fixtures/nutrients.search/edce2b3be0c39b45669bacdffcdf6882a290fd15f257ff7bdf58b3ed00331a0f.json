@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:47+00:00",
+  "request_sha256": "edce2b3be0c39b45669bacdffcdf6882a290fd15f257ff7bdf58b3ed00331a0f",
+  "response": {
+    "candidates": [],
+    "query": "beetroot"
+  }
+}

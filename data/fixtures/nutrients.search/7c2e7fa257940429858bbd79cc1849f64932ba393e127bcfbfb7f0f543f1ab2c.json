@@ -1,0 +1,90 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:23+00:00",
+  "request_sha256": "7c2e7fa257940429858bbd79cc1849f64932ba393e127bcfbfb7f0f543f1ab2c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley, pearled, cooked",
+        "fdc_id": 170285
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley, pearled, raw",
+        "fdc_id": 170284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley, hulled",
+        "fdc_id": 170283
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, barley",
+        "fdc_id": 2512376
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tapioca, pearl, dry",
+        "fdc_id": 169717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley flour or meal",
+        "fdc_id": 169739
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley malt flour",
+        "fdc_id": 169740
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Farro, pearled, dry, raw",
+        "fdc_id": 2710828
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, barley, dry fortified",
+        "fdc_id": 171358
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef barley, ready to serve",
+        "fdc_id": 174073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom barley, canned, condensed",
+        "fdc_id": 171154
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, barley, prepared with whole milk",
+        "fdc_id": 172296
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S CHUNKY, Hearty Beef Barley Soup",
+        "fdc_id": 174552
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sorghum flour, white, pearled, unenriched, dry, raw",
+        "fdc_id": 2710840
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sorghum grain, white, pearled, unenriched, dry, raw",
+        "fdc_id": 2710841
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom barley, canned, prepared with equal volume water",
+        "fdc_id": 172914
+      }
+    ],
+    "query": "pearl barley"
+  }
+}

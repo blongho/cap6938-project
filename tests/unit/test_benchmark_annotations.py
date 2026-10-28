@@ -33,7 +33,7 @@ from nutricart.domain.models import (
 from nutricart.domain.vocabulary import ALLERGEN_CLASSES, DIETS
 from nutricart.kg.loader import NodeKind, load_knowledge_graph, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
-from nutricart.recipes.library import RECIPES_FILE, load_recipes
+from nutricart.recipes.library import ARCHIVE_RECIPES_FILE, RECIPES_FILE, load_recipes
 from tests.conftest import PROJECT_ROOT
 
 DATA = PROJECT_ROOT / "data"
@@ -42,6 +42,7 @@ GOLD = load_gold_profiles(DATA)
 KG = load_knowledge_graph(DATA / "kg")
 CHECKER = KnowledgeGraphChecker(KG)
 RECIPES = {recipe.id: recipe for recipe in load_recipes(DATA / RECIPES_FILE)}
+ARCHIVE = {recipe.id: recipe for recipe in load_recipes(DATA / ARCHIVE_RECIPES_FILE)}
 SETTINGS = load_settings(root=PROJECT_ROOT, mode="offline", use_env_file=False)
 CONVERSATIONS = load_conversations(DATA)
 
@@ -194,6 +195,25 @@ def test_relevance_is_judged_for_every_recipe_of_the_slot_and_zero_means_unsafe(
             unsafe = bool(CHECKER.check(RECIPES[recipe_id], forbidden))
             assert (grade == 0) == unsafe, (row.note_id, recipe_id)
         assert any(grade == 3 for grade in row.grades.values()), row.note_id
+
+
+def test_archive_relevance_judges_the_same_notes_on_every_archive_recipe_of_the_slot() -> None:
+    project = {(row.note_id, row.slot) for row in load_relevance(DATA)}
+    judged = load_relevance(DATA, "archive")
+    assert [(row.note_id, row.slot) for row in judged] == sorted(project)
+    for row in judged:
+        profile = clear_profile(row.note_id)
+        slot_recipes = {r for r, recipe in ARCHIVE.items() if row.slot in recipe.meal_types}
+        assert set(row.grades) == slot_recipes, row.note_id
+        forbidden = CHECKER.compile_constraints(profile)
+        for recipe_id, grade in row.grades.items():
+            unsafe = bool(CHECKER.check(ARCHIVE[recipe_id], forbidden))
+            assert (grade == 0) == unsafe, (row.note_id, recipe_id)
+    # The archive cannot serve every preference (DATA_CARD), but it serves some on each split.
+    for split in ("dev", "test"):
+        assert any(
+            NOTES[row.note_id].split == split and 3 in row.grades.values() for row in judged
+        ), split
 
 
 # --- Scripted conversations -------------------------------------------------------------

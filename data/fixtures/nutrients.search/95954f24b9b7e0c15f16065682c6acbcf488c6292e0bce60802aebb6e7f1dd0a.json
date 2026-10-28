@@ -1,0 +1,45 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:08:59+00:00",
+  "request_sha256": "95954f24b9b7e0c15f16065682c6acbcf488c6292e0bce60802aebb6e7f1dd0a",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Jerusalem-artichokes, raw",
+        "fdc_id": 169236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artichokes, (globe or french), raw",
+        "fdc_id": 169205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artichokes, (globe or french), frozen, unprepared",
+        "fdc_id": 168387
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artichokes, (globe or french), cooked, boiled, drained, with salt",
+        "fdc_id": 169311
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artichokes, (globe or french), cooked, boiled, drained, without salt",
+        "fdc_id": 168386
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artichokes, (globe or french), frozen, cooked, boiled, drained, with salt",
+        "fdc_id": 169312
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artichokes, (globe or french), frozen, cooked, boiled, drained, without salt",
+        "fdc_id": 168388
+      }
+    ],
+    "query": "Artichoke"
+  }
+}

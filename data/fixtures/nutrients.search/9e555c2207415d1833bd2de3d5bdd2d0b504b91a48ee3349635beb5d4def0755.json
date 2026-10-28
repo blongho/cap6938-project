@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:11:59+00:00",
+  "request_sha256": "9e555c2207415d1833bd2de3d5bdd2d0b504b91a48ee3349635beb5d4def0755",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, CARAMELLO Candy Bar",
+        "fdc_id": 167975
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, MOUNDS Candy Bar",
+        "fdc_id": 168759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, REESE'S PIECES Candy",
+        "fdc_id": 168764
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, WHATCHAMACALLIT Candy Bar",
+        "fdc_id": 168770
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, 5TH AVENUE Candy Bar",
+        "fdc_id": 167985
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, ALMOND JOY Candy Bar",
+        "fdc_id": 167562
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, REESE'S NUTRAGEOUS Candy Bar",
+        "fdc_id": 169624
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, TWIZZLERS Strawberry Twists Candy",
+        "fdc_id": 167583
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candied fruit",
+        "fdc_id": 167781
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, butterscotch",
+        "fdc_id": 167972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, caramels",
+        "fdc_id": 167974
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, hard",
+        "fdc_id": 167990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, jellybeans",
+        "fdc_id": 167991
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, marshmallows",
+        "fdc_id": 167995
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, Tamarind",
+        "fdc_id": 170281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, M&M MARS Pretzel Chocolate Candies",
+        "fdc_id": 170678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, NESTLE, BIT-O'-HONEY Candy Chews",
+        "fdc_id": 167564
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, carob, unsweetened",
+        "fdc_id": 167973
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, halavah, plain",
+        "fdc_id": 167996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, HEATH BITES",
+        "fdc_id": 168801
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate",
+        "fdc_id": 167587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, nougat, with almonds",
+        "fdc_id": 169060
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, peanut bar",
+        "fdc_id": 169585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, REESE'S BITES",
+        "fdc_id": 169623
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, semisweet chocolate",
+        "fdc_id": 167976
+      }
+    ],
+    "query": "candied citron"
+  }
+}

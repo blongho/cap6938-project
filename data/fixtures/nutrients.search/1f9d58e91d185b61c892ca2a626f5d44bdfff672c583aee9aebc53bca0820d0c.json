@@ -1,0 +1,105 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:36:20+00:00",
+  "request_sha256": "1f9d58e91d185b61c892ca2a626f5d44bdfff672c583aee9aebc53bca0820d0c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, cocoa butter",
+        "fdc_id": 171421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa mix, NESTLE, Rich Chocolate Hot Cocoa Mix",
+        "fdc_id": 171887
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened, HERSHEY'S European Style Cocoa",
+        "fdc_id": 168774
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, powder",
+        "fdc_id": 174122
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened",
+        "fdc_id": 169593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, NESTLE, Hot Cocoa Mix Rich Chocolate With Marshmallows",
+        "fdc_id": 174124
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened, processed with alkali",
+        "fdc_id": 169594
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Dutch Cocoa",
+        "fdc_id": 173247
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, no sugar added, powder",
+        "fdc_id": 171886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, powder, prepared with water",
+        "fdc_id": 174123
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, COCOA PEBBLES",
+        "fdc_id": 173885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, chocolate beverage, hot cocoa, homemade",
+        "fdc_id": 171277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, cocoa mix, with aspartame, powder, prepared with water",
+        "fdc_id": 175092
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, QUAKER, MOTHER'S COCOA BUMPERS",
+        "fdc_id": 174634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, hi-fat or breakfast, processed with alkali",
+        "fdc_id": 170657
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee and cocoa, instant, decaffeinated, with whitener and low calorie sweetener",
+        "fdc_id": 174127
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, MALT-O-MEAL, Cocoa DYNO-BITES",
+        "fdc_id": 174647
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, industrial, palm kernel, confection fat, uses similar to high quality cocoa butter",
+        "fdc_id": 173600
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, low calorie, powder, with added calcium, phosphorus, aspartame, without added sodium or vitamin A",
+        "fdc_id": 175114
+      }
+    ],
+    "query": "cocoa"
+  }
+}

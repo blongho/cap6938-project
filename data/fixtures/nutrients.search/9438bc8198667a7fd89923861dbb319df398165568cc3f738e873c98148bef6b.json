@@ -1,0 +1,65 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:09:23+00:00",
+  "request_sha256": "9438bc8198667a7fd89923861dbb319df398165568cc3f738e873c98148bef6b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bamboo shoots, raw",
+        "fdc_id": 169210
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bamboo shoots, canned, drained solids",
+        "fdc_id": 169212
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bamboo shoots, cooked, boiled, drained, with salt",
+        "fdc_id": 168497
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bamboo shoots, cooked, boiled, drained, without salt",
+        "fdc_id": 169211
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro shoots, raw",
+        "fdc_id": 168489
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pokeberry shoots, (poke), raw",
+        "fdc_id": 170432
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro, shoots, cooked, with salt",
+        "fdc_id": 170135
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Taro shoots, cooked, without salt",
+        "fdc_id": 169309
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cattail, Narrow Leaf Shoots (Northern Plains Indians)",
+        "fdc_id": 168994
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pokeberry shoots, (poke), cooked, boiled, drained, with salt",
+        "fdc_id": 170518
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pokeberry shoots, (poke), cooked, boiled, drained, without salt",
+        "fdc_id": 170433
+      }
+    ],
+    "query": "Bamboo shoots"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:27:23+00:00",
+  "request_sha256": "a42b60066bbcc9aae31bacc330ba8dbdd01b259d3a41952d845e636c0df5f30e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spinach, canned, regular pack, solids and liquids",
+    "fdc_id": 169285,
+    "per_100g": {
+      "carb_g": "2.92",
+      "fat_g": "0.37",
+      "kcal": "19.0",
+      "protein_g": "2.11"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "234.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

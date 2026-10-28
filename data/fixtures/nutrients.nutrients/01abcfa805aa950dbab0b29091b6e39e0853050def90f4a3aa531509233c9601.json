@@ -1,0 +1,43 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:11:15+00:00",
+  "request_sha256": "01abcfa805aa950dbab0b29091b6e39e0853050def90f4a3aa531509233c9601",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Sugars, brown",
+    "fdc_id": 168833,
+    "per_100g": {
+      "carb_g": "98.09",
+      "fat_g": "0.0",
+      "kcal": "380.0",
+      "protein_g": "0.12"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "220.0",
+        "unit": "cup packed"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "4.6",
+        "unit": "tsp packed"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "145.0",
+        "unit": "cup unpacked"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "3.0",
+        "unit": "tsp unpacked"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "3.2",
+        "unit": "tsp brownulated"
+      }
+    ]
+  }
+}

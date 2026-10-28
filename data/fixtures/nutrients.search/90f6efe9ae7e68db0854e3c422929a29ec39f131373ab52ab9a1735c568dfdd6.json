@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:23:07+00:00",
+  "request_sha256": "90f6efe9ae7e68db0854e3c422929a29ec39f131373ab52ab9a1735c568dfdd6",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Rose-apples, raw",
+        "fdc_id": 168171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverages, wine, rose",
+        "fdc_id": 171908
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rose Hips, wild (Northern Plains Indians)",
+        "fdc_id": 168998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water convolvulus,raw",
+        "fdc_id": 169301
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, water biscuits",
+        "fdc_id": 171856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water, bottled, generic",
+        "fdc_id": 174158
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, tonic water",
+        "fdc_id": 171869
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, bottled, PERRIER",
+        "fdc_id": 173233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, tap, drinking",
+        "fdc_id": 173647
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, tap, municipal",
+        "fdc_id": 175103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, tap, well",
+        "fdc_id": 175096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, WHEATENA, cooked with water",
+        "fdc_id": 171666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemonade, powder, prepared with water",
+        "fdc_id": 174859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, instant, fortified, plain, prepared with water (boiling water added or microwaved)",
+        "fdc_id": 171662
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water convolvulus, cooked, boiled, drained, with salt",
+        "fdc_id": 170132
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, bottled, POLAND SPRING",
+        "fdc_id": 173234
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, WHEATENA, cooked with water, with salt",
+        "fdc_id": 171676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, buffalo, water, raw",
+        "fdc_id": 175299
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Limeade, frozen concentrate, prepared with water",
+        "fdc_id": 174862
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, tomato, low sodium, with water",
+        "fdc_id": 171591
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water, bottled, non-carbonated, NAYA",
+        "fdc_id": 173657
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water convolvulus, cooked, boiled, drained, without salt",
+        "fdc_id": 169302
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Cocoa mix, powder, prepared with water",
+        "fdc_id": 174123
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Coconut water, ready-to-drink, unsweetened",
+        "fdc_id": 174831
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, brewed, prepared with tap water",
+        "fdc_id": 171890
+      }
+    ],
+    "query": "rose water"
+  }
+}

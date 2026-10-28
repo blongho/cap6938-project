@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:49:59+00:00",
+  "request_sha256": "a746a4fa30fd9f951d189d42b6ebd0f65ab60fdc44860d1b37e9ba13b007ea7d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy sauce made from soy and wheat (shoyu)",
+        "fdc_id": 174277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy sauce made from soy and wheat (shoyu), low sodium",
+        "fdc_id": 172473
+      }
+    ],
+    "query": "shoyu"
+  }
+}

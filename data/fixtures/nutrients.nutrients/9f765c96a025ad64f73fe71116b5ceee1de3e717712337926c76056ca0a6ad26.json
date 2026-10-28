@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:57:02+00:00",
+  "request_sha256": "9f765c96a025ad64f73fe71116b5ceee1de3e717712337926c76056ca0a6ad26",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beef, New Zealand, imported, sweetbread, raw",
+    "fdc_id": 173093,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "28.6",
+      "kcal": "303.0",
+      "protein_g": "11.51"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

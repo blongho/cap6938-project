@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:31:19+00:00",
+  "request_sha256": "989a1188457a31f0479da86ad5b99ab90cfe38a562b6a2d86d3adc214e2702db",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beverages, Wine, non-alcoholic",
+    "fdc_id": 174157,
+    "per_100g": {
+      "carb_g": "1.1",
+      "fat_g": "0.0",
+      "kcal": "6.0",
+      "protein_g": "0.5"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "29.0",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

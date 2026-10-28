@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:11:11+00:00",
+  "request_sha256": "7738b76748171050e66c1435b86d6403844e68af435d1fa079547b0965deaeb6",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, brown",
+        "fdc_id": 168833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweeteners, sugar substitute, granulated, brown",
+        "fdc_id": 170675
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Toaster pastries, brown-sugar-cinnamon",
+        "fdc_id": 172801
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweeteners, for baking, brown, contains sugar and sucralose",
+        "fdc_id": 170672
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, instant, fortified, maple and brown sugar, dry",
+        "fdc_id": 173920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, maple and brown sugar, dry",
+        "fdc_id": 173907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, QUAKER, Maple Brown Sugar LIFE Cereal",
+        "fdc_id": 174659
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Instant Oatmeal, DINOSAUR EGGS, Brown Sugar, dry",
+        "fdc_id": 174637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Weight Control Instant Oatmeal, maple and brown sugar",
+        "fdc_id": 173922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, MALT-O-MEAL, Maple & Brown Sugar Hot Wheat Cereal, dry",
+        "fdc_id": 172999
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, KELLOGG, KELLOGG'S Low Fat Granola Bar, Crunchy Almond/Brown Sugar",
+        "fdc_id": 169688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, hash browns",
+        "fdc_id": 169025
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, brown",
+        "fdc_id": 1104812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown, dry",
+        "fdc_id": 171565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Hash Brown",
+        "fdc_id": 173298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice flour, brown",
+        "fdc_id": 168898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, peas and brown rice",
+        "fdc_id": 169865
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, boston brown, canned",
+        "fdc_id": 174907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CHICK-FIL-A, hash browns",
+        "fdc_id": 170304
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown instant, dry",
+        "fdc_id": 171588
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, brown rice chips",
+        "fdc_id": 173155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugar, turbinado",
+        "fdc_id": 170674
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sugars, granulated",
+        "fdc_id": 746784
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, granulated",
+        "fdc_id": 169655
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sugars, maple",
+        "fdc_id": 169658
+      }
+    ],
+    "query": "Brown sugar"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:23+00:00",
+  "request_sha256": "3093dda57d8ce09913f7e83d58daa6996e66ab1d337ff4131bb1f9c93bc09248",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, KRAFT Mayo Light Mayonnaise",
+        "fdc_id": 171002
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Flor de Mayo (0% moisture)",
+        "fdc_id": 747432
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, KRAFT Mayo Fat Free Mayonnaise Dressing",
+        "fdc_id": 171003
+      }
+    ],
+    "query": "mayo"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:26:39+00:00",
+  "request_sha256": "5171538d25240dc74f2d04b93d1c9b4c60a3efc99ceba22ab2570a3f0d2f7200",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bulgur, dry",
+        "fdc_id": 170688
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Couscous, dry",
+        "fdc_id": 169699
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lentils, dry",
+        "fdc_id": 2644283
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, cannellini, dry",
+        "fdc_id": 2644281
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Blackeye pea, dry",
+        "fdc_id": 2644284
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bulgur, dry, raw",
+        "fdc_id": 2710820
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, WHEATENA, dry",
+        "fdc_id": 171665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, brown, dry",
+        "fdc_id": 171565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, chicken, dry",
+        "fdc_id": 171567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Gravy, turkey, dry",
+        "fdc_id": 171569
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, enriched",
+        "fdc_id": 169736
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, dry, unenriched",
+        "fdc_id": 168927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice noodles, dry",
+        "fdc_id": 169742
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spaghetti, spinach, dry",
+        "fdc_id": 168911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tapioca, pearl, dry",
+        "fdc_id": 169717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, rice and apples, dry",
+        "fdc_id": 167728
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, stuffing, dry mix",
+        "fdc_id": 174930
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Buckwheat groats, roasted, dry",
+        "fdc_id": 170685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cake, gingerbread, dry mix",
+        "fdc_id": 172701
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, CREAM OF RICE, dry",
+        "fdc_id": 173900
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, farina, unenriched, dry",
+        "fdc_id": 173916
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Chia seeds, dry, raw",
+        "fdc_id": 2710819
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cocoa, dry powder, unsweetened",
+        "fdc_id": 169593
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, dry mix",
+        "fdc_id": 174960
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg custards, dry mix",
+        "fdc_id": 168772
+      }
+    ],
+    "query": "dry sherry"
+  }
+}

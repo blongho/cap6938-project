@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:10:23+00:00",
+  "request_sha256": "51b60ec9f3e5e29e9e55a6671cb270a55cc86b44c4234a1813bad4763c9eece3",
+  "response": {
+    "candidates": [],
+    "query": "kirsch"
+  }
+}

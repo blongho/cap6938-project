@@ -1,0 +1,55 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:24+00:00",
+  "request_sha256": "67f6e9f40d47c986099f615bb9e27a8e5dc83adb4f67bd42ea1af0e3d685713f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, acid, dried",
+        "fdc_id": 171281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, acid, fluid",
+        "fdc_id": 170885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, sweet, dried",
+        "fdc_id": 171283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, sweet, fluid",
+        "fdc_id": 171282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Protein powder whey based",
+        "fdc_id": 173180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Whey protein powder isolate",
+        "fdc_id": 173177
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ABBOTT, EAS whey protein powder",
+        "fdc_id": 173167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Chocolate-flavored drink, whey and milk based",
+        "fdc_id": 167711
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, UNILEVER, SLIMFAST Shake Mix, high protein, whey powder, 3-2-1 Plan,",
+        "fdc_id": 173174
+      }
+    ],
+    "query": "Whey"
+  }
+}

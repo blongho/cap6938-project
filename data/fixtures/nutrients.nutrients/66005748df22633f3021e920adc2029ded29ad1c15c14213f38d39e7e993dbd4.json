@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:56:14+00:00",
+  "request_sha256": "66005748df22633f3021e920adc2029ded29ad1c15c14213f38d39e7e993dbd4",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mushrooms, morel, raw",
+    "fdc_id": 168423,
+    "per_100g": {
+      "carb_g": "5.1",
+      "fat_g": "0.57",
+      "kcal": "31.0",
+      "protein_g": "3.12"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "66.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "12.9",
+        "unit": "piece"
+      }
+    ]
+  }
+}

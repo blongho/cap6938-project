@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:39:20+00:00",
+  "request_sha256": "13735ae6ae17122b7165d8d2071f3fcb46eac5f8d4c79c6f947808ce6f34a585",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Tortilla, wheat flour, shelf stable",
+        "fdc_id": 2758996
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortillas, ready-to-bake or -fry, flour, refrigerated",
+        "fdc_id": 175037
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wheat flour, white, tortilla mix, enriched",
+        "fdc_id": 169724
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortillas, ready-to-bake or -fry, flour, shelf stable",
+        "fdc_id": 167535
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tortillas, ready-to-bake or -fry, flour, without added calcium",
+        "fdc_id": 173242
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mission Foods, Mission Flour Tortillas, Soft Taco, 8 inch",
+        "fdc_id": 175082
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, tortilla chips, nacho-flavor, made with enriched masa flour",
+        "fdc_id": 170256
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Arrowroot flour",
+        "fdc_id": 170684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Carob flour",
+        "fdc_id": 173755
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, 00",
+        "fdc_id": 2003586
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, almond",
+        "fdc_id": 2261420
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, amaranth",
+        "fdc_id": 2512371
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, barley",
+        "fdc_id": 2512376
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, buckwheat",
+        "fdc_id": 2512374
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, cassava",
+        "fdc_id": 2512377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, chestnut",
+        "fdc_id": 2515377
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, potato",
+        "fdc_id": 2261422
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, quinoa",
+        "fdc_id": 2512372
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rye",
+        "fdc_id": 2512375
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, sorghum",
+        "fdc_id": 2512373
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Millet flour",
+        "fdc_id": 172023
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato flour",
+        "fdc_id": 168446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley flour or meal",
+        "fdc_id": 169739
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Barley malt flour",
+        "fdc_id": 169740
+      }
+    ],
+    "query": "flour tortillas"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:51+00:00",
+  "request_sha256": "30ba2f202bb5f8352a5613bf2b35995675d9e55d79e91151a2db1764d8f4a0c9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Tofu yogurt",
+        "fdc_id": 167722
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen yogurts, chocolate",
+        "fdc_id": 168104
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, plain, nonfat",
+        "fdc_id": 2647437
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dessert, peach yogurt",
+        "fdc_id": 168133
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, confectioner's coating, yogurt",
+        "fdc_id": 167569
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Blueberry soy yogurt",
+        "fdc_id": 173781
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Peach soy yogurt",
+        "fdc_id": 173779
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Plain soy yogurt",
+        "fdc_id": 175227
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Raspberry soy yogurt",
+        "fdc_id": 173778
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Strawberry soy yogurt",
+        "fdc_id": 175228
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, chocolate, nonfat milk",
+        "fdc_id": 172208
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, fruit variety, nonfat",
+        "fdc_id": 169898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, Blueberry, CHOBANI",
+        "fdc_id": 170914
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, plain, lowfat",
+        "fdc_id": 170903
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, plain, nonfat",
+        "fdc_id": 330137
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, strawberry, lowfat",
+        "fdc_id": 171300
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, strawberry, nonfat",
+        "fdc_id": 330415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, strawberry, nonfat",
+        "fdc_id": 170901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, vanilla, lowfat",
+        "fdc_id": 170907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, vanilla, nonfat",
+        "fdc_id": 170902
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, low fat",
+        "fdc_id": 170886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, skim milk",
+        "fdc_id": 170887
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, plain, whole milk",
+        "fdc_id": 2259793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, whole milk",
+        "fdc_id": 171284
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, vanilla, low fat.",
+        "fdc_id": 170888
+      }
+    ],
+    "query": "Yogurt"
+  }
+}

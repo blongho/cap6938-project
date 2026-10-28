@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:40+00:00",
+  "request_sha256": "dcd0d05a5325df313b47816629f545f9123becc13c586f8a453a3cdb178c9279",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Cream, heavy",
+        "fdc_id": 2346386
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, heavy whipping",
+        "fdc_id": 170859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Boysenberries, canned, heavy syrup",
+        "fdc_id": 171712
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apricots, canned, heavy syrup, drained",
+        "fdc_id": 167768
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Papaya, canned, heavy syrup, drained",
+        "fdc_id": 169927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peaches, canned, heavy syrup, drained",
+        "fdc_id": 168181
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, canned, heavy syrup, drained",
+        "fdc_id": 168182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Plums, canned, heavy syrup, drained",
+        "fdc_id": 168183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blackberries, canned, heavy syrup, solids and liquids",
+        "fdc_id": 171709
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, canned, heavy syrup, solids and liquids",
+        "fdc_id": 173948
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, wild, canned, heavy syrup, drained",
+        "fdc_id": 168180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fruit cocktail, canned, heavy syrup, drained",
+        "fdc_id": 168178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening frying (heavy duty), palm (hydrogenated)",
+        "fdc_id": 172331
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherries, sweet, canned, pitted, heavy syrup, drained",
+        "fdc_id": 167770
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 173024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peaches, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 169112
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 169939
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pineapple, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 169944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prunes, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 168159
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening frying (heavy duty), beef tallow and cottonseed",
+        "fdc_id": 173567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Strawberries, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 168172
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Apricots, canned, heavy syrup pack, with skin, solids and liquids",
+        "fdc_id": 171699
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, canned, extra heavy syrup pack, solids and liquids",
+        "fdc_id": 173025
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peaches, canned, extra heavy syrup pack, solids and liquids",
+        "fdc_id": 169113
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peaches, spiced, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 169114
+      }
+    ],
+    "query": "heavy cream"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:32+00:00",
+  "request_sha256": "04c92381d4c65d8e13d3c51d75b08a0023110a5de4139d8816fb7ba01f095277",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, milk",
+        "fdc_id": 174980
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk dessert, frozen, milk-fat free, chocolate",
+        "fdc_id": 167686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Protein supplement, milk based, Muscle Milk, powder",
+        "fdc_id": 173459
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, rice milk, unsweetened",
+        "fdc_id": 171942
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate",
+        "fdc_id": 167587
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk and cereal bar",
+        "fdc_id": 174650
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, dried",
+        "fdc_id": 171274
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, sheep, fluid",
+        "fdc_id": 170882
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sweetened condensed milk",
+        "fdc_id": 2758990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk dessert bar, frozen, made from lowfat milk",
+        "fdc_id": 170890
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Protein supplement, milk based, Muscle Milk Light, powder",
+        "fdc_id": 173460
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate, with almonds",
+        "fdc_id": 168754
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, whole milk",
+        "fdc_id": 170845
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 746766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, ricotta, whole milk",
+        "fdc_id": 170851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk shakes, thick chocolate",
+        "fdc_id": 170883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk shakes, thick vanilla",
+        "fdc_id": 170884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, fluid, whole",
+        "fdc_id": 172225
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, canned, condensed, sweetened",
+        "fdc_id": 171275
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, imitation, non-soy",
+        "fdc_id": 167730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, indian buffalo, fluid",
+        "fdc_id": 171280
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, low sodium, fluid",
+        "fdc_id": 170875
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SCHIFF,TIGER'S MILK BAR",
+        "fdc_id": 167946
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, chocolate, nonfat milk",
+        "fdc_id": 172208
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, plain, skim milk",
+        "fdc_id": 170887
+      }
+    ],
+    "query": "cow's milk"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:28+00:00",
+  "request_sha256": "66e52337939469596df27a657ff3e57ea23a0729783630fb83f11a0ec986239e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, with vegetables",
+        "fdc_id": 169078
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, creamed, with fruit",
+        "fdc_id": 172180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, lowfat, 1% milkfat",
+        "fdc_id": 173417
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, cottage, lowfat, 2% milkfat",
+        "fdc_id": 328841
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, lowfat, 2% milkfat",
+        "fdc_id": 172182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, creamed, large or small curd",
+        "fdc_id": 172179
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, lowfat, 1% milkfat, with vegetables",
+        "fdc_id": 167716
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, lowfat, 1% milkfat, lactose reduced",
+        "fdc_id": 167703
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, lowfat, 1% milkfat, no sodium added",
+        "fdc_id": 168114
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cottage cheese, full fat, large or small curd",
+        "fdc_id": 2346384
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cottage, nonfat, uncreamed, dry, large or small curd",
+        "fdc_id": 172181
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, french fried, cottage-cut, salt not added in processing, frozen, as purchased",
+        "fdc_id": 169265
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, french fried, cottage-cut, salt not added in processing, frozen, oven-heated",
+        "fdc_id": 169266
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potatoes, frozen, french fried, par fried, cottage-cut, prepared, heated in oven, with salt",
+        "fdc_id": 170117
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese spread, cream cheese base",
+        "fdc_id": 169081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, blue",
+        "fdc_id": 172175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brick",
+        "fdc_id": 172176
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brie",
+        "fdc_id": 172177
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, camembert",
+        "fdc_id": 172178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, caraway",
+        "fdc_id": 173413
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, cheddar",
+        "fdc_id": 328637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheshire",
+        "fdc_id": 173415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, colby",
+        "fdc_id": 173416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream",
+        "fdc_id": 173418
+      }
+    ],
+    "query": "Cottage cheese"
+  }
+}

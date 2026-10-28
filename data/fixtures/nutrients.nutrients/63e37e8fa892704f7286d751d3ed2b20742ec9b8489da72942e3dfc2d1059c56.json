@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:11:47+00:00",
+  "request_sha256": "63e37e8fa892704f7286d751d3ed2b20742ec9b8489da72942e3dfc2d1059c56",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Milk, buttermilk, fluid, whole",
+    "fdc_id": 172225,
+    "per_100g": {
+      "carb_g": "4.88",
+      "fat_g": "3.31",
+      "kcal": "62.0",
+      "protein_g": "3.21"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "245.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -33,7 +33,7 @@ def generate(app: AppTest, note_id: str) -> float:
     """Pick a note or scenario ("scenario:<id>") and generate its plan; the seconds it took."""
     app.selectbox[0].set_value(note_id).run()
     started = time.perf_counter()
-    app.button[0].click().run()
+    next(button for button in app.button if button.label == "Generate plan").click().run()
     elapsed = time.perf_counter() - started
     assert not app.exception
     return elapsed
@@ -200,8 +200,10 @@ def test_a_question_is_answered_in_a_chat_below_the_note(demo: AppTest) -> None:
     note = demo.text_area(key="note").value
     assert demo.get("chat_message")
     assert any("needs live mode" in caption.value for caption in demo.caption)
-    demo.text_area[1].set_value("Tree nuts only.")
-    demo.button[1].click().run()
+    next(area for area in demo.text_area if area.label == "Your answer").set_value(
+        "Tree nuts only."
+    )
+    next(button for button in demo.button if button.label == "Answer").click().run()
     assert not demo.exception
     # The answer joins the conversation; the note itself is unchanged.
     assert any("Tree nuts only" in md.value for md in demo.markdown)

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:15:27+00:00",
+  "request_sha256": "5194d464dacd242b3aba5194d2ca9cd1329f5cfc19fda642a3219c761707d77e",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cranberries, raw",
+    "fdc_id": 171722,
+    "per_100g": {
+      "carb_g": "11.97",
+      "fat_g": "0.13",
+      "kcal": "46.0",
+      "protein_g": "0.46"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "110.0",
+        "unit": "cup, chopped"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "100.0",
+        "unit": "cup, whole"
+      }
+    ]
+  }
+}

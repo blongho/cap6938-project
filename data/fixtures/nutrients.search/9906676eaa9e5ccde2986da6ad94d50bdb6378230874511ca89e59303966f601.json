@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:09:43+00:00",
+  "request_sha256": "9906676eaa9e5ccde2986da6ad94d50bdb6378230874511ca89e59303966f601",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, ginger ale",
+        "fdc_id": 174846
+      }
+    ],
+    "query": "ale"
+  }
+}

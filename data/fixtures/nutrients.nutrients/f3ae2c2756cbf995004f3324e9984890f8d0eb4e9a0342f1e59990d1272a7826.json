@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:23:39+00:00",
+  "request_sha256": "f3ae2c2756cbf995004f3324e9984890f8d0eb4e9a0342f1e59990d1272a7826",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Mushrooms, oyster, raw",
+    "fdc_id": 168580,
+    "per_100g": {
+      "carb_g": "6.09",
+      "fat_g": "0.41",
+      "kcal": "33.0",
+      "protein_g": "3.31"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "15.0",
+        "unit": "small"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "148.0",
+        "unit": "large"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "86.0",
+        "unit": "cup sliced"
+      }
+    ]
+  }
+}

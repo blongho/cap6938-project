@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:14:03+00:00",
+  "request_sha256": "fd891bf4341fbd7af6c354f9ef8d91656b094d3038fcc14565a6e4f507b542e3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Baking chocolate, mexican, squares",
+    "fdc_id": 167999,
+    "per_100g": {
+      "carb_g": "77.41",
+      "fat_g": "15.59",
+      "kcal": "426.0",
+      "protein_g": "3.64"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "20.0",
+        "unit": "tablet"
+      }
+    ]
+  }
+}

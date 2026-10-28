@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:21:11+00:00",
+  "request_sha256": "48d649c8b5f1e5be2827afd44a0f3d8ca3db8f8c2706709dbdde375e39ec4d3f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish broth",
+    "fdc_id": 171606,
+    "per_100g": {
+      "carb_g": "0.4",
+      "fat_g": "0.6",
+      "kcal": "16.0",
+      "protein_g": "2.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "244.0",
+        "unit": "cup"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "30.5",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

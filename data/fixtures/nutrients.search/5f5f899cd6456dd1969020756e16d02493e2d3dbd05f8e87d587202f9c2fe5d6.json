@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:19:03+00:00",
+  "request_sha256": "5f5f899cd6456dd1969020756e16d02493e2d3dbd05f8e87d587202f9c2fe5d6",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, hot chile, sriracha",
+        "fdc_id": 171186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, ready-to-serve, pepper or hot",
+        "fdc_id": 174527
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, chili, peppers, hot, immature green, canned",
+        "fdc_id": 171605
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, hot chile, sriracha, CHA! BY TEXAS PETE",
+        "fdc_id": 171187
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, hot chile, sriracha, TUONG OT SRIRACHA",
+        "fdc_id": 171188
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, peppers, hot, chili, mature red, canned",
+        "fdc_id": 171604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Hot Caramel Sundae",
+        "fdc_id": 173301
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Hot Fudge Sundae",
+        "fdc_id": 173302
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot pickled, canned",
+        "fdc_id": 169766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pickle relish, hot dog",
+        "fdc_id": 168560
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, turkey, hot, smoked",
+        "fdc_id": 174606
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, cheese sauce mix, dry",
+        "fdc_id": 171584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, sundae, hot fudge",
+        "fdc_id": 173276
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chile, sun-dried",
+        "fdc_id": 168570
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, green, raw",
+        "fdc_id": 170497
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, raw",
+        "fdc_id": 170106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sausage, Polish, beef with chicken, hot",
+        "fdc_id": 172953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, hot and sour, Chinese restaurant",
+        "fdc_id": 174808
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, barbecue",
+        "fdc_id": 174523
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, horseradish",
+        "fdc_id": 171833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, worcestershire",
+        "fdc_id": 171610
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, tomato chili sauce, bottled, with salt",
+        "fdc_id": 171595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, chocolate beverage, hot cocoa, homemade",
+        "fdc_id": 171277
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, hamburger or hot dog, whole wheat",
+        "fdc_id": 174090
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Guava sauce, cooked",
+        "fdc_id": 174686
+      }
+    ],
+    "query": "Hot sauce"
+  }
+}

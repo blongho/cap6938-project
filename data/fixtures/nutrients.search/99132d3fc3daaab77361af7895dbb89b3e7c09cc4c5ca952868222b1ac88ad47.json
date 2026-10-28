@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:15:35+00:00",
+  "request_sha256": "99132d3fc3daaab77361af7895dbb89b3e7c09cc4c5ca952868222b1ac88ad47",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crayfish, mixed species, farmed, raw",
+        "fdc_id": 175169
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crayfish, mixed species, wild, raw",
+        "fdc_id": 174206
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crayfish, mixed species, farmed, cooked, moist heat",
+        "fdc_id": 175170
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crustaceans, crayfish, mixed species, wild, cooked, moist heat",
+        "fdc_id": 174207
+      }
+    ],
+    "query": "crayfish"
+  }
+}

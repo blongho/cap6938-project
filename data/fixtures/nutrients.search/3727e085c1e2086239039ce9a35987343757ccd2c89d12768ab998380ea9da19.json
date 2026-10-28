@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:30:39+00:00",
+  "request_sha256": "3727e085c1e2086239039ce9a35987343757ccd2c89d12768ab998380ea9da19",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Flour, chestnut",
+        "fdc_id": 2515377
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, chinese, dried",
+        "fdc_id": 170165
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, chinese, raw",
+        "fdc_id": 170164
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, chinese, roasted",
+        "fdc_id": 170573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, roasted",
+        "fdc_id": 170190
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, japanese, dried",
+        "fdc_id": 169408
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, japanese, raw",
+        "fdc_id": 169413
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, japanese, roasted",
+        "fdc_id": 168590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, chinese, boiled and steamed",
+        "fdc_id": 170166
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, boiled and steamed",
+        "fdc_id": 170168
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, dried, peeled",
+        "fdc_id": 170167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, dried, unpeeled",
+        "fdc_id": 170576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, raw, peeled",
+        "fdc_id": 170575
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, european, raw, unpeeled",
+        "fdc_id": 170574
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, chestnuts, japanese, boiled and steamed",
+        "fdc_id": 168589
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water convolvulus,raw",
+        "fdc_id": 169301
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, water biscuits",
+        "fdc_id": 171856
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Water, bottled, generic",
+        "fdc_id": 174158
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, tonic water",
+        "fdc_id": 171869
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, bottled, PERRIER",
+        "fdc_id": 173233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, tap, drinking",
+        "fdc_id": 173647
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, tap, municipal",
+        "fdc_id": 175103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, water, tap, well",
+        "fdc_id": 175096
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, WHEATENA, cooked with water",
+        "fdc_id": 171666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemonade, powder, prepared with water",
+        "fdc_id": 174859
+      }
+    ],
+    "query": "water chestnuts"
+  }
+}

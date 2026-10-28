@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:28+00:00",
+  "request_sha256": "dd960259384385ae79578e905d0d94e343beca8cd0277e4551871b6a13346389",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, peppercorn dressing, commercial, regular",
+        "fdc_id": 168093
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "HORMEL ALWAYS TENDER, Pork Tenderloin, Peppercorn-Flavored",
+        "fdc_id": 168317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, black",
+        "fdc_id": 170931
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, european black, raw",
+        "fdc_id": 173963
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, walnuts, black, dried",
+        "fdc_id": 170186
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Plum, black, with skin, raw",
+        "fdc_id": 2710837
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Rice, black, unenriched, raw",
+        "fdc_id": 2710825
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black, mature seeds, raw",
+        "fdc_id": 173734
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, Dry, Black (0% moisture)",
+        "fdc_id": 747444
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bear, black, meat (Alaska Native)",
+        "fdc_id": 169793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, black, ready to drink",
+        "fdc_id": 174144
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, caviar, black and red, granular",
+        "fdc_id": 174188
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lunchmeat, ham, black forest, sliced",
+        "fdc_id": 2759002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, black bean soup",
+        "fdc_id": 168068
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Black Cherry soy yogurt",
+        "fdc_id": 173780
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, black bean, canned, condensed",
+        "fdc_id": 171141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black turtle, mature seeds, canned",
+        "fdc_id": 175188
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black turtle, mature seeds, raw",
+        "fdc_id": 175186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, black, ready to drink, decaffeinated",
+        "fdc_id": 173212
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Beans, black, canned, sodium added, drained and rinsed",
+        "fdc_id": 2644285
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black, mature seeds, canned, low sodium",
+        "fdc_id": 175238
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, black, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175237
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, NESTEA, tea, black, ready-to-drink, lemon",
+        "fdc_id": 174847
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, black, brewed, prepared with distilled water",
+        "fdc_id": 174155
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, black, brewed, prepared with tap water",
+        "fdc_id": 173227
+      }
+    ],
+    "query": "black peppercorns"
+  }
+}

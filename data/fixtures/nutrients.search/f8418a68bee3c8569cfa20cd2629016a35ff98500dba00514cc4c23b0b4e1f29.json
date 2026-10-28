@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:14:23+00:00",
+  "request_sha256": "f8418a68bee3c8569cfa20cd2629016a35ff98500dba00514cc4c23b0b4e1f29",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Coffee, soymilk",
+        "fdc_id": 175224
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, chicory",
+        "fdc_id": 174134
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, with chicory",
+        "fdc_id": 171897
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, brewed, breakfast blend",
+        "fdc_id": 171881
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, decaffeinated, powder",
+        "fdc_id": 174133
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, mocha, sweetened",
+        "fdc_id": 174135
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, regular, powder",
+        "fdc_id": 171893
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, liqueur, coffee, 53 proof",
+        "fdc_id": 175097
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, liqueur, coffee, 63 proof",
+        "fdc_id": 173665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, brewed, espresso, restaurant-prepared",
+        "fdc_id": 171891
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, brewed, prepared with tap water",
+        "fdc_id": 171890
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, decaffeinated, prepared with water",
+        "fdc_id": 171894
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, regular, half the caffeine",
+        "fdc_id": 174126
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, regular, prepared with water",
+        "fdc_id": 174130
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, instant, with whitener, reduced calorie",
+        "fdc_id": 168122
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, dark chocolate coated coffee beans",
+        "fdc_id": 169634
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, milk chocolate coated coffee beans",
+        "fdc_id": 169637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Alcoholic beverage, liqueur, coffee with cream, 34 proof",
+        "fdc_id": 175098
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee substitute, cereal grain beverage, powder",
+        "fdc_id": 174138
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, brewed, espresso, restaurant-prepared, decaffeinated",
+        "fdc_id": 174125
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, brewed, prepared with tap water, decaffeinated",
+        "fdc_id": 171889
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee, ready to drink, milk based, sweetened",
+        "fdc_id": 171880
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, KRAFT, coffee, instant, French Vanilla Cafe",
+        "fdc_id": 171898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream, fluid, light (coffee cream or table cream)",
+        "fdc_id": 170857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, coffee substitute, cereal grain beverage, prepared with water",
+        "fdc_id": 174139
+      }
+    ],
+    "query": "Coffee"
+  }
+}

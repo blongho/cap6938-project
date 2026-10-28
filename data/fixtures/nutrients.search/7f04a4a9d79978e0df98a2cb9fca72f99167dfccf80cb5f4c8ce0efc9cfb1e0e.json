@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:48:04+00:00",
+  "request_sha256": "7f04a4a9d79978e0df98a2cb9fca72f99167dfccf80cb5f4c8ce0efc9cfb1e0e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice crackers",
+        "fdc_id": 173161
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat",
+        "fdc_id": 167967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, corn",
+        "fdc_id": 169679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, multigrain",
+        "fdc_id": 169680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, rye",
+        "fdc_id": 168855
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cracker brown rice, plain",
+        "fdc_id": 167966
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice and vermicelli mix, rice pilaf flavor, unprepared",
+        "fdc_id": 168951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, buckwheat, unsalted",
+        "fdc_id": 170251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, multigrain, unsalted",
+        "fdc_id": 170252
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, plain, unsalted",
+        "fdc_id": 170250
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, sesame seed",
+        "fdc_id": 167557
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rice bran",
+        "fdc_id": 174923
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, brown",
+        "fdc_id": 1104812
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, rice, glutinous",
+        "fdc_id": 1104867
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, rice bran",
+        "fdc_id": 171013
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "ON THE BORDER, Mexican rice",
+        "fdc_id": 169031
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice bran, crude",
+        "fdc_id": 169713
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice flour, brown",
+        "fdc_id": 168898
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice noodles, cooked",
+        "fdc_id": 168914
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice noodles, dry",
+        "fdc_id": 169742
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wild rice, cooked",
+        "fdc_id": 168897
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Wild rice, raw",
+        "fdc_id": 169726
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice cake, cracker (include hain mini rice cakes)",
+        "fdc_id": 168107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, rice cakes, brown rice, sesame seed, unsalted",
+        "fdc_id": 170652
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, rice milk, unsweetened",
+        "fdc_id": 171942
+      }
+    ],
+    "query": "basmati rice"
+  }
+}

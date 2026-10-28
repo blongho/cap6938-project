@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:20:43+00:00",
+  "request_sha256": "ee51f795a78a3ace093b037550ae2580df1e99cd8da9fb98df4420e55443c5fe",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, marjoram, dried",
+        "fdc_id": 170928
+      }
+    ],
+    "query": "Marjoram"
+  }
+}

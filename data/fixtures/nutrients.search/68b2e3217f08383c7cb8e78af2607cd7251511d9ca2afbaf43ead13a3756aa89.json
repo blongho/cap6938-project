@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:48+00:00",
+  "request_sha256": "68b2e3217f08383c7cb8e78af2607cd7251511d9ca2afbaf43ead13a3756aa89",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, red, raw",
+        "fdc_id": 2258590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, raw",
+        "fdc_id": 170108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, sauteed",
+        "fdc_id": 168550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pepper, red or cayenne",
+        "fdc_id": 170932
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, raw",
+        "fdc_id": 170106
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, freeze-dried",
+        "fdc_id": 169373
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 170501
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomatoes, crushed, canned",
+        "fdc_id": 2685581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, canned, solids and liquids",
+        "fdc_id": 168546
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, frozen, chopped, unprepared",
+        "fdc_id": 168547
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn with red and green peppers, canned, solids and liquids",
+        "fdc_id": 169218
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, cooked, boiled, drained, with salt",
+        "fdc_id": 170515
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, peppers, hot, chili, mature red, canned",
+        "fdc_id": 171604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, cooked, boiled, drained, without salt",
+        "fdc_id": 170110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, frozen, chopped, boiled, drained, with salt",
+        "fdc_id": 168549
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hot chili, red, canned, excluding seeds, solids and liquids",
+        "fdc_id": 170107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, frozen, chopped, boiled, drained, without salt",
+        "fdc_id": 168548
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, red, raw",
+        "fdc_id": 2346408
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, red, raw",
+        "fdc_id": 169977
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, red, raw",
+        "fdc_id": 790577
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Radishes, red, raw",
+        "fdc_id": 2747665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, red wine",
+        "fdc_id": 172240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepper, banana, raw",
+        "fdc_id": 169394
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, ancho, dried",
+        "fdc_id": 169396
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, hungarian, raw",
+        "fdc_id": 168578
+      }
+    ],
+    "query": "crushed red pepper"
+  }
+}

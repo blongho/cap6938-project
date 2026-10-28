@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:10:19+00:00",
+  "request_sha256": "a3a8de4fd43ed4aad5862413a47d3a46cf0651d3169360806f9e8a1224375ed8",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, french",
+        "fdc_id": 172795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "APPLEBEE'S, french fries",
+        "fdc_id": 169009
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "DENNY'S, french fries",
+        "fdc_id": 167672
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, french fries",
+        "fdc_id": 170721
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "WENDY'S, french fries",
+        "fdc_id": 170726
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artichokes, (globe or french), raw",
+        "fdc_id": 169205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, french fries",
+        "fdc_id": 170327
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, french crullers, glazed",
+        "fdc_id": 172756
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK French Vanilla Creamer",
+        "fdc_id": 175232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, French Lentil",
+        "fdc_id": 171577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "T.G.I. FRIDAY'S, french fries",
+        "fdc_id": 169833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Artichokes, (globe or french), frozen, unprepared",
+        "fdc_id": 168387
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beans, french, mature seeds, raw",
+        "fdc_id": 173738
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, french or vienna (includes sourdough)",
+        "fdc_id": 172675
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, french or vienna, whole wheat",
+        "fdc_id": 174091
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "BURGER KING, french toast sticks",
+        "fdc_id": 172077
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, french toast sticks",
+        "fdc_id": 172035
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "French toast, frozen, ready-to-heat",
+        "fdc_id": 172763
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, family style, french fries",
+        "fdc_id": 169836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french, home recipe",
+        "fdc_id": 171416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, french or vienna, toasted (includes sourdough)",
+        "fdc_id": 174911
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, french vanilla, soft-serve",
+        "fdc_id": 167981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Crusty French Loaf, refrigerated dough",
+        "fdc_id": 173261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, commercial, regular",
+        "fdc_id": 171414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Salad dressing, french dressing, fat-free",
+        "fdc_id": 171420
+      }
+    ],
+    "query": "french brandy"
+  }
+}

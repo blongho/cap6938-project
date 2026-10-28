@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:32+00:00",
+  "request_sha256": "a6faf4b6e357828bdc18dc6db5ff57199202f865cdc854c6aafa7840e1f819a7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice noodles, cooked",
+        "fdc_id": 168914
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice noodles, dry",
+        "fdc_id": 169742
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, chinese, chow mein",
+        "fdc_id": 168905
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, dry, enriched",
+        "fdc_id": 169731
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, dry, unenriched",
+        "fdc_id": 169755
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, enriched, cooked",
+        "fdc_id": 169732
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, japanese, soba, cooked",
+        "fdc_id": 168907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, japanese, soba, dry",
+        "fdc_id": 168906
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, japanese, somen, cooked",
+        "fdc_id": 168909
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, japanese, somen, dry",
+        "fdc_id": 168908
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, beef noodle, junior",
+        "fdc_id": 173516
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, beef noodle, strained",
+        "fdc_id": 172258
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, chicken noodle, junior",
+        "fdc_id": 172264
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, chicken noodle, strained",
+        "fdc_id": 172263
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S, Chicken Noodle Soup, condensed",
+        "fdc_id": 171556
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Macaroni or noodles with cheese, microwaveable, unprepared",
+        "fdc_id": 169776
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, spinach, enriched, cooked",
+        "fdc_id": 169734
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, egg, spinach, enriched, dry",
+        "fdc_id": 169733
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Noodles, flat, crunchy, Chinese restaurant",
+        "fdc_id": 169735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, beef noodle, canned, condensed",
+        "fdc_id": 171539
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken noodle, canned, condensed",
+        "fdc_id": 171543
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, chicken noodle, dry, mix",
+        "fdc_id": 171571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, vegetables and noodles and turkey, junior",
+        "fdc_id": 172268
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, vegetables and noodles and turkey, strained",
+        "fdc_id": 172267
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, dinner, vegetables, noodles and chicken, junior",
+        "fdc_id": 172265
+      }
+    ],
+    "query": "noodles"
+  }
+}

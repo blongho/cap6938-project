@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:16:47+00:00",
+  "request_sha256": "a6ab79758ae2058f3e1eb99db3aba5bcf1cb0effe9d70aa230977274ed324568",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Duck, domesticated, liver, raw",
+    "fdc_id": 174467,
+    "per_100g": {
+      "carb_g": "3.53",
+      "fat_g": "4.64",
+      "kcal": "136.0",
+      "protein_g": "18.74"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "44.0",
+        "unit": "liver"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "10.0",
+        "unit": "unit (yield from 1 lb ready-to-cook duck)"
+      }
+    ]
+  }
+}

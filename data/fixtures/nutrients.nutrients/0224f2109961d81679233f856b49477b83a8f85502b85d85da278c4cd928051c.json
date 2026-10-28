@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:43+00:00",
+  "request_sha256": "0224f2109961d81679233f856b49477b83a8f85502b85d85da278c4cd928051c",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beef, cured, corned beef, brisket, raw",
+    "fdc_id": 170199,
+    "per_100g": {
+      "carb_g": "0.14",
+      "fat_g": "14.9",
+      "kcal": "198.0",
+      "protein_g": "14.68"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "453.6",
+        "unit": "lb"
+      }
+    ]
+  }
+}

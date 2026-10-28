@@ -1,0 +1,50 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:26:15+00:00",
+  "request_sha256": "86f17dcbdba5cf8925adaa675b4f95d0b7d0fcb356512117f22f76088ab51cb1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Semolina, enriched",
+        "fdc_id": 169715
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Semolina, unenriched",
+        "fdc_id": 168933
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, semolina, fine",
+        "fdc_id": 2003589
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, semolina, coarse and semi-coarse",
+        "fdc_id": 2003588
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, cooked",
+        "fdc_id": 168916
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, dry",
+        "fdc_id": 168915
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, cooked (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172024
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pasta, whole grain, 51% whole wheat, remaining enriched semolina, dry (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 172025
+      }
+    ],
+    "query": "Semolina"
+  }
+}

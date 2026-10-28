@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:41:56+00:00",
+  "request_sha256": "575e741e1c72b0d2364d22c1c59663eb74d7842a7633397da855729fc6881285",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, cos or romaine, raw",
+        "fdc_id": 169247
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, cos or romaine, raw",
+        "fdc_id": 746769
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, romaine, green, raw",
+        "fdc_id": 2346389
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, iceberg, raw",
+        "fdc_id": 2346388
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, green leaf, raw",
+        "fdc_id": 169249
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, leaf, green, raw",
+        "fdc_id": 2346391
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, leaf, red, raw",
+        "fdc_id": 2346390
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, red leaf, raw",
+        "fdc_id": 168431
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, iceberg (includes crisphead types), raw",
+        "fdc_id": 169248
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, taco with beef, cheese and lettuce, soft",
+        "fdc_id": 170763
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, taco with chicken, lettuce and cheese, soft",
+        "fdc_id": 170764
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, butterhead (includes boston and bibb types), raw",
+        "fdc_id": 168429
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "ON THE BORDER, soft taco with ground beef, cheese and lettuce",
+        "fdc_id": 167657
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, tuna sub on white bread with lettuce and tomato",
+        "fdc_id": 170316
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Original Taco with beef, cheese and lettuce",
+        "fdc_id": 170332
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Soft Taco with beef, cheese and lettuce",
+        "fdc_id": 170333
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "TACO BELL, Soft Taco with chicken, cheese and lettuce",
+        "fdc_id": 170732
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast Foods, crispy chicken filet sandwich, with lettuce and mayonnaise",
+        "fdc_id": 170318
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, taco with beef, cheese and lettuce, hard shell",
+        "fdc_id": 170689
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Mexican, soft taco with ground beef, cheese and lettuce",
+        "fdc_id": 167658
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, B.L.T. sub on white bread with bacon, lettuce and tomato",
+        "fdc_id": 170312
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, cold cut sub on white bread with lettuce and tomato",
+        "fdc_id": 170315
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, roast beef sub on white bread with lettuce and tomato",
+        "fdc_id": 170713
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, SUBWAY CLUB sub on white bread with lettuce and tomato",
+        "fdc_id": 170307
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, turkey breast sub on white bread with lettuce and tomato",
+        "fdc_id": 170711
+      }
+    ],
+    "query": "romaine lettuce"
+  }
+}

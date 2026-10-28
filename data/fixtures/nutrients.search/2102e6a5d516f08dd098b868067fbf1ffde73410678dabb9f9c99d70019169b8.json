@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:36:51+00:00",
+  "request_sha256": "2102e6a5d516f08dd098b868067fbf1ffde73410678dabb9f9c99d70019169b8",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, raw",
+        "fdc_id": 168538
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, raw",
+        "fdc_id": 169998
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, corn and sweet potatoes, strained",
+        "fdc_id": 172317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, cooked, boiled, drained, with salt",
+        "fdc_id": 168540
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels on cob, unprepared",
+        "fdc_id": 169365
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Corn, sweet, yellow and white kernels,  fresh, raw",
+        "fdc_id": 2710826
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, cooked, boiled, drained, with salt",
+        "fdc_id": 168525
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, frozen, kernels on cob, unprepared",
+        "fdc_id": 168400
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, cream style, no salt added",
+        "fdc_id": 169363
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, cream style, regular pack",
+        "fdc_id": 169362
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, vacuum pack, no salt added",
+        "fdc_id": 168543
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, vacuum pack, regular pack",
+        "fdc_id": 168542
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, whole kernel, drained solids",
+        "fdc_id": 169361
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, cooked, boiled, drained, without salt",
+        "fdc_id": 168539
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, canned, cream style, no salt added",
+        "fdc_id": 169346
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, canned, cream style, regular pack",
+        "fdc_id": 169215
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, canned, vacuum pack, no salt added",
+        "fdc_id": 169347
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, canned, vacuum pack, regular pack",
+        "fdc_id": 169216
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, canned, whole kernel, drained solids",
+        "fdc_id": 169214
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+        "fdc_id": 169999
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels cut off cob, unprepared",
+        "fdc_id": 168544
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, yellow, canned, drained solids, rinsed with tap water",
+        "fdc_id": 168397
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, whole kernel, no salt added, solids and liquids",
+        "fdc_id": 169360
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, canned, whole kernel, regular pack, solids and liquids",
+        "fdc_id": 168541
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, frozen, kernels on cob, cooked, boiled, drained, with salt",
+        "fdc_id": 169367
+      }
+    ],
+    "query": "sweet corn"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:37:19+00:00",
+  "request_sha256": "9b16eb2cf716d1be4b74ddcebf95d8861b86a4aaec4e3c024dfb1c312ed21d83",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, gluten-free, white, made with rice flour, rice starch, and corn starch",
+        "fdc_id": 171862
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with rice flour, corn starch, and/or tapioca",
+        "fdc_id": 174100
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, gluten-free, multigrain and vegetable, made with corn starch and white rice flour",
+        "fdc_id": 174103
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, gumdrops, starch jelly pieces",
+        "fdc_id": 167989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, gluten-free, white, made with brown rice flour, tapioca starch, and potato starch",
+        "fdc_id": 171861
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with tapioca starch and brown rice flour",
+        "fdc_id": 174101
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, white, made with potato extract, rice starch, and rice flour",
+        "fdc_id": 174099
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, gluten-free, whole grain, made with tapioca starch and brown rice flour",
+        "fdc_id": 174102
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, gluten-free, whole grain, made with tapioca starch and brown rice flour",
+        "fdc_id": 171864
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, gluten-free, white, made with brown rice flour, tapioca starch, and sorghum flour",
+        "fdc_id": 171863
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, corn",
+        "fdc_id": 748323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, white",
+        "fdc_id": 168920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn grain, yellow",
+        "fdc_id": 170288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with cream style corn",
+        "fdc_id": 168478
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn bran, crude",
+        "fdc_id": 170289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, dried (Navajo)",
+        "fdc_id": 167631
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, corn and canola",
+        "fdc_id": 169867
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Snacks, corn cakes",
+        "fdc_id": 168857
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, dark",
+        "fdc_id": 168836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Syrups, corn, light",
+        "fdc_id": 168837
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tostada shells, corn",
+        "fdc_id": 167525
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Succotash, (corn and limas), canned, with whole kernel corn, solids and liquids",
+        "fdc_id": 168479
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn dogs, frozen, prepared",
+        "fdc_id": 173345
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn pudding, home prepared",
+        "fdc_id": 170492
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, sweet, white, raw",
+        "fdc_id": 168538
+      }
+    ],
+    "query": "corn starch"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:38:16+00:00",
+  "request_sha256": "eb3237b140fb607ee7e0c26c9ff0ab8e8032efc51bf1af377decf3caeb767b84",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg white",
+        "fdc_id": 747997
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg whole",
+        "fdc_id": 748967
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Eggs, Grade A, Large, egg yolk",
+        "fdc_id": 748236
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, egg",
+        "fdc_id": 174901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, matzo, egg",
+        "fdc_id": 172741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg substitute, powder",
+        "fdc_id": 173429
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, dried",
+        "fdc_id": 172188
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, whole, dried",
+        "fdc_id": 329490
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, yolk, dried",
+        "fdc_id": 173428
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, yolk, dried",
+        "fdc_id": 329716
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "McDONALD'S, Egg McMUFFIN",
+        "fdc_id": 173307
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Potato salad with egg",
+        "fdc_id": 173343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, egg",
+        "fdc_id": 175027
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, raw, fresh",
+        "fdc_id": 172183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, fried",
+        "fdc_id": 173423
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, omelet",
+        "fdc_id": 172185
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, poached",
+        "fdc_id": 172186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, cooked, scrambled",
+        "fdc_id": 172187
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, raw, fresh",
+        "fdc_id": 171287
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, yolk, raw, fresh",
+        "fdc_id": 172184
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Eggs, scrambled, frozen mixture",
+        "fdc_id": 169904
+      }
+    ],
+    "query": "eggs"
+  }
+}

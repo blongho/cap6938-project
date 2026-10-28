@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:29:35+00:00",
+  "request_sha256": "2f136f5a5ffa0738f4cba910944bf81917cb28edc586f197c32aa4824e004891",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Veal, Australian, separable fat, raw",
+    "fdc_id": 173849,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "52.17",
+      "kcal": "509.0",
+      "protein_g": "9.91"
+    },
+    "portions": [
+      {
+        "amount": "4.0",
+        "gram_weight": "113.0",
+        "unit": "oz"
+      }
+    ]
+  }
+}

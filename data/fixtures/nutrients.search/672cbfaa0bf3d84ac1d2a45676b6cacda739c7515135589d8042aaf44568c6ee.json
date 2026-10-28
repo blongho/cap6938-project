@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:31:51+00:00",
+  "request_sha256": "672cbfaa0bf3d84ac1d2a45676b6cacda739c7515135589d8042aaf44568c6ee",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Yeast extract spread",
+        "fdc_id": 167717
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with creme filling",
+        "fdc_id": 172757
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, with jelly filling",
+        "fdc_id": 172759
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, compressed",
+        "fdc_id": 175042
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Leavening agents, yeast, baker's, active dry",
+        "fdc_id": 175043
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Latino, bunuelos (fried yeast bread)",
+        "fdc_id": 168071
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+        "fdc_id": 172758
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, yeast-leavened, glazed, unenriched (includes honey buns)",
+        "fdc_id": 175062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Basil, fresh",
+        "fdc_id": 172232
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Parsley, fresh",
+        "fdc_id": 170416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppermint, fresh",
+        "fdc_id": 173474
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rosemary, fresh",
+        "fdc_id": 173473
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spearmint, fresh",
+        "fdc_id": 173475
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Thyme, fresh",
+        "fdc_id": 173470
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Dill weed, fresh",
+        "fdc_id": 172233
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, fresh, queso fresco",
+        "fdc_id": 172223
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, raw, fresh",
+        "fdc_id": 172183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, raw, fresh",
+        "fdc_id": 171287
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, yolk, raw, fresh",
+        "fdc_id": 172184
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jujube, Chinese, fresh, dried",
+        "fdc_id": 168152
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, backfat, raw",
+        "fdc_id": 167811
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, belly, raw",
+        "fdc_id": 167812
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, ground, cooked",
+        "fdc_id": 167903
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, ground, raw",
+        "fdc_id": 167902
+      }
+    ],
+    "query": "fresh yeast"
+  }
+}

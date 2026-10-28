@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:29:47+00:00",
+  "request_sha256": "5d0d44ad67d5c41ff516e6a88b3fffa9066a5eb7cf549dbe663ef92439370188",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, deer, raw",
+        "fdc_id": 173855
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, deer, cooked, roasted",
+        "fdc_id": 175085
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, deer, ground, raw",
+        "fdc_id": 172602
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, deer, ground, cooked, pan-broiled",
+        "fdc_id": 172603
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, deer, tenderloin, separable lean only, cooked, broiled",
+        "fdc_id": 174430
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, deer, shoulder clod, separable lean only, cooked, braised",
+        "fdc_id": 172605
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, deer, loin, separable lean only, 1\" steak, cooked, broiled",
+        "fdc_id": 172604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Game meat, deer, top round, separable lean only, 1\" steak, cooked, broiled",
+        "fdc_id": 174431
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Deer (venison), sitka, raw (Alaska Native)",
+        "fdc_id": 167622
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, meat sticks, junior",
+        "fdc_id": 173486
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, meat",
+        "fdc_id": 172968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Meat extender",
+        "fdc_id": 174268
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, dark meat, meat and skin, raw",
+        "fdc_id": 171488
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, dark meat, meat only, raw",
+        "fdc_id": 173638
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, light meat, meat only, raw",
+        "fdc_id": 172398
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, dark meat, meat only, raw",
+        "fdc_id": 172404
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, light meat, meat only, raw",
+        "fdc_id": 173643
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, dark meat, meat only, raw",
+        "fdc_id": 171090
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, light meat, meat and skin, raw",
+        "fdc_id": 171088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, meat and poultry",
+        "fdc_id": 171637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, meat, heated",
+        "fdc_id": 174615
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, dark meat, meat and skin, raw",
+        "fdc_id": 171463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, dark meat, meat only, raw",
+        "fdc_id": 171067
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, light meat, meat and skin, raw",
+        "fdc_id": 171062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, light meat, meat only, raw",
+        "fdc_id": 171464
+      }
+    ],
+    "query": "deer meat"
+  }
+}

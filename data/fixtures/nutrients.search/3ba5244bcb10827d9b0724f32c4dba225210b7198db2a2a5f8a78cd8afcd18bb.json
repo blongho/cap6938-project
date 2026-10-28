@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:42:59+00:00",
+  "request_sha256": "3ba5244bcb10827d9b0724f32c4dba225210b7198db2a2a5f8a78cd8afcd18bb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, NESTLE, AFTER EIGHT Mints",
+        "fdc_id": 168766
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ice creams, BREYERS, All Natural Light Mint Chocolate Chip",
+        "fdc_id": 170663
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppermint, fresh",
+        "fdc_id": 173474
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spearmint, dried",
+        "fdc_id": 172239
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spearmint, fresh",
+        "fdc_id": 173475
+      }
+    ],
+    "query": "Mint"
+  }
+}

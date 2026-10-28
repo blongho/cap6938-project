@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:31:23+00:00",
+  "request_sha256": "be2caa45d8fe5176378fcfc562601e829a34dfc52af7361585edac293e35f0fa",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, worcestershire",
+        "fdc_id": 171610
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, cheese sauce mix, dry",
+        "fdc_id": 171584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, barbecue",
+        "fdc_id": 174523
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, horseradish",
+        "fdc_id": 171833
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, tomato chili sauce, bottled, with salt",
+        "fdc_id": 171595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Guava sauce, cooked",
+        "fdc_id": 174686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ravioli, meat-filled, with tomato sauce or meat sauce, canned",
+        "fdc_id": 173329
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, peanut, made from peanut butter, water, soy sauce",
+        "fdc_id": 174070
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cranberry sauce, canned, sweetened",
+        "fdc_id": 173961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pulled pork in barbecue sauce",
+        "fdc_id": 173344
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, alfredo mix, dry",
+        "fdc_id": 171603
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, barbecue, KRAFT, original",
+        "fdc_id": 174544
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, cheese, ready-to-serve",
+        "fdc_id": 171191
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, cocktail, ready-to-serve",
+        "fdc_id": 174067
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, duck, ready-to-serve",
+        "fdc_id": 171823
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, fish, ready-to-serve",
+        "fdc_id": 174531
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, hoisin, ready-to-serve",
+        "fdc_id": 172886
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, homemade, white, medium",
+        "fdc_id": 174525
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, homemade, white, thick",
+        "fdc_id": 174526
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, hot chile, sriracha",
+        "fdc_id": 171186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, oyster, ready-to-serve",
+        "fdc_id": 174529
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, plum, ready-to-serve",
+        "fdc_id": 172879
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sauce, salsa, ready-to-serve",
+        "fdc_id": 746777
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, salsa, ready-to-serve",
+        "fdc_id": 174524
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sauce, steak, tomato based",
+        "fdc_id": 171825
+      }
+    ],
+    "query": "Worcestershire sauce"
+  }
+}

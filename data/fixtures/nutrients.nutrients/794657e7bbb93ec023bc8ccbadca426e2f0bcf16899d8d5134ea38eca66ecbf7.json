@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:58+00:00",
+  "request_sha256": "794657e7bbb93ec023bc8ccbadca426e2f0bcf16899d8d5134ea38eca66ecbf7",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Spices, marjoram, dried",
+    "fdc_id": 170928,
+    "per_100g": {
+      "carb_g": "60.56",
+      "fat_g": "7.04",
+      "kcal": "271.0",
+      "protein_g": "12.66"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "1.7",
+        "unit": "tbsp"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "0.6",
+        "unit": "tsp"
+      }
+    ]
+  }
+}

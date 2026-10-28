@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:43:59+00:00",
+  "request_sha256": "46bade4de82aa203f81100d309c215dfe962cf721df43cde9bc14b23d20bc96b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, oat bran",
+        "fdc_id": 175028
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oats, whole grain, rolled, old fashioned",
+        "fdc_id": 2346396
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, oat",
+        "fdc_id": 173576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, french",
+        "fdc_id": 172795
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, pumpernickel",
+        "fdc_id": 168126
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, TOOTSIE ROLL, chocolate-flavor roll",
+        "fdc_id": 167971
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, oat bran",
+        "fdc_id": 172666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran",
+        "fdc_id": 172676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, oat bran",
+        "fdc_id": 172769
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat bran, cooked",
+        "fdc_id": 168873
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat bran, raw",
+        "fdc_id": 168872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, dry",
+        "fdc_id": 174626
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, egg",
+        "fdc_id": 175027
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, rye",
+        "fdc_id": 175029
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, sweet",
+        "fdc_id": 174107
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, wheat",
+        "fdc_id": 175030
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cheese",
+        "fdc_id": 175033
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, regular and quick, not fortified, dry",
+        "fdc_id": 173904
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran, toasted",
+        "fdc_id": 172677
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, oat, whole grain",
+        "fdc_id": 2261421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat flour, partially debranned",
+        "fdc_id": 169741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, Oat Bran, QUAKER, QUAKER/MOTHER'S Oat Bran, prepared with water, salt",
+        "fdc_id": 172978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, prepared with water, no salt",
+        "fdc_id": 174627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, roll, Mexican, bollilo",
+        "fdc_id": 174078
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ham and cheese loaf or roll",
+        "fdc_id": 171628
+      }
+    ],
+    "query": "rolled oats"
+  }
+}

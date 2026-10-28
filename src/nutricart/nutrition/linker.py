@@ -121,11 +121,23 @@ def score(
             if in_segments <= prefix:
                 break
         head = len(in_segments) / len(prefix)
-    preferred = _CANNED_FORMS if canned else _RAW_FORMS
     extra = every - wanted - _STOP - _RAW_FORMS - _CANNED_FORMS - _PENALIZED
     specificity = 1.0 / (1.0 + len(extra) / extra_words_halving)
-    penalized = (every & _PENALIZED) - wanted
     match = head_weight * head + (1.0 - head_weight) * specificity
+    return adjusted(match, name, description, canned=canned)
+
+
+def adjusted(match: float, name: str, description: str, *, canned: bool) -> float:
+    """A match score adjusted for the food's form, never below 0.
+
+    A description in the preferred form (raw, or canned when the recipes measure in cans)
+    keeps the whole score, another form a share of it, and each cooked or processed word the
+    name does not contain costs a fixed penalty.
+    """
+    wanted = frozenset(words(name))
+    every = frozenset(words(description))
+    preferred = _CANNED_FORMS if canned else _RAW_FORMS
+    penalized = (every & _PENALIZED) - wanted
     form = 1.0 if every & preferred else _OTHER_FORM
     return max(0.0, match * form - _FORM_PENALTY * len(penalized))
 

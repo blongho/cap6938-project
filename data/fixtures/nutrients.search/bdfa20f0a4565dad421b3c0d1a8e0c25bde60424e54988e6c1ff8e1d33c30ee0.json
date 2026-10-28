@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:36:28+00:00",
+  "request_sha256": "bdfa20f0a4565dad421b3c0d1a8e0c25bde60424e54988e6c1ff8e1d33c30ee0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, dried (desiccated), sweetened, shredded",
+        "fdc_id": 168586
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, parmesan, shredded",
+        "fdc_id": 173431
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, coconut",
+        "fdc_id": 2515382
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, coconut",
+        "fdc_id": 171412
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, coconut",
+        "fdc_id": 330458
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut water (liquid from coconuts)",
+        "fdc_id": 170174
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, coconut macaroon",
+        "fdc_id": 171847
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, raw",
+        "fdc_id": 170169
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, mozzarella, low moisture, part-skim, shredded",
+        "fdc_id": 170900
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, coconut bar, not chocolate covered",
+        "fdc_id": 170282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frostings, coconut-nut, ready-to-eat",
+        "fdc_id": 169618
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut cream, canned, sweetened",
+        "fdc_id": 170171
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, coconut creme, commercially prepared",
+        "fdc_id": 175016
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, coconut custard, commercially prepared",
+        "fdc_id": 172782
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, Thai Coconut Curry",
+        "fdc_id": 171183
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, POST, Honey Nut Shredded Wheat",
+        "fdc_id": 173894
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals ready-to-eat, QUAKER, Shredded Wheat, bagged cereal",
+        "fdc_id": 172987
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Coconut Macaroon",
+        "fdc_id": 173245
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Coconut water, ready-to-drink, unsweetened",
+        "fdc_id": 174831
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookie, vanilla with caramel, coconut, and chocolate coating",
+        "fdc_id": 171835
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frozen novelties, ice type, pineapple-coconut",
+        "fdc_id": 168847
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, dried (desiccated), creamed",
+        "fdc_id": 168585
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, dried (desiccated), not sweetened",
+        "fdc_id": 170170
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, coconut meat, dried (desiccated), toasted",
+        "fdc_id": 170579
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, coconut cream, dry mix, instant",
+        "fdc_id": 168826
+      }
+    ],
+    "query": "shredded coconut"
+  }
+}

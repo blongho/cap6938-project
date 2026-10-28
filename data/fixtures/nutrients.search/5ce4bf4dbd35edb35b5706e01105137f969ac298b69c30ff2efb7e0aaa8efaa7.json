@@ -1,0 +1,55 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:40:59+00:00",
+  "request_sha256": "5ce4bf4dbd35edb35b5706e01105137f969ac298b69c30ff2efb7e0aaa8efaa7",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, hazelnut",
+        "fdc_id": 171427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, hazelnuts or filberts",
+        "fdc_id": 170581
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SILK Hazelnut Creamer",
+        "fdc_id": 173782
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chocolate-flavored hazelnut spread",
+        "fdc_id": 168000
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, hazelnuts or filberts, blanched",
+        "fdc_id": 170582
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, hazelnuts or filberts, raw",
+        "fdc_id": 2515375
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Hazelnuts, beaked (Northern Plains Indians)",
+        "fdc_id": 169827
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, oatmeal, REAL MEDLEYS, blueberry hazelnut, dry",
+        "fdc_id": 171683
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, hazelnuts or filberts, dry roasted, without salt added",
+        "fdc_id": 170583
+      }
+    ],
+    "query": "hazelnuts"
+  }
+}

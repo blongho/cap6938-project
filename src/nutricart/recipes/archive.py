@@ -11,8 +11,12 @@ recipe is kept only when all four rules hold:
    a quantity and is left out; salt and pepper without one become a pinch.
 2. Every name resolves to a knowledge-graph ingredient, historical synonyms included.
 3. A title rule assigns a meal type.
-4. The recipe states a yield, or one can be estimated from its energy, which needs the
-   nutrient table to weigh every line.
+4. The nutrient table weighs every line, so the recipe can be planned, and the recipe states
+   a yield or one is estimated from its energy.
+
+Every ingredient and unit the recipes that pass rules 1 to 3 use is written to
+``needs.json``. The nutrient table links and weighs them when it can (ADR-047), so rule 4
+keeps more recipes after the table is rebuilt and the import run again.
 
 The importer reports how many recipes each rule dropped, and which names and quantity-less
 lines dropped the most, so the knowledge graph can grow from evidence. The source files are
@@ -49,15 +53,16 @@ from nutricart.domain.models import (
 from nutricart.kg.loader import KnowledgeGraph, load_knowledge_graph
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
 from nutricart.nutrition.units import MILLILITRES
-from nutricart.recipes.library import render_recipes
+from nutricart.recipes.library import ARCHIVE_RECIPES_FILE, render_recipes
 from nutricart.yamlio import read_mapping
 
 # Relative to the data directory.
 ARCHIVE_DIR: Final = Path("recipes/archive")
 RULES_FILE: Final = ARCHIVE_DIR / "rules.yaml"
 MANIFEST_FILE: Final = ARCHIVE_DIR / "manifest.json"
-RECIPES_FILE: Final = ARCHIVE_DIR / "recipes.jsonl"
+RECIPES_FILE: Final = ARCHIVE_RECIPES_FILE
 REPORT_FILE: Final = ARCHIVE_DIR / "report.json"
+NEEDS_FILE: Final = ARCHIVE_DIR / "needs.json"
 CACHE_DIR: Final = Path("cache/archive")
 
 _RAW_HOST: Final = "https://raw.githubusercontent.com"
@@ -83,7 +88,7 @@ DropReason = Literal[
     "a line without a quantity",
     "an unknown ingredient",
     "no meal type",
-    "no yield, and its energy cannot be computed",
+    "an ingredient the nutrient table cannot weigh",
     "an invalid record",
 ]
 
@@ -525,8 +530,8 @@ def stated_servings(text: str) -> int | None:
     return None
 
 
-def line_kcal(line: ParsedLine, table: Mapping[str, IngredientNutrition]) -> Decimal | None:
-    """The line's energy, or ``None`` when the nutrient table cannot weigh it.
+def line_grams(line: ParsedLine, table: Mapping[str, IngredientNutrition]) -> Decimal | None:
+    """The line's weight, or ``None`` when the nutrient table cannot weigh it.
 
     A unit the table weighs is used directly. Another volume unit is converted through any
     volume weight of the same ingredient, so a cup of flour is weighed from its tablespoon.
@@ -534,19 +539,24 @@ def line_kcal(line: ParsedLine, table: Mapping[str, IngredientNutrition]) -> Dec
     row = table.get(line.kg_id)
     if row is None:
         return None
-    grams: Decimal | None = None
     if line.unit == "g":
-        grams = line.quantity
-    elif line.unit in row.unit_weights:
-        grams = line.quantity * row.unit_weights[line.unit].grams
-    elif line.unit in _VOLUME:
+        return line.quantity
+    if line.unit in row.unit_weights:
+        return line.quantity * row.unit_weights[line.unit].grams
+    if line.unit in _VOLUME:
         known = next((unit for unit in sorted(row.unit_weights) if unit in _VOLUME), None)
         if known is not None:
             per_ml = row.unit_weights[known].grams / MILLILITRES[known]
-            grams = line.quantity * MILLILITRES[line.unit] * per_ml
+            return line.quantity * MILLILITRES[line.unit] * per_ml
+    return None
+
+
+def line_kcal(line: ParsedLine, table: Mapping[str, IngredientNutrition]) -> Decimal | None:
+    """The line's energy, or ``None`` when the nutrient table cannot weigh it."""
+    grams = line_grams(line, table)
     if grams is None:
         return None
-    return grams * row.per_100g.kcal / 100
+    return grams * table[line.kg_id].per_100g.kcal / 100
 
 
 def estimate_servings(
@@ -582,6 +592,12 @@ class ImportReport:
     without_quantity: Counter[str] = field(default_factory=Counter)
     from_method: int = 0
     recipes_with_method_amounts: int = 0
+    needs: dict[str, set[str]] = field(default_factory=dict)
+
+    def render_needs(self) -> str:
+        """Each ingredient that recipes passing rules 1 to 3 use, with its units, as JSON."""
+        payload = {kg_id: sorted(units) for kg_id, units in sorted(self.needs.items())}
+        return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
     def render(self, rules: ArchiveRules) -> str:
         """The report as stable, indented JSON."""
@@ -679,21 +695,42 @@ def _import_one(
     rule_id, meal_type = matched
     if meal_type is None:
         return "no meal type"
+    for line in lines:
+        report.needs.setdefault(line.kg_id, set()).add(line.unit)
+    if any(line_grams(line, table) is None for line in lines):
+        return "an ingredient the nutrient table cannot weigh"
     servings = stated_servings(body)
     estimated = servings is None
     if servings is None:
         servings = estimate_servings(lines, meal_type, table, rules)
-    if servings is None:
-        return "no yield, and its energy cannot be computed"
+    if servings is None:  # pragma: no cover - every line was weighed above
+        return "an ingredient the nutrient table cannot weigh"
+    planned = [_weighable(line, table) for line in lines]
     try:
         recipe = _recipe(
-            record, title, meal_type, servings, estimated, rule_id, lines, rules, from_method
+            record, title, meal_type, servings, estimated, rule_id, planned, rules, from_method
         )
     except (ValidationError, ValueError):
         return "an invalid record"
     report.from_method += from_method
     report.recipes_with_method_amounts += bool(from_method)
     return recipe
+
+
+def _weighable(line: ParsedLine, table: Mapping[str, IngredientNutrition]) -> ParsedLine:
+    """The line in a unit planning can weigh: its own, or grams when only a conversion can.
+
+    Planning weighs a line only by its own unit's weight in the table, so a cup weighed
+    through the tablespoon becomes grams. The line as written stays in ``raw``.
+    """
+    row = table[line.kg_id]
+    if line.unit == "g" or line.unit in row.unit_weights:
+        return line
+    grams = line_grams(line, table)
+    if grams is None:  # pragma: no cover - the caller weighed every line
+        raise ValueError(f"cannot weigh {line.kg_id}")
+    quantity = grams.quantize(_THOUSANDTH, rounding=ROUND_HALF_EVEN)
+    return ParsedLine(raw=line.raw, name=line.name, kg_id=line.kg_id, quantity=quantity, unit="g")
 
 
 def _recipe(
@@ -860,6 +897,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     recipes, report = import_records(read_records(paths), rules, kg, table)
     (data / RECIPES_FILE).write_text(render_recipes(recipes), encoding="utf-8")
     (data / REPORT_FILE).write_text(report.render(rules), encoding="utf-8")
+    (data / NEEDS_FILE).write_text(report.render_needs(), encoding="utf-8")
     sys.stdout.write(f"Read {report.read} recipes, kept {len(recipes)}.\n")
     return 0
 

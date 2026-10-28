@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:12:55+00:00",
+  "request_sha256": "0daf99f7337e587c30ecb2782ba0f590a67fbff56a23b09ada483e3a5a95c698",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, celery seed",
+        "fdc_id": 170920
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Celery, raw",
+        "fdc_id": 2346405
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Celery, raw",
+        "fdc_id": 169988
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadfruit seeds, boiled",
+        "fdc_id": 170145
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadfruit seeds, raw",
+        "fdc_id": 170144
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadfruit seeds, roasted",
+        "fdc_id": 170595
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, chia seeds, dried",
+        "fdc_id": 170554
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, hemp seed, hulled",
+        "fdc_id": 170148
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, lotus seeds, dried",
+        "fdc_id": 170149
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, lotus seeds, raw",
+        "fdc_id": 168591
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Celery, cooked, boiled, drained, with salt",
+        "fdc_id": 169342
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, cream of celery, canned, condensed",
+        "fdc_id": 171540
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadnut tree seeds, dried",
+        "fdc_id": 170553
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, breadnut tree seeds, raw",
+        "fdc_id": 170552
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Seeds, pumpkin seeds (pepitas), raw",
+        "fdc_id": 2515380
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, safflower seed kernels, dried",
+        "fdc_id": 170558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seeds, whole, dried",
+        "fdc_id": 170150
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sunflower seed kernels, dried",
+        "fdc_id": 170562
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Seeds, sunflower seed, kernel, raw",
+        "fdc_id": 2515381
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, watermelon seed kernels, dried",
+        "fdc_id": 169407
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Celery, cooked, boiled, drained, without salt",
+        "fdc_id": 169989
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raisins, seeded",
+        "fdc_id": 168166
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, flaxseed",
+        "fdc_id": 169414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, pumpkin and squash seed kernels, dried",
+        "fdc_id": 170556
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, safflower seed meal, partially defatted",
+        "fdc_id": 170559
+      }
+    ],
+    "query": "Celery seed"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:35:03+00:00",
+  "request_sha256": "5edb578ba15af7937beff419335ad52034f78c9bc46b491997ab1a060bb0ac6e",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, cashew nuts, raw",
+        "fdc_id": 2515374
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew nuts, raw",
+        "fdc_id": 170162
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew butter, plain, with salt added",
+        "fdc_id": 168597
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew butter, plain, without salt added",
+        "fdc_id": 170163
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew nuts, dry roasted, with salt added",
+        "fdc_id": 169421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew nuts, oil roasted, with salt added",
+        "fdc_id": 169422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew nuts, dry roasted, without salt added",
+        "fdc_id": 170571
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew nuts, oil roasted, without salt added",
+        "fdc_id": 170572
+      }
+    ],
+    "query": "cashews"
+  }
+}

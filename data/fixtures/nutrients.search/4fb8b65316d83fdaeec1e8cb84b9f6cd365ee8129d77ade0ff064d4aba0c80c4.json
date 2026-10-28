@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:41:43+00:00",
+  "request_sha256": "4fb8b65316d83fdaeec1e8cb84b9f6cd365ee8129d77ade0ff064d4aba0c80c4",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice from concentrate, bottled, REAL LEMON",
+        "fdc_id": 167802
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice, raw",
+        "fdc_id": 167747
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon peel, raw",
+        "fdc_id": 167749
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Danish pastry, lemon, unenriched",
+        "fdc_id": 172827
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon grass (citronella), raw",
+        "fdc_id": 168573
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemons, raw, without peel",
+        "fdc_id": 167746
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, fried pies, lemon",
+        "fdc_id": 175064
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, lemon chicken",
+        "fdc_id": 167674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, diet",
+        "fdc_id": 173231
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, unsweetened",
+        "fdc_id": 175088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, gluten-free, lemon wafer",
+        "fdc_id": 171859
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, ladyfingers, with lemon juice and rind",
+        "fdc_id": 174959
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pie, lemon meringue, commercially prepared",
+        "fdc_id": 172785
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, lemon, dry mix, instant",
+        "fdc_id": 169654
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Puddings, lemon, dry mix, regular",
+        "fdc_id": 168831
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Frosty Lemon",
+        "fdc_id": 173248
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ARIZONA, tea, ready-to-drink, lemon",
+        "fdc_id": 175110
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, lemon-lime soda, no caffeine",
+        "fdc_id": 173205
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, decaffeinated, lemon, diet",
+        "fdc_id": 173228
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, decaffeinated, lemon, sweetened",
+        "fdc_id": 173229
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, instant, lemon, sweetened, powder",
+        "fdc_id": 175089
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, tea, ready-to-drink, lemon, diet",
+        "fdc_id": 174129
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, ladyfingers, without lemon juice and rind",
+        "fdc_id": 172821
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Glutino, Gluten Free Wafers, Lemon Flavored",
+        "fdc_id": 168002
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lemon juice from concentrate, bottled, CONCORD",
+        "fdc_id": 167801
+      }
+    ],
+    "query": "lemon zest"
+  }
+}

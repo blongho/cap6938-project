@@ -1,0 +1,30 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:28:11+00:00",
+  "request_sha256": "4d1fcfd73368799879ad199b02e3a8184e473e8ca4c3755b9beea5fbba845f8a",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, sweetbread, raw",
+        "fdc_id": 173093
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, sweetbread, raw",
+        "fdc_id": 174446
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, New Zealand, imported, sweetbread, cooked, boiled",
+        "fdc_id": 173092
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, sweetbread, cooked, soaked and simmered",
+        "fdc_id": 174445
+      }
+    ],
+    "query": "Sweetbread"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:15:59+00:00",
+  "request_sha256": "8244d8311746c4bafb94a0d6683c61e01aa9ffb6f6c67db1198611ff469d57f1",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Currants, european black, raw",
+    "fdc_id": 173963,
+    "per_100g": {
+      "carb_g": "15.38",
+      "fat_g": "0.41",
+      "kcal": "63.0",
+      "protein_g": "1.4"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "112.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

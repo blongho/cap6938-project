@@ -1,0 +1,45 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:46:51+00:00",
+  "request_sha256": "e7652a5e51f2e0dd640362838c1c5126ff99b1e4c9800898a65441f4a5b905c3",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pistachio nuts, raw",
+        "fdc_id": 170184
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, pistachio nuts, raw",
+        "fdc_id": 2515379
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yachtwurst, with pistachio nuts, cooked",
+        "fdc_id": 172960
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pistachio nuts, dry roasted, with salt added",
+        "fdc_id": 169426
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, oatmeal, REAL MEDLEYS, cherry pistachio, dry",
+        "fdc_id": 173925
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pistachio nuts, dry roasted, without salt added",
+        "fdc_id": 170185
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, mixed nuts, dry roasted, with peanuts, salt added, PLANTERS pistachio blend",
+        "fdc_id": 170586
+      }
+    ],
+    "query": "pistachios"
+  }
+}

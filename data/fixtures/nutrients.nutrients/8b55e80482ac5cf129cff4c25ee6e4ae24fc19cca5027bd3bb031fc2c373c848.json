@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:27:43+00:00",
+  "request_sha256": "8b55e80482ac5cf129cff4c25ee6e4ae24fc19cca5027bd3bb031fc2c373c848",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cake, sponge, prepared from recipe",
+    "fdc_id": 172707,
+    "per_100g": {
+      "carb_g": "57.7",
+      "fat_g": "4.3",
+      "kcal": "297.0",
+      "protein_g": "7.3"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "63.0",
+        "unit": "piece (1/12 of 10 inch cake)"
+      }
+    ]
+  }
+}

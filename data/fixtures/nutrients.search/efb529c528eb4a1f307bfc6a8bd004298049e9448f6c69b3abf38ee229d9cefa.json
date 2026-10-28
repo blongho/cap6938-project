@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:28:19+00:00",
+  "request_sha256": "efb529c528eb4a1f307bfc6a8bd004298049e9448f6c69b3abf38ee229d9cefa",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, swiss",
+        "fdc_id": 746767
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, swiss",
+        "fdc_id": 171251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, pasteurized process, swiss",
+        "fdc_id": 170855
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, swiss, low fat",
+        "fdc_id": 168141
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, swiss, low sodium",
+        "fdc_id": 168124
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese food, pasteurized process, swiss",
+        "fdc_id": 171253
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, Swiss, nonfat or fat free",
+        "fdc_id": 170897
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Swisswurst, pork and beef, with swiss cheese, smoked",
+        "fdc_id": 174601
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chard, swiss, raw",
+        "fdc_id": 169991
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chard, swiss, cooked, boiled, drained, with salt",
+        "fdc_id": 169343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chard, swiss, cooked, boiled, drained, without salt",
+        "fdc_id": 170401
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, tongue - swiss cut, raw",
+        "fdc_id": 172621
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lamb, New Zealand, imported, tongue - swiss cut, cooked, soaked and simmered",
+        "fdc_id": 172620
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese spread, cream cheese base",
+        "fdc_id": 169081
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, blue",
+        "fdc_id": 172175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brick",
+        "fdc_id": 172176
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, brie",
+        "fdc_id": 172177
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, camembert",
+        "fdc_id": 172178
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, caraway",
+        "fdc_id": 173413
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cheese, cheddar",
+        "fdc_id": 328637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cheshire",
+        "fdc_id": 173415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, colby",
+        "fdc_id": 173416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, cream",
+        "fdc_id": 173418
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cheese, edam",
+        "fdc_id": 173419
+      }
+    ],
+    "query": "Swiss cheese"
+  }
+}

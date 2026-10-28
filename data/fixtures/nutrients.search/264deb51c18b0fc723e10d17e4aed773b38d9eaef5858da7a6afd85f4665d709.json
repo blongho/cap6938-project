@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:24:11+00:00",
+  "request_sha256": "264deb51c18b0fc723e10d17e4aed773b38d9eaef5858da7a6afd85f4665d709",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, raw",
+        "fdc_id": 169118
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, juice, pear",
+        "fdc_id": 167718
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, asian, raw",
+        "fdc_id": 168177
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pears, raw, bartlett",
+        "fdc_id": 746773
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prickly pears, raw",
+        "fdc_id": 167750
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, pears, junior",
+        "fdc_id": 170943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, pears, strained",
+        "fdc_id": 171338
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, pears, dices, toddler",
+        "fdc_id": 171342
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, dried, sulfured, uncooked",
+        "fdc_id": 169121
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, raw, red anjou",
+        "fdc_id": 167777
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, pears and pineapple, junior",
+        "fdc_id": 171347
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, pears and pineapple, strained",
+        "fdc_id": 170955
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Pear, Anjou, green, with skin, raw",
+        "fdc_id": 2710836
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, canned, heavy syrup, drained",
+        "fdc_id": 168182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, bananas with apples and pears, strained",
+        "fdc_id": 170956
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Balsam-pear (bitter gourd), pods, raw",
+        "fdc_id": 168393
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pear nectar, canned, with added ascorbic acid",
+        "fdc_id": 168186
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, canned, juice pack, solids and liquids",
+        "fdc_id": 169936
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, canned, water pack, solids and liquids",
+        "fdc_id": 169119
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, dried, sulfured, stewed, with added sugar",
+        "fdc_id": 169123
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prickly pears, broiled (Northern Plains Indians)",
+        "fdc_id": 169817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Prickly pears, raw (Northern Plains Indians)",
+        "fdc_id": 169816
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Balsam-pear (bitter gourd), leafy tips, raw",
+        "fdc_id": 168391
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pear nectar, canned, without added ascorbic acid",
+        "fdc_id": 169940
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, canned, heavy syrup pack, solids and liquids",
+        "fdc_id": 169939
+      }
+    ],
+    "query": "Pear"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:24:07+00:00",
+  "request_sha256": "833ae8da8cb32d0b57aa54281534feaed6b7be52ba9d6f55fafa1b262c54965d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Peanuts, all types, raw",
+    "fdc_id": 172430,
+    "per_100g": {
+      "carb_g": "16.13",
+      "fat_g": "49.24",
+      "kcal": "567.0",
+      "protein_g": "25.8"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "146.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

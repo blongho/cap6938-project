@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-20T22:27:34+00:00",
+  "request_sha256": "d82677df31d7742337d10e3d3bee31aec57678a482838567f7b067d380f75108",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Friday dinner has been swapped to Roast chicken with root vegetables for a quicker option.\"}",
+    "usage": {
+      "cost_usd": "0.000173025",
+      "tokens_in": 1871,
+      "tokens_out": 109
+    }
+  }
+}

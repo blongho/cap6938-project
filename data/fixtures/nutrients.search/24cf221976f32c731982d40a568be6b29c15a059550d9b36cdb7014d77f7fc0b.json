@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:40:04+00:00",
+  "request_sha256": "24cf221976f32c731982d40a568be6b29c15a059550d9b36cdb7014d77f7fc0b",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, Greek Minestrone",
+        "fdc_id": 171578
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, Blueberry, CHOBANI",
+        "fdc_id": 170914
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, plain, lowfat",
+        "fdc_id": 170903
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, plain, nonfat",
+        "fdc_id": 330137
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, strawberry, lowfat",
+        "fdc_id": 171300
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, strawberry, nonfat",
+        "fdc_id": 330415
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, strawberry, nonfat",
+        "fdc_id": 170901
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, vanilla, lowfat",
+        "fdc_id": 170907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, vanilla, nonfat",
+        "fdc_id": 170902
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, fruit, whole milk",
+        "fdc_id": 170905
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, peach, CHOBANI",
+        "fdc_id": 171311
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, plain, CHOBANI",
+        "fdc_id": 171312
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, raspberry, CHOBANI",
+        "fdc_id": 171313
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, vanilla, CHOBANI",
+        "fdc_id": 171296
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Yogurt, Greek, plain, whole milk",
+        "fdc_id": 2259794
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, plain, whole milk",
+        "fdc_id": 171304
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, strawberry, DANNON OIKOS",
+        "fdc_id": 171297
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, whole, plain, CHOBANI",
+        "fdc_id": 171309
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, 2% fat, apricot, CHOBANI",
+        "fdc_id": 170864
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, 2% fat, mango, CHOBANI",
+        "fdc_id": 172199
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, 2% fat, pineapple, CHOBANI",
+        "fdc_id": 170909
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, lemon blend, CHOBANI",
+        "fdc_id": 171310
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, strawberry, DANNON OIKOS",
+        "fdc_id": 171299
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, nonfat, vanilla, DANNON OIKOS",
+        "fdc_id": 171298
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Yogurt, Greek, 2% fat, strawberry banana, CHOBANI",
+        "fdc_id": 170912
+      }
+    ],
+    "query": "greek yoghurt"
+  }
+}

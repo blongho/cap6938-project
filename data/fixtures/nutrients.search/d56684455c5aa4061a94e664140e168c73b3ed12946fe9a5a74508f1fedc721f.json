@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:03+00:00",
+  "request_sha256": "d56684455c5aa4061a94e664140e168c73b3ed12946fe9a5a74508f1fedc721f",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, beef, home-prepared",
+        "fdc_id": 172883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, chicken, home-prepared",
+        "fdc_id": 172884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, fish, home-prepared",
+        "fdc_id": 172885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom with beef stock, canned, condensed",
+        "fdc_id": 171156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom with beef stock, canned, prepared with equal volume water",
+        "fdc_id": 174558
+      }
+    ],
+    "query": "stock"
+  }
+}

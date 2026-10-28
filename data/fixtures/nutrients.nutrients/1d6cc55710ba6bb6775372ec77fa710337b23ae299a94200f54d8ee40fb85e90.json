@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:19:27+00:00",
+  "request_sha256": "1d6cc55710ba6bb6775372ec77fa710337b23ae299a94200f54d8ee40fb85e90",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Jams, preserves, marmalades, sweetened with fruit juice",
+    "fdc_id": 170280,
+    "per_100g": {
+      "carb_g": "52.93",
+      "fat_g": "0.0",
+      "kcal": "212.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "19.0",
+        "unit": "tablespoon"
+      }
+    ]
+  }
+}

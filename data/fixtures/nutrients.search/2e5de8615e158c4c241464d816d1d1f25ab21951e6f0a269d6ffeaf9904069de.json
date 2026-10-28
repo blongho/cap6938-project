@@ -1,0 +1,105 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:51:12+00:00",
+  "request_sha256": "2e5de8615e158c4c241464d816d1d1f25ab21951e6f0a269d6ffeaf9904069de",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna salad",
+        "fdc_id": 175160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, fresh, bluefin, raw",
+        "fdc_id": 173706
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, fresh, skipjack, raw",
+        "fdc_id": 175156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, fresh, yellowfin, raw",
+        "fdc_id": 175159
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tuna, ahi or yellowfin, frozen, wild caught",
+        "fdc_id": 2747673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, fresh, bluefin, cooked, dry heat",
+        "fdc_id": 173707
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, light, canned in oil, drained solids",
+        "fdc_id": 173708
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Fish, tuna, light, canned in water, drained solids",
+        "fdc_id": 334194
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, skipjack, fresh, cooked, dry heat",
+        "fdc_id": 172005
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, white, canned in oil, drained solids",
+        "fdc_id": 175157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, white, canned in water, drained solids",
+        "fdc_id": 175158
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, yellowfin, fresh, cooked, dry heat",
+        "fdc_id": 172006
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SUBWAY, tuna sub on white bread with lettuce and tomato",
+        "fdc_id": 170316
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fast foods, submarine sandwich, tuna on white bread with lettuce and tomato",
+        "fdc_id": 170299
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, light, canned in oil, without salt, drained solids",
+        "fdc_id": 174227
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, light, canned in water, without salt, drained solids",
+        "fdc_id": 171986
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, white, canned in oil, without salt, drained solids",
+        "fdc_id": 171987
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, white, canned in water, without salt, drained solids",
+        "fdc_id": 171988
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 173709
+      }
+    ],
+    "query": "Tuna"
+  }
+}

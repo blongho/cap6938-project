@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:43:03+00:00",
+  "request_sha256": "1ad74fbe339f827a834c5636716f8ae83fd0a6f4b45d0974ca2533bf702c3292",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Miso",
+        "fdc_id": 172442
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond paste",
+        "fdc_id": 170160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, paste",
+        "fdc_id": 170191
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Tomato, paste, canned, without salt added",
+        "fdc_id": 2685580
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 170459
+      }
+    ],
+    "query": "miso paste"
+  }
+}

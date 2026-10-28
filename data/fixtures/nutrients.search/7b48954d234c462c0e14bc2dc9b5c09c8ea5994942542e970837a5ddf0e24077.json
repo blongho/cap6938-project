@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:44:07+00:00",
+  "request_sha256": "7b48954d234c462c0e14bc2dc9b5c09c8ea5994942542e970837a5ddf0e24077",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Oats, whole grain, rolled, old fashioned",
+        "fdc_id": 2346396
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Old Fashioned Molasses",
+        "fdc_id": 173250
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "CAMPBELL'S CHUNKY, Old Fashioned Vegetable Beef Soup",
+        "fdc_id": 172912
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Old Fashioned Windmill Cookies",
+        "fdc_id": 173251
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Doughnuts, cake-type, plain (includes unsugared, old-fashioned)",
+        "fdc_id": 174990
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, oat",
+        "fdc_id": 173576
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, oat bran",
+        "fdc_id": 172666
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran",
+        "fdc_id": 172676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Muffins, oat bran",
+        "fdc_id": 172769
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat bran, cooked",
+        "fdc_id": 168873
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat bran, raw",
+        "fdc_id": 168872
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, oats, regular and quick, not fortified, dry",
+        "fdc_id": 173904
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, dry",
+        "fdc_id": 174626
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran, toasted",
+        "fdc_id": 172677
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Flour, oat, whole grain",
+        "fdc_id": 2261421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oat flour, partially debranned",
+        "fdc_id": 169741
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rolls, dinner, oat bran",
+        "fdc_id": 175028
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, Oat Bran, QUAKER, QUAKER/MOTHER'S Oat Bran, prepared with water, salt",
+        "fdc_id": 172978
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, prepared with water, no salt",
+        "fdc_id": 174627
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, oat bran",
+        "fdc_id": 172682
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Quick Oats, Dry",
+        "fdc_id": 172989
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oat milk, unsweetened, plain, refrigerated",
+        "fdc_id": 2257046
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oats, whole grain, steel cut",
+        "fdc_id": 2346397
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cereals, QUAKER, Quick Oats with Iron, Dry",
+        "fdc_id": 174640
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, reduced-calorie, oat bran, toasted",
+        "fdc_id": 172683
+      }
+    ],
+    "query": "old-fashioned oats"
+  }
+}

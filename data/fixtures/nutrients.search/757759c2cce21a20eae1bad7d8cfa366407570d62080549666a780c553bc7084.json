@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:44+00:00",
+  "request_sha256": "757759c2cce21a20eae1bad7d8cfa366407570d62080549666a780c553bc7084",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, cashew nuts, raw",
+        "fdc_id": 2515374
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew nuts, raw",
+        "fdc_id": 170162
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, ginkgo nuts, canned",
+        "fdc_id": 170176
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, ginkgo nuts, dried",
+        "fdc_id": 170175
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, ginkgo nuts, raw",
+        "fdc_id": 170584
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, macadamia nuts, raw",
+        "fdc_id": 170178
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, macadamia nuts, raw",
+        "fdc_id": 2515378
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pine nuts, dried",
+        "fdc_id": 170591
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, pine nuts, raw",
+        "fdc_id": 2346392
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pistachio nuts, raw",
+        "fdc_id": 170184
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, pistachio nuts, raw",
+        "fdc_id": 2515379
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pine nuts, pinyon, dried",
+        "fdc_id": 170592
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, brazilnuts, dried, unblanched",
+        "fdc_id": 170569
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds",
+        "fdc_id": 170567
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pecans",
+        "fdc_id": 170182
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew nuts, dry roasted, with salt added",
+        "fdc_id": 169421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, cashew nuts, oil roasted, with salt added",
+        "fdc_id": 169422
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, macadamia nuts, dry roasted, with salt added",
+        "fdc_id": 168598
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, pistachio nuts, dry roasted, with salt added",
+        "fdc_id": 169426
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, acorns, dried",
+        "fdc_id": 170565
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, acorns, raw",
+        "fdc_id": 170157
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almond paste",
+        "fdc_id": 170160
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, almonds, blanched",
+        "fdc_id": 170568
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Nuts, beechnuts, dried",
+        "fdc_id": 170161
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Nuts, brazilnuts, raw",
+        "fdc_id": 2515373
+      }
+    ],
+    "query": "brazil nuts"
+  }
+}

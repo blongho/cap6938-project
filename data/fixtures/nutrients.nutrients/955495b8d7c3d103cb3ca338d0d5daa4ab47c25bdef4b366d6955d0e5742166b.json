@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:13:23+00:00",
+  "request_sha256": "955495b8d7c3d103cb3ca338d0d5daa4ab47c25bdef4b366d6955d0e5742166b",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Nuts, chestnuts, japanese, raw",
+    "fdc_id": 169413,
+    "per_100g": {
+      "carb_g": "34.91",
+      "fat_g": "0.53",
+      "kcal": "154.0",
+      "protein_g": "2.25"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

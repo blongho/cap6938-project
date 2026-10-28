@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:09:47+00:00",
+  "request_sha256": "7c064d73d2cbfee76db524376047e19fa1dea33b8f5927bfbaffa419b8f49fd2",
+  "response": {
+    "candidates": [],
+    "query": "lager"
+  }
+}

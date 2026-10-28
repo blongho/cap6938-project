@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:41:11+00:00",
+  "request_sha256": "f9b0f002dde33fcff2cda6d26670a469da44b77ad0dd86814f69fbea1e529ccf",
+  "response": {
+    "candidates": [],
+    "query": "houmous"
+  }
+}

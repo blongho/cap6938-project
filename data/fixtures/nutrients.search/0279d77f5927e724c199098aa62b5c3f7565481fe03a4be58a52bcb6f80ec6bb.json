@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:19:59+00:00",
+  "request_sha256": "0279d77f5927e724c199098aa62b5c3f7565481fe03a4be58a52bcb6f80ec6bb",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lard",
+        "fdc_id": 171401
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frybread, made with lard (Apache)",
+        "fdc_id": 167655
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frybread, made with lard (Navajo)",
+        "fdc_id": 167635
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening industrial, lard and vegetable oil",
+        "fdc_id": 173566
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Shortening, household, lard and vegetable oil",
+        "fdc_id": 172327
+      }
+    ],
+    "query": "Lard"
+  }
+}

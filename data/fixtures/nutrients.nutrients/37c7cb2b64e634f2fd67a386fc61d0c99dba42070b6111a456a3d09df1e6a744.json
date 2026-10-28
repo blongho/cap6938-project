@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:55:54+00:00",
+  "request_sha256": "37c7cb2b64e634f2fd67a386fc61d0c99dba42070b6111a456a3d09df1e6a744",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Fish, flatfish (flounder and sole species), cooked, dry heat",
+    "fdc_id": 174197,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "2.37",
+      "kcal": "86.0",
+      "protein_g": "15.24"
+    },
+    "portions": [
+      {
+        "amount": "3.0",
+        "gram_weight": "85.0",
+        "unit": "oz"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "127.0",
+        "unit": "fillet"
+      }
+    ]
+  }
+}

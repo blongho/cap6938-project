@@ -1,0 +1,9 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:43+00:00",
+  "request_sha256": "4a26d1f8d01bcdebfb4b61d49ed882ff56adf37be49281b698e56811add7bfca",
+  "response": {
+    "candidates": [],
+    "query": "orzo"
+  }
+}

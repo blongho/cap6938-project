@@ -11,9 +11,9 @@ import pytest
 
 from nutricart.config import Settings
 from nutricart.domain.errors import ConfigError
-from nutricart.domain.models import IngredientLine, MealType, Recipe
+from nutricart.domain.models import IngredientLine, LibraryName, MealType, Recipe
 from nutricart.domain.vocabulary import DIET_LABELS, DIETS
-from nutricart.recipes.library import RECIPES_FILE, load_recipes
+from nutricart.recipes.library import LIBRARY_INDEX, LIBRARY_RECIPES, RECIPES_FILE, load_recipes
 from nutricart.retrieval.index import (
     MANIFEST_FILE,
     PREFERENCE_TAGS,
@@ -176,3 +176,15 @@ def test_cross_encoder_scores_are_kept_per_query_and_recipe(
     (tmp_path / RELEVANCE_FILE).unlink()
     with pytest.raises(ConfigError):
         load_index(tmp_path)
+
+
+@pytest.mark.parametrize("library", sorted(LIBRARY_RECIPES))
+def test_each_library_has_an_index_matching_its_recipes(
+    project_root: Path, library: LibraryName
+) -> None:
+    recipes_path = project_root / "data" / LIBRARY_RECIPES[library]
+    index = load_index(project_root / "data" / "index" / LIBRARY_INDEX[library])
+    assert index.manifest.recipes_sha256 == sha256(recipes_path.read_bytes()), (
+        f"the {library} library changed: run `uv run nox -s index`"
+    )
+    assert index.manifest.recipe_ids == tuple(item.id for item in load_recipes(recipes_path))

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:20:59+00:00",
+  "request_sha256": "d3e72570b7bcd5ccb326a4ff48a6e69ac9f44582780c2b2d685ff9aa62f5ecf0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, beef, home-prepared",
+        "fdc_id": 172883
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, chicken, home-prepared",
+        "fdc_id": 172884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, stock, fish, home-prepared",
+        "fdc_id": 172885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom with beef stock, canned, condensed",
+        "fdc_id": 171156
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, meat, meat sticks, junior",
+        "fdc_id": 173486
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, meat",
+        "fdc_id": 172968
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Meat extender",
+        "fdc_id": 174268
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, dark meat, meat and skin, raw",
+        "fdc_id": 171488
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, dark meat, meat only, raw",
+        "fdc_id": 173638
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, light meat, meat only, raw",
+        "fdc_id": 172398
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, dark meat, meat only, raw",
+        "fdc_id": 172404
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, light meat, meat only, raw",
+        "fdc_id": 173643
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, dark meat, meat only, raw",
+        "fdc_id": 171090
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Turkey, whole, light meat, meat and skin, raw",
+        "fdc_id": 171088
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, mushroom with beef stock, canned, prepared with equal volume water",
+        "fdc_id": 174558
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bologna, meat and poultry",
+        "fdc_id": 171637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Frankfurter, meat, heated",
+        "fdc_id": 174615
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, dark meat, meat and skin, raw",
+        "fdc_id": 171463
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, dark meat, meat only, raw",
+        "fdc_id": 171067
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, light meat, meat and skin, raw",
+        "fdc_id": 171062
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, broilers or fryers, light meat, meat only, raw",
+        "fdc_id": 171464
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, dark meat, meat only, cooked, roasted",
+        "fdc_id": 173639
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, roasting, light meat, meat only, cooked, roasted",
+        "fdc_id": 173637
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, dark meat, meat only, cooked, stewed",
+        "fdc_id": 172405
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chicken, stewing, light meat, meat only, cooked, stewed",
+        "fdc_id": 173644
+      }
+    ],
+    "query": "Meat stock"
+  }
+}

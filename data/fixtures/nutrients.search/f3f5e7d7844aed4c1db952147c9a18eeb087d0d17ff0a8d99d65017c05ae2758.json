@@ -1,0 +1,15 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:45:51+00:00",
+  "request_sha256": "f3f5e7d7844aed4c1db952147c9a18eeb087d0d17ff0a8d99d65017c05ae2758",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "CARRABBA'S ITALIAN GRILL, lasagne",
+        "fdc_id": 169030
+      }
+    ],
+    "query": "lasagne"
+  }
+}

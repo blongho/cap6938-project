@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:57:10+00:00",
+  "request_sha256": "fcc520e532f48242640d886412da70f4e580b17219a822194e08963b33441cc3",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Pate, truffle flavor",
+    "fdc_id": 172967,
+    "per_100g": {
+      "carb_g": "6.3",
+      "fat_g": "28.5",
+      "kcal": "327.0",
+      "protein_g": "11.2"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "56.0",
+        "unit": "serving 2 oz"
+      }
+    ]
+  }
+}

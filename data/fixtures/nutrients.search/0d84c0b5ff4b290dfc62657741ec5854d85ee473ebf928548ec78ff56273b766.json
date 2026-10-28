@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:52:28+00:00",
+  "request_sha256": "0d84c0b5ff4b290dfc62657741ec5854d85ee473ebf928548ec78ff56273b766",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Protein powder whey based",
+        "fdc_id": 173180
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Whey protein powder isolate",
+        "fdc_id": 173177
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ABBOTT, EAS whey protein powder",
+        "fdc_id": 173167
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, acid, dried",
+        "fdc_id": 171281
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, acid, fluid",
+        "fdc_id": 170885
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, sweet, dried",
+        "fdc_id": 171283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Whey, sweet, fluid",
+        "fdc_id": 171282
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, UNILEVER, SLIMFAST Shake Mix, high protein, whey powder, 3-2-1 Plan,",
+        "fdc_id": 173174
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Chocolate-flavored drink, whey and milk based",
+        "fdc_id": 167711
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein isolate",
+        "fdc_id": 174276
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, protein (includes gluten)",
+        "fdc_id": 174917
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, Protein powder soy based",
+        "fdc_id": 173181
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, protein, (includes gluten), toasted",
+        "fdc_id": 172809
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein isolate, potassium type",
+        "fdc_id": 174302
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, ABBOTT, EAS soy protein powder",
+        "fdc_id": 174813
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Formulated Bar, SOUTH BEACH protein bar",
+        "fdc_id": 173158
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein concentrate, produced by acid wash",
+        "fdc_id": 174301
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy protein concentrate, produced by alcohol extraction",
+        "fdc_id": 172447
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, high protein, prepared with whole milk",
+        "fdc_id": 173528
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, high protein, with apple and orange, dry",
+        "fdc_id": 170973
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, nutritional shake mix, high protein, powder",
+        "fdc_id": 174181
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Protein supplement, milk based, Muscle Milk, powder",
+        "fdc_id": 173459
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soy sauce made from hydrolyzed vegetable protein",
+        "fdc_id": 174279
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cream substitute, liquid, with hydrogenated vegetable oil and soy protein",
+        "fdc_id": 171261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Protein supplement, milk based, Muscle Milk Light, powder",
+        "fdc_id": 173460
+      }
+    ],
+    "query": "whey protein"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:43+00:00",
+  "request_sha256": "6701a6bdcebcfa6418cdf4c718ddc9bc575adee9f73ea7f47b7a732f636a136d",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Litchis, dried",
+        "fdc_id": 169087
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Longans, dried",
+        "fdc_id": 169907
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pepeao, dried",
+        "fdc_id": 168418
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spearmint, dried",
+        "fdc_id": 172239
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Agave, dried (Southwest)",
+        "fdc_id": 168993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beef, cured, dried",
+        "fdc_id": 170604
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Blueberries, dried, sweetened",
+        "fdc_id": 168158
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Chives, freeze-dried",
+        "fdc_id": 170075
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Corn, dried (Navajo)",
+        "fdc_id": 167631
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cranberries, dried, sweetened",
+        "fdc_id": 2758976
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, zante, dried",
+        "fdc_id": 171724
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, white, dried",
+        "fdc_id": 323793
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, white, dried",
+        "fdc_id": 172204
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, whole, dried",
+        "fdc_id": 172188
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, whole, dried",
+        "fdc_id": 329490
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Egg, yolk, dried",
+        "fdc_id": 173428
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Egg, yolk, dried",
+        "fdc_id": 329716
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, dried, stewed",
+        "fdc_id": 174666
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Figs, dried, uncooked",
+        "fdc_id": 746768
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Figs, dried, uncooked",
+        "fdc_id": 174665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Goji berries, dried",
+        "fdc_id": 173032
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Jellyfish, dried, salted",
+        "fdc_id": 168129
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mango, dried, sweetened",
+        "fdc_id": 169091
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Milk, buttermilk, dried",
+        "fdc_id": 171274
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Mushrooms, shiitake, dried",
+        "fdc_id": 168436
+      }
+    ],
+    "query": "dried herbs"
+  }
+}

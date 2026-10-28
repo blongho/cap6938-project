@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:39:39+00:00",
+  "request_sha256": "76aff993fd155d0c0d6b35951028fb207f56cced4b13b233f617075673c88b48",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Ginger root, raw",
+        "fdc_id": 169231
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, ginger, ground",
+        "fdc_id": 170926
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Beverages, carbonated, ginger ale",
+        "fdc_id": 174846
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Ginger root, pickled, canned, with artificial sweetener",
+        "fdc_id": 169765
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Reduced Fat Ginger Snaps",
+        "fdc_id": 175077
+      }
+    ],
+    "query": "Ginger"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:17:23+00:00",
+  "request_sha256": "b37cd5cab08dc6209ccb18346d5ffa7476932c1be14c8d426596a9984ef4314d",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Figs, raw",
+    "fdc_id": 173021,
+    "per_100g": {
+      "carb_g": "19.18",
+      "fat_g": "0.3",
+      "kcal": "74.0",
+      "protein_g": "0.75"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "50.0",
+        "unit": "medium (2-1/4\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "64.0",
+        "unit": "large (2-1/2\" dia)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "40.0",
+        "unit": "small (1-1/2\" dia)"
+      }
+    ]
+  }
+}

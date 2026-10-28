@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:28:43+00:00",
+  "request_sha256": "d6d9f7b1417597ed577010cbda4f358620fa29c01ab3830f2c77f1ac4c843fc0",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Beverages, tea, hibiscus, brewed",
+    "fdc_id": 171946,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "0.0",
+      "kcal": "0.0",
+      "protein_g": "0.0"
+    },
+    "portions": [
+      {
+        "amount": "8.0",
+        "gram_weight": "237.0",
+        "unit": "fl oz"
+      }
+    ]
+  }
+}

@@ -15,6 +15,7 @@ of the same ablation, library and model is refused while the first one's manifes
 """
 
 import hashlib
+import json
 import platform
 import subprocess
 import time
@@ -28,9 +29,14 @@ from typing import Final
 from pydantic import JsonValue
 
 from nutricart import __version__
-from nutricart.benchmark import load_conversations, load_gold_profiles, load_notes
+from nutricart.benchmark import (
+    load_conversations,
+    load_gold_links,
+    load_gold_profiles,
+    load_notes,
+)
 from nutricart.config import Settings
-from nutricart.domain.errors import ConfigError
+from nutricart.domain.errors import CacheMiss, ConfigError
 from nutricart.domain.models import (
     AblationId,
     BenchmarkNote,
@@ -46,11 +52,18 @@ from nutricart.domain.models import (
     RunMetrics,
     Split,
 )
+from nutricart.evaluation.linking import link_accuracy
 from nutricart.evaluation.metrics import run_metrics
 from nutricart.evaluation.reviewer import ConversationPlayer
-from nutricart.evaluation.scoring import PlanScore, Scorer, profile_counts
+from nutricart.evaluation.scoring import PlanScore, Scorer, profile_counts, supports
 from nutricart.kg.loader import load_knowledge_graph
-from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
+from nutricart.kg.reasoner import KnowledgeGraphChecker
+from nutricart.middleware.nutrients import ManagedNutrients
+from nutricart.middleware.stack import build_fixture_store, build_invoker
+from nutricart.nutrition.hybrid import SIMILARITY_FILE, load_similarity
+from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table, units_by_ingredient
+from nutricart.recipes.library import RECIPES_FILE, load_recipes
+from nutricart.registry import create_nutrient_source
 from nutricart.service import NutriCartService
 
 MANIFEST: Final = "run_manifest.json"
@@ -87,15 +100,9 @@ def run(
     """Run the configuration and write its files; returns the run's directory.
 
     Raises:
-        ConfigError: The library cannot be planned yet, tracing is off, a test run repeats
-            an earlier one, ``only`` names nothing in the split, or ``only`` is used on the
-            test split.
+        ConfigError: Tracing is off, a test run repeats an earlier one, ``only`` names
+            nothing in the split, or ``only`` is used on the test split.
     """
-    if settings.eval.library != "project":
-        raise ConfigError(
-            "The archive library cannot be planned yet.",
-            errors={"eval.library": ["It needs its vectors and nutrient table (build step 10)."]},
-        )
     if not settings.tracing.enabled:
         raise ConfigError(
             "Evaluation reads tokens and cost from each run's trace.",
@@ -117,6 +124,7 @@ def run(
         if item.split == request.split
         and settings.eval.conversations
         and settings.eval.system == "nutricart"
+        and settings.eval.library == "project"
         and (not request.only or item.id in request.only or item.note_id in request.only)
     ]
     if not notes and not conversations:
@@ -133,11 +141,19 @@ def run(
     scorer = Scorer(
         kg, load_nutrition_table(data_dir / NUTRITION_FILE), settings.nutrition, settings.shopping
     )
+    checker = KnowledgeGraphChecker(kg)
+    library = tuple(service.recipes.values())
+    supported = {
+        note.id: (profile := gold[note.id].profile) is None
+        or supports(profile, library, checker, settings.eval.coverage_min)
+        for note in notes
+    }
     note_results: list[NoteResult] = []
     for attempt in range(1, settings.eval.attempts + 1):
         for note in notes:
             progress(f"{note.id} attempt {attempt}")
-            note_results.append(_score_note(service, scorer, note, gold[note.id], attempt))
+            scored = _score_note(service, scorer, note, gold[note.id], attempt)
+            note_results.append(scored.model_copy(update={"supported": supported[note.id]}))
     player = ConversationPlayer(service, kg, max_actions=settings.eval.reviewer_max_actions)
     notes_text = {note.id: note.note for note in load_notes(data_dir)}
     conversation_results: list[ConversationResult] = []
@@ -215,6 +231,71 @@ def report(settings: Settings) -> Path:
     return path
 
 
+def run_links(settings: Settings, split: Split) -> Path:
+    """Score every linker on the split's gold links, replaying recorded searches offline.
+
+    Writes ``links.json`` with each linker's accuracy and the commit, settings digest and
+    similarity file hash behind it; returns its path.
+
+    Raises:
+        ConfigError: A search is not recorded, or a hit has no precomputed similarity.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    kg = load_knowledge_graph(settings.resolve(settings.paths.kg_dir))
+    gold = [link for link in load_gold_links(data_dir).values() if link.split == split]
+    invoker = build_invoker(
+        settings, "nutrients", tracer=None, cache_store=build_fixture_store(settings)
+    )
+    source = ManagedNutrients(create_nutrient_source(settings), invoker)
+    similarity_path = data_dir / SIMILARITY_FILE
+    similarity = load_similarity(similarity_path)
+    canned = {
+        kg_id: "can" in units
+        for kg_id, units in units_by_ingredient(load_recipes(data_dir / RECIPES_FILE)).items()
+    }
+    started = _now()
+    try:
+        scores = [
+            link_accuracy(name, gold, kg, source, settings.nutrition, similarity, canned=canned)
+            for name in ("naive", "hybrid", "cascade")
+        ]
+    except CacheMiss:
+        raise ConfigError(
+            "A search for a gold link is not recorded.",
+            errors={"links": ["Run `uv run nox -s record -- links` with FDC_API_KEY set."]},
+        ) from None
+    directory = (
+        settings.resolve(settings.paths.runs_dir) / f"links-{split}-{started:%Y%m%dT%H%M%SZ}"
+    )
+    directory.mkdir(parents=True, exist_ok=False)
+    payload: dict[str, JsonValue] = {
+        "split": split,
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "settings_sha256": settings.fingerprint(),
+        "similarity_sha256": (
+            hashlib.sha256(similarity_path.read_bytes()).hexdigest()
+            if similarity_path.is_file()
+            else None
+        ),
+        "linkers": [
+            {
+                "linker": score.linker,
+                "links": score.links,
+                "accuracy_at_1": round(score.at_1, 4),
+                "accuracy_at_5": round(score.at_5, 4),
+                "unlinked": score.unlinked,
+                "missed_at_1": list(score.missed),
+            }
+            for score in scores
+        ],
+    }
+    path = directory / "links.json"
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
 def summary(rows: Sequence[tuple[RunManifest, RunMetrics]]) -> str:
     """A Markdown table of runs, one row each, with the manifest behind every number."""
     header = (
@@ -225,7 +306,8 @@ def summary(rows: Sequence[tuple[RunManifest, RunMetrics]]) -> str:
     )
     lines = [
         f"| {manifest.ablation} | {manifest.split} | {manifest.library} | {manifest.model} | "
-        f"{metrics.notes} x {metrics.attempts} | {_pct(metrics.task_success)} | "
+        f"{metrics.notes} x {metrics.attempts}{_unsupported(metrics)} | "
+        f"{_pct(metrics.task_success)} | "
         f"{_pct(metrics.pass_k)} | {metrics.unsafe_plans} of {metrics.plans} | "
         f"{_pct(metrics.within_tolerance_rate)} | {_pct(metrics.parser_f1)} | "
         f"{_num(metrics.latency_p50_ms)} / {_num(metrics.latency_p95_ms)} | "
@@ -418,6 +500,10 @@ def _num(value: float | None) -> str:
 
 def _cost(value: Decimal | None) -> str:
     return _NONE if value is None else f"{value:.5f}"
+
+
+def _unsupported(metrics: RunMetrics) -> str:
+    return f" ({metrics.unsupported_notes} unsupported)" if metrics.unsupported_notes else ""
 
 
 def _conversations(metrics: RunMetrics) -> str:

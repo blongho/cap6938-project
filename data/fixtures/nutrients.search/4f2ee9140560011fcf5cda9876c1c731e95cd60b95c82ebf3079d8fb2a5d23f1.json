@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:08+00:00",
+  "request_sha256": "4f2ee9140560011fcf5cda9876c1c731e95cd60b95c82ebf3079d8fb2a5d23f1",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, Shoulder breast, boneless, separable lean and fat, raw",
+        "fdc_id": 169187
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, whole, separable lean and fat, raw",
+        "fdc_id": 167843
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, whole, separable lean only, raw",
+        "fdc_id": 167845
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, Shoulder breast, boneless, separable lean and fat, cooked, broiled",
+        "fdc_id": 169188
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, Shoulder petite tender, boneless, separable lean and fat, raw",
+        "fdc_id": 168369
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, shoulder, arm picnic, separable lean and fat, roasted",
+        "fdc_id": 167879
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, shoulder, arm picnic, separable lean only, roasted",
+        "fdc_id": 167880
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, shoulder, blade roll, separable lean and fat, roasted",
+        "fdc_id": 168289
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, cured, shoulder, blade roll, separable lean and fat, unheated",
+        "fdc_id": 168288
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, arm picnic, separable lean and fat, raw",
+        "fdc_id": 168255
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, arm picnic, separable lean only, raw",
+        "fdc_id": 168258
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, whole, separable lean and fat, cooked, roasted",
+        "fdc_id": 167844
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, whole, separable lean only, cooked, roasted",
+        "fdc_id": 167846
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, shoulder, petite tender, boneless, separable lean and fat, cooked, broiled",
+        "fdc_id": 169189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, arm picnic, separable lean and fat, cooked, braised",
+        "fdc_id": 168256
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, arm picnic, separable lean and fat, cooked, roasted",
+        "fdc_id": 168257
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, arm picnic, separable lean only, cooked, braised",
+        "fdc_id": 167847
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, arm picnic, separable lean only, cooked, roasted",
+        "fdc_id": 167848
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean and fat, raw",
+        "fdc_id": 167849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean only, raw",
+        "fdc_id": 168260
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean and fat, cooked, braised",
+        "fdc_id": 167850
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean only, cooked, braised",
+        "fdc_id": 168261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, blade, boston (roasts), separable lean and fat, cooked, roasted",
+        "fdc_id": 168259
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, blade, boston (roasts), separable lean only, cooked, roasted",
+        "fdc_id": 167852
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pork, fresh, shoulder, blade, boston (steaks), separable lean and fat, cooked, broiled",
+        "fdc_id": 167851
+      }
+    ],
+    "query": "pork shoulder"
+  }
+}

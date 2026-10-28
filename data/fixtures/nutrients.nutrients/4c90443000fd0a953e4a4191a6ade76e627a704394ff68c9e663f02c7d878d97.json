@@ -1,0 +1,23 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:30:03+00:00",
+  "request_sha256": "4c90443000fd0a953e4a4191a6ade76e627a704394ff68c9e663f02c7d878d97",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Vermicelli, made from soy",
+    "fdc_id": 169884,
+    "per_100g": {
+      "carb_g": "82.32",
+      "fat_g": "0.1",
+      "kcal": "331.0",
+      "protein_g": "0.1"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "140.0",
+        "unit": "cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:47:36+00:00",
+  "request_sha256": "70f0b500a0060095202e33e1a9c2eff6ac0a6310b0bc834a075bb78c7df33b38",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, pink or red, raw",
+        "fdc_id": 174284
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lentils, dry",
+        "fdc_id": 2644283
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, raw",
+        "fdc_id": 172420
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, raw",
+        "fdc_id": 168427
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "SMART SOUP, French Lentil",
+        "fdc_id": 171577
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, mature seeds, cooked, boiled, with salt",
+        "fdc_id": 175254
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, with salt",
+        "fdc_id": 168551
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Soup, lentil with ham, canned, ready-to-serve",
+        "fdc_id": 171549
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, mature seeds, cooked, boiled, without salt",
+        "fdc_id": 172421
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lentils, sprouted, cooked, stir-fried, without salt",
+        "fdc_id": 168428
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Cabbage, red, raw",
+        "fdc_id": 2346408
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cabbage, red, raw",
+        "fdc_id": 169977
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Onions, red, raw",
+        "fdc_id": 790577
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Radishes, red, raw",
+        "fdc_id": 2747665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Vinegar, red wine",
+        "fdc_id": 172240
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cherries, sour, red, raw",
+        "fdc_id": 173954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Currants, red and white, raw",
+        "fdc_id": 173964
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Grapes, red, seedless, raw",
+        "fdc_id": 2346412
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Lettuce, leaf, red, raw",
+        "fdc_id": 2346390
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Lettuce, red leaf, raw",
+        "fdc_id": 168431
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pears, raw, red anjou",
+        "fdc_id": 167777
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Peppers, bell, red, raw",
+        "fdc_id": 2258590
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, raw",
+        "fdc_id": 170108
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Peppers, sweet, red, sauteed",
+        "fdc_id": 168550
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Raspberries, frozen, red, sweetened",
+        "fdc_id": 167757
+      }
+    ],
+    "query": "red lentil"
+  }
+}

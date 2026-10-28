@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:10:32+00:00",
+  "request_sha256": "86fb46b9a488287d845ea80ec11d16946d42fda8b6876e17abecf0f46eb5f82c",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Phyllo dough",
+        "fdc_id": 172791
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, refrigerated dough",
+        "fdc_id": 174961
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar, refrigerated dough",
+        "fdc_id": 174972
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Biscuits, mixed grain, refrigerated dough",
+        "fdc_id": 172671
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, chocolate chip, refrigerated dough",
+        "fdc_id": 174953
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, oatmeal, refrigerated dough, baked",
+        "fdc_id": 174962
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, peanut butter, refrigerated dough",
+        "fdc_id": 172729
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, sugar, refrigerated dough, baked",
+        "fdc_id": 172735
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cinnamon",
+        "fdc_id": 171849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, Italian",
+        "fdc_id": 174913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal",
+        "fdc_id": 172678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, potato",
+        "fdc_id": 167943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pumpernickel",
+        "fdc_id": 174918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye",
+        "fdc_id": 172684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat",
+        "fdc_id": 172686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, chocolate chip, refrigerated dough, baked",
+        "fdc_id": 174954
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, peanut butter, refrigerated dough, baked",
+        "fdc_id": 172730
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury Grands, Buttermilk Biscuits, refrigerated dough",
+        "fdc_id": 167921
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Chocolate Chip Cookies, refrigerated dough",
+        "fdc_id": 173260
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Cinnamon Rolls with Icing, refrigerated dough",
+        "fdc_id": 167513
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Pillsbury, Crusty French Loaf, refrigerated dough",
+        "fdc_id": 173261
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Sweet rolls, cinnamon, refrigerated dough with frosting",
+        "fdc_id": 172798
+      }
+    ],
+    "query": "Bread dough"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:22:11+00:00",
+  "request_sha256": "06f4124d13fb727daa34f1d8185121e33f6b8a25f9e4655062d1d4676a64bc55",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Molasses",
+        "fdc_id": 168820
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Cookies, molasses",
+        "fdc_id": 172724
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Molasses",
+        "fdc_id": 175073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Iced Molasses",
+        "fdc_id": 173249
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Archway Home Style Cookies, Old Fashioned Molasses",
+        "fdc_id": 173250
+      }
+    ],
+    "query": "Molasses"
+  }
+}

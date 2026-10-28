@@ -1,0 +1,17 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:28:59+00:00",
+  "request_sha256": "2cf82bc92df1f86048263879e4faa61e47ee251d736dd661af04aa2f08883d1f",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Caribou, tongue, raw (Alaska Native)",
+    "fdc_id": 168985,
+    "per_100g": {
+      "carb_g": "0.0",
+      "fat_g": "22.8",
+      "kcal": "260.0",
+      "protein_g": "13.7"
+    },
+    "portions": []
+  }
+}

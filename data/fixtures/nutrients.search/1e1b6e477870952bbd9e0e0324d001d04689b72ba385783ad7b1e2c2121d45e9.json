@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:33:48+00:00",
+  "request_sha256": "1e1b6e477870952bbd9e0e0324d001d04689b72ba385783ad7b1e2c2121d45e9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cheese",
+        "fdc_id": 167944
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cinnamon",
+        "fdc_id": 171849
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg",
+        "fdc_id": 172673
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, Italian",
+        "fdc_id": 174913
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal",
+        "fdc_id": 172678
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, potato",
+        "fdc_id": 167943
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pumpernickel",
+        "fdc_id": 174918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye",
+        "fdc_id": 172684
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat",
+        "fdc_id": 172686
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, pan dulce, sweet yeast bread",
+        "fdc_id": 167935
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, cracked-wheat",
+        "fdc_id": 172672
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, mulitgrain, commercial",
+        "fdc_id": 2758995
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran",
+        "fdc_id": 172676
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal, toasted",
+        "fdc_id": 172679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, enriched",
+        "fdc_id": 172680
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, unenriched",
+        "fdc_id": 172817
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rice bran",
+        "fdc_id": 174923
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye, toasted",
+        "fdc_id": 172685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, sticks, plain",
+        "fdc_id": 174929
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, sprouted",
+        "fdc_id": 171850
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, toasted",
+        "fdc_id": 172687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, white wheat",
+        "fdc_id": 167532
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Bread, white, commercial",
+        "fdc_id": 2758993
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Garlic bread, frozen",
+        "fdc_id": 167939
+      }
+    ],
+    "query": "Bread"
+  }
+}

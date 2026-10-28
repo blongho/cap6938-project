@@ -1,0 +1,20 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:32:09+00:00",
+  "request_sha256": "8eb65a3d864782c0ec631bfbd9490ad4e2a753deefd1bd5186880824f15074c0",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Arugula, raw",
+        "fdc_id": 169387
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Arugula, baby, raw",
+        "fdc_id": 2710822
+      }
+    ],
+    "query": "Arugula"
+  }
+}

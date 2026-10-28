@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:18:11+00:00",
+  "request_sha256": "fe6ec172157447d9a368a226d6252e802d19cc8a430230c279e29efba261f457",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Goose, liver, raw",
+    "fdc_id": 172415,
+    "per_100g": {
+      "carb_g": "6.32",
+      "fat_g": "4.28",
+      "kcal": "133.0",
+      "protein_g": "16.37"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "94.0",
+        "unit": "liver"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "11.0",
+        "unit": "unit (yield from 1 lb ready-to-cook goose)"
+      }
+    ]
+  }
+}

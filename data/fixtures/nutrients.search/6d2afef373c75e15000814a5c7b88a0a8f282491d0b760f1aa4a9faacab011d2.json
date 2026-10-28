@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:49:20+00:00",
+  "request_sha256": "6d2afef373c75e15000814a5c7b88a0a8f282491d0b760f1aa4a9faacab011d2",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, sesame, salad or cooking",
+        "fdc_id": 171016
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seeds, whole, roasted and toasted",
+        "fdc_id": 170151
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seed kernels, toasted, with salt added (decorticated)",
+        "fdc_id": 169416
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame seed kernels, toasted, without salt added (decorticated)",
+        "fdc_id": 170152
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame), toasted",
+        "fdc_id": 174900
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",
+        "fdc_id": 170189
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Candies, sesame crunch",
+        "fdc_id": 169588
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Sesame butter, creamy",
+        "fdc_id": 2262073
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, egg, toasted",
+        "fdc_id": 172674
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oatmeal, toasted",
+        "fdc_id": 172679
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rye, toasted",
+        "fdc_id": 172685
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, toasted",
+        "fdc_id": 172687
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, rusk toast",
+        "fdc_id": 174981
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Restaurant, Chinese, sesame chicken",
+        "fdc_id": 168087
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame butter, paste",
+        "fdc_id": 170191
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Oil, canola",
+        "fdc_id": 748278
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Oil, canola",
+        "fdc_id": 172336
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bagels, cinnamon-raisin, toasted",
+        "fdc_id": 172665
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, oat bran, toasted",
+        "fdc_id": 172677
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, raisin, enriched, toasted",
+        "fdc_id": 172681
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, rice bran, toasted",
+        "fdc_id": 175044
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Bread, wheat, sprouted, toasted",
+        "fdc_id": 171851
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, melba toast, plain",
+        "fdc_id": 174977
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Crackers, melba toast, wheat",
+        "fdc_id": 174979
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Seeds, sesame flour, high-fat",
+        "fdc_id": 170192
+      }
+    ],
+    "query": "toasted sesame oil"
+  }
+}

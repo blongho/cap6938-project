@@ -1,0 +1,40 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:29:59+00:00",
+  "request_sha256": "3c5247cff1646e91a117e1563041d034131960b4bc9a2cd97be1bae572e10ce9",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Vermicelli, made from soy",
+        "fdc_id": 169884
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice and vermicelli mix, beef flavor, unprepared",
+        "fdc_id": 168949
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice and vermicelli mix, rice pilaf flavor, unprepared",
+        "fdc_id": 168951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice and vermicelli mix, beef flavor, prepared with 80% margarine",
+        "fdc_id": 168950
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice and vermicelli mix, chicken flavor, prepared with 80% margarine",
+        "fdc_id": 173348
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Rice and vermicelli mix, rice pilaf flavor, prepared with 80% margarine",
+        "fdc_id": 168952
+      }
+    ],
+    "query": "Vermicelli"
+  }
+}

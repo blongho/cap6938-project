@@ -1,0 +1,28 @@
+{
+  "namespace": "nutrients.nutrients",
+  "recorded_at": "2026-10-20T22:27:39+00:00",
+  "request_sha256": "b62b1f1bc519361f3ec05ead6e2f1c5b0e7f51b1ce1491719e4df00d3d631c80",
+  "response": {
+    "data_type": "SR Legacy",
+    "description": "Cake, sponge, commercially prepared",
+    "fdc_id": 172706,
+    "per_100g": {
+      "carb_g": "61.0",
+      "fat_g": "2.7",
+      "kcal": "290.0",
+      "protein_g": "5.4"
+    },
+    "portions": [
+      {
+        "amount": "1.0",
+        "gram_weight": "38.0",
+        "unit": "piece (1/12 of 16 oz cake)"
+      },
+      {
+        "amount": "1.0",
+        "gram_weight": "28.35",
+        "unit": "oz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:08:43+00:00",
+  "request_sha256": "1f35ac2a3201e0580afb0ec3c19e21696970deb05299a5838f44759ae54defce",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Applesauce, canned, sweetened, with salt",
+        "fdc_id": 167773
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce, junior",
+        "fdc_id": 172278
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce, strained",
+        "fdc_id": 173512
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Applesauce, canned, sweetened, without salt",
+        "fdc_id": 171696
+      },
+      {
+        "data_type": "Foundation",
+        "description": "Applesauce, unsweetened, with added vitamin C",
+        "fdc_id": 2346414
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce and apricots, junior",
+        "fdc_id": 170948
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce and apricots, strained",
+        "fdc_id": 170947
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce and cherries, junior",
+        "fdc_id": 170950
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce and cherries, strained",
+        "fdc_id": 170949
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce and pineapple, junior",
+        "fdc_id": 171344
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce and pineapple, strained",
+        "fdc_id": 171343
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, applesauce with banana, junior",
+        "fdc_id": 170951
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Applesauce, canned, unsweetened, with added ascorbic acid",
+        "fdc_id": 167772
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, mixed, with applesauce and bananas, strained",
+        "fdc_id": 170966
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with applesauce and bananas, strained",
+        "fdc_id": 171362
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, rice, with applesauce and bananas, strained",
+        "fdc_id": 170970
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, fruit, papaya and applesauce with tapioca, strained",
+        "fdc_id": 171350
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, mixed, with applesauce and bananas, junior, fortified",
+        "fdc_id": 170967
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Babyfood, cereal, oatmeal, with applesauce and bananas, junior, fortified",
+        "fdc_id": 171363
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Applesauce, canned, unsweetened, without added ascorbic acid (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": 171695
+      }
+    ],
+    "query": "applesauce"
+  }
+}

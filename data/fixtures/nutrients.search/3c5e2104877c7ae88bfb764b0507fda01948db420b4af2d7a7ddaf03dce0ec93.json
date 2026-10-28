@@ -1,0 +1,135 @@
+{
+  "namespace": "nutrients.search",
+  "recorded_at": "2026-10-20T22:21:55+00:00",
+  "request_sha256": "3c5e2104877c7ae88bfb764b0507fda01948db420b4af2d7a7ddaf03dce0ec93",
+  "response": {
+    "candidates": [
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, pumpkin pie spice",
+        "fdc_id": 171332
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cardamom",
+        "fdc_id": 170919
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, paprika",
+        "fdc_id": 171329
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, saffron",
+        "fdc_id": 170934
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, allspice, ground",
+        "fdc_id": 171315
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, anise seed",
+        "fdc_id": 171316
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, basil, dried",
+        "fdc_id": 171317
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, bay leaf",
+        "fdc_id": 170917
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, caraway seed",
+        "fdc_id": 170918
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, celery seed",
+        "fdc_id": 170920
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, chervil, dried",
+        "fdc_id": 171318
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, chili powder",
+        "fdc_id": 171319
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cinnamon, ground",
+        "fdc_id": 171320
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cloves, ground",
+        "fdc_id": 171321
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, coriander seed",
+        "fdc_id": 170922
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, cumin seed",
+        "fdc_id": 170923
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, curry powder",
+        "fdc_id": 170924
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, dill seed",
+        "fdc_id": 170925
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, fennel seed",
+        "fdc_id": 171323
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, fenugreek seed",
+        "fdc_id": 171324
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, garlic powder",
+        "fdc_id": 171325
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, ginger, ground",
+        "fdc_id": 170926
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, mace, ground",
+        "fdc_id": 170927
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, marjoram, dried",
+        "fdc_id": 170928
+      },
+      {
+        "data_type": "SR Legacy",
+        "description": "Spices, nutmeg, ground",
+        "fdc_id": 171326
+      }
+    ],
+    "query": "Mixed spice"
+  }
+}
