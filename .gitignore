@@ -48,3 +48,5 @@ data/models/
 
 # Local Docker Compose overrides, such as other host ports
 compose.override.yaml
+
+docs
