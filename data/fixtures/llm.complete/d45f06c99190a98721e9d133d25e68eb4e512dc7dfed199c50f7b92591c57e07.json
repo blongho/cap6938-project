@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:21:44+00:00",
+  "request_sha256": "d45f06c99190a98721e9d133d25e68eb4e512dc7dfed199c50f7b92591c57e07",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Could you specify which ingredients or seasonings you consider spicy? For example, is it the canned tomatoes, garlic, or any other spice?\"}",
+    "usage": {
+      "cost_usd": "0.000202575",
+      "tokens_in": 1981,
+      "tokens_out": 180
+    }
+  }
+}

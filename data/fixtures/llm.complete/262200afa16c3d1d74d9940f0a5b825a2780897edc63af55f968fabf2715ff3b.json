@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:34:03+00:00",
+  "request_sha256": "262200afa16c3d1d74d9940f0a5b825a2780897edc63af55f968fabf2715ff3b",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":3,\"slot\":\"breakfast\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Avocado toast with a fried egg\"}",
+    "usage": {
+      "cost_usd": "0.000181125",
+      "tokens_in": 1859,
+      "tokens_out": 139
+    }
+  }
+}

@@ -171,7 +171,8 @@ def _record_conversations(settings: Settings, split: Split | None, only: frozens
                 elif view.pending:
                     confirm = turn.event == "confirm"
                     view = service.resolve(view.id, view.pending[-1].id, confirm=confirm).session
-                    sys.stdout.write(f"{conversation.id}: turn {number} {turn.event}ed\n")
+                    done = "confirmed" if confirm else "declined"
+                    sys.stdout.write(f"{conversation.id}: turn {number} {done}\n")
                 else:
                     sys.stdout.write(f"{conversation.id}: turn {number} had nothing to confirm\n")
                 sys.stdout.flush()

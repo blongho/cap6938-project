@@ -185,6 +185,24 @@ All notable changes to this project are documented here. The format follows
 - The simulated reviewer: after a scripted conversation, it rejects meals holding the client's
   hidden dislikes, answers NutriCart's pattern question, approves, and the final state is
   graded field by field.
+- Linker v2 (build step 10, ADR-047): a hybrid linker scores each FoodData Central hit by
+  word overlap, precomputed sentence similarity (`data/nutrition/similarity.jsonl`, built by
+  `nox -s index`) and data type. The table is built by a cascade, naive first and hybrid for
+  what it misses: on the 67 dev gold links, accuracy@1 0.716, accuracy@5 0.866, none
+  unlinked. `nox -s eval -- links` scores each linker.
+- The archive can be planned (ADR-047): the import writes the ingredients it needs, the
+  nutrient table links them as an optional tier and lists what it cannot in
+  `data/nutrition/gaps.json`, and the archive has its own vectors in `data/index/archive/`.
+  `eval.library` picks the library an evaluation plans from; notes a library cannot support
+  (`eval.coverage_min`) are reported apart. The import keeps 628 recipes.
+- Archive relevance judgments (`data/benchmark/relevance_archive.jsonl`), drafted with AI
+  assistance for the author's review.
+- Ranking evaluation (ADR-048): `nox -s eval -- ranking` scores nDCG@10 and Recall@20 on both
+  libraries, in dense order and reranked, with a manifest. Dev, project library: 0.901 and
+  0.734 reranked.
+- The groundedness labelling sheet (ADR-048): `nox -s record -- explanations --split dev`
+  records the dev plans' explanations, and `nox -s eval -- groundedness` writes one row per
+  kept sentence with its cited facts, for labelling by hand.
 
 ### Changed
 
@@ -198,6 +216,9 @@ All notable changes to this project are documented here. The format follows
 
 - After an `explain` action, the agent's answer loses any sentence stating a number that the
   turn's facts do not contain, and says so.
+- The archive import reads a title only up to "for" or "to serve with", and drops a recipe
+  whose title names a meat or seafood its ingredients leave out (ADR-047). Rule 4 now keeps
+  only recipes the nutrient table can weigh in full.
 - The archive's name parser treats an ingredient made into an adjective ("buttered") as an
   ingredient, so "buttered toast" no longer reads as bread.
 - Two dev gold profiles and one dev conversation name "olive" rather than "olives", the

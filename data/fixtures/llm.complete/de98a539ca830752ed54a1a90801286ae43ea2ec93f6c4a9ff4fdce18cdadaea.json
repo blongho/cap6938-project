@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:35:44+00:00",
+  "request_sha256": "de98a539ca830752ed54a1a90801286ae43ea2ec93f6c4a9ff4fdce18cdadaea",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Sunday is 66 kcal below the target, and the week is 6 % below the daily target. Would you like to spread the difference over the rest of the week?\"}",
+    "usage": {
+      "cost_usd": "0.00023625",
+      "tokens_in": 2078,
+      "tokens_out": 268
+    }
+  }
+}

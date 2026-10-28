@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:30:23+00:00",
+  "request_sha256": "b73d58d06b54c7521e4a3911c1b586cd45553e7dacec6c00555f63be0d532fc6",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Thursday lunch has been updated to a green lentil salad with feta. Let me know if you’d like any further adjustments.\"}",
+    "usage": {
+      "cost_usd": "0.000162225",
+      "tokens_in": 1859,
+      "tokens_out": 76
+    }
+  }
+}

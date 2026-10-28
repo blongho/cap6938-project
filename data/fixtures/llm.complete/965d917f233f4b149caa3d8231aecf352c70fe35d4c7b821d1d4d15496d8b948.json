@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:35:03+00:00",
+  "request_sha256": "965d917f233f4b149caa3d8231aecf352c70fe35d4c7b821d1d4d15496d8b948",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"The high protein in Saturday’s lunch comes mainly from the eggs—each serving has about 13 g of protein from the eggs themselves. The other ingredients (mayonnaise, celery, mustard, lettuce, dill) contribute negligible protein. [N]\"}",
+    "usage": {
+      "cost_usd": "0.00018945",
+      "tokens_in": 2046,
+      "tokens_out": 120
+    }
+  }
+}

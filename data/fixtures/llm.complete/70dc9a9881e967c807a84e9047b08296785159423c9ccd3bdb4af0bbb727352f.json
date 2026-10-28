@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:22:05+00:00",
+  "request_sha256": "70dc9a9881e967c807a84e9047b08296785159423c9ccd3bdb4af0bbb727352f",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"add_exclusion\",\"day\":null,\"slot\":null,\"food\":\"jalapeños, chili powder, red pepper flakes\",\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":null}",
+    "usage": {
+      "cost_usd": "0.00014985",
+      "tokens_in": 1714,
+      "tokens_out": 71
+    }
+  }
+}

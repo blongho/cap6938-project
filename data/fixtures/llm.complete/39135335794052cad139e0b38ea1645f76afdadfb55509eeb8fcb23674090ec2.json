@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:30:04+00:00",
+  "request_sha256": "39135335794052cad139e0b38ea1645f76afdadfb55509eeb8fcb23674090ec2",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":4,\"slot\":\"lunch\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Quinoa and roasted vegetable salad\"}",
+    "usage": {
+      "cost_usd": "0.00016965",
+      "tokens_in": 1810,
+      "tokens_out": 113
+    }
+  }
+}

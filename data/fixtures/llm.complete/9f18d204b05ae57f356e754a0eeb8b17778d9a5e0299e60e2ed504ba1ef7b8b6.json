@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:32:03+00:00",
+  "request_sha256": "9f18d204b05ae57f356e754a0eeb8b17778d9a5e0299e60e2ed504ba1ef7b8b6",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"I’ve swapped several meals to reduce meat: Tuesday dinner now tofu kofta, Tuesday lunch chickpea salad, Thursday dinner plant‑based lentil stew, and Saturday dinner quinoa salad. Let me know if you’d like any further adjustments.\"}",
+    "usage": {
+      "cost_usd": "0.000192375",
+      "tokens_in": 2085,
+      "tokens_out": 120
+    }
+  }
+}

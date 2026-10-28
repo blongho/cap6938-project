@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:19:03+00:00",
+  "request_sha256": "e67741484dd1968d5e9fb136236f2bc5e7761ff4128e9bf683bbb17b9e770ef7",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Removed quinoa from Thursday breakfast and dinner as requested. No other meals contain quinoa.\"}",
+    "usage": {
+      "cost_usd": "0.000174075",
+      "tokens_in": 1885,
+      "tokens_out": 109
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:34:24+00:00",
+  "request_sha256": "4c8ec9286fb4a232fc4a048b5d29415b04303a3f0c207282f9a639a594750936",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Tuesday and Wednesday breakfasts have been swapped to Avocado toast with a fried egg and Tofu scramble with spinach, respectively, which are kid-friendly and quick to prepare.\"}",
+    "usage": {
+      "cost_usd": "0.00019515",
+      "tokens_in": 1914,
+      "tokens_out": 172
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:23:43+00:00",
+  "request_sha256": "bd0b537a2de4d93510e8084a6fbfc6c3489c4dc47948eb507e78baa7e76bc9ee",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"The plan has been updated to a vegan diet. All meals now comply with the vegan restriction.\"}",
+    "usage": {
+      "cost_usd": "0.000143325",
+      "tokens_in": 1555,
+      "tokens_out": 89
+    }
+  }
+}

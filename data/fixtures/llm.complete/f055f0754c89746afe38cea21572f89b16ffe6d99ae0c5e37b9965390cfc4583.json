@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:22:44+00:00",
+  "request_sha256": "f055f0754c89746afe38cea21572f89b16ffe6d99ae0c5e37b9965390cfc4583",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"lock_recipe\",\"day\":7,\"slot\":\"dinner\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":null}",
+    "usage": {
+      "cost_usd": "0.0001491",
+      "tokens_in": 1768,
+      "tokens_out": 55
+    }
+  }
+}

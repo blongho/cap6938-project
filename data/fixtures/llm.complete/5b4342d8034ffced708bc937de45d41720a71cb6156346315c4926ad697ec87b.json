@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:29:43+00:00",
+  "request_sha256": "5b4342d8034ffced708bc937de45d41720a71cb6156346315c4926ad697ec87b",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"All requested days have been removed. The plan now covers Monday through Thursday only.\"}",
+    "usage": {
+      "cost_usd": "0.00016365",
+      "tokens_in": 1866,
+      "tokens_out": 79
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:22:23+00:00",
+  "request_sha256": "1c92baeae09f6821900f53469314857525b1fa9527d0ddd9be91055dc6672eb7",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"The exclusions for jalapeños, chili powder, and red pepper flakes have been added. No further changes needed.\"}",
+    "usage": {
+      "cost_usd": "0.000165825",
+      "tokens_in": 1779,
+      "tokens_out": 108
+    }
+  }
+}

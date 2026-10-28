@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:17:23+00:00",
+  "request_sha256": "eee523a67006409eb0ab1b00aa7b613ba3b020236042a29a31bd292d6bed3535",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Monday and Wednesday dinners have been made lighter as requested. The weekly plan now totals 7281 kcal, which is 7% below the 7800 kcal target. Would you like to spread the remaining energy difference over the other meals or days?\"}",
+    "usage": {
+      "cost_usd": "0.0001953",
+      "tokens_in": 1888,
+      "tokens_out": 179
+    }
+  }
+}

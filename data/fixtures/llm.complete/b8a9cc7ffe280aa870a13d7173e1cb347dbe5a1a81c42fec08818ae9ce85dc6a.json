@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:20:43+00:00",
+  "request_sha256": "b8a9cc7ffe280aa870a13d7173e1cb347dbe5a1a81c42fec08818ae9ce85dc6a",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Thursday lunch is safe because the Greek salad with chickpeas contains no oats, and all ingredients meet the gluten‑free and egg‑allergy restrictions. The recipe is one of the few safe lunch options in the plan.\"}",
+    "usage": {
+      "cost_usd": "0.0001884",
+      "tokens_in": 2092,
+      "tokens_out": 105
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:19:23+00:00",
+  "request_sha256": "67e191b3426837972e5532c60143a03c13ab0246a782b006707a17ce1a645172",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"remove_ingredient\",\"day\":1,\"slot\":\"dinner\",\"food\":\"onion\",\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":null}",
+    "usage": {
+      "cost_usd": "0.0001539",
+      "tokens_in": 1816,
+      "tokens_out": 59
+    }
+  }
+}

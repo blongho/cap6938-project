@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:27:24+00:00",
+  "request_sha256": "ba2c263a611d42ccea5c59d100ce6f77c3fd311946f1e3f3b6a5005ea6e38bc8",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Added nuts to the exclusion list, which covers all nut types. The plan has been re‑planned accordingly.\"}",
+    "usage": {
+      "cost_usd": "0.00019065",
+      "tokens_in": 1858,
+      "tokens_out": 171
+    }
+  }
+}

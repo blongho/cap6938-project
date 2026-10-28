@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:25:03+00:00",
+  "request_sha256": "a5e6c28bf7ad951853f77a909006307337fa62cea47d212a830d28cce70082d0",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Weekend dinners have been increased to 803 kcal on Saturday and 821 kcal on Sunday, as requested.\"}",
+    "usage": {
+      "cost_usd": "0.000204675",
+      "tokens_in": 1973,
+      "tokens_out": 189
+    }
+  }
+}

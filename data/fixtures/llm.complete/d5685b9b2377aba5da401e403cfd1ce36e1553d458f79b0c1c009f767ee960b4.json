@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:31:03+00:00",
+  "request_sha256": "d5685b9b2377aba5da401e403cfd1ce36e1553d458f79b0c1c009f767ee960b4",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":2,\"slot\":\"lunch\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"chickpea and vegetable salad\"}",
+    "usage": {
+      "cost_usd": "0.00019605",
+      "tokens_in": 1902,
+      "tokens_out": 178
+    }
+  }
+}

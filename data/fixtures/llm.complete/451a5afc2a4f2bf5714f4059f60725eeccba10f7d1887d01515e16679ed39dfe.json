@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:33:43+00:00",
+  "request_sha256": "451a5afc2a4f2bf5714f4059f60725eeccba10f7d1887d01515e16679ed39dfe",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":2,\"slot\":\"breakfast\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Tofu scramble with spinach\"}",
+    "usage": {
+      "cost_usd": "0.00017595",
+      "tokens_in": 1810,
+      "tokens_out": 134
+    }
+  }
+}

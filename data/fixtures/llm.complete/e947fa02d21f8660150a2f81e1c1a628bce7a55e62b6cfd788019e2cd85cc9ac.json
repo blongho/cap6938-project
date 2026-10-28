@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:33:23+00:00",
+  "request_sha256": "e947fa02d21f8660150a2f81e1c1a628bce7a55e62b6cfd788019e2cd85cc9ac",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"The plan will remain unchanged until the dietitian confirms the relaxation of the olive exclusion.\"}",
+    "usage": {
+      "cost_usd": "0.00017175",
+      "tokens_in": 2022,
+      "tokens_out": 67
+    }
+  }
+}

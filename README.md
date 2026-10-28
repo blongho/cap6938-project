@@ -81,6 +81,9 @@ The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
 | `uv run nox -s record -- --split dev` | Records live LLM replies for the benchmark notes into `data/fixtures/`, for offline replay. Needs the keys. |
 | `uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev` | Runs an ablation over a split (A0 is the single-prompt baseline, A1 full NutriCart) and writes its results, metrics and manifest to `eval/runs/`. Set `NUTRICART_MODE=offline` to replay fixtures. |
 | `uv run nox -s eval -- report` | Gathers the newest run of each configuration into `eval/reports/summary.md`, with their manifests. |
+| `uv run nox -s eval -- links --split dev` | Scores the naive, hybrid and cascade linkers on the gold FoodData Central links, offline. |
+| `uv run nox -s eval -- ranking --split dev` | Scores nDCG@10 and Recall@20 on both recipe libraries, in dense order and reranked, offline. |
+| `uv run nox -s eval -- groundedness --split dev` | Writes the sheet for labelling the plan explanations' claims by hand. |
 | `uv run nox -s record -- explanations` | Records the explanations of the demo scenarios' first plans, so the Explanation tab works offline. Needs the keys. |
 | `uv run pre-commit install` | Installs the hooks: ruff, mypy, gitleaks, REUSE and codegen. |
 

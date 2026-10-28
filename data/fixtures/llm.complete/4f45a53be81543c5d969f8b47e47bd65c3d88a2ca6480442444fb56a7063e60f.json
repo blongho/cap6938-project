@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:32:44+00:00",
+  "request_sha256": "4f45a53be81543c5d969f8b47e47bd65c3d88a2ca6480442444fb56a7063e60f",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Red meat has been excluded. The plan now avoids beef, pork, and lamb. Let me know if you’d like any further adjustments.\"}",
+    "usage": {
+      "cost_usd": "0.00017985",
+      "tokens_in": 1982,
+      "tokens_out": 104
+    }
+  }
+}

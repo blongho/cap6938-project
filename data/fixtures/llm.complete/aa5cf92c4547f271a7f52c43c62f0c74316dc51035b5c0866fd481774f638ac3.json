@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:18:04+00:00",
+  "request_sha256": "aa5cf92c4547f271a7f52c43c62f0c74316dc51035b5c0866fd481774f638ac3",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"The milk allergy has been relaxed pending the dietitian’s confirmation. No changes have been made to the plan yet.\"}",
+    "usage": {
+      "cost_usd": "0.00015915",
+      "tokens_in": 1754,
+      "tokens_out": 92
+    }
+  }
+}

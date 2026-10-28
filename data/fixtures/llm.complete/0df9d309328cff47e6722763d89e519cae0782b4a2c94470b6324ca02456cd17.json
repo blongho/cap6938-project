@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:31:23+00:00",
+  "request_sha256": "0df9d309328cff47e6722763d89e519cae0782b4a2c94470b6324ca02456cd17",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":4,\"slot\":\"dinner\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"plant-based lentil and vegetable stew\"}",
+    "usage": {
+      "cost_usd": "0.000179775",
+      "tokens_in": 1961,
+      "tokens_out": 109
+    }
+  }
+}

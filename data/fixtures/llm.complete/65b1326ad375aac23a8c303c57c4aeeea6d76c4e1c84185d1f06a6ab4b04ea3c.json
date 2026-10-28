@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-10-28T18:21:23+00:00",
+  "request_sha256": "65b1326ad375aac23a8c303c57c4aeeea6d76c4e1c84185d1f06a6ab4b04ea3c",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"remove_ingredient\",\"day\":4,\"slot\":\"dinner\",\"food\":\"olive oil\",\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":null}",
+    "usage": {
+      "cost_usd": "0.0001785",
+      "tokens_in": 1924,
+      "tokens_out": 114
+    }
+  }
+}
