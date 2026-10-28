@@ -1,7 +1,8 @@
 # Data card: the archive evaluation library
 
-> Edition 3, 2026-10-20, after amounts from the method (ADR-043) and vegetable oil as soy (ADR-044). Counts come from `report.json`, which `nox -s archive` rewrites; this
-> card is updated in the same change as a re-import.
+> Edition 4, 2026-10-28, after the nutrient table learned the archive's ingredients and the
+> title's main food became part of rule 3 (ADR-047). Counts come from `report.json`, which
+> `nox -s archive` rewrites; this card is updated in the same change as a re-import.
 
 The archive library is a second recipe library used only for evaluation (ADR-023, ADR-039).
 It is imported by a fixed rule from open-recipe-archive, so the system is also measured on
@@ -21,11 +22,11 @@ them, and anyone can rebuild the file from a pinned public commit.
 | License | Unlicense; the source books are public domain |
 | Collections read | 12, every one written in English (listed in `rules.yaml`) |
 | Recipes read | 19,491 |
-| Recipes kept | 50 |
-| By meal type | breakfast 22, lunch 8, dinner 9, snack 11 |
-| By collection | canadian-kitchen 15, ye-old-american 13, louisiana-creole 10, victorian-britain 5, australian-table 4, filipino-kitchen 1, indian-kitchen 1, jewish-kitchen 1 |
-| Yields estimated | 47 of 50 |
-| Lines with an amount from the method | 2,269 in the archive; 1 in a kept recipe |
+| Recipes kept | 628 |
+| By meal type | breakfast 153, lunch 51, dinner 32, snack 392 |
+| By collection | canadian-kitchen 200, ye-old-american 172, louisiana-creole 106, filipino-kitchen 44, victorian-britain 33, jewish-kitchen 31, australian-table 28, chinese-kitchen 7, indian-kitchen 5, japanese-kitchen 1, west-indies 1 |
+| Yields estimated | 626 of 628 |
+| Kept recipes with an amount from the method | 3 |
 
 Each row is a `Recipe` with `license: Unlicense`, a `steps_url` to the recipe at the pinned
 commit (the method is read there), and a `provenance` field: collection, book, author, year,
@@ -40,16 +41,29 @@ lines only. A recipe is kept only when all four rules of ADR-023 hold:
 
 | Rule | Dropped |
 |---|---|
-| 1. Every ingredient line yields a quantity, a measure and a name, from the line or, under a strict rule, from the method | 14,874 |
-| 2. Every name resolves to a knowledge-graph ingredient, historical synonyms included | 1,754 |
-| 3. A title rule assigns a meal type | 1,843 |
-| 4. A yield is stated, or the nutrient table can weigh every line to estimate one | 970 |
+| 1. Every ingredient line yields a quantity, a measure and a name, from the line or, under a strict rule, from the method | 14,872 |
+| 2. Every name resolves to a knowledge-graph ingredient, historical synonyms included | 1,755 |
+| 3. A title rule assigns a meal type, read from the dish itself | 1,859 |
+| 3. Every meat, poultry or seafood the title names is listed, as itself or a kind of it | 18 |
+| 4. The nutrient table weighs every line, so the recipe can be planned and a missing yield estimated | 359 |
 
 The rules are applied in that order, so each recipe counts once, under the first rule it
 fails. Historical measures become library units (`rules.yaml`): a quart is 946 ml, a gill
 118 ml, a teacup three quarters of a cup, a wine glass 60 ml, a pound 453.6 g. Historical
 names, such as saleratus for baking soda, resolve only during the import
 (`data/kg/synonyms.yaml`).
+
+Rule 3 reads the title only up to "for", "to serve with" or "to be served", so "Batter for
+Meat Pie" and "Suet Pudding, to Serve with Roast Meat" are accompaniments, not dinners. It
+then requires every main food the dish title names (`main_foods` in `rules.yaml`) to be
+listed. Some source lists name only the sauce or the cure and leave the meat to the method:
+"Chicken Country Captain" lists ghee, spices and twenty onions. Kept, it would be planned,
+priced and counted as onions in ghee, so it is dropped. Foods joined by "or" are
+alternatives ("Veal or Mutton Broth" needs one), and a food after "without" is not named.
+
+Every ingredient and unit used by the recipes that pass rules 1 to 3 is written to
+`needs.json`. The nutrient table links and weighs them where it can (ADR-047), and the ones
+it cannot are listed in `data/nutrition/gaps.json`.
 
 ## Known gaps
 
@@ -61,12 +75,14 @@ names, such as saleratus for baking soda, resolve only during the import
   with v1 (ADR-040). What remains is mostly vague or compound ("oil", "fruit", "syrup", "fat",
   "piece of butter the size of an egg") or deliberately unresolved, and is listed in
   `report.json`.
-- **Rule 4 waits for the nutrient table.** It weighs only the ingredients and units the
-  project library uses, so a recipe with another one cannot be given an estimated yield.
-  Knowledge graph v2 made many more recipes readable, and most of them drop here: 970, up
-  from 476.
-- **Not yet plannable.** The library has no vectors in `data/index/` and no relevance
-  judgments; both come with the evaluation steps.
+- **Rule 4 after the nutrient table learned the archive's needs.** 359 recipes still drop
+  because an ingredient or unit could not be linked or weighed. Each one is listed in
+  `data/nutrition/gaps.json`.
+- **Few dinners.** Only 32 dinners pass, and some dishes filed as dinners are not meals
+  ("Salted or Roasted Almonds", "To Stew Tangerine Oranges", "English Mince Meat"). The meal
+  rule is a title rule, and it was not tuned recipe by recipe.
+- **Plannable.** The library has its own vectors in `data/index/archive/` (`nox -s index`)
+  and relevance judgments in `data/benchmark/relevance_archive.jsonl`.
 
 ## Limitations
 

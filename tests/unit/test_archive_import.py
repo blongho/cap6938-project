@@ -24,10 +24,12 @@ from nutricart.recipes.archive import (
     estimate_servings,
     import_records,
     load_rules,
+    main_foods,
     meal_rule,
     parse_quantity,
     recipe_id,
     stated_servings,
+    unlisted_main_foods,
     verify,
 )
 from nutricart.recipes.library import load_recipes
@@ -147,6 +149,45 @@ def test_a_title_no_rule_matches_has_no_meal_type() -> None:
 
 
 @pytest.mark.parametrize(
+    "title",
+    ["Batter for Meat Pie", "Suet Pudding, to Serve with Roast Meat", "Dumplings For Stew"],
+)
+def test_what_an_accompaniment_goes_with_never_assigns_a_meal_type(title: str) -> None:
+    assert meal_rule(title, RULES) is None
+
+
+FOODS = main_foods(RULES, KG)
+
+
+@pytest.mark.parametrize(
+    ("title", "listed", "missing"),
+    [
+        ("Chicken Country Captain", ["ghee", "onion"], ("chicken",)),
+        ("Stewed Steak with Vegetables", ["carrot", "gravy"], ("beef",)),
+        ("Mutton Stew", ["mutton", "onion"], ()),
+        # A kind of the named food is enough: bacon and pork are meat.
+        ("Sausage-Meat Cakes", ["pork", "bacon"], ()),
+        # Foods joined by "or" are alternatives; one of them is enough.
+        ("Veal or Mutton Broth", ["mutton", "barley"], ()),
+        ("Veal or Mutton Broth", ["barley"], ("mutton", "veal")),
+        ("Pie without Meat", ["apple"], ()),
+        # Only the dish itself is read, not what it is served with.
+        ("Parsley and Butter, to Serve with Boiled Fowls", ["parsley", "butter"], ()),
+    ],
+)
+def test_a_main_food_the_title_names_must_be_listed(
+    title: str, listed: list[str], missing: tuple[str, ...]
+) -> None:
+    assert unlisted_main_foods(title, listed, FOODS, RULES, KG) == missing
+
+
+def test_a_main_food_word_that_names_no_ingredient_is_a_config_error() -> None:
+    rules = RULES.model_copy(update={"main_foods": ("moonbeam",)})
+    with pytest.raises(ConfigError):
+        main_foods(rules, KG)
+
+
+@pytest.mark.parametrize(
     ("text", "servings"),
     [("Enough for six persons.", 6), ("Makes 4 servings.", 4), ("Bake an hour.", None)],
 )
@@ -184,6 +225,7 @@ def test_each_rule_drops_what_it_must_and_the_report_counts_it() -> None:
         record("Odd Cakes", "- 2 cups of moonbeams"),
         record("Boiled Potatoes", "- 6 potatoes"),
         record("No List", body_extra=""),
+        record("Chicken Curry", "- 2 onions", "- 1 teaspoon turmeric"),
     ]
     recipes, report = import_records(records, RULES, KG, TABLE)
     assert [recipe.title for recipe in recipes] == ["Ginger Cakes"]
@@ -194,8 +236,9 @@ def test_each_rule_drops_what_it_must_and_the_report_counts_it() -> None:
     assert not kept.provenance.servings_estimated
     assert kept.provenance.meal_rule == "snack:cake"
     assert str(kept.steps_url).endswith("/collections/ye-old-american/recipes/ginger-cakes.md")
-    assert report.read == 5
+    assert report.read == 6
     assert report.dropped == {
+        "a main food the title names is not listed": 1,
         "a line without a quantity": 1,
         "an unknown ingredient": 1,
         "no meal type": 1,

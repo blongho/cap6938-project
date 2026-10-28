@@ -10,7 +10,10 @@ recipe is kept only when all four rules hold:
    converted into the library's closed unit set ("a quart" is 946 ml). Water may go without
    a quantity and is left out; salt and pepper without one become a pinch.
 2. Every name resolves to a knowledge-graph ingredient, historical synonyms included.
-3. A title rule assigns a meal type.
+3. A title rule assigns a meal type, read only from the dish itself: what follows "for" or
+   "to serve with" names what an accompaniment goes with, not a meal. Every meat, poultry or
+   seafood the title names is listed, as itself or a kind of it, so a "Chicken Curry" whose
+   source lists only the sauce is not planned, priced and counted as onions in ghee.
 4. The nutrient table weighs every line, so the recipe can be planned, and the recipe states
    a yield or one is estimated from its energy.
 
@@ -38,6 +41,7 @@ from pathlib import Path
 from typing import Annotated, Final, Literal
 
 import httpx
+import networkx as nx
 from pydantic import Field, HttpUrl, StringConstraints, ValidationError
 
 from nutricart.config import ArchiveSettings, load_settings
@@ -88,6 +92,7 @@ DropReason = Literal[
     "a line without a quantity",
     "an unknown ingredient",
     "no meal type",
+    "a main food the title names is not listed",
     "an ingredient the nutrient table cannot weigh",
     "an invalid record",
 ]
@@ -151,6 +156,8 @@ class ArchiveRules(FrozenModel):
     vague_words: frozenset[Word] = frozenset()
     relative_words: tuple[Annotated[str, StringConstraints(min_length=1)], ...] = ()
     meal_types: tuple[MealRule, ...] = Field(min_length=1)
+    accompaniment_words: tuple[Word, ...] = ()
+    main_foods: tuple[Word, ...] = ()
 
 
 def load_rules(path: Path) -> ArchiveRules:
@@ -498,14 +505,75 @@ def _decimal(value: Fraction) -> Decimal:
 # --- Rule 3: meal types; rule 4: yields ------------------------------------------------------
 
 
+def dish_title(title: str, rules: ArchiveRules) -> str:
+    """The title in lower-case words, cut where it starts naming what the dish goes with."""
+    text = " ".join(re.sub(r"[^a-z ]", " ", title.lower().replace("-", " ")).split())
+    for word in rules.accompaniment_words:
+        text = re.split(rf"\b{_phrase(word)}\b", text, maxsplit=1)[0].strip()
+    return text
+
+
 def meal_rule(title: str, rules: ArchiveRules) -> tuple[str, MealType | None] | None:
     """The first title rule that matches, as ``rule:word`` and its meal type, or ``None``."""
-    text = " ".join(re.sub(r"[^a-z ]", " ", title.lower().replace("-", " ")).split())
+    text = dish_title(title, rules)
     for rule in rules.meal_types:
         for word in rule.words:
             if re.search(rf"\b{_phrase(word)}(?:e?s)?\b", text):
                 return f"{rule.id}:{word}", rule.meal_type
     return None
+
+
+def main_foods(rules: ArchiveRules, kg: KnowledgeGraph) -> dict[str, str]:
+    """Each main-food title word and the ingredient it names.
+
+    Raises:
+        ConfigError: A word names no ingredient, so the rule could never hold.
+    """
+    found = {word: kg.resolve(word, historical=True) for word in rules.main_foods}
+    unknown = sorted(word for word, kg_id in found.items() if kg_id is None)
+    if unknown:
+        raise ConfigError(_INVALID, errors={"main_foods": [f"Unknown ingredient: {unknown[0]}."]})
+    return {word: kg_id for word, kg_id in found.items() if kg_id is not None}
+
+
+def unlisted_main_foods(
+    title: str,
+    kg_ids: Iterable[str],
+    foods: Mapping[str, str],
+    rules: ArchiveRules,
+    kg: KnowledgeGraph,
+) -> tuple[str, ...]:
+    """The main foods the dish title names that no listed ingredient is, or is a kind of.
+
+    A food after "without" is not named, and foods joined by "or" are alternatives: "Veal or
+    Mutton Broth" needs only one of them.
+    """
+    text = re.sub(r"\bwithout\s+\w+", " ", dish_title(title, rules))
+    listed = frozenset(kg_ids)
+    unmet: list[set[str]] = []
+    for choice in re.split(r"\bor\b", text):
+        named = {
+            food
+            for word, food in foods.items()
+            if re.search(rf"\b{_phrase(word)}(?:e?s)?\b", choice)
+        }
+        if named:
+            unmet.append(
+                {
+                    food
+                    for food in named
+                    if not any(_is_kind_of(kg.composition, kg_id, food) for kg_id in listed)
+                }
+            )
+    if not unmet or any(not missing for missing in unmet):
+        return ()
+    return tuple(sorted(set().union(*unmet)))
+
+
+def _is_kind_of(composition: "nx.DiGraph[str]", kg_id: str, food: str) -> bool:
+    if kg_id == food:
+        return True
+    return kg_id in composition and food in composition and nx.has_path(composition, kg_id, food)
 
 
 _STATED: Final = (
@@ -632,11 +700,12 @@ def import_records(
     """Apply the rules to archive records; the kept recipes sorted by id, and the report."""
     countable = frozenset(kg_id for kg_id, row in table.items() if "piece" in row.unit_weights)
     parser = LineParser(rules, kg, countable)
+    foods = main_foods(rules, kg)
     report = ImportReport()
     kept: dict[str, Recipe] = {}
     for record in records:
         report.read += 1
-        outcome = _import_one(record, rules, parser, table, report)
+        outcome = _import_one(record, rules, parser, table, report, MainFoods(kg, foods))
         if isinstance(outcome, str):
             report.dropped[outcome] += 1
             continue
@@ -648,12 +717,21 @@ def import_records(
     return tuple(kept[key] for key in sorted(kept)), report
 
 
+@dataclass(frozen=True, slots=True)
+class MainFoods:
+    """The graph and the main-food title words it resolves, for the title check."""
+
+    kg: KnowledgeGraph
+    words: Mapping[str, str]
+
+
 def _import_one(
     record: Mapping[str, object],
     rules: ArchiveRules,
     parser: LineParser,
     table: Mapping[str, IngredientNutrition],
     report: ImportReport,
+    foods: "MainFoods",
 ) -> Recipe | DropReason:
     body = str(record.get("body", ""))
     section = body.split("## Directions")[0]
@@ -695,6 +773,8 @@ def _import_one(
     rule_id, meal_type = matched
     if meal_type is None:
         return "no meal type"
+    if unlisted_main_foods(title, (line.kg_id for line in lines), foods.words, rules, foods.kg):
+        return "a main food the title names is not listed"
     for line in lines:
         report.needs.setdefault(line.kg_id, set()).add(line.unit)
     if any(line_grams(line, table) is None for line in lines):

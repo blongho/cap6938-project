@@ -149,17 +149,16 @@ drift.
 ### Archive relevance
 
 - **Same notes, same scale.** The 30 relevance notes are graded again against every recipe of
-  the same meal type in the archive library (48 dinners, 53 lunches). Grade 0 is computed by
-  the knowledge-graph checker; fit (3, 2, 1) was judged per preference from each recipe's
-  title and ingredients, using the project file's grades as calibration.
-- **The archive cannot serve most preferences.** It is 19th-century Anglo-American cooking.
-  No recipe fits Italian, Mexican, Middle Eastern, Mediterranean or East Asian preferences,
-  so 18 of the 30 notes have no recipe graded above 1. Recall@20 is reported over the notes
-  that have at least one relevant recipe, and the report must state how many those are.
-- **Graded by the dish.** Some archive records lost their main ingredient when imported
-  (for example, Chicken Country Captain lists no chicken, and Kangaroo Ham lists only the
-  cure). Fit follows the dish the recipe names, but safety follows its listed ingredients,
-  as the checker sees them.
+  the same meal type in the archive library (32 dinners, 51 lunches). Grade 0 is computed by
+  the knowledge-graph checker. Fit (3, 2, 1) was judged per preference from each recipe's
+  listed ingredients, which are what the system plans, buys and counts, using the project
+  file's grades as calibration. The archive's import drops a recipe whose title names a
+  meat or seafood that its list leaves out, so title and list agree.
+- **The archive cannot serve most preferences.** It is mostly 19th-century Anglo-American
+  cooking. No dinner fits Italian, Indian, Mexican, Middle Eastern, Mediterranean or East
+  Asian preferences, so 19 of the 30 notes (5 of the 10 dev notes) have no recipe graded
+  above 1. Recall@20 is reported over the notes with at least one recipe graded 2 or 3, and
+  the report states how many those are.
 - **No tag signal.** Archive recipes carry no tags, so the reranker's preference signal is
   silent on this library and the limitation noted under "Relevance" does not apply.
 - **Drafted with AI assistance; the author's review is pending** (see "Provenance and

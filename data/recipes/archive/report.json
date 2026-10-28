@@ -5,35 +5,36 @@
     "license": "Unlicense"
   },
   "read": 19491,
-  "kept": 649,
+  "kept": 628,
   "dropped": {
     "a line without a quantity": 14872,
-    "an ingredient the nutrient table cannot weigh": 372,
+    "a main food the title names is not listed": 18,
+    "an ingredient the nutrient table cannot weigh": 359,
     "an unknown ingredient": 1755,
-    "no meal type": 1843
+    "no meal type": 1859
   },
   "kept_by_collection": {
-    "australian-table": 31,
-    "canadian-kitchen": 203,
+    "australian-table": 28,
+    "canadian-kitchen": 200,
     "chinese-kitchen": 7,
-    "filipino-kitchen": 45,
-    "indian-kitchen": 7,
+    "filipino-kitchen": 44,
+    "indian-kitchen": 5,
     "japanese-kitchen": 1,
-    "jewish-kitchen": 34,
-    "louisiana-creole": 107,
-    "victorian-britain": 38,
+    "jewish-kitchen": 31,
+    "louisiana-creole": 106,
+    "victorian-britain": 33,
     "west-indies": 1,
-    "ye-old-american": 175
+    "ye-old-american": 172
   },
   "kept_by_meal_type": {
-    "breakfast": 155,
-    "dinner": 48,
-    "lunch": 53,
-    "snack": 393
+    "breakfast": 153,
+    "dinner": 32,
+    "lunch": 51,
+    "snack": 392
   },
-  "servings_estimated": 647,
-  "amounts_from_method": 10,
-  "kept_recipes_with_amounts_from_method": 5,
+  "servings_estimated": 626,
+  "amounts_from_method": 3,
+  "kept_recipes_with_amounts_from_method": 3,
   "top_unknown_names": [
     [
       "syou",

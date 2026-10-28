@@ -113,3 +113,13 @@ meal_types:
     meal_type: snack
     words: [cake, cookie, biscuit, gingerbread, doughnut, cruller, wafer, macaroon, tart,
       tartlet, turnover, bun, scone, rusk, cracker, gingersnap, jumble, shortbread, brownie]
+
+# Rule 3, continued: the title is read only up to these words, which start naming what an
+# accompaniment goes with ("Batter for Meat Pie", "Suet Pudding, to Serve with Roast Meat").
+accompaniment_words: [for, to serve with, to be served]
+
+# Rule 3, continued: every food here that the dish title names must be listed, as itself or
+# a kind of it in the knowledge graph, or the recipe is dropped. Each word must resolve.
+main_foods: [beef, veal, mutton, lamb, pork, ham, chicken, fowl, duck, goose, turkey, rabbit,
+  hare, venison, fish, salmon, cod, haddock, halibut, mackerel, trout, oyster, lobster, crab,
+  shrimp, prawn, meat, steak]
