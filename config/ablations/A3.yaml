@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# A3: no reranker; the planner takes the safe candidates in dense order (PROJECT_PLAN.md,
+# section 6; ADR-049).
+rerank:
+  enabled: false

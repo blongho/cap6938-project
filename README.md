@@ -8,7 +8,7 @@ CAP 6938: AI Knowledge Systems (UCF).
 > **Research prototype, not a medical device.** NutriCart drafts plans for a registered
 > dietitian to review. It works on synthetic data only and does not give medical advice.
 
-**Status:** build steps 1 to 9, with parts of steps 10 and 11. From an intake note, NutriCart proposes a checked, reranked
+**Status:** build steps 1 to 9, with parts of steps 10 to 12. From an intake note, NutriCart proposes a checked, reranked
 and repaired week, or asks a clarifying question when the constraints conflict. The
 dietitian revises the week with recipe buttons or in conversation with the revision agent,
 confirms any loosening, and approves it before exporting the shopping list. The benchmark
@@ -84,6 +84,9 @@ The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
 | `uv run nox -s eval -- links --split dev` | Scores the naive, hybrid and cascade linkers on the gold FoodData Central links, offline. |
 | `uv run nox -s eval -- ranking --split dev` | Scores nDCG@10 and Recall@20 on both recipe libraries, in dense order and reranked, offline. |
 | `uv run nox -s eval -- groundedness --split dev` | Writes the sheet for labelling the plan explanations' claims by hand. |
+| `uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev --k 5` | Runs each note five times for pass^k. Attempts after the first need their own recorded replies (`record -- --attempts 5`). |
+| `uv run nox -s eval -- run --config config/ablations/A1.yaml --faults config/faults/eval.yaml` | A fault run: seeded timeouts, 429s, 5xx and malformed replies, with the recovery rate. |
+| `uv run nox -s eval -- taxonomy --split dev` | Samples 30 failures from the newest A1 runs into a sheet for labelling by hand. |
 | `uv run nox -s record -- explanations` | Records the explanations of the demo scenarios' first plans, so the Explanation tab works offline. Needs the keys. |
 | `uv run pre-commit install` | Installs the hooks: ruff, mypy, gitleaks, REUSE and codegen. |
 

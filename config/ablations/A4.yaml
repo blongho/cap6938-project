@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# A4: no nutrition verifier or repair (PROJECT_PLAN.md, section 6; ADR-049). Every meal keeps
+# one serving, no day is repaired and a week outside tolerance is not refused. Scoring still
+# weighs the plan against the nutrient table.
+eval:
+  verifier: false

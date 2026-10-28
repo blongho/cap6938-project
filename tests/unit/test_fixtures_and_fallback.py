@@ -22,6 +22,7 @@ from nutricart.middleware.ratelimit import RateLimit
 from nutricart.middleware.retry import Retry
 from nutricart.middleware.stack import build_cache_store, build_invoker
 from nutricart.middleware.tracing import Tracing
+from nutricart.observability.context import attempt_scope
 from nutricart.observability.redaction import Redactor
 from nutricart.observability.tracing import create_tracer_provider
 from tests.support import MemoryCacheStore, ScriptedLLM
@@ -184,6 +185,29 @@ def test_request_keys_change_with_anything_that_shapes_the_reply() -> None:
     assert base != request_key("ollama", REQUEST)
     assert base != request_key("groq", REQUEST.model_copy(update={"model": "other"}))
     assert base != request_key("groq", REQUEST.model_copy(update={"reasoning_effort": "high"}))
+
+
+def test_a_later_attempt_has_its_own_key_and_the_first_keeps_the_old_one() -> None:
+    base = request_key("groq", REQUEST)
+    assert request_key("groq", REQUEST, attempt=1) == base
+    assert request_key("groq", REQUEST, attempt=2) not in {
+        base,
+        request_key("groq", REQUEST, attempt=3),
+    }
+    seen: list[str | None] = []
+
+    class Recorder:
+        def __call__[ResultT: BaseModel](
+            self, call: Call[ResultT], proceed: Callable[[], ResultT], /
+        ) -> ResultT:
+            seen.append(call.cache_key)
+            return proceed()
+
+    llm = ManagedLLM(ScriptedLLM("{}", "{}", name="groq"), Invoker([Recorder()]))
+    llm.complete(REQUEST)
+    with attempt_scope(2):
+        llm.complete(REQUEST)
+    assert seen == [base, request_key("groq", REQUEST, attempt=2)]
 
 
 def test_managed_calls_carry_the_key_and_span_attributes() -> None:

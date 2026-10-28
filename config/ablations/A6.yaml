@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# A6: single-step revision; one model call per request and no action's result shown back
+# (PROJECT_PLAN.md, section 6; ADR-049). Its one call is the first call of an A1 turn, so it
+# replays from A1's recordings.
+agent:
+  single_step: true

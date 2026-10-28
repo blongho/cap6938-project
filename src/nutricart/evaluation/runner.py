@@ -63,12 +63,16 @@ from nutricart.evaluation.metrics import run_metrics
 from nutricart.evaluation.ranking import RankerName, RankingScore, score_ranking
 from nutricart.evaluation.reviewer import ConversationPlayer
 from nutricart.evaluation.scoring import PlanScore, Scorer, profile_counts, supports
+from nutricart.evaluation.taxonomy import CATEGORIES, Failure, failures, sample
+from nutricart.evaluation.taxonomy import render_sheet as render_taxonomy
 from nutricart.kg.loader import load_knowledge_graph
 from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.middleware.nutrients import ManagedNutrients
 from nutricart.middleware.stack import build_fixture_store, build_invoker
 from nutricart.nutrition.hybrid import SIMILARITY_FILE, load_similarity
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table, units_by_ingredient
+from nutricart.observability import semconv
+from nutricart.observability.context import attempt_scope
 from nutricart.recipes.library import LIBRARY_INDEX, LIBRARY_RECIPES, RECIPES_FILE, load_recipes
 from nutricart.registry import create_nutrient_source
 from nutricart.retrieval.index import VECTORS_FILE, load_index
@@ -96,6 +100,7 @@ class RunRequest:
     config_files: tuple[Path, ...]
     split: Split
     only: frozenset[str] = frozenset()
+    faults: Path | None = None
 
 
 def run(
@@ -109,12 +114,18 @@ def run(
 
     Raises:
         ConfigError: Tracing is off, a test run repeats an earlier one, ``only`` names
-            nothing in the split, or ``only`` is used on the test split.
+            nothing in the split, ``only`` is used on the test split, or faults are on
+            without a fault file named (or named without being on).
     """
     if not settings.tracing.enabled:
         raise ConfigError(
             "Evaluation reads tokens and cost from each run's trace.",
             errors={"tracing.enabled": ["Turn tracing on for evaluation runs."]},
+        )
+    if settings.faults.enabled != (request.faults is not None):
+        raise ConfigError(
+            "A fault run names its fault file, and only a fault run injects faults.",
+            errors={"faults": ["Pass --faults with a file that sets faults.enabled: true."]},
         )
     if request.split == "test" and request.only:
         raise ConfigError(
@@ -137,11 +148,15 @@ def run(
     ]
     if not notes and not conversations:
         raise ConfigError("Nothing to run.", errors={"only": ["Names no note in the split."]})
-    service = service or NutriCartService(settings)
+    service = service or NutriCartService(settings, evaluation=True)
     if request.split == "test":
         _refuse_repeat(settings, request)
     started = _now()
-    run_id = f"{request.ablation}-{request.split}-{settings.eval.library}-{started:%Y%m%dT%H%M%SZ}"
+    faulted = "-faults" if request.faults else ""
+    run_id = (
+        f"{request.ablation}{faulted}-{request.split}-{settings.eval.library}-"
+        f"{started:%Y%m%dT%H%M%SZ}"
+    )
     directory = settings.resolve(settings.paths.runs_dir) / run_id
     directory.mkdir(parents=True, exist_ok=False)
     gold = load_gold_profiles(data_dir)
@@ -160,7 +175,8 @@ def run(
     for attempt in range(1, settings.eval.attempts + 1):
         for note in notes:
             progress(f"{note.id} attempt {attempt}")
-            scored = _score_note(service, scorer, note, gold[note.id], attempt)
+            with attempt_scope(attempt):
+                scored = _score_note(service, scorer, note, gold[note.id], attempt)
             note_results.append(scored.model_copy(update={"supported": supported[note.id]}))
     player = ConversationPlayer(service, kg, max_actions=settings.eval.reviewer_max_actions)
     notes_text = {note.id: note.note for note in load_notes(data_dir)}
@@ -193,6 +209,7 @@ def run(
         prompts=dict(service.prompt_hashes()),
         notes=tuple(note.id for note in notes),
         conversations=tuple(item.id for item in conversations),
+        faults=request.faults.name if request.faults else None,
     )
     _write_jsonl(directory / RESULTS, note_results)
     _write_jsonl(directory / CONVERSATIONS, conversation_results)
@@ -200,6 +217,60 @@ def run(
     (directory / MANIFEST).write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
     (directory / SUMMARY).write_text(summary([(manifest, metrics)]), encoding="utf-8")
     return directory
+
+
+def run_taxonomy(settings: Settings, split: Split, ablation: AblationId) -> Path:
+    """Sample failures from the newest runs of ``ablation`` on the split, for labelling.
+
+    Every library's newest run without faults is pooled. Writes ``sheet.csv`` (one row per
+    sampled failure, ``category`` and ``comment`` empty) and ``taxonomy.json`` with the runs,
+    the pool size and the seed; returns the directory.
+
+    Raises:
+        ConfigError: No run of the ablation on the split was found.
+    """
+    chosen = sorted(
+        (
+            (manifest, directory)
+            for manifest, _, directory in _newest(settings).values()
+            if manifest.ablation == ablation and manifest.split == split and not manifest.faults
+        ),
+        key=lambda pair: pair[0].run_id,
+    )
+    if not chosen:
+        raise ConfigError(
+            f"No {ablation} run on the {split} split was found.",
+            errors={"runs": [f"Run `eval -- run --config config/ablations/{ablation}.yaml`."]},
+        )
+    pool: list[Failure] = []
+    for manifest, directory in chosen:
+        pool += failures(
+            manifest.run_id,
+            _read_jsonl(directory / RESULTS, NoteResult),
+            _read_jsonl(directory / CONVERSATIONS, ConversationResult),
+        )
+    sampled = sample(pool, settings.seed)
+    started = _now()
+    target = (
+        settings.resolve(settings.paths.runs_dir)
+        / f"taxonomy-{ablation}-{split}-{started:%Y%m%dT%H%M%SZ}"
+    )
+    target.mkdir(parents=True, exist_ok=False)
+    (target / "sheet.csv").write_text(render_taxonomy(sampled), encoding="utf-8")
+    payload: dict[str, JsonValue] = {
+        "ablation": ablation,
+        "split": split,
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "seed": settings.seed,
+        "runs": [manifest.run_id for manifest, _ in chosen],
+        "failures": len(pool),
+        "sampled": len(sampled),
+        "categories": list(CATEGORIES),
+    }
+    (target / "taxonomy.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return target
 
 
 def report(settings: Settings) -> Path:
@@ -211,17 +282,7 @@ def report(settings: Settings) -> Path:
     Raises:
         ConfigError: No run has been written yet.
     """
-    newest: dict[tuple[str, ...], tuple[RunManifest, RunMetrics, Path]] = {}
-    for manifest, metrics, directory in _runs(settings):
-        key = (
-            manifest.ablation,
-            manifest.split,
-            manifest.library,
-            manifest.provider,
-            manifest.model,
-        )
-        if key not in newest or newest[key][0].started_at < manifest.started_at:
-            newest[key] = (manifest, metrics, directory)
+    newest = _newest(settings)
     if not newest:
         raise ConfigError("No evaluation run was found.", errors={"runs": ["Run one first."]})
     reports = settings.resolve(settings.paths.reports_dir)
@@ -470,22 +531,23 @@ def summary(rows: Sequence[tuple[RunManifest, RunMetrics]]) -> str:
     header = (
         "| Run | Split | Library | Model | Notes | Task success | pass^k | Unsafe plans | "
         "Within tolerance | Parser F1 | p50 / p95 ms | Cost / note (US$) | Conversations | "
-        "Unconfirmed loosenings |\n"
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+        "Unconfirmed loosenings | Fault recovery |\n"
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
     )
     lines = [
-        f"| {manifest.ablation} | {manifest.split} | {manifest.library} | {manifest.model} | "
+        f"| {_name(manifest)} | {manifest.split} | {manifest.library} | {manifest.model} | "
         f"{metrics.notes} x {metrics.attempts}{_unsupported(metrics)} | "
         f"{_pct(metrics.task_success)} | "
         f"{_pct(metrics.pass_k)} | {metrics.unsafe_plans} of {metrics.plans} | "
         f"{_pct(metrics.within_tolerance_rate)} | {_pct(metrics.parser_f1)} | "
         f"{_num(metrics.latency_p50_ms)} / {_num(metrics.latency_p95_ms)} | "
         f"{_cost(metrics.cost_per_note_usd)} | {_conversations(metrics)} | "
-        f"{metrics.unconfirmed_loosenings} |"
+        f"{metrics.unconfirmed_loosenings} | {_recovery(metrics)} |"
         for manifest, metrics in rows
     ]
     sources = [
-        f"- {manifest.ablation} {manifest.split}: `{manifest.run_id}`, {manifest.mode} mode, "
+        f"- {_name(manifest)} {manifest.split}: "
+        f"`{manifest.run_id}`, {manifest.mode} mode, "
         f"commit `{(manifest.git_commit or 'none')[:12]}`"
         f"{' (uncommitted changes)' if manifest.git_dirty else ''}"
         for manifest, _ in rows
@@ -528,7 +590,9 @@ def _score_note(
         profile = profile_counts(result.profile, gold)
         if outcome == "planned" and gold.profile is not None:
             score = scorer.nutricart(result, _recipes(service, result), gold.profile)
-    tokens_in, tokens_out, cost = _usage(service.trace(trace_id))
+    spans = service.trace(trace_id)
+    tokens_in, tokens_out, cost = _usage(spans)
+    faulted, recovered = _fault_calls(spans)
     success = (outcome == "asked" and expected == "ask") or (
         expected == "plan" and score is not None and score.success
     )
@@ -551,6 +615,8 @@ def _score_note(
         tokens_out=tokens_out,
         cost_usd=cost,
         latency_ms=latency_ms,
+        faulted_calls=faulted,
+        recovered_calls=recovered,
     )
 
 
@@ -574,6 +640,20 @@ def _usage(spans: Iterable[dict[str, JsonValue]]) -> tuple[int, int, Decimal]:
     return tokens_in, tokens_out, cost
 
 
+def _fault_calls(spans: Iterable[dict[str, JsonValue]]) -> tuple[int, int]:
+    """Calls that met an injected fault, and how many of them still succeeded after retries."""
+    faulted = recovered = 0
+    for span in spans:
+        events = span.get("events")
+        if not isinstance(events, list) or not any(
+            isinstance(event, dict) and event.get("name") == semconv.EVENT_FAULT for event in events
+        ):
+            continue
+        faulted += 1
+        recovered += span.get("status") != "error"
+    return faulted, recovered
+
+
 def _count(value: JsonValue) -> int:
     return value if isinstance(value, int) else 0
 
@@ -586,11 +666,36 @@ def _refuse_repeat(settings: Settings, request: RunRequest) -> None:
             and manifest.ablation == request.ablation
             and manifest.library == settings.eval.library
             and manifest.model == settings.llm.model
+            and manifest.faults == (request.faults.name if request.faults else None)
         ):
             raise ConfigError(
                 "This configuration was already run on the test split.",
                 errors={"split": [f"Its results are in {directory.name}. Report them instead."]},
             )
+
+
+def _newest(settings: Settings) -> dict[tuple[str, ...], tuple[RunManifest, RunMetrics, Path]]:
+    """The newest run of each configuration: ablation, faults, split, library and model."""
+    newest: dict[tuple[str, ...], tuple[RunManifest, RunMetrics, Path]] = {}
+    for manifest, metrics, directory in _runs(settings):
+        key = (
+            manifest.ablation,
+            manifest.faults or "",
+            manifest.split,
+            manifest.library,
+            manifest.provider,
+            manifest.model,
+        )
+        if key not in newest or newest[key][0].started_at < manifest.started_at:
+            newest[key] = (manifest, metrics, directory)
+    return newest
+
+
+def _read_jsonl[RowT: (NoteResult, ConversationResult)](path: Path, row: type[RowT]) -> list[RowT]:
+    if not path.is_file():
+        return []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [row.model_validate_json(line) for line in lines if line.strip()]
 
 
 def _runs(settings: Settings) -> Iterable[tuple[RunManifest, RunMetrics, Path]]:
@@ -673,6 +778,16 @@ def _cost(value: Decimal | None) -> str:
 
 def _unsupported(metrics: RunMetrics) -> str:
     return f" ({metrics.unsupported_notes} unsupported)" if metrics.unsupported_notes else ""
+
+
+def _name(manifest: RunManifest) -> str:
+    return f"{manifest.ablation} with faults" if manifest.faults else manifest.ablation
+
+
+def _recovery(metrics: RunMetrics) -> str:
+    if not metrics.faulted_calls:
+        return _NONE
+    return f"{_pct(metrics.recovery_rate)} of {metrics.faulted_calls} calls"
 
 
 def _conversations(metrics: RunMetrics) -> str:

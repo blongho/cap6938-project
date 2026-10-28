@@ -10,10 +10,14 @@ paces calls for the providers' free plans::
     uv run nox -s record -- conversations --only cv-001
     uv run nox -s record -- explanations    # first-plan explanations: scenarios, dev notes
     uv run nox -s record -- baseline --split dev   # the A0 baseline's week for each note
+    uv run nox -s record -- --split test --attempts 5   # replies for attempts 2 to 5 too
+    uv run nox -s record -- --split dev --config config/ablations/A5.yaml   # an ablation's
     uv run nox -s record -- nutrients       # FoodData Central foods for the nutrient table
     uv run nox -s record -- links           # the searches for every gold link's ingredient
 
-Each note's outcome is printed by note id only. The fixtures it writes contain responses,
+``--attempts`` records the intake and baseline replies of every evaluation attempt up to that
+number, for pass^k; each attempt after the first has its own key. Each note's outcome is
+printed by note id only. The fixtures it writes contain responses,
 never keys: credentials travel in request headers, which are not recorded. After recording
 nutrients, run ``uv run nox -s codegen`` to rebuild the nutrient table from the fixtures.
 """
@@ -21,6 +25,7 @@ nutrients, run ``uv run nox -s codegen`` to rebuild the nutrient table from the 
 import argparse
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 from typing import get_args
 
 from nutricart.benchmark import load_conversations, load_gold_links, load_notes
@@ -38,6 +43,7 @@ from nutricart.nutrition.table import (
     load_needs,
     load_overrides,
 )
+from nutricart.observability.context import attempt_scope
 from nutricart.observability.logging import configure_logging
 from nutricart.observability.redaction import Redactor
 from nutricart.recipes.archive import NEEDS_FILE
@@ -48,6 +54,8 @@ from nutricart.service import NutriCartService
 from nutricart.yamlio import read_mapping
 
 _UNREADABLE = "config/base.yaml could not be read."
+# The bound EvalSettings.attempts validates.
+_MAX_ATTEMPTS = 20
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -66,9 +74,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--split", choices=[*get_args(Split), "all"], default="dev")
     parser.add_argument("--only", action="append", default=[], help="a conversation id")
+    parser.add_argument(
+        "--attempts", type=int, choices=range(1, _MAX_ATTEMPTS + 1), default=1, metavar="K"
+    )
+    parser.add_argument("--config", type=Path, help="an ablation file, as eval runs it")
     args = parser.parse_args(argv)
 
-    settings = load_settings()
+    settings = load_settings(forced=(args.config,) if args.config else ())
     if not settings.cache.record_fixtures:
         sys.stderr.write("Start the recorder with `uv run nox -s record`.\n")
         return 2
@@ -93,7 +105,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         LlmSettings.model_validate(base["llm"]),
         IntakeSettings.model_validate(base["intake"]),
     )
-    if (settings.llm, settings.intake) != defaults:
+    if (settings.llm, settings.intake) != defaults and args.config is None:
         sys.stderr.write(
             "Warning: the LLM or intake settings differ from config/base.yaml. Offline mode "
             "only replays replies recorded with the committed defaults.\n"
@@ -104,7 +116,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.target == "explanations":
         return _record_explanations(settings, split)
     if args.target == "baseline":
-        return _record_baseline(settings, split)
+        return _record_baseline(settings, split, args.attempts)
     data_dir = settings.resolve(settings.paths.data_dir)
     notes = [(note.id, note.note) for note in load_notes(data_dir, split)]
     if split != "test":
@@ -118,9 +130,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     service = NutriCartService(settings)
     failures = 0
     try:
-        for name, text in notes:
+        for attempt, (name, text) in _attempts(notes, args.attempts):
             try:
-                profile = service.parse_intake(text)
+                with attempt_scope(attempt):
+                    profile = service.parse_intake(text)
             except ExternalServiceError as exc:
                 failures += 1
                 outcome = f"failed ({exc.code})"
@@ -129,11 +142,20 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 questions = len(profile.ambiguities)
                 outcome = f"recorded, {questions} question(s)" if questions else "recorded"
-            sys.stdout.write(f"{name}: {outcome}\n")
+            sys.stdout.write(f"{name}{_numbered(attempt)}: {outcome}\n")
             sys.stdout.flush()
     finally:
         service.close()
     return 1 if failures else 0
+
+
+def _attempts[ItemT](items: Sequence[ItemT], attempts: int) -> list[tuple[int, ItemT]]:
+    """Every item for attempt 1, then again for each later attempt."""
+    return [(attempt, item) for attempt in range(1, attempts + 1) for item in items]
+
+
+def _numbered(attempt: int) -> str:
+    return f" attempt {attempt}" if attempt > 1 else ""
 
 
 def _record_conversations(settings: Settings, split: Split | None, only: frozenset[str]) -> int:
@@ -181,7 +203,7 @@ def _record_conversations(settings: Settings, split: Split | None, only: frozens
     return 1 if failures else 0
 
 
-def _record_baseline(settings: Settings, split: Split | None) -> int:
+def _record_baseline(settings: Settings, split: Split | None, attempts: int) -> int:
     """Ask the A0 baseline for each note's week, recording the model's reply.
 
     A reply that does not validate is recorded too: it is the baseline's answer, and the
@@ -191,8 +213,9 @@ def _record_baseline(settings: Settings, split: Split | None) -> int:
     service = NutriCartService(settings)
     failures = 0
     try:
-        for note in load_notes(data_dir, split):
-            outcome = service.baseline(note.note)
+        for attempt, note in _attempts(load_notes(data_dir, split), attempts):
+            with attempt_scope(attempt):
+                outcome = service.baseline(note.note)
             if outcome.error_code is not None and outcome.error_code.value.startswith("EXTERNAL"):
                 failures += 1
                 result = f"failed ({outcome.error_code.value})"
@@ -200,7 +223,7 @@ def _record_baseline(settings: Settings, split: Split | None) -> int:
                 result = f"recorded, reply invalid ({outcome.error_code.value})"
             else:
                 result = "recorded"
-            sys.stdout.write(f"{note.id}: {result}\n")
+            sys.stdout.write(f"{note.id}{_numbered(attempt)}: {result}\n")
             sys.stdout.flush()
     finally:
         service.close()

@@ -13,6 +13,7 @@ from contextvars import ContextVar
 _request_id: ContextVar[str | None] = ContextVar("nutricart_request_id", default=None)
 _run_id: ContextVar[str | None] = ContextVar("nutricart_run_id", default=None)
 _on_step: ContextVar[Callable[[str], None] | None] = ContextVar("nutricart_on_step", default=None)
+_attempt: ContextVar[int] = ContextVar("nutricart_attempt", default=1)
 
 
 def current_request_id() -> str | None:
@@ -43,6 +44,21 @@ def run_scope(run_id: str) -> Iterator[None]:
         yield
     finally:
         _run_id.reset(token)
+
+
+def current_attempt() -> int:
+    """Which attempt at the same work this is, for pass^k; 1 outside an evaluation."""
+    return _attempt.get()
+
+
+@contextmanager
+def attempt_scope(attempt: int) -> Iterator[None]:
+    """Bind an attempt number for the duration of the block."""
+    token = _attempt.set(attempt)
+    try:
+        yield
+    finally:
+        _attempt.reset(token)
 
 
 def step_started(step: str) -> None:

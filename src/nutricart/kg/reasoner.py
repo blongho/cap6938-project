@@ -41,7 +41,9 @@ _RULE_PRIORITY: Final[dict[ForbiddenRule, int]] = {"allergen": 0, "diet": 1, "ex
 
 
 @dataclass(frozen=True, slots=True)
-class _Cause:
+class Cause:
+    """One root food a profile forbids, why, and the reason's labels after the root."""
+
     root: str
     rule: ForbiddenRule
     tail: tuple[str, ...]
@@ -66,7 +68,7 @@ class KnowledgeGraphChecker:
     def compile_constraints(self, profile: ClientProfile) -> ForbiddenSet:
         """Close the profile's allergens, diet and exclusions over the knowledge graph."""
         entries: dict[str, ForbiddenEntry] = {}
-        for cause in self._causes(profile):
+        for cause in self.causes(profile):
             for member, path in self._members(cause.root):
                 candidate = ForbiddenEntry(
                     kg_id=member, rule=cause.rule, kg_path=(*path, *cause.tail)
@@ -90,21 +92,22 @@ class KnowledgeGraphChecker:
                 violations.setdefault((line.name, rule, path), violation)
         return tuple(violations.values())
 
-    def _causes(self, profile: ClientProfile) -> Iterator[_Cause]:
+    def causes(self, profile: ClientProfile) -> Iterator[Cause]:
+        """The root food of each allergen, diet in force and named exclusion in the profile."""
         kg = self._kg
         for allergen in sorted(profile.allergens):
             tail: tuple[str, ...] = (f"Allergen: {kg.label(NodeKind.ALLERGEN, allergen)}",)
             for root in kg.allergen_roots[allergen]:
-                yield _Cause(root, "allergen", tail)
+                yield Cause(root, "allergen", tail)
         chosen = f"Diet: {kg.label(NodeKind.DIET, profile.diet)}"
         for diet in self.diets_in_force(profile.diet):
             label = f"Diet: {kg.label(NodeKind.DIET, diet)}"
             tail = (label,) if diet == profile.diet else (label, chosen)
             for root in kg.diet_roots[diet]:
-                yield _Cause(root, "diet", tail)
+                yield Cause(root, "diet", tail)
         for exclusion in sorted(profile.exclusions):
             if (excluded := kg.resolve(exclusion)) is not None:
-                yield _Cause(excluded, "exclusion", (f"Exclusion: {exclusion}",))
+                yield Cause(excluded, "exclusion", (f"Exclusion: {exclusion}",))
 
     def _members(self, root: str) -> Iterator[tuple[str, tuple[str, ...]]]:
         """Every ingredient that is, or is made from, ``root``, with its path up to ``root``."""
@@ -133,7 +136,7 @@ class KnowledgeGraphChecker:
                 yield entry.rule, entry.kg_path
         text = f"{normalize_name(line.name)} {normalize_name(line.raw)}"
         for exclusion in sorted(forbidden.unresolved_exclusions):
-            if _mentions(text, exclusion):
+            if mentions(text, exclusion):
                 yield "exclusion", (line.name, f"Exclusion: {exclusion}")
 
 
@@ -141,7 +144,7 @@ def _rank(entry: ForbiddenEntry) -> tuple[int, int, tuple[str, ...]]:
     return (_RULE_PRIORITY[entry.rule], len(entry.kg_path), entry.kg_path)
 
 
-def _mentions(text: str, term: str) -> bool:
+def mentions(text: str, term: str) -> bool:
     """Whether ``text`` names ``term``, in singular or plural, as whole words."""
     words = (normalize_name(term), *singular_forms(normalize_name(term)))
     return any(re.search(rf"\b{re.escape(word)}(?:e?s)?\b", text) for word in words)

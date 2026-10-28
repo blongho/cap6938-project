@@ -136,6 +136,7 @@ agent:
   history_turns: 6
   feedback_weight: 0.3
   pattern_rejections: 3
+  single_step: false
   energy_step_pct: 25.0
   max_energy_shift_pct: 50.0
   max_sessions: 50
@@ -162,6 +163,8 @@ eval:
   reviewer_max_actions: 10
   git_timeout_s: 5.0
   coverage_min: {breakfast: 10, lunch: 10, dinner: 10, snack: 8}
+  checker: knowledge_graph
+  verifier: true
 
 shopping:
   ounce_step: 1.0

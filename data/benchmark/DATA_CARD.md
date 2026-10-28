@@ -187,6 +187,33 @@ drift.
   the post-check's drop counts by reason (`groundedness.json`). The model's name is
   reported with it (ADR-041).
 
+### Failure taxonomy
+
+- **Status: the sampler exists; the test-split sheet is written and labelled after step
+  12's runs.** The plan asks for a taxonomy of 30 sampled failures (project plan §5).
+  `uv run nox -s eval -- taxonomy --split test` pools the failures of the newest A1 run on
+  each library, without faults, and draws 30 with the project seed. A failure is a
+  supported note attempt that did not succeed, or a played conversation that did not reach
+  its gold final state. It writes `sheet.csv` and `taxonomy.json` (the runs, the pool size,
+  the seed) in its run directory.
+- **Labelled by a person**, for the same reason as the groundedness labels.
+- **Protocol.** Each row gives the run, the case, the outcome and the symptoms the scorer
+  recorded, plus the trace id, whose spans show each step. Name the earliest step that went
+  wrong in `category`, one of:
+  - `parse`: the profile misread the note (a field the gold profile has differently);
+  - `clarification`: a question asked where the note could be planned, or none where it
+    could not;
+  - `retrieval`: the safe candidates were too few or too alike for the week;
+  - `safety`: a meal broke an allergy, the diet or an exclusion;
+  - `nutrition`: the week stayed outside the energy or macronutrient tolerance;
+  - `shopping`: the list missed or misweighed an item;
+  - `agent`: a revision turn chose the wrong action or scope;
+  - `provider`: an external call failed after its retries, or offline had no recording;
+  - `library`: the note is fine but the library holds nothing that fits it;
+  - `other`: none of these; say why in `comment`.
+- **What is reported.** The count per category, and one example of each, from the test
+  split.
+
 ### Scripted conversations
 
 - **Structure.** Each conversation starts from a note that plans `ok` today. It gives the

@@ -33,6 +33,7 @@ def run_metrics(
     approved = [item.actions_to_approval for item in played if item.actions_to_approval is not None]
     turns = sum(item.turns for item in played)
     latencies = sorted(item.latency_ms for item in notes)
+    faulted = sum(item.faulted_calls for item in notes)
     return RunMetrics(
         notes=len({item.note_id for item in notes}),
         attempts=attempts,
@@ -73,6 +74,8 @@ def run_metrics(
         ask_or_act_accuracy=_rate(sum(item.expectations for item in played), turns),
         scope_accuracy=_rate(sum(item.scopes for item in played), turns),
         unconfirmed_loosenings=sum(item.unconfirmed_loosenings for item in played),
+        faulted_calls=faulted,
+        recovery_rate=_rate(sum(item.recovered_calls for item in notes), faulted),
     )
 
 

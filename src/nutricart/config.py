@@ -46,6 +46,7 @@ from pydantic_settings import (
 from nutricart.domain.errors import ConfigError, validation_messages
 from nutricart.domain.models import (
     CachePolicy,
+    CheckerName,
     FaultKind,
     FdcDataType,
     HttpsUrl,
@@ -481,7 +482,9 @@ class AgentSettings(Section):
         feedback_weight: How far each rejected recipe moves its meal's query away from it;
             0 turns relevance feedback off (ablation A7).
         pattern_rejections: Rejected recipes sharing a knowledge-graph ancestor that make the
-            agent ask whether to exclude it.
+            agent ask whether to exclude it; 0 turns the question off (ablation A7).
+        single_step: One model call per request, with no action's result shown back to the
+            model (ablation A6). Off, the model sees each result and may act again.
         energy_step_pct: How much one "lighter" or "bigger" request moves a meal's energy. It
             must exceed what the energy tolerance can absorb, or a portion may not change.
         max_energy_shift_pct: The furthest a meal's energy may move from its share in total.
@@ -492,7 +495,8 @@ class AgentSettings(Section):
     max_message_chars: Annotated[int, Field(ge=1, le=10_000)]
     history_turns: Annotated[int, Field(ge=0, le=50)]
     feedback_weight: Annotated[float, Field(ge=0.0, le=1.0)]
-    pattern_rejections: Annotated[int, Field(ge=2, le=20)]
+    pattern_rejections: Annotated[int, Field(ge=0, le=20)]
+    single_step: bool
     energy_step_pct: Annotated[float, Field(gt=0.0, le=50.0)]
     max_energy_shift_pct: Annotated[float, Field(gt=0.0, le=90.0)]
     max_sessions: Annotated[int, Field(ge=1, le=10_000)]
@@ -573,8 +577,8 @@ class EvalSettings(Section):
     Attributes:
         system: ``nutricart`` runs the full pipeline; ``single_prompt`` runs the A0 baseline.
         library: The recipe library planned from; every reported number names it.
-        attempts: Runs of each note, for pass^k. Offline replay is deterministic, so more
-            than one attempt only means something in live mode.
+        attempts: Runs of each note, for pass^k. Each attempt after the first keys its model
+            calls by its number, so it gets a reply of its own rather than the first one's.
         conversations: Whether to run the split's scripted conversations too.
         reviewer_max_actions: Rejections the simulated reviewer makes at most before it gives
             up on a conversation.
@@ -582,6 +586,11 @@ class EvalSettings(Section):
         coverage_min: Compliant recipes a library needs per planned meal type for a note to
             count as supported (ADR-021, ADR-023); an unsupported note is reported apart and
             left out of task success.
+        checker: The safety checker the system plans with: ``knowledge_graph``, or
+            ``keyword`` (ablation A2), which matches only the words of each allergen's,
+            diet's and exclusion's root foods. Scoring always uses the knowledge graph.
+        verifier: Whether the planner sizes portions from the nutrient table, repairs days
+            outside tolerance and refuses a week still outside it. Off is ablation A4.
     """
 
     system: SystemName
@@ -591,6 +600,8 @@ class EvalSettings(Section):
     reviewer_max_actions: Annotated[int, Field(ge=0, le=50)]
     git_timeout_s: PositiveFloat
     coverage_min: dict[MealType, Annotated[int, Field(ge=1, le=100)]]
+    checker: CheckerName
+    verifier: bool
 
 
 class ArchiveSettings(Section):

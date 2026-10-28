@@ -8,11 +8,13 @@ Runs use committed fixtures offline, or a scripted model, so nothing touches the
 import csv
 import io
 import json
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from nutricart.benchmark import load_notes
 from nutricart.config import Settings, load_settings
 from nutricart.domain.errors import ConfigError, ErrorCode
 from nutricart.domain.models import (
@@ -35,10 +37,12 @@ from nutricart.evaluation.runner import (
     run,
     run_groundedness,
     run_ranking,
+    run_taxonomy,
 )
+from nutricart.kg.keyword import KeywordChecker
 from nutricart.kg.loader import load_knowledge_graph
 from nutricart.kg.reasoner import KnowledgeGraphChecker
-from nutricart.service import NutriCartService
+from nutricart.service import NutriCartService, build_checker
 from tests.conftest import PROJECT_ROOT
 from tests.support import ScriptedLLM, extraction_json
 
@@ -368,3 +372,155 @@ def test_the_groundedness_sheet_lists_every_kept_sentence_of_30_explained_plans(
     assert len(rows) == payload["sentences_kept"] > 0
     assert {row["note_id"] for row in rows} <= set(payload["notes"])
     assert all(row["cited_facts"] and not row["claims"] for row in rows)
+
+
+ABLATIONS = PROJECT_ROOT / "config" / "ablations"
+FAULTS = PROJECT_ROOT / "config" / "faults" / "eval.yaml"
+
+
+@pytest.mark.parametrize("name", [f"A{number}" for number in range(8)])
+def test_every_ablation_file_loads_and_changes_only_what_it_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    settings = offline(tmp_path, monkeypatch, ABLATIONS / f"{name}.yaml")
+    reference = offline(tmp_path, monkeypatch, A1)
+    changed = {
+        section
+        for section, value in settings.model_dump().items()
+        if value != reference.model_dump()[section]
+    }
+    expected = {
+        "A0": {"eval"},
+        "A1": set(),
+        "A2": {"eval"},
+        "A3": {"rerank"},
+        "A4": {"eval"},
+        "A5": {"llm"},
+        "A6": {"agent"},
+        "A7": {"agent"},
+    }
+    assert changed == expected[name]
+
+
+@pytest.mark.parametrize("name", ["A2", "A4"])
+def test_a_weakened_gate_is_refused_outside_evaluation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    settings = offline(tmp_path, monkeypatch, ABLATIONS / f"{name}.yaml")
+    with pytest.raises(ConfigError, match="evaluation runs only"):
+        NutriCartService(settings)
+    NutriCartService(settings, evaluation=True).close()
+
+
+def test_without_the_verifier_meals_keep_one_serving_and_nothing_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = offline(tmp_path, monkeypatch, ABLATIONS / "A4.yaml")
+    directory = run(
+        settings,
+        RunRequest(
+            ablation="A4",
+            config_files=(ABLATIONS / "A4.yaml",),
+            split="dev",
+            only=frozenset({"dev-002"}),
+        ),
+    )
+    [row] = rows(directory)
+    assert row.outcome == "planned"
+    assert row.safe is True
+    service = NutriCartService(settings, evaluation=True)
+    try:
+        notes = {note.id: note.note for note in load_notes(PROJECT_ROOT / "data")}
+        result = service.plan(notes["dev-002"])
+    finally:
+        service.close()
+    assert result.plan is not None
+    assert {meal.scale for meal in result.plan.slots} == {Decimal(1)}
+    assert result.plan.repair_rounds == 0
+
+
+@pytest.mark.parametrize(("name", "kind"), [("A1", KnowledgeGraphChecker), ("A2", KeywordChecker)])
+def test_the_ablation_picks_the_checker_the_system_plans_with(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str, kind: type
+) -> None:
+    settings = offline(tmp_path, monkeypatch, ABLATIONS / f"{name}.yaml")
+    assert type(build_checker(settings, KG)) is kind
+
+
+def test_a_fault_run_counts_faulted_calls_and_their_recovery(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_FAULTS__RETRY_AFTER_S", "0")
+    monkeypatch.setenv("NUTRICART_RETRY__BASE_DELAY_S", "0.001")
+    monkeypatch.setenv("NUTRICART_RETRY__MAX_DELAY_S", "0.001")
+    monkeypatch.setenv("NUTRICART_FAULTS__P_TIMEOUT", "0.25")
+    settings = offline(tmp_path, monkeypatch, A1, FAULTS)
+    only = frozenset({"dev-002", "dev-008"})
+    with pytest.raises(ConfigError, match="names its fault file"):
+        run(settings, RunRequest(ablation="A1", config_files=(A1,), split="dev", only=only))
+    directory = run(
+        settings,
+        RunRequest(ablation="A1", config_files=(A1, FAULTS), split="dev", only=only, faults=FAULTS),
+    )
+    assert directory.name.startswith("A1-faults-dev-project-")
+    metrics = RunMetrics.model_validate_json((directory / METRICS).read_text())
+    assert metrics.faulted_calls > 0
+    assert metrics.recovery_rate is not None
+    recovered = sum(row.recovered_calls for row in rows(directory))
+    assert metrics.recovery_rate == recovered / metrics.faulted_calls
+    manifest = RunManifest.model_validate_json((directory / MANIFEST).read_text())
+    assert manifest.faults == "eval.yaml"
+    assert "| A1 with faults | dev |" in (directory / SUMMARY).read_text()
+
+
+def test_a_later_attempt_needs_replies_of_its_own(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_EVAL__ATTEMPTS", "2")
+    settings = offline(tmp_path, monkeypatch, A1)
+    directory = run(
+        settings,
+        RunRequest(ablation="A1", config_files=(A1,), split="dev", only=frozenset({"dev-002"})),
+    )
+    first, second = rows(directory)
+    assert (first.attempt, first.success) == (1, True)
+    assert (second.attempt, second.outcome, second.error_code) == (
+        2,
+        "error",
+        ErrorCode.CACHE_MISS,
+    )
+    metrics = RunMetrics.model_validate_json((directory / METRICS).read_text())
+    assert metrics.pass_k == 0.0
+
+
+def test_the_taxonomy_samples_the_newest_runs_failures(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_EVAL__ATTEMPTS", "2")
+    settings = offline(tmp_path, monkeypatch, A1)
+    with pytest.raises(ConfigError, match="No A1 run"):
+        run_taxonomy(settings, "dev", "A1")
+    run(
+        settings,
+        RunRequest(ablation="A1", config_files=(A1,), split="dev", only=frozenset({"dev-002"})),
+    )
+    directory = run_taxonomy(settings, "dev", "A1")
+    [row] = list(csv.DictReader(io.StringIO((directory / "sheet.csv").read_text())))
+    assert (row["kind"], row["case_id"], row["attempt"]) == ("note", "dev-002", "2")
+    assert row["category"] == row["comment"] == ""
+    payload = json.loads((directory / "taxonomy.json").read_text())
+    assert (payload["failures"], payload["sampled"]) == (1, 1)
+
+
+def test_a_forced_ablation_outranks_a_value_left_in_the_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("NUTRICART_RERANK__ENABLED", "true")
+    shadowed = load_settings(
+        root=PROJECT_ROOT, mode="offline", overrides=(ABLATIONS / "A3.yaml",), use_env_file=False
+    )
+    assert shadowed.rerank.enabled
+    forced = load_settings(
+        root=PROJECT_ROOT, mode="offline", forced=(ABLATIONS / "A3.yaml",), use_env_file=False
+    )
+    assert not forced.rerank.enabled

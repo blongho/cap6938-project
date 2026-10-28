@@ -182,10 +182,13 @@ class Planner:
             )
         shifts = {(shift.day, shift.slot): shift.factor for shift in edits.shifts}
         planning, nutrition = self._settings.planning, self._settings.nutrition
-        with self._step("portions"):
-            meals = portion(meals, profile, per_serving, planning, nutrition, shifts)
+        # Without the verifier (ablation A4) every meal keeps one serving and nothing is repaired.
+        verified = self._settings.eval.verifier
+        if verified:
+            with self._step("portions"):
+                meals = portion(meals, profile, per_serving, planning, nutrition, shifts)
         rounds = 0
-        if planning.repair_rounds:
+        if verified and planning.repair_rounds:
             with self._step("repair"):
                 proteins = {**self._proteins, **self._variant_proteins(edits)}
                 repaired = repair(

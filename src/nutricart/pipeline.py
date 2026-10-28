@@ -14,7 +14,8 @@ becomes the status the system design names for it:
 
 The planner repairs a week before it reaches here, so a deviation still beyond tolerance
 makes the result ``infeasible``: nothing outside the targets is ever called ``ok``. A revised
-week runs the same way, with the revision's edits passed to the planner.
+week runs the same way, with the revision's edits passed to the planner. The one exception is
+ablation A4 (``eval.verifier`` off), which only an evaluation run may configure.
 """
 
 from collections.abc import Callable, Mapping, Sequence
@@ -200,7 +201,7 @@ class Pipeline:
                 details=(_UNSAFE,),
                 error_code=ErrorCode.INTERNAL_ERROR,
             )
-        if proposal.plan.deviations:
+        if proposal.plan.deviations and self._settings.eval.verifier:
             return PlanResult(
                 status="infeasible",
                 trace_id=trace_id,

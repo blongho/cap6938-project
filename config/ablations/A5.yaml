@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# A5: the larger model for every model call: parsing, questions, the agent and explanations
+# (PROJECT_PLAN.md, section 6; ADR-049). A1 is the smaller one. Its replies are recorded apart,
+# because the model is part of every request key.
+llm:
+  model: openai/gpt-oss-120b

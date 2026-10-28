@@ -167,6 +167,30 @@ def test_the_turn_budget_ends_a_turn_that_never_replies(make: Any, settings: Set
     assert "Reply now." in llm.requests[-1].messages[1].content
 
 
+def test_a_single_step_turn_runs_one_decision_and_never_shows_its_result(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_AGENT__SINGLE_STEP", "true")
+    llm = ScriptedLLM(say("lock_recipe", day=1, slot="dinner"), reply(), name="groq")
+    service = NutriCartService(live_settings(tmp_path, monkeypatch), llm=llm)
+    view = start(service)
+    turn = service.revise(view.id, "Keep Monday's dinner.")
+    assert [outcome.action.kind for outcome in turn.outcomes] == ["lock_recipe"]
+    assert len(llm.requests) == 1
+
+
+def test_a_single_step_turn_ends_on_an_unusable_decision(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_AGENT__SINGLE_STEP", "true")
+    llm = ScriptedLLM("not json", reply(), name="groq")
+    service = NutriCartService(live_settings(tmp_path, monkeypatch), llm=llm)
+    view = start(service)
+    turn = service.revise(view.id, "Keep Monday's dinner.")
+    assert turn.outcomes == ()
+    assert len(llm.requests) == 1
+
+
 def test_an_unusable_decision_is_reported_back_not_run(make: Any) -> None:
     service, llm = make(
         "not json",

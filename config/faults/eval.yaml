@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# Fault runs (PROJECT_PLAN.md, section 5; ADR-049). Overrides only. Each call to every port
+# meets a timeout, a 429, a 5xx or a malformed reply with 5% odds each, drawn with the
+# project seed, so a run's faults repeat exactly. Offline, the committed fixtures stand
+# behind the faults, so the run needs no network.
+faults:
+  enabled: true
+  services: [llm, nutrients, commerce]
+  script: []
+  p_timeout: 0.05
+  p_rate_limit: 0.05
+  p_server_error: 0.05
+  p_malformed: 0.05

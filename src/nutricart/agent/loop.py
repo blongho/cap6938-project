@@ -5,9 +5,10 @@
 One turn answers one request. Each step sends the model the plan, the conversation, the
 request and the results of the turn's actions so far, and gets back one decision: an action,
 or the reply that ends the turn. A turn runs at most a configured number of actions; an
-``ask`` ends it at once. The model's decision is strict structured output, validated twice:
-against the schema, then as a typed action, so a malformed or incomplete decision is
-reported back to the model instead of being run.
+``ask`` ends it at once. In single-step mode (ablation A6) the first decision is the whole
+turn: its action runs and the model never sees the result. The model's decision is strict
+structured output, validated twice: against the schema, then as a typed action, so a
+malformed or incomplete decision is reported back to the model instead of being run.
 
 Every request is one keyed call through the middleware chain, as intake parsing is, so a
 recorded turn replays offline. A request nobody recorded meets a cache miss in offline mode,
@@ -136,6 +137,8 @@ class RevisionAgent:
         results: list[str] = []
         budget = self._agent.max_actions_per_turn
         while (left := budget - len(results)) >= 0:
+            if self._agent.single_step and results:
+                break
             try:
                 decision = self._decide(session, request, results, left)
             except ExternalServiceError as exc:

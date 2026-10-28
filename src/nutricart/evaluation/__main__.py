@@ -4,13 +4,18 @@
 
     uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev
     uv run nox -s eval -- run --config config/ablations/A0.yaml --split dev --only dev-001
+    uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev --k 5
+    uv run nox -s eval -- run --config config/ablations/A1.yaml --faults config/faults/eval.yaml
     uv run nox -s eval -- report
     uv run nox -s eval -- links --split dev     # the naive and hybrid linkers on gold links
     uv run nox -s eval -- ranking --split dev   # nDCG@10 and Recall@20 on both libraries
     uv run nox -s eval -- groundedness --split dev   # the explanation labelling sheet
+    uv run nox -s eval -- taxonomy --split dev  # 30 sampled A1 failures, for labelling
 
 ``run`` names the ablation after its config file (``A1.yaml`` is A1) and prints the run's
-directory. Progress goes to standard error by note id only, never note text.
+directory. The ablation and fault files outrank the environment, as the demo's fault toggle
+does (ADR-045), so ``.env`` cannot override what a run measures. Progress goes to standard
+error by note id only, never note text.
 """
 
 import argparse
@@ -30,11 +35,14 @@ from nutricart.evaluation.runner import (
     run_groundedness,
     run_links,
     run_ranking,
+    run_taxonomy,
 )
 from nutricart.observability.logging import configure_logging
 from nutricart.observability.redaction import Redactor
 
 _ABLATION: Final = re.compile(r"^A[0-9]{1,2}$")
+# The bound EvalSettings.attempts validates.
+_MAX_K: Final = 20
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -47,6 +55,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     run_parser.add_argument(
         "--only", action="append", default=[], help="a note or conversation id (dev only)"
     )
+    run_parser.add_argument(
+        "--k", type=int, choices=range(1, _MAX_K + 1), metavar="K", help="attempts per note"
+    )
+    run_parser.add_argument("--faults", type=Path, help="a fault file, for a fault run")
     commands.add_parser("report", help="gather the newest run of each configuration")
     links_parser = commands.add_parser("links", help="score the linkers on the gold links")
     links_parser.add_argument("--split", choices=get_args(Split), default="dev")
@@ -54,6 +66,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     ranking_parser.add_argument("--split", choices=get_args(Split), default="dev")
     sheet_parser = commands.add_parser("groundedness", help="write the labelling sheet")
     sheet_parser.add_argument("--split", choices=get_args(Split), default="dev")
+    taxonomy_parser = commands.add_parser("taxonomy", help="sample failures for labelling")
+    taxonomy_parser.add_argument("--split", choices=get_args(Split), default="dev")
+    taxonomy_parser.add_argument("--ablation", default="A1", help="whose failures, such as A1")
     args = parser.parse_args(argv)
 
     try:
@@ -69,6 +84,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             settings = load_settings(mode="offline")
             sys.stdout.write(f"{run_ranking(settings, args.split)}\n")
             return 0
+        if args.command == "taxonomy":
+            settings = load_settings()
+            sys.stdout.write(f"{run_taxonomy(settings, args.split, args.ablation)}\n")
+            return 0
         if args.command == "groundedness":
             settings = load_settings(mode="offline")
             sys.stdout.write(f"{run_groundedness(settings, args.split)}\n")
@@ -79,7 +98,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "An ablation file is named after its ablation.",
                 errors={"config": ["Name it like A1.yaml."]},
             )
-        settings = load_settings(overrides=(args.config,))
+        files = (args.config, *([args.faults] if args.faults else []))
+        # Forced, so a value left in .env cannot quietly undo the ablation being measured.
+        settings = load_settings(forced=files)
+        if args.k is not None:
+            settings = settings.model_copy(
+                update={"eval": settings.eval.model_copy(update={"attempts": args.k})}
+            )
         configure_logging(
             settings.logging.level,
             redactor=Redactor(settings.secret_values()),
@@ -89,9 +114,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             settings,
             RunRequest(
                 ablation=ablation,
-                config_files=(args.config,),
+                config_files=files,
                 split=args.split,
                 only=frozenset(args.only),
+                faults=args.faults,
             ),
             progress=_progress,
         )

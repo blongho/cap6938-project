@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# A7: no learning from rejections (PROJECT_PLAN.md, section 6; ADR-049). A rejected recipe no
+# longer pushes its meal's query away, and repeated rejections raise no pattern question.
+agent:
+  feedback_weight: 0.0
+  pattern_rejections: 0

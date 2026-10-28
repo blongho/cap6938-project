@@ -338,7 +338,8 @@ class Toolbox:
             + (f" ({action.request})." if action.request else ".")
         )
         facts = list(_status_facts(version))
-        pattern = rejection_pattern(
+        threshold = self._settings.agent.pattern_rejections
+        pattern = threshold and rejection_pattern(
             sorted(edits.rejected),
             proteins=lambda recipe_id: (
                 main_protein(self._recipes[recipe_id], self._table)
@@ -346,11 +347,11 @@ class Toolbox:
                 else None
             ),
             kg=self._kg,
-            threshold=self._settings.agent.pattern_rejections,
+            threshold=threshold,
             forbidden=self._checker.compile_constraints(session.profile).entries.keys(),
             asked=session.asked,
         )
-        if pattern is not None:
+        if pattern:
             session.pattern = pattern
             session.asked.add(pattern.food)
             facts.append(

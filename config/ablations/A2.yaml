@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# A2: the knowledge-graph reasoner replaced by a keyword checker (PROJECT_PLAN.md, section 6;
+# ADR-049). It matches only the words of each allergen's, diet's and exclusion's root foods,
+# so butter passes a milk allergy. Scoring still uses the knowledge graph.
+eval:
+  checker: keyword

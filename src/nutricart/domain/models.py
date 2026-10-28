@@ -1478,6 +1478,7 @@ class BaselineRun(FrozenModel):
 
 SystemName = Literal["nutricart", "single_prompt"]
 LibraryName = Literal["project", "archive"]
+CheckerName = Literal["knowledge_graph", "keyword"]
 Expected = Literal["plan", "ask"]
 Outcome = Literal["planned", "asked", "infeasible", "error"]
 AblationId = Annotated[str, StringConstraints(pattern=r"^A[0-9]{1,2}$")]
@@ -1505,6 +1506,8 @@ class NoteResult(FrozenModel):
     nutrient table lacks a food the plan uses, so its nutrition cannot be scored.
     ``supported`` is false when the library holds too few recipes the gold profile allows for
     a meal the note plans (ADR-023); such a note is left out of task success.
+    ``faulted_calls`` counts the external calls that met an injected fault, and
+    ``recovered_calls`` those of them that still succeeded after retries.
     """
 
     note_id: NoteId
@@ -1526,6 +1529,8 @@ class NoteResult(FrozenModel):
     tokens_out: Annotated[int, Field(ge=0)] = 0
     cost_usd: Amount = Decimal(0)
     latency_ms: Annotated[float, Field(ge=0.0)]
+    faulted_calls: Annotated[int, Field(ge=0)] = 0
+    recovered_calls: Annotated[int, Field(ge=0)] = 0
 
 
 class ConversationResult(FrozenModel):
@@ -1557,7 +1562,8 @@ class RunMetrics(FrozenModel):
 
     A rate is ``None`` when nothing it divides by occurred, such as the safe-plan rate of a
     run that produced no plan. Task success and pass^k count supported notes only; every
-    other figure counts every note.
+    other figure counts every note. ``recovery_rate`` is the share of external calls that met
+    an injected fault and still succeeded; it is ``None`` in a run without faults.
     """
 
     notes: Annotated[int, Field(ge=0)]
@@ -1589,6 +1595,8 @@ class RunMetrics(FrozenModel):
     ask_or_act_accuracy: float | None = None
     scope_accuracy: float | None = None
     unconfirmed_loosenings: Annotated[int, Field(ge=0)] = 0
+    faulted_calls: Annotated[int, Field(ge=0)] = 0
+    recovery_rate: float | None = None
 
 
 class RunManifest(FrozenModel):
@@ -1597,6 +1605,7 @@ class RunManifest(FrozenModel):
     ``config_files`` and ``prompts`` map each file to its SHA-256; ``settings_sha256`` is the
     digest of every resolved setting except secrets. ``git_commit`` is ``None`` outside a
     repository, and ``git_dirty`` says whether the working tree had uncommitted changes.
+    ``faults`` names the fault file a fault run injected from, and is ``None`` otherwise.
     """
 
     run_id: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,120}$")]
@@ -1620,6 +1629,7 @@ class RunManifest(FrozenModel):
     prompts: dict[str, Sha256]
     notes: tuple[NoteId, ...]
     conversations: tuple[CaseId, ...] = ()
+    faults: Label | None = None
 
 
 # --- Demo scenarios ---------------------------------------------------------------------

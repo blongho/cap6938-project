@@ -203,6 +203,16 @@ All notable changes to this project are documented here. The format follows
 - The groundedness labelling sheet (ADR-048): `nox -s record -- explanations --split dev`
   records the dev plans' explanations, and `nox -s eval -- groundedness` writes one row per
   kept sentence with its cited facts, for labelling by hand.
+- Ablations A2 to A7 (ADR-049): a keyword checker (A2), no reranker (A3), no verifier or
+  repair (A4), the larger model (A5), single-step revision (A6) and no learning from
+  rejections (A7), each an override file in `config/ablations/`. The demo and the API refuse
+  A2's and A4's weakened gates.
+- pass^k (ADR-049): `eval -- run --k 5` runs each note five times, and each attempt after the
+  first has its own model replies, recorded with `record -- --attempts 5`.
+- Fault runs (ADR-049): `eval -- run --faults config/faults/eval.yaml` injects timeouts, 429s,
+  5xx and malformed replies with seeded odds and reports the recovery rate.
+- The failure taxonomy sampler (ADR-049): `eval -- taxonomy` draws 30 failures from the
+  newest A1 runs into a sheet for labelling by hand.
 
 ### Changed
 

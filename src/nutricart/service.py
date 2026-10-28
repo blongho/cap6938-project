@@ -28,6 +28,7 @@ from nutricart.baselines.single_prompt import SinglePromptBaseline
 from nutricart.benchmark import load_conversations, load_notes
 from nutricart.config import Settings
 from nutricart.domain.errors import (
+    ConfigError,
     ErrorCode,
     ExternalServiceError,
     InvalidInput,
@@ -61,6 +62,7 @@ from nutricart.domain.models import (
     TurnResult,
 )
 from nutricart.explain.rag import Explainer
+from nutricart.kg.keyword import KeywordChecker
 from nutricart.kg.loader import KnowledgeGraph, load_knowledge_graph, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.middleware.commerce import ManagedCommerce
@@ -119,6 +121,7 @@ class NutriCartService:
         llm: LLMProvider | None = None,
         commerce: CommercePort | None = None,
         tracer_provider: TracerProvider | None = None,
+        evaluation: bool = False,
     ) -> None:
         """Create the service from validated settings.
 
@@ -129,7 +132,19 @@ class NutriCartService:
             commerce: Replaces the configured store, for tests. It still runs inside the
                 middleware chain.
             tracer_provider: Replaces the JSONL trace writer, for tests.
+            evaluation: Whether an evaluation run is the caller. Only it may switch off a
+                safety or nutrition gate (ablations A2 and A4); anyone else is refused.
+
+        Raises:
+            ConfigError: An ablation that weakens a gate is configured outside evaluation.
         """
+        if not evaluation and (
+            settings.eval.checker != "knowledge_graph" or not settings.eval.verifier
+        ):
+            raise ConfigError(
+                "The keyword checker and the disabled verifier are for evaluation runs only.",
+                errors={"eval": ["Set eval.checker to knowledge_graph and eval.verifier to true."]},
+            )
         self._settings = settings
         self._llm = llm
         self._commerce = commerce
@@ -673,7 +688,7 @@ class NutriCartService:
         )
         toolbox = Toolbox(
             kg=kg,
-            checker=KnowledgeGraphChecker(kg),
+            checker=build_checker(settings, kg),
             builder=ProfileBuilder(kg, settings.intake),
             recipes=recipes,
             table=table,
@@ -748,6 +763,13 @@ class NutriCartService:
         )
 
 
+def build_checker(settings: Settings, kg: KnowledgeGraph) -> KnowledgeGraphChecker:
+    """The safety checker the settings name: the knowledge graph, or keywords for A2."""
+    if settings.eval.checker == "keyword":
+        return KeywordChecker(kg)
+    return KnowledgeGraphChecker(kg)
+
+
 def build_planner(
     settings: Settings,
     kg: KnowledgeGraph,
@@ -758,7 +780,7 @@ def build_planner(
     step: StepScope | None = None,
 ) -> Planner:
     """The planner with its checker, retriever and reranker, as the service runs it."""
-    checker = KnowledgeGraphChecker(kg)
+    checker = build_checker(settings, kg)
     per_serving = {key: recipe_per_serving(value, table) for key, value in recipes.items()}
     return Planner(
         checker=checker,
