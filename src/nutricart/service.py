@@ -24,7 +24,7 @@ from nutricart.agent.attention import review_flags
 from nutricart.agent.loop import RevisionAgent
 from nutricart.agent.session import RevisionSession, SessionStore, meal_name, note_with_changes
 from nutricart.agent.tools import PlanFn, Toolbox
-from nutricart.baselines.single_prompt import SinglePromptBaseline
+from nutricart.baselines.single_prompt import SinglePromptBaseline, as_recipes
 from nutricart.benchmark import load_conversations, load_notes
 from nutricart.config import Settings
 from nutricart.domain.errors import (
@@ -38,6 +38,8 @@ from nutricart.domain.errors import (
 )
 from nutricart.domain.models import (
     AddExclusion,
+    BaselineComparison,
+    BaselineMealCheck,
     BaselineRun,
     BenchmarkNote,
     ClarifyingAnswer,
@@ -242,6 +244,37 @@ class NutriCartService:
                 return BaselineRun(trace_id=trace_id, plan=parts.baseline.plan(note))
             except (ParseError, ExternalServiceError) as exc:
                 return BaselineRun(trace_id=trace_id, error_code=exc.code)
+
+    def compare_baseline(self, note: str, profile: ClientProfile) -> BaselineComparison:
+        """Ask the LLM-only baseline (A0) for the note's week, and check it against ``profile``.
+
+        The demo shows this beside NutriCart's plan. The knowledge-graph checker judges every
+        baseline meal against the profile NutriCart parsed, so the comparison shows what one
+        prompt gets wrong; nothing the baseline writes reaches NutriCart's plan.
+
+        Raises:
+            InvalidInput: The note is empty or too large.
+        """
+        run = self.baseline(note)
+        if run.plan is None:
+            return BaselineComparison(trace_id=run.trace_id, error_code=run.error_code)
+        if run.plan.question is not None:
+            return BaselineComparison(trace_id=run.trace_id, question=run.plan.question)
+        kg = self._parts().kg
+        checker = KnowledgeGraphChecker(kg)
+        forbidden = checker.compile_constraints(profile)
+        return BaselineComparison(
+            trace_id=run.trace_id,
+            meals=tuple(
+                BaselineMealCheck(
+                    day=meal.day,
+                    slot=meal.slot,
+                    title=meal.title,
+                    violations=checker.check(recipe, forbidden),
+                )
+                for meal, recipe in as_recipes(run.plan, kg.resolve)
+            ),
+        )
 
     def prompt_hashes(self) -> Mapping[str, str]:
         """The hash of each component's prompt set, for run manifests."""

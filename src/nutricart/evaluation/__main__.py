@@ -7,9 +7,13 @@
     uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev --k 5
     uv run nox -s eval -- run --config config/ablations/A1.yaml --faults config/faults/eval.yaml
     uv run nox -s eval -- report
+    uv run nox -s eval -- components --split dev   # hidden allergens and shopping lists
     uv run nox -s eval -- links --split dev     # the naive and hybrid linkers on gold links
     uv run nox -s eval -- ranking --split dev   # nDCG@10 and Recall@20 on both libraries
     uv run nox -s eval -- groundedness --split dev   # the explanation labelling sheet
+    uv run nox -s eval -- groundedness-score    # each judge's labels, and their agreement
+    uv run nox -s eval -- relevance-review      # the author's sample of the drafted grades
+    uv run nox -s eval -- relevance-review-score
     uv run nox -s eval -- taxonomy --split dev  # 30 sampled A1 failures, for labelling
 
 ``run`` names the ablation after its config file (``A1.yaml`` is A1) and prints the run's
@@ -32,9 +36,13 @@ from nutricart.evaluation.runner import (
     RunRequest,
     report,
     run,
+    run_components,
     run_groundedness,
+    run_groundedness_score,
     run_links,
     run_ranking,
+    run_relevance_review,
+    run_relevance_review_score,
     run_taxonomy,
 )
 from nutricart.observability.logging import configure_logging
@@ -60,12 +68,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     run_parser.add_argument("--faults", type=Path, help="a fault file, for a fault run")
     commands.add_parser("report", help="gather the newest run of each configuration")
+    components_parser = commands.add_parser("components", help="score the checker and lists")
+    components_parser.add_argument("--split", choices=get_args(Split), default="dev")
     links_parser = commands.add_parser("links", help="score the linkers on the gold links")
     links_parser.add_argument("--split", choices=get_args(Split), default="dev")
     ranking_parser = commands.add_parser("ranking", help="score the ranking on relevance")
     ranking_parser.add_argument("--split", choices=get_args(Split), default="dev")
     sheet_parser = commands.add_parser("groundedness", help="write the labelling sheet")
     sheet_parser.add_argument("--split", choices=get_args(Split), default="dev")
+    commands.add_parser("groundedness-score", help="score the judges' labels of the sheet")
+    commands.add_parser("relevance-review", help="write the relevance review sheet")
+    commands.add_parser("relevance-review-score", help="score the relevance review")
     taxonomy_parser = commands.add_parser("taxonomy", help="sample failures for labelling")
     taxonomy_parser.add_argument("--split", choices=get_args(Split), default="dev")
     taxonomy_parser.add_argument("--ablation", default="A1", help="whose failures, such as A1")
@@ -75,6 +88,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "report":
             settings = load_settings()
             sys.stdout.write(f"{report(settings)}\n")
+            return 0
+        if args.command == "components":
+            settings = load_settings(mode="offline")
+            sys.stdout.write(f"{run_components(settings, args.split)}\n")
             return 0
         if args.command == "links":
             settings = load_settings(mode="offline")
@@ -87,6 +104,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "taxonomy":
             settings = load_settings()
             sys.stdout.write(f"{run_taxonomy(settings, args.split, args.ablation)}\n")
+            return 0
+        if args.command == "relevance-review":
+            settings = load_settings(mode="offline")
+            sys.stdout.write(f"{run_relevance_review(settings)}\n")
+            return 0
+        if args.command == "relevance-review-score":
+            settings = load_settings(mode="offline")
+            sys.stdout.write(f"{run_relevance_review_score(settings)}\n")
+            return 0
+        if args.command == "groundedness-score":
+            settings = load_settings(mode="offline")
+            sys.stdout.write(f"{run_groundedness_score(settings)}\n")
             return 0
         if args.command == "groundedness":
             settings = load_settings(mode="offline")

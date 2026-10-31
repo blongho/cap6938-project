@@ -34,6 +34,7 @@ def run_metrics(
     turns = sum(item.turns for item in played)
     latencies = sorted(item.latency_ms for item in notes)
     faulted = sum(item.faulted_calls for item in notes)
+    repairs = [item for item in notes if item.repair_needed]
     return RunMetrics(
         notes=len({item.note_id for item in notes}),
         attempts=attempts,
@@ -76,6 +77,8 @@ def run_metrics(
         unconfirmed_loosenings=sum(item.unconfirmed_loosenings for item in played),
         faulted_calls=faulted,
         recovery_rate=_rate(sum(item.recovered_calls for item in notes), faulted),
+        repairs_needed=len(repairs),
+        repair_success_rate=_rate(sum(bool(item.repaired) for item in repairs), len(repairs)),
     )
 
 

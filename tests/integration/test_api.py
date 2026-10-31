@@ -12,10 +12,12 @@ from fastapi.testclient import TestClient
 from httpx import Response
 
 from nutricart import __version__
-from nutricart.config import Settings
+from nutricart.benchmark import load_notes
+from nutricart.config import Settings, load_settings
 from nutricart.domain.errors import ConfigError, ErrorCode, InfeasiblePlan
 from nutricart.interfaces.api.app import create_app
 from nutricart.interfaces.api.errors import HTTP_STATUS
+from tests.conftest import PROJECT_ROOT
 from tests.support import FakeClock
 
 ERROR_KEYS = {"success", "message", "code", "errors", "request_id"}
@@ -228,3 +230,57 @@ def test_cors_allows_only_configured_origins(client: TestClient) -> None:
         preflight("http://localhost:8501")["access-control-allow-origin"] == "http://localhost:8501"
     )
     assert "access-control-allow-origin" not in preflight("https://evil.example")
+
+
+# --- Planning -----------------------------------------------------------------------------
+
+
+@pytest.fixture
+def planning(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, clock: FakeClock
+) -> Iterator[TestClient]:
+    monkeypatch.setenv("NUTRICART_MODE", "offline")
+    monkeypatch.setenv("NUTRICART_PATHS__TRACES_DIR", str(tmp_path / "traces"))
+    settings = load_settings(root=PROJECT_ROOT, use_env_file=False)
+    with TestClient(create_app(settings, clock=clock)) as test_client:
+        yield test_client
+
+
+NOTES = {note.id: note.note for note in load_notes(PROJECT_ROOT / "data")}
+
+
+def test_a_note_is_planned_in_the_success_envelope(planning: TestClient) -> None:
+    response = planning.post("/v1/plans", json={"note": NOTES["dev-001"]})
+    assert response.status_code == 200
+    body = response.json()
+    assert set(body) == SUCCESS_KEYS
+    assert body["data"]["status"] == "ok"
+    assert len(body["data"]["plan"]["slots"]) == 21
+    assert body["data"]["shopping_list"]["items"]
+    assert body["request_id"] == response.headers["X-Request-ID"]
+
+
+def test_a_note_that_needs_an_answer_succeeds_with_the_question(planning: TestClient) -> None:
+    body = planning.post("/v1/plans", json={"note": NOTES["dev-008"]}).json()
+    assert body["success"] is True
+    assert body["data"]["status"] == "needs_clarification"
+    assert body["data"]["clarification"]
+
+
+def test_an_infeasible_week_is_an_error_naming_each_deviation(planning: TestClient) -> None:
+    response = planning.post("/v1/plans", json={"note": NOTES["dev-003"]})
+    body = assert_error(response, 422, ErrorCode.INFEASIBLE_PLAN)
+    assert body["message"]
+    assert body["errors"]["plan"]
+
+
+def test_an_empty_or_unknown_field_is_a_validation_error(planning: TestClient) -> None:
+    body = assert_error(
+        planning.post("/v1/plans", json={"note": ""}), 422, ErrorCode.VALIDATION_FAILED
+    )
+    assert set(body["errors"]) == {"note"}
+    assert_error(
+        planning.post("/v1/plans", json={"note": "x", "extra": 1}),
+        422,
+        ErrorCode.VALIDATION_FAILED,
+    )

@@ -34,10 +34,11 @@ _ENERGY: Final = "kcal"
 
 @dataclass(frozen=True, slots=True)
 class Repaired:
-    """The repaired week and how many rounds changed it."""
+    """The repaired week, how many rounds changed it, and whether it needed repair."""
 
     meals: tuple[PlannedMeal, ...]
     rounds: int
+    needed: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,6 +69,7 @@ def repair(
     """
     current = tuple(meals)
     rounds = 0
+    needed = bool(_check(current, context).deviations)
     for _ in range(context.planning.repair_rounds):
         check = _check(current, context)
         if not check.deviations:
@@ -91,7 +93,7 @@ def repair(
         if not changed:
             break
         rounds += 1
-    return Repaired(meals=current, rounds=rounds)
+    return Repaired(meals=current, rounds=rounds, needed=needed)
 
 
 def distance(check: PlanCheck) -> Decimal:

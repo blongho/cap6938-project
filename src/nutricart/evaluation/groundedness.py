@@ -7,12 +7,17 @@ number. It cannot tell whether a claim built from true numbers is itself true, s
 labels each kept sentence: how many claims it makes, and how many its cited facts support.
 Groundedness is supported claims over all claims. The sheet lists each cited fact's text
 beside the sentence, so a label needs nothing but the row.
+
+Since ADR-050 the labellers are judge models from families other than the explainer's, one
+file each (``groundedness_<judge>.csv``), checked against each other and, on a sample, by
+the author (``groundedness_check.csv``).
 """
 
 import csv
 import io
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
 
@@ -33,8 +38,26 @@ SHEET_COLUMNS: Final = (
     "supported",
     "comment",
 )
+SHEET_FILE: Final = "groundedness.csv"
+CHECK_FILE: Final = "groundedness_check.csv"
+CHECK_COLUMNS: Final = (
+    "note_id",
+    "sentence",
+    "text",
+    "cites",
+    "cited_facts",
+    "judge_claims",
+    "judge_supported",
+    "judge_comment",
+    "agree",
+    "your_note",
+)
+_JUDGE_PREFIX: Final = "groundedness_"
 _LABELS: Final = ("note_id", "sentence", "claims", "supported")
+# The columns a judge copies from the sheet and must leave unchanged.
+_FIXED: Final = SHEET_COLUMNS[:5]
 _INVALID: Final = "The groundedness labels are invalid. Each entry in errors names a row."
+_INVALID_CHECK: Final = "The author's check is invalid. Each entry in errors names a row."
 
 
 def render_sheet(explanations: Sequence[tuple[str, Explanation]]) -> str:
@@ -66,21 +89,33 @@ def drop_counts(explanations: Iterable[Explanation]) -> dict[str, int]:
     return dict(sorted(counts.items()))
 
 
-def read_labels(path: Path) -> tuple[GroundednessLabel, ...]:
+def judge_files(directory: Path) -> dict[str, Path]:
+    """Each judge's labelled file in ``directory``, by judge name (``groundedness_<judge>.csv``)."""
+    return {
+        path.stem.removeprefix(_JUDGE_PREFIX): path
+        for path in sorted(directory.glob(f"{_JUDGE_PREFIX}*.csv"))
+        if path.name != CHECK_FILE
+    }
+
+
+def read_labels(path: Path, sheet: Path | None = None) -> tuple[GroundednessLabel, ...]:
     """Read a filled sheet's labels; rows still unlabelled are an error.
 
+    With ``sheet``, the file must hold the sheet's rows in its order, with the sentence and
+    its cited facts unchanged, so a judge cannot have dropped, reordered or rewritten one.
+
     Raises:
-        ConfigError: The file is missing, or a row is unlabelled or invalid. Errors name the
-            spreadsheet row, never the sentence.
+        ConfigError: The file is missing, a row is unlabelled or invalid, or it differs from
+            the sheet. Errors name the spreadsheet row, never the sentence.
     """
-    if not path.is_file():
-        raise ConfigError(_INVALID, errors={path.name: ["The file does not exist."]})
-    labels: list[GroundednessLabel] = []
+    rows = _rows(path, _INVALID)
     errors: dict[str, list[str]] = {}
-    reader = csv.DictReader(io.StringIO(path.read_text(encoding="utf-8")))
+    if sheet is not None:
+        errors.update(_differences(path.name, rows, _rows(sheet, _INVALID)))
+    labels: list[GroundednessLabel] = []
     # Numbered as a spreadsheet shows them: the header is row 1. A cited fact can span lines,
     # so the file's line number would not match.
-    for number, row in enumerate(reader, start=2):
+    for number, row in enumerate(rows, start=2):
         line = f"{path.name} row {number}: "
         try:
             labels.append(GroundednessLabel.model_validate({key: row.get(key) for key in _LABELS}))
@@ -89,6 +124,124 @@ def read_labels(path: Path) -> tuple[GroundednessLabel, ...]:
     if errors:
         raise ConfigError(_INVALID, errors=errors)
     return tuple(labels)
+
+
+def _rows(path: Path, message: str) -> list[dict[str, str]]:
+    if not path.is_file():
+        raise ConfigError(message, errors={path.name: ["The file does not exist."]})
+    # utf-8-sig: a spreadsheet saving as UTF-8 may add a byte-order mark.
+    return list(csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig"))))
+
+
+def _differences(
+    name: str, rows: Sequence[Mapping[str, str]], sheet: Sequence[Mapping[str, str]]
+) -> dict[str, list[str]]:
+    if len(rows) != len(sheet):
+        return {name: [f"It has {len(rows)} rows; the sheet has {len(sheet)}."]}
+    return {
+        f"{name} row {number}": ["It differs from the sheet outside the label columns."]
+        for number, (row, original) in enumerate(zip(rows, sheet, strict=True), start=2)
+        if any(row.get(key) != original[key] for key in _FIXED)
+    }
+
+
+@dataclass(frozen=True, slots=True)
+class Agreement:
+    """How two judges' labels of the same sentences compare.
+
+    The verdict is whether a sentence is fully supported. ``kappa`` is Cohen's kappa on that
+    verdict, ``None`` when chance alone would explain every agreement.
+    """
+
+    sentences: int
+    same_verdict: int
+    same_unsupported: int
+    same_claims: int
+    kappa: float | None
+
+
+def agreement(first: Sequence[GroundednessLabel], second: Sequence[GroundednessLabel]) -> Agreement:
+    """Compare two judges' labels, which must cover the same sentences in the same order."""
+    pairs = list(zip(first, second, strict=True))
+    count = len(pairs)
+    verdicts = [(_full(a), _full(b)) for a, b in pairs]
+    same = sum(a == b for a, b in verdicts)
+    kappa: float | None = None
+    if count:
+        first_full = sum(a for a, _ in verdicts) / count
+        second_full = sum(b for _, b in verdicts) / count
+        chance = first_full * second_full + (1 - first_full) * (1 - second_full)
+        kappa = (same / count - chance) / (1 - chance) if chance < 1 else None
+    return Agreement(
+        sentences=count,
+        same_verdict=same,
+        same_unsupported=sum(a.claims - a.supported == b.claims - b.supported for a, b in pairs),
+        same_claims=sum(a.claims == b.claims for a, b in pairs),
+        kappa=kappa,
+    )
+
+
+def _full(label: GroundednessLabel) -> bool:
+    return label.supported == label.claims
+
+
+@dataclass(frozen=True, slots=True)
+class AuthorCheck:
+    """The author's check of one judge on a sample: rows answered, and those agreed with."""
+
+    judge: str
+    rows: int
+    checked: int
+    agreed: int
+
+
+def read_check(path: Path, judges: Mapping[str, Sequence[GroundednessLabel]]) -> AuthorCheck:
+    """Read the author's check, and find the judge whose labels it shows.
+
+    ``agree`` is ``yes`` or ``no``; a blank row is not checked yet and is left out.
+
+    Raises:
+        ConfigError: An answer is not yes or no, or no judge's labels match the sheet's.
+    """
+    rows = _rows(path, _INVALID_CHECK)
+    errors: dict[str, list[str]] = {}
+    answers: list[str] = []
+    for number, row in enumerate(rows, start=2):
+        answer = (row.get("agree") or "").strip().lower()
+        if answer not in {"yes", "no", ""}:
+            errors[f"{path.name} row {number}"] = ["Write yes or no in agree."]
+        answers.append(answer)
+    shown = [
+        (
+            row.get("note_id"),
+            row.get("sentence"),
+            row.get("judge_claims"),
+            row.get("judge_supported"),
+        )
+        for row in rows
+    ]
+    judge = next(
+        (
+            name
+            for name, labels in judges.items()
+            if set(shown)
+            <= {
+                (label.note_id, str(label.sentence), str(label.claims), str(label.supported))
+                for label in labels
+            }
+        ),
+        None,
+    )
+    if judge is None:
+        errors[path.name] = ["Its judge columns match no judge's labels."]
+    if errors or judge is None:
+        raise ConfigError(_INVALID_CHECK, errors=errors)
+    return AuthorCheck(
+        judge=judge,
+        rows=len(rows),
+        checked=sum(1 for answer in answers if answer),
+        agreed=answers.count("yes"),
+    )
 
 
 def groundedness(labels: Iterable[GroundednessLabel]) -> float | None:

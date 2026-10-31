@@ -41,7 +41,8 @@ from nutricart.shopping.units import (
     kind_of,
 )
 
-_GRAM: Final = Decimal("0.1")
+# The precision of an item's grams; a list scorer allows half of it as rounding.
+GRAM_STEP: Final = Decimal("0.1")
 
 
 @dataclass
@@ -135,7 +136,7 @@ def _item(
         quantity=quantity,
         unit=unit,
         kg_id=need.kg_id,
-        grams=grams.quantize(_GRAM, rounding=ROUND_HALF_EVEN),
+        grams=grams.quantize(GRAM_STEP, rounding=ROUND_HALF_EVEN),
         recipe_ids=tuple(need.recipe_ids),
         pantry=need.kg_id in settings.pantry,
     )

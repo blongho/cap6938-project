@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: MIT
+#
+# How to cite NutriCart (Citation File Format 1.2.0). Keep `version` in step with
+# pyproject.toml, and set `date-released` when a version is tagged.
+cff-version: 1.2.0
+message: "If you use NutriCart, please cite it as below."
+type: software
+title: "NutriCart: a safety-checked, nutrition-verified meal planning agent for dietitians"
+abstract: >-
+  Research prototype for CAP 6938: AI Knowledge Systems (UCF). An AI agent turns a
+  dietitian's free-text intake note into a weekly meal plan and a shoppable grocery list.
+  A language model parses the note and writes grounded explanations; retrieval, a
+  hand-curated allergen and diet knowledge graph and a USDA FoodData Central nutrition
+  verifier select and check every recipe. Not a medical device.
+authors:
+  - family-names: Longho
+    given-names: Bernard
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/blongho/cap6938-project"
+keywords:
+  - knowledge graph
+  - meal planning
+  - neuro-symbolic AI
+  - retrieval-augmented generation
+  - LLM agents
+  - nutrition

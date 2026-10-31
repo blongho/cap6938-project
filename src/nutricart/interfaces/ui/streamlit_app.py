@@ -29,6 +29,7 @@ from nutricart.config import load_settings
 from nutricart.domain.errors import ConfigError, ErrorCode, NutriCartError
 from nutricart.domain.models import (
     AddExclusion,
+    BaselineComparison,
     ClarifyingAnswer,
     CommerceResult,
     LockRecipe,
@@ -121,6 +122,15 @@ _EXPLAIN_OFFLINE: Final = (
     "Offline mode has recorded explanations only for the demo scenarios' first plans. "
     "Switch to live mode to explain this version."
 )
+_BASELINE_HELP: Final = (
+    "What one prompt to the same language model gives for this note, with no knowledge "
+    "graph, retrieval or verifier. NutriCart's safety check then judges each of its meals "
+    "against the profile NutriCart parsed. Nothing here changes NutriCart's plan."
+)
+_BASELINE_OFFLINE: Final = (
+    "Offline mode has no recorded LLM-only answer for this note. Switch to live mode, or "
+    "record the demo notes with `nox -s record -- baseline`."
+)
 _FACT_KINDS: Final[Mapping[str, str]] = {
     "profile": "profile",
     "meal": "meal",
@@ -166,7 +176,11 @@ def main() -> None:
     st.title(_TITLE)
     st.caption(_DISCLAIMER)
 
-    default = service(None)
+    try:
+        default = service(None)
+    except ConfigError as exc:
+        _config_error(exc)
+        st.stop()
     modes: tuple[Mode, ...] = get_args(Mode)
     with st.sidebar:
         st.header("Intake note")
@@ -215,7 +229,12 @@ def main() -> None:
             st.session_state.pop(key, None)
         st.session_state["asked_note"] = note
         st.session_state["planned_faults"] = faults
-        _plan(service(mode if mode != default.settings.mode else None, faults), note, (), mode)
+        try:
+            chosen = service(mode if mode != default.settings.mode else None, faults)
+        except ConfigError as exc:
+            _config_error(exc)
+        else:
+            _plan(chosen, note, (), mode)
 
     stored = st.session_state.get("result")
     if stored is None:
@@ -230,6 +249,15 @@ def main() -> None:
     _show(svc, view.current.result if view is not None else result, used_mode, view)
 
 
+def _config_error(exc: ConfigError) -> None:
+    """Show a configuration error with what to fix. Its entries name settings, never values."""
+    fixes = "\n".join(
+        f"- {plain(name)}: {plain('; '.join(messages))}"
+        for name, messages in sorted(exc.errors.items())
+    )
+    st.error(f"{plain(exc.message)}\n\n{fixes}")
+
+
 def _plan(
     svc: NutriCartService, note: str, answers: Sequence[ClarifyingAnswer], mode: Mode
 ) -> None:
@@ -237,7 +265,7 @@ def _plan(
     try:
         result, view = _timed("Planning", "planned", partial(svc.start_session, note, answers))
     except ConfigError as exc:
-        st.error(f"{plain(exc.message)} Missing or invalid: {', '.join(sorted(exc.errors))}.")
+        _config_error(exc)
         return
     except NutriCartError as exc:
         st.error(plain(exc.message))
@@ -289,6 +317,7 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
         "Recipes",
         "Nutrition",
         "Shopping list",
+        "LLM only",
         "Explanation",
         "Versions",
         "Trace",
@@ -311,6 +340,8 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
         _nutrition(result)
     with tabs["Shopping list"]:
         _shopping(svc, result, mode, view)
+    with tabs["LLM only"]:
+        _baseline(svc, result)
     with tabs["Trace"]:
         _trace(svc.trace(result.trace_id))
 
@@ -401,6 +432,73 @@ def _explanation(svc: NutriCartService, result: PlanResult, view: SessionView) -
     with st.expander(f"The {len(explanation.context)} facts the model was given"):
         for item in explanation.context:
             st.markdown(f":gray-badge[{_FACT_KINDS[item.kind]} {item.id}] {plain(item.text)}")
+
+
+# --- The LLM-only baseline ---------------------------------------------------------------
+
+
+def _baseline(svc: NutriCartService, result: PlanResult) -> None:
+    """The A0 baseline's week for the same note, each meal judged by the safety check."""
+    st.caption(_BASELINE_HELP)
+    if result.profile is None:
+        st.info("The note has no profile yet to check an LLM-only week against.")
+        return
+    key = f"baseline-{result.trace_id}"
+    comparison: BaselineComparison | None = st.session_state.get(key)
+    if comparison is None:
+        if not st.button("Ask the LLM alone", key=f"ask-{key}"):
+            return
+        note = st.session_state.get("asked_note", "")
+        try:
+            comparison = _timed(
+                "Asking the LLM alone",
+                "answered",
+                partial(svc.compare_baseline, note, result.profile),
+            )
+        except NutriCartError as exc:
+            st.error(plain(exc.message))
+            return
+        st.session_state[key] = comparison
+    if comparison.error_code is ErrorCode.CACHE_MISS:
+        st.info(_BASELINE_OFFLINE)
+        return
+    if comparison.error_code is not None:
+        st.error(
+            f"The LLM alone gave no usable week (error `{comparison.error_code.value}`). "
+            "Its reply did not match the plan's shape, which is itself one of its failure modes."
+        )
+        return
+    if comparison.question is not None:
+        st.info(f"The LLM alone asked instead of planning: {plain(comparison.question)}")
+        return
+    total = len(comparison.meals)
+    if comparison.unsafe:
+        st.error(
+            f"The safety check rejects {comparison.unsafe} of the {total} meals the LLM alone "
+            "planned. NutriCart never shows a week that fails this check."
+        )
+    else:
+        st.success(f"The safety check finds nothing unsafe in the {total} meals the LLM planned.")
+    st.dataframe(
+        [
+            {
+                "Day": meal.day,
+                "Meal": meal.slot,
+                "LLM-only meal": meal.title,
+                "Safety check": (
+                    "; ".join(
+                        f"{violation.ingredient}: {' → '.join(violation.kg_path)}"
+                        for violation in meal.violations
+                    )
+                    or "passes"
+                ),
+            }
+            for meal in sorted(comparison.meals, key=lambda m: (m.day, _SLOTS.index(m.slot)))
+        ],
+        hide_index=True,
+        width="stretch",
+    )
+    st.caption(f"Trace `{comparison.trace_id}`")
 
 
 # --- Review and revise ------------------------------------------------------------------

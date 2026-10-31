@@ -8,6 +8,8 @@ delimited data exactly as the parser passes it, and the reply must validate agai
 plan is scored by the same checker and verifier as NutriCart's, and it never sees the scores.
 """
 
+from collections.abc import Callable
+from decimal import Decimal
 from typing import Final
 
 from pydantic import ValidationError
@@ -15,12 +17,55 @@ from pydantic import ValidationError
 from nutricart.config import BaselineSettings, IntakeSettings, LlmSettings
 from nutricart.domain.errors import ParseError, validation_messages
 from nutricart.domain.llm_schema import strict_json_schema
-from nutricart.domain.models import BaselinePlan, LLMMessage, LLMRequest
+from nutricart.domain.models import (
+    BaselineMeal,
+    BaselinePlan,
+    IngredientLine,
+    LLMMessage,
+    LLMRequest,
+    Recipe,
+)
 from nutricart.parser.intake import clean_note, delimit
 from nutricart.ports.llm import LLMProvider
 from nutricart.prompts import combined_hash, load_prompt
 
 _INVALID: Final = "The baseline's reply did not match its schema."
+SOURCE: Final = "A0 single-prompt baseline"
+LICENSE: Final = "NOASSERTION"
+
+
+def as_recipes(
+    plan: BaselinePlan, resolve: Callable[[str], str | None]
+) -> tuple[tuple[BaselineMeal, Recipe], ...]:
+    """Each baseline meal as a one-serving recipe, so the checker and verifier can judge it.
+
+    ``resolve`` maps a food name to its knowledge-graph id; a name it cannot resolve keeps no
+    id, and the checker then rejects the line as unknown.
+    """
+    return tuple(
+        (
+            meal,
+            Recipe(
+                id=f"a0-{meal.day}-{meal.slot}-{number}",
+                title=meal.title,
+                meal_types=frozenset({meal.slot}),
+                servings=1,
+                ingredients=tuple(
+                    IngredientLine(
+                        raw=f"{item.grams} g {item.name}",
+                        name=item.name,
+                        quantity=Decimal(item.grams),
+                        unit="g",
+                        kg_id=resolve(item.name),
+                    )
+                    for item in meal.ingredients
+                ),
+                source=SOURCE,
+                license=LICENSE,
+            ),
+        )
+        for number, meal in enumerate(plan.meals, start=1)
+    )
 
 
 class SinglePromptBaseline:

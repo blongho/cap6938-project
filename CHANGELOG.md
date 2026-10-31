@@ -213,6 +213,19 @@ All notable changes to this project are documented here. The format follows
   5xx and malformed replies with seeded odds and reports the recovery rate.
 - The failure taxonomy sampler (ADR-049): `eval -- taxonomy` draws 30 failures from the
   newest A1 runs into a sheet for labelling by hand.
+- `eval -- groundedness-score`: each judge model's claim-level groundedness, the judges'
+  agreement with Cohen's kappa, and the author's check, with a manifest (ADR-050).
+- The groundedness judge prompt (`eval/prompts/groundedness_judge.md`) and two judges'
+  labels of the dev sheet.
+- `eval -- components`: hidden-allergen precision and recall for the knowledge-graph and
+  keyword checkers, and shopping-list item F1 and quantity accuracy (ADR-051).
+- The repair success rate in every run's metrics and summary table.
+- The demo's **LLM only** tab: the A0 baseline's week for the same note, each meal judged by
+  the safety check.
+- `POST /v1/plans` and the `nutricart plan` command line.
+- A fresh-clone CI job that runs the demo scenarios offline with no keys, and `CITATION.cff`.
+- `eval -- relevance-review` and `relevance-review-score`, the author's seeded sample of the
+  drafted relevance grades, and `data/benchmark/ANNOTATION_GUIDE.md`.
 
 ### Changed
 

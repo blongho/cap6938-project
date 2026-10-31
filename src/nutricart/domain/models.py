@@ -415,6 +415,8 @@ class MealPlan(FrozenModel):
     """The selected week, its verified totals and how many repair rounds it took.
 
     ``totals`` is the average planned day; ``days`` gives each planned day's totals.
+    ``repair_needed`` says the portioned week was outside its targets before repair, so a
+    week can be counted as repaired or not even when no swap was found.
     """
 
     slots: tuple[PlannedMeal, ...] = Field(min_length=1)
@@ -422,6 +424,7 @@ class MealPlan(FrozenModel):
     days: tuple[DayNutrition, ...] = ()
     deviations: tuple[Deviation, ...] = ()
     repair_rounds: Annotated[int, Field(ge=0)] = 0
+    repair_needed: bool = False
 
 
 class EnergyShift(FrozenModel):
@@ -654,12 +657,13 @@ class GroundednessLabel(FrozenModel):
     """A labeller's reading of one kept explanation sentence, claim by claim.
 
     ``claims`` counts the separate statements the sentence makes; ``supported`` counts those
-    its cited facts establish on their own, comparisons and generalisations included.
+    its cited facts establish on their own, comparisons and generalisations included. A
+    sentence that states nothing checkable has no claims, and adds nothing to the score.
     """
 
     note_id: NoteId
     sentence: Annotated[int, Field(ge=1)]
-    claims: Annotated[int, Field(ge=1)]
+    claims: Annotated[int, Field(ge=0)]
     supported: Annotated[int, Field(ge=0)]
 
     @model_validator(mode="after")
@@ -1474,6 +1478,34 @@ class BaselineRun(FrozenModel):
         return self
 
 
+class BaselineMealCheck(FrozenModel):
+    """One baseline meal and what the knowledge-graph checker found in it."""
+
+    day: Annotated[int, Field(ge=1, le=7)]
+    slot: MealType
+    title: Label
+    violations: tuple[Violation, ...] = ()
+
+
+class BaselineComparison(FrozenModel):
+    """The LLM-only baseline's week for a note, checked against NutriCart's profile.
+
+    The model only wrote the week; whether a meal is safe is the checker's verdict, so the
+    demo can show what prompting alone gets wrong. ``question`` is set when the baseline asked
+    instead of planning, and ``error_code`` when it gave no usable answer.
+    """
+
+    trace_id: TraceId
+    question: Label | None = None
+    meals: tuple[BaselineMealCheck, ...] = ()
+    error_code: ErrorCode | None = None
+
+    @property
+    def unsafe(self) -> int:
+        """How many baseline meals the checker rejects."""
+        return sum(bool(meal.violations) for meal in self.meals)
+
+
 # --- Evaluation -------------------------------------------------------------------------
 
 SystemName = Literal["nutricart", "single_prompt"]
@@ -1531,6 +1563,9 @@ class NoteResult(FrozenModel):
     latency_ms: Annotated[float, Field(ge=0.0)]
     faulted_calls: Annotated[int, Field(ge=0)] = 0
     recovered_calls: Annotated[int, Field(ge=0)] = 0
+    # Whether the system's own week needed repair, and whether it ended within its targets.
+    repair_needed: bool | None = None
+    repaired: bool | None = None
 
 
 class ConversationResult(FrozenModel):
@@ -1564,6 +1599,8 @@ class RunMetrics(FrozenModel):
     run that produced no plan. Task success and pass^k count supported notes only; every
     other figure counts every note. ``recovery_rate`` is the share of external calls that met
     an injected fault and still succeeded; it is ``None`` in a run without faults.
+    ``repair_success_rate`` is the share of weeks outside their targets after portioning that
+    the repair loop brought within them, judged by the system's own verifier.
     """
 
     notes: Annotated[int, Field(ge=0)]
@@ -1597,6 +1634,8 @@ class RunMetrics(FrozenModel):
     unconfirmed_loosenings: Annotated[int, Field(ge=0)] = 0
     faulted_calls: Annotated[int, Field(ge=0)] = 0
     recovery_rate: float | None = None
+    repairs_needed: Annotated[int, Field(ge=0)] = 0
+    repair_success_rate: float | None = None
 
 
 class RunManifest(FrozenModel):
@@ -1682,6 +1721,17 @@ class ErrorEnvelope(FrozenModel):
     code: ErrorCode
     errors: dict[str, list[str]] = Field(default_factory=dict)
     request_id: str
+
+
+class PlanRequest(FrozenModel):
+    """``POST /v1/plans``: an intake note, and any answers to questions NutriCart asked about it.
+
+    The note's size is checked by the service against ``intake.max_note_bytes``, so the API
+    and the demo refuse the same notes.
+    """
+
+    note: Annotated[str, StringConstraints(min_length=1)]
+    answers: tuple[ClarifyingAnswer, ...] = Field(default=(), max_length=20)
 
 
 class ApiIndex(FrozenModel):

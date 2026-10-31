@@ -224,3 +224,15 @@ def test_a_note_is_supported_only_when_the_library_covers_its_meals() -> None:
     assert not supports(GOLD, library, checker, {"dinner": len(library) + 1})
     # A meal the note does not plan needs no recipes.
     assert supports(GOLD, library, checker, {"breakfast": len(library) + 1, "dinner": 1})
+
+
+def test_repair_success_counts_only_weeks_that_needed_repair() -> None:
+    notes = [
+        result("dev-001", repair_needed=True, repaired=True),
+        result("dev-002", repair_needed=True, repaired=False),
+        result("dev-003"),
+    ]
+    metrics = run_metrics(notes, [], attempts=1)
+    assert metrics.repairs_needed == 2
+    assert metrics.repair_success_rate == 0.5
+    assert run_metrics([result("dev-001")], [], attempts=1).repair_success_rate is None

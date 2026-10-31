@@ -44,6 +44,33 @@ jobs:
       - name: Generated artifacts are up to date
         run: uv run --frozen python -m nutricart.codegen --check
 
+  fresh-clone:
+    # Implementation plan §8: a clone, an install and the offline demo scenarios, with no key
+    # in the environment and no .env file, as a new contributor would run them.
+    name: fresh clone runs the demo offline without keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NUTRICART_MODE: offline
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: No key and no .env file
+        run: |
+          test ! -e .env
+          for name in GROQ_API_KEY FDC_API_KEY KROGER_CLIENT_ID KROGER_CLIENT_SECRET; do
+            test -z "$(printenv "$name")" || { echo "$name is set"; exit 1; }
+          done
+      - run: uv sync --frozen
+      - name: The demo scenarios end to end
+        run: uv run --frozen pytest tests/e2e -q
+      - name: A plan from the command line
+        run: uv run --frozen python -m nutricart.planner --note-id dev-001
+
   security:
     name: secret scan · vulnerabilities · licenses · REUSE
     runs-on: ubuntu-latest

@@ -34,6 +34,7 @@ dependencies = [
 [project.scripts]
 nutricart-api = "nutricart.interfaces.api.__main__:main"
 nutricart-demo = "nutricart.interfaces.ui.__main__:main"
+nutricart = "nutricart.interfaces.cli.__main__:main"
 
 [project.entry-points."nutricart.llm_providers"]
 groq = "nutricart.adapters.llm.groq:create"

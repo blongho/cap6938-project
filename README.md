@@ -28,7 +28,7 @@ uv sync --frozen                    # install the locked environment (Python 3.1
 uv run nox -s demo                  # the demo on http://localhost:8501
 uv run nox -s lint types tests      # the quality gate: ruff, mypy --strict, pytest
 uv run nox -s api                   # serve the API on http://127.0.0.1:8000
-uv run python -m nutricart.planner --note-id dev-001   # print a proposed week for scenario 1
+uv run nutricart plan --note-id dev-001   # plan scenario 1 on the command line (--json for all of it)
 ```
 
 In the demo, pick a scenario or an example note and choose **Generate plan**:
@@ -47,6 +47,8 @@ confirmation cards for any loosening, and **Approve plan**. The other tabs show:
 - the week, and the recipes the safety check rejected;
 - the nutrition against its targets;
 - the shopping list, with its store matches and, after approval, its CSV;
+- what one prompt to the same model plans for the note, each meal judged by the safety
+  check (**LLM only**; offline it needs a recorded reply);
 - NutriCart's questions about the note, answered in a chat while the note stays as written;
 - an explanation of the plan on request, each sentence citing the plan's facts;
 - every plan version and what changed;
@@ -67,8 +69,10 @@ invented "Demo Market" products instead, because Kroger's terms forbid keeping i
 Check each product's label for allergens: a store product's recipe can differ from the
 ingredient NutriCart checked.
 
-The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
-`/v1/openapi.json`, and interactive docs are at `/docs`.
+The API answers `GET /v1/health`, `GET /v1/ready` and `POST /v1/plans` (body
+`{"note": "...", "answers": []}`). A plan or a clarifying question comes back in the success
+envelope with `data.status`; an infeasible week is a 422 `INFEASIBLE_PLAN` naming each
+deviation. The OpenAPI document is at `/v1/openapi.json`, and interactive docs are at `/docs`.
 
 ## Development
 
@@ -83,7 +87,10 @@ The API answers `GET /v1/health` and `GET /v1/ready`. The OpenAPI document is at
 | `uv run nox -s eval -- report` | Gathers the newest run of each configuration into `eval/reports/summary.md`, with their manifests. |
 | `uv run nox -s eval -- links --split dev` | Scores the naive, hybrid and cascade linkers on the gold FoodData Central links, offline. |
 | `uv run nox -s eval -- ranking --split dev` | Scores nDCG@10 and Recall@20 on both recipe libraries, in dense order and reranked, offline. |
-| `uv run nox -s eval -- groundedness --split dev` | Writes the sheet for labelling the plan explanations' claims by hand. |
+| `uv run nox -s eval -- groundedness --split dev` | Writes the sheet for labelling the plan explanations' claims. |
+| `uv run nox -s eval -- components --split dev` | Scores hidden-allergen precision and recall for the graph and keyword checkers, and shopping-list item F1 and quantity accuracy, offline. |
+| `uv run nox -s eval -- relevance-review-score` | Scores the author's review of the drafted relevance grades (`data/benchmark/relevance_review.csv`; see `data/benchmark/ANNOTATION_GUIDE.md`). |
+| `uv run nox -s eval -- groundedness-score` | Scores each judge's labels of the sheet (`data/benchmark/groundedness_<judge>.csv`), their agreement and the author's check. |
 | `uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev --k 5` | Runs each note five times for pass^k. Attempts after the first need their own recorded replies (`record -- --attempts 5`). |
 | `uv run nox -s eval -- run --config config/ablations/A1.yaml --faults config/faults/eval.yaml` | A fault run: seeded timeouts, 429s, 5xx and malformed replies, with the recovery rate. |
 | `uv run nox -s eval -- taxonomy --split dev` | Samples 30 failures from the newest A1 runs into a sheet for labelling by hand. |

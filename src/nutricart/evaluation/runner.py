@@ -31,10 +31,14 @@ from pydantic import JsonValue
 from nutricart import __version__
 from nutricart.benchmark import (
     BENCHMARK_DIR,
+    GOLD_LISTS_FILE,
+    HIDDEN_ALLERGENS_FILE,
     RELEVANCE_FILES,
     load_conversations,
     load_gold_links,
+    load_gold_lists,
     load_gold_profiles,
+    load_hidden_allergens,
     load_notes,
     load_relevance,
 )
@@ -48,6 +52,7 @@ from nutricart.domain.models import (
     Explanation,
     FieldCounts,
     GoldProfile,
+    GroundednessLabel,
     LibraryName,
     NoteResult,
     Outcome,
@@ -57,15 +62,37 @@ from nutricart.domain.models import (
     RunMetrics,
     Split,
 )
-from nutricart.evaluation.groundedness import PLANS, drop_counts, render_sheet
+from nutricart.evaluation.components import (
+    QUANTITY_TOLERANCE,
+    allergen_score,
+    list_score,
+    lists_summary,
+)
+from nutricart.evaluation.groundedness import (
+    CHECK_FILE,
+    PLANS,
+    SHEET_FILE,
+    agreement,
+    by_note,
+    drop_counts,
+    groundedness,
+    judge_files,
+    read_check,
+    read_labels,
+    render_sheet,
+)
 from nutricart.evaluation.linking import link_accuracy
 from nutricart.evaluation.metrics import run_metrics
 from nutricart.evaluation.ranking import RankerName, RankingScore, score_ranking
+from nutricart.evaluation.relevance_review import REVIEW_FILE, read_review
+from nutricart.evaluation.relevance_review import render as render_review
+from nutricart.evaluation.relevance_review import sample as review_sample
 from nutricart.evaluation.reviewer import ConversationPlayer
 from nutricart.evaluation.scoring import PlanScore, Scorer, profile_counts, supports
 from nutricart.evaluation.taxonomy import CATEGORIES, Failure, failures, sample
 from nutricart.evaluation.taxonomy import render_sheet as render_taxonomy
-from nutricart.kg.loader import load_knowledge_graph
+from nutricart.kg.keyword import KeywordChecker
+from nutricart.kg.loader import load_knowledge_graph, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.middleware.nutrients import ManagedNutrients
 from nutricart.middleware.stack import build_fixture_store, build_invoker
@@ -365,6 +392,99 @@ def run_links(settings: Settings, split: Split) -> Path:
     return path
 
 
+def run_components(settings: Settings, split: Split) -> Path:
+    """Score the safety checker and the list builder on the split's gold cases, offline.
+
+    The hidden-allergen cases are scored with the knowledge-graph checker and with A2's
+    keyword checker, so the closure's value shows at component level too. Writes
+    ``components.json`` with precision, recall, item F1 and quantity accuracy, every miss,
+    and the commit, settings digest and file hashes behind them; returns its path.
+
+    Raises:
+        ConfigError: A gold amount cannot be weighed with the nutrient table.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    kg = load_knowledge_graph(settings.resolve(settings.paths.kg_dir))
+    table = load_nutrition_table(data_dir / NUTRITION_FILE)
+    recipes = {recipe.id: recipe for recipe in load_recipes(data_dir / RECIPES_FILE)}
+    cases = [case for case in load_hidden_allergens(data_dir) if case.split == split]
+    weeks = [case for case in load_gold_lists(data_dir) if case.split == split]
+    started = _now()
+    allergens = [
+        allergen_score("knowledge_graph", KnowledgeGraphChecker(kg), cases),
+        allergen_score("keyword", KeywordChecker(kg), cases),
+    ]
+    lists = [
+        list_score(
+            week,
+            recipes=recipes,
+            table=table,
+            name_of=lambda kg_id: normalize_name(kg.buy_name(kg_id)),
+            settings=settings.shopping,
+        )
+        for week in weeks
+    ]
+    f1, accuracy = lists_summary(lists)
+    directory = (
+        settings.resolve(settings.paths.runs_dir) / f"components-{split}-{started:%Y%m%dT%H%M%SZ}"
+    )
+    directory.mkdir(parents=True, exist_ok=False)
+    files = [
+        data_dir / BENCHMARK_DIR / HIDDEN_ALLERGENS_FILE,
+        data_dir / BENCHMARK_DIR / GOLD_LISTS_FILE,
+        data_dir / NUTRITION_FILE,
+        data_dir / RECIPES_FILE,
+    ]
+    payload: dict[str, JsonValue] = {
+        "split": split,
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "settings_sha256": settings.fingerprint(),
+        "file_sha256": dict(_hashes(settings.root, files)),
+        "hidden_allergens": [
+            {
+                "checker": score.checker,
+                "cases": score.cases,
+                "precision": _round(score.precision),
+                "recall": _round(score.recall),
+                "resolved_precision": _round(score.resolved_precision),
+                "unresolved": list(score.unresolved),
+                "true_positives": score.true_positives,
+                "false_positives": score.false_positives,
+                "false_negatives": score.false_negatives,
+                "missed": [list(pair) for pair in score.missed],
+                "false_alarms": [list(pair) for pair in score.false_alarms],
+            }
+            for score in allergens
+        ],
+        "shopping_lists": {
+            "weeks": len(lists),
+            "item_f1": _round(f1),
+            "quantity_accuracy": _round(accuracy),
+            "quantity_tolerance": str(QUANTITY_TOLERANCE),
+            "by_week": [
+                {
+                    "case_id": score.case_id,
+                    "gold": score.gold,
+                    "listed": score.listed,
+                    "matched": score.matched,
+                    "within_tolerance": score.within_tolerance,
+                    "off": list(score.off),
+                }
+                for score in lists
+            ],
+        },
+    }
+    path = directory / "components.json"
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def _round(value: float | None) -> float | None:
+    return None if value is None else round(value, 4)
+
+
 def run_ranking(settings: Settings, split: Split) -> Path:
     """Score the planner's ranking on each library's relevance judgments for the split.
 
@@ -526,20 +646,177 @@ def run_groundedness(settings: Settings, split: Split) -> Path:
     return directory
 
 
+def run_groundedness_score(settings: Settings) -> Path:
+    """Score each judge's labels of the groundedness sheet, and how the judges agree.
+
+    Each ``groundedness_<judge>.csv`` beside the sheet must hold the sheet's rows unchanged
+    with every row labelled (ADR-050). Writes ``groundedness_score.json`` with each judge's
+    claim-level groundedness, overall and per note, every pair's agreement and Cohen's kappa,
+    the author's check when ``groundedness_check.csv`` exists, and the commit and file hashes
+    behind them; returns its path.
+
+    Raises:
+        ConfigError: No judge's file exists, or a file is invalid or differs from the sheet.
+    """
+    benchmark = settings.resolve(settings.paths.data_dir) / BENCHMARK_DIR
+    sheet = benchmark / SHEET_FILE
+    paths = judge_files(benchmark)
+    if not paths:
+        raise ConfigError(
+            "No judge has labelled the groundedness sheet.",
+            errors={
+                SHEET_FILE: [f"Add a labelled copy as {BENCHMARK_DIR}/groundedness_<judge>.csv."]
+            },
+        )
+    started = _now()
+    judges = {name: read_labels(path, sheet) for name, path in paths.items()}
+    check_path = benchmark / CHECK_FILE
+    check = read_check(check_path, judges) if check_path.is_file() else None
+    names = list(judges)
+    pairs: list[JsonValue] = []
+    for index, first in enumerate(names):
+        for second in names[index + 1 :]:
+            found = agreement(judges[first], judges[second])
+            pairs.append(
+                {
+                    "judges": [first, second],
+                    "sentences": found.sentences,
+                    "same_verdict": found.same_verdict,
+                    "same_unsupported": found.same_unsupported,
+                    "same_claims": found.same_claims,
+                    "kappa": None if found.kappa is None else round(found.kappa, 4),
+                }
+            )
+    files = [sheet, *paths.values(), *([check_path] if check else [])]
+    directory = (
+        settings.resolve(settings.paths.runs_dir) / f"groundedness-score-{started:%Y%m%dT%H%M%SZ}"
+    )
+    directory.mkdir(parents=True, exist_ok=False)
+    payload: dict[str, JsonValue] = {
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "file_sha256": dict(_hashes(settings.root, files)),
+        "judges": [_judge_score(name, labels) for name, labels in judges.items()],
+        "agreement": pairs,
+        "author_check": None
+        if check is None
+        else {
+            "judge": check.judge,
+            "rows": check.rows,
+            "checked": check.checked,
+            "agreed": check.agreed,
+        },
+    }
+    path = directory / "groundedness_score.json"
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def run_relevance_review(settings: Settings) -> Path:
+    """Write the author's review sheet of the drafted relevance grades; returns its path.
+
+    The sheet goes beside the judgments, ``data/benchmark/relevance_review.csv``, so it is
+    committed with the answers. It is never overwritten: the answers would be lost.
+
+    Raises:
+        ConfigError: The sheet already exists.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    path = data_dir / BENCHMARK_DIR / REVIEW_FILE
+    if path.exists():
+        raise ConfigError(
+            "The relevance review sheet exists already.",
+            errors={REVIEW_FILE: ["Score it with `eval -- relevance-review-score`."]},
+        )
+    gold = load_gold_profiles(data_dir)
+    preferences = {
+        note_id: sorted(row.profile.preferences)
+        for note_id, row in gold.items()
+        if row.profile is not None
+    }
+    items = []
+    for library in get_args(LibraryName):
+        recipes = {
+            recipe.id: recipe for recipe in load_recipes(data_dir / LIBRARY_RECIPES[library])
+        }
+        judgments = load_relevance(data_dir, library)
+        items += review_sample(library, judgments, recipes, preferences, settings.seed)
+    path.write_text(render_review(items), encoding="utf-8")
+    return path
+
+
+def run_relevance_review_score(settings: Settings) -> Path:
+    """Score the author's review of the drafted relevance grades.
+
+    Writes ``relevance_review.json`` with the rows reviewed, those agreed with, every
+    correction, the seed and the files' hashes; returns its path.
+
+    Raises:
+        ConfigError: The sheet is missing or has an invalid answer.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    path = data_dir / BENCHMARK_DIR / REVIEW_FILE
+    review = read_review(path)
+    started = _now()
+    directory = (
+        settings.resolve(settings.paths.runs_dir) / f"relevance-review-{started:%Y%m%dT%H%M%SZ}"
+    )
+    directory.mkdir(parents=True, exist_ok=False)
+    files = [path, *(data_dir / BENCHMARK_DIR / name for name in RELEVANCE_FILES.values())]
+    payload: dict[str, JsonValue] = {
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "seed": settings.seed,
+        "file_sha256": dict(_hashes(settings.root, files)),
+        "rows": review.rows,
+        "checked": review.checked,
+        "agreed": review.agreed,
+        "corrections": [
+            {
+                "library": library,
+                "note_id": note_id,
+                "recipe_id": recipe_id,
+                "drafted": drafted,
+                "reviewed": reviewed,
+            }
+            for library, note_id, recipe_id, drafted, reviewed in review.corrections
+        ],
+    }
+    out = directory / "relevance_review.json"
+    out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
+def _judge_score(name: str, labels: Sequence[GroundednessLabel]) -> JsonValue:
+    rate = groundedness(labels)
+    return {
+        "judge": name,
+        "sentences": len(labels),
+        "claims": sum(label.claims for label in labels),
+        "supported": sum(label.supported for label in labels),
+        "groundedness": None if rate is None else round(rate, 4),
+        "fully_supported": sum(label.supported == label.claims for label in labels),
+        "by_note": {note_id: round(value, 4) for note_id, value in by_note(labels).items()},
+    }
+
+
 def summary(rows: Sequence[tuple[RunManifest, RunMetrics]]) -> str:
     """A Markdown table of runs, one row each, with the manifest behind every number."""
     header = (
         "| Run | Split | Library | Model | Notes | Task success | pass^k | Unsafe plans | "
-        "Within tolerance | Parser F1 | p50 / p95 ms | Cost / note (US$) | Conversations | "
-        "Unconfirmed loosenings | Fault recovery |\n"
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+        "Within tolerance | Repair success | Parser F1 | p50 / p95 ms | Cost / note (US$) | "
+        "Conversations | Unconfirmed loosenings | Fault recovery |\n"
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
     )
     lines = [
         f"| {_name(manifest)} | {manifest.split} | {manifest.library} | {manifest.model} | "
         f"{metrics.notes} x {metrics.attempts}{_unsupported(metrics)} | "
         f"{_pct(metrics.task_success)} | "
         f"{_pct(metrics.pass_k)} | {metrics.unsafe_plans} of {metrics.plans} | "
-        f"{_pct(metrics.within_tolerance_rate)} | {_pct(metrics.parser_f1)} | "
+        f"{_pct(metrics.within_tolerance_rate)} | {_repair(metrics)} | "
+        f"{_pct(metrics.parser_f1)} | "
         f"{_num(metrics.latency_p50_ms)} / {_num(metrics.latency_p95_ms)} | "
         f"{_cost(metrics.cost_per_note_usd)} | {_conversations(metrics)} | "
         f"{metrics.unconfirmed_loosenings} | {_recovery(metrics)} |"
@@ -570,6 +847,8 @@ def _score_note(
     started = time.perf_counter()
     score: PlanScore | None = None
     profile: dict[str, FieldCounts] = {}
+    repair_needed: bool | None = None
+    repaired: bool | None = None
     if service.settings.eval.system == "single_prompt":
         baseline = service.baseline(note.note)
         latency_ms = (time.perf_counter() - started) * 1000
@@ -590,6 +869,8 @@ def _score_note(
         profile = profile_counts(result.profile, gold)
         if outcome == "planned" and gold.profile is not None:
             score = scorer.nutricart(result, _recipes(service, result), gold.profile)
+        if result.plan is not None and result.plan.repair_needed:
+            repair_needed, repaired = True, not result.plan.deviations
     spans = service.trace(trace_id)
     tokens_in, tokens_out, cost = _usage(spans)
     faulted, recovered = _fault_calls(spans)
@@ -617,6 +898,8 @@ def _score_note(
         latency_ms=latency_ms,
         faulted_calls=faulted,
         recovered_calls=recovered,
+        repair_needed=repair_needed,
+        repaired=repaired,
     )
 
 
@@ -762,6 +1045,13 @@ def _now() -> datetime:
 
 def _iso(moment: datetime) -> str:
     return moment.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _repair(metrics: RunMetrics) -> str:
+    """The repair success rate, with how many weeks needed repair."""
+    if not metrics.repairs_needed:
+        return _NONE
+    return f"{_pct(metrics.repair_success_rate)} of {metrics.repairs_needed}"
 
 
 def _pct(value: float | None) -> str:

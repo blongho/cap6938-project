@@ -39,6 +39,18 @@ def generate(app: AppTest, note_id: str) -> float:
     return elapsed
 
 
+def test_an_invalid_mode_choice_is_explained_not_a_crash(
+    demo: AppTest, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NUTRICART_CACHE__POLICY", "read_only")
+    demo.radio[0].set_value("cached").run()
+    next(button for button in demo.button if button.label == "Generate plan").click().run()
+    assert not demo.exception
+    [error] = demo.error
+    assert error.value.startswith("The configuration is invalid")
+    assert "NUTRICART\\_CACHE\\_\\_POLICY" in error.value
+
+
 def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
     elapsed = generate(demo, "dev-001")
 
@@ -59,6 +71,7 @@ def test_scenario_1_plans_lists_and_matches_offline(demo: AppTest) -> None:
         "Recipes",
         "Nutrition",
         "Shopping list",
+        "LLM only",
         "Explanation",
         "Versions",
         "Trace",
@@ -152,7 +165,7 @@ def test_scenario_5_revises_through_the_suggested_requests(demo: AppTest) -> Non
     assert any("remove the peanut allergy" in w.value.lower() for w in review.warning)
     assert len(review.chat_message) == 12
     assert re.search(r"answered in \d+\.\d s", headline(demo))
-    versions = demo.tabs[6]
+    versions = demo.tabs[7]
     assert any("Version 4" in expander.label for expander in versions.expander)
     demo.button(key="decline-p1").click().run()
     assert not demo.exception
@@ -176,11 +189,11 @@ def test_a_meals_alternatives_can_be_shown_and_used(demo: AppTest) -> None:
 
 def test_a_demo_plan_is_explained_offline_with_citations(demo: AppTest) -> None:
     generate(demo, "dev-001")
-    explanation = demo.tabs[5]
+    explanation = demo.tabs[6]
     assert any("cites its facts" in caption.value for caption in explanation.caption)
     demo.button(key="explain-1").click().run()
     assert not demo.exception
-    explanation = demo.tabs[5]
+    explanation = demo.tabs[6]
     sentences = [
         md
         for md in explanation.markdown
@@ -208,3 +221,13 @@ def test_a_question_is_answered_in_a_chat_below_the_note(demo: AppTest) -> None:
     # The answer joins the conversation; the note itself is unchanged.
     assert any("Tree nuts only" in md.value for md in demo.markdown)
     assert demo.text_area(key="note").value == note
+
+
+def test_the_llm_only_tab_says_offline_has_no_recording_for_a_note(demo: AppTest) -> None:
+    generate(demo, "dev-001")
+    baseline = demo.tabs[5]
+    assert demo.tabs[5].label == "LLM only"
+    assert any("one prompt" in caption.value for caption in baseline.caption)
+    next(button for button in baseline.button if button.label == "Ask the LLM alone").click().run()
+    assert not demo.exception
+    assert any("no recorded LLM-only answer" in info.value for info in demo.tabs[5].info)

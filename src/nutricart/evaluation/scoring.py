@@ -12,6 +12,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 
+from nutricart.baselines.single_prompt import as_recipes
 from nutricart.config import NutritionSettings, ShoppingSettings
 from nutricart.domain.errors import ConfigError
 from nutricart.domain.models import (
@@ -31,9 +32,6 @@ from nutricart.domain.models import (
 from nutricart.kg.loader import KnowledgeGraph, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.nutrition.verifier import check_plan, recipe_per_serving
-
-BASELINE_SOURCE = "A0 single-prompt baseline"
-BASELINE_LICENSE = "NOASSERTION"
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,28 +145,10 @@ class Scorer:
         """Score the baseline's week as if each meal were a one-serving recipe."""
         recipes: dict[str, Recipe] = {}
         meals: list[PlannedMeal] = []
-        for meal in plan.meals:
-            recipe_id = f"a0-{meal.day}-{meal.slot}-{len(meals) + 1}"
-            recipes[recipe_id] = Recipe(
-                id=recipe_id,
-                title=meal.title,
-                meal_types=frozenset({meal.slot}),
-                servings=1,
-                ingredients=tuple(
-                    IngredientLine(
-                        raw=f"{item.grams} g {item.name}",
-                        name=item.name,
-                        quantity=Decimal(item.grams),
-                        unit="g",
-                        kg_id=self._kg.resolve(item.name),
-                    )
-                    for item in meal.ingredients
-                ),
-                source=BASELINE_SOURCE,
-                license=BASELINE_LICENSE,
-            )
+        for meal, recipe in as_recipes(plan, self._kg.resolve):
+            recipes[recipe.id] = recipe
             meals.append(
-                PlannedMeal(day=meal.day, slot=meal.slot, recipe_id=recipe_id, scale=Decimal(1))
+                PlannedMeal(day=meal.day, slot=meal.slot, recipe_id=recipe.id, scale=Decimal(1))
             )
         bought = {
             self._kg.resolve(item.name) or normalize_name(item.name) for item in plan.shopping_list

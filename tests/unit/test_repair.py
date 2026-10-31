@@ -65,6 +65,15 @@ def test_a_day_too_light_even_at_the_largest_portion_gets_a_heavier_recipe(
     assert [meal.recipe_id for meal in repaired.meals] == ["stew", "curry"]
     assert repaired.rounds == 1
     assert not check_plan(repaired.meals, ctx.profile, per_serving, settings.nutrition).deviations
+    assert repaired.needed
+
+
+def test_a_week_already_within_its_targets_did_not_need_repair(settings: Settings) -> None:
+    per_serving = {"stew": nutrients(700), "curry": nutrients(650)}
+    ctx = context(settings, dinners_only(), per_serving)
+    meals = week(settings, ctx, "stew", "curry")
+    repaired = repair(meals, {"dinner": ["stew", "curry"]}, set(), ctx)
+    assert (repaired.needed, repaired.rounds) == (False, 0)
 
 
 def test_locked_meals_and_recipes_already_in_the_week_are_never_used(settings: Settings) -> None:
@@ -75,7 +84,10 @@ def test_locked_meals_and_recipes_already_in_the_week_are_never_used(settings: S
     assert locked.meals == meals
     assert locked.rounds == 0
     # The only heavier candidate is already planned on day 1, so nothing can change.
-    assert repair(meals, {"dinner": ["stew", "broth"]}, set(), ctx).meals == meals
+    stuck = repair(meals, {"dinner": ["stew", "broth"]}, set(), ctx)
+    assert stuck.meals == meals
+    # It still needed repair: the week counts as a repair that failed.
+    assert stuck.needed
 
 
 def test_no_rounds_means_no_repair(settings: Settings) -> None:

@@ -19,6 +19,7 @@ from nutricart.config import Settings, load_settings
 from nutricart.domain.errors import ConfigError, ErrorCode
 from nutricart.domain.models import (
     BaselinePlan,
+    ClientProfile,
     ConversationResult,
     NoteResult,
     RunManifest,
@@ -524,3 +525,43 @@ def test_a_forced_ablation_outranks_a_value_left_in_the_environment(
         root=PROJECT_ROOT, mode="offline", forced=(ABLATIONS / "A3.yaml",), use_env_file=False
     )
     assert not forced.rerank.enabled
+
+
+def test_the_demo_comparison_checks_each_baseline_meal_against_the_profile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    llm = ScriptedLLM(baseline_reply(food="butter"), name="groq")
+    service = NutriCartService(scripted(tmp_path, monkeypatch), llm=llm)
+    profile = ClientProfile(
+        servings=2,
+        kcal_per_day=2000,
+        diet="omnivore",
+        allergens=frozenset({"milk"}),
+        meal_slots={"dinner": 7},
+    )
+    comparison = service.compare_baseline("Milk allergy, dinners only.", profile)
+    assert len(comparison.meals) == 7
+    # Butter is milk only through the graph's closure; the LLM alone does not know to avoid it.
+    assert comparison.unsafe == 7
+    assert all(
+        violation.kg_path[-1] == "Allergen: Milk"
+        for meal in comparison.meals
+        for violation in meal.violations
+    )
+
+
+def test_a_baseline_question_or_bad_reply_is_shown_not_checked(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    profile = ClientProfile(
+        servings=1, kcal_per_day=2000, diet="omnivore", meal_slots={"dinner": 7}
+    )
+    asked = NutriCartService(
+        scripted(tmp_path, monkeypatch),
+        llm=ScriptedLLM(baseline_reply(question="Which allergy?"), name="groq"),
+    ).compare_baseline("A note.", profile)
+    assert (asked.question, asked.meals) == ("Which allergy?", ())
+    broken = NutriCartService(
+        scripted(tmp_path, monkeypatch), llm=ScriptedLLM('{"meals": "a week"}', name="groq")
+    ).compare_baseline("A note.", profile)
+    assert broken.error_code == ErrorCode.PARSE_FAILED

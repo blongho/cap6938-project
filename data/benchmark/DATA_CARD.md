@@ -10,12 +10,17 @@
 |---|---|---|---|
 | `notes.jsonl` | 120 synthetic intake notes, 20 of them adversarial | 40 / 80 | The whole pipeline |
 | `gold_profiles.jsonl` | One profile per note | 40 / 80 | Parser: field precision, recall and F1 |
-| `hidden_allergens.jsonl` | 60 ingredient names: 42 with allergens, 18 tricky negatives | 20 / 40 | Knowledge-graph checker: hidden-allergen precision and recall |
+| `hidden_allergens.jsonl` | 60 ingredient names: 42 with allergens, 18 tricky negatives | 20 / 40 | Knowledge-graph checker: hidden-allergen precision and recall (`eval -- components`) |
 | `gold_fdc.jsonl` | 200 ingredient-to-food links | 67 / 133 | Linker: accuracy@1 and @5 |
-| `gold_lists.jsonl` | 30 fixed weeks and the ingredient totals their lists must cover | 10 / 20 | List builder: item F1 and quantity accuracy |
+| `gold_lists.jsonl` | 30 fixed weeks and the ingredient totals their lists must cover | 10 / 20 | List builder: item F1 and quantity accuracy (`eval -- components`) |
 | `relevance.jsonl` | 30 notes × every library recipe of one meal type, graded 0–3 | 10 / 20 | Retrieval and reranking: Recall@20, nDCG@10 |
 | `relevance_archive.jsonl` | The same 30 notes × every archive recipe of the same meal type, graded 0–3 | 10 / 20 | Retrieval on the archive library (ADR-023) |
 | `conversations.jsonl` | 30 scripted revision conversations with hidden dislikes | 10 / 20 | Revision agent: final-state success, actions to approval, ask-or-act |
+| `groundedness.csv` and `groundedness_<judge>.csv` | 203 explanation sentences from 30 plans: the blank sheet, and one labelled copy per judge | 30 / 0 plans | Explanations: claim-level groundedness (ADR-050) |
+| `groundedness_check.csv` | 30 of those sentences with one judge's labels, for the author's check | 30 / 0 | Agreement of the author with the judge |
+| `relevance_review.csv` | 40 drafted fit grades, 20 per library, stratified by grade, for the author's review | 40 rows, both splits | Agreement of the author with the drafted grades |
+
+The author's annotation tasks are explained step by step in `ANNOTATION_GUIDE.md`.
 
 Every row is validated by the models in `src/nutricart/domain/models.py` when it loads. The
 cross-file checks are in `tests/unit/test_benchmark_annotations.py`. They cover counts, splits,
@@ -163,17 +168,31 @@ drift.
   silent on this library and the limitation noted under "Relevance" does not apply.
 - **Drafted with AI assistance; the author's review is pending** (see "Provenance and
   licence").
+- **The author's review sample.** `uv run nox -s eval -- relevance-review` drew 40 fit
+  grades into `relevance_review.csv` with the project seed: per library, 7 of grade 3, 7 of
+  grade 2 and 6 of grade 1, from both splits, so close and adjacent fits are not crowded out
+  by the many poor ones. Grade 0 is computed and is not reviewed. The author marks `agree`
+  and gives a grade after `no`; `eval -- relevance-review-score` reports the agreement and
+  the corrections, which are applied to the judgment files before the test split is scored.
 
 ### Groundedness labels
 
-- **Status: the sheet exists; labels are pending.** The metric is claim-level groundedness
-  of plan explanations on 30 plans (implementation plan §5.8, ADR-041). `uv run nox -s eval
-  -- groundedness --split dev` replays the recorded explanations of the first 30 dev notes
-  that plan `ok` and writes `sheet.csv`, one row per kept sentence, in its run directory.
-  The filled sheet is committed as `data/benchmark/groundedness.csv`.
-- **Labelled by a person.** Unlike the other files, these labels are not drafted with AI
-  assistance: the explanation's own model must not grade itself, and a second model would
-  share its blind spots.
+- **Status: labelled by two judge models; the author's check is in progress** (ADR-050).
+  The metric is claim-level groundedness of plan explanations on 30 plans (implementation
+  plan §5.8, ADR-041). `uv run nox -s eval -- groundedness --split dev` replays the recorded
+  explanations of the first 30 dev notes that plan `ok` and writes `sheet.csv`, one row per
+  kept sentence, in its run directory. The blank sheet is committed as
+  `data/benchmark/groundedness.csv`.
+- **Labelled by judges from other model families.** The explanations come from
+  `openai/gpt-oss-20b`, so no OpenAI GPT model judges. Gemini 3.1 Pro and Claude Opus 5.5
+  (medium effort) each labelled the whole sheet under the prompt in
+  `eval/prompts/groundedness_judge.md`, which carries this protocol and six worked examples:
+  `groundedness_gemini.csv` and `groundedness_claude.csv`.
+- **Checked by the author on a sample.** `groundedness_check.csv` holds 30 sentences drawn
+  with the project seed from Gemini's labels, leaving out the prompt's six examples. The
+  author marks `agree` yes or no, ignoring how finely claims are split.
+- **Scored by** `uv run nox -s eval -- groundedness-score`, which refuses a judge's file that
+  differs from the sheet outside the label columns.
 - **Protocol.** For each row, read the sentence against the cited facts shown beside it, and
   only those.
   - `claims`: how many separate statements the sentence makes. A number compared with a
@@ -183,9 +202,11 @@ drift.
     "most") must be shown by the facts, not inferred from a few listed examples. Paraphrase
     is fine; a fact true elsewhere in the plan but not cited does not count.
   - `comment`: optional, for any claim not supported.
-- **What is reported.** Supported claims over all claims, with each note's own rate, beside
-  the post-check's drop counts by reason (`groundedness.json`). The model's name is
-  reported with it (ADR-041).
+  - A sentence that states nothing checkable has `claims` 0.
+- **What is reported.** Each judge's supported claims over all claims, with each note's own
+  rate, the judges' agreement and the author's, beside the post-check's drop counts by
+  reason (`groundedness.json`). The stricter judge's rate leads. The explainer's and the
+  judges' model names are reported with it (ADR-041, ADR-050).
 
 ### Failure taxonomy
 

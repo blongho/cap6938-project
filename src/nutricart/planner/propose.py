@@ -187,7 +187,7 @@ class Planner:
         if verified:
             with self._step("portions"):
                 meals = portion(meals, profile, per_serving, planning, nutrition, shifts)
-        rounds = 0
+        rounds, repair_needed = 0, False
         if verified and planning.repair_rounds:
             with self._step("repair"):
                 proteins = {**self._proteins, **self._variant_proteins(edits)}
@@ -204,7 +204,7 @@ class Planner:
                         proteins=proteins.get,
                     ),
                 )
-                meals, rounds = repaired.meals, repaired.rounds
+                meals, rounds, repair_needed = repaired.meals, repaired.rounds, repaired.needed
         with self._step("verify"):
             check = check_plan(meals, profile, per_serving, nutrition, shifts)
             violations = tuple(
@@ -220,6 +220,7 @@ class Planner:
                 days=check.days,
                 deviations=check.deviations,
                 repair_rounds=rounds,
+                repair_needed=repair_needed,
             ),
             rejected=tuple(rejected),
             violations=violations,
