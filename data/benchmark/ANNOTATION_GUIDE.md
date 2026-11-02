@@ -1,6 +1,10 @@
 # Annotation guide
 
-How to do the author's two remaining annotation tasks. Neither needs nutrition expertise:
+> **Not done, by decision (ADR-052, 2026-11-02).** The author, who is not a nutritionist,
+> chose not to review the AI-drafted annotations, and the report describes them as
+> unreviewed. This guide stays for a later qualified reviewer, such as a dietitian.
+
+How to do the two annotation tasks. Neither needs nutrition expertise:
 both ask you to read what is on the row and judge it, with nothing else.
 
 | Task | File | Rows | Time | Blocks |
@@ -8,7 +12,7 @@ both ask you to read what is on the row and judge it, with nothing else.
 | 1. Relevance review | `relevance_review.csv` | 40 | ~25 min | Scoring the test split (ranking numbers rest on these grades) |
 | 2. Groundedness check | `groundedness_check.csv` | 30 (6 done) | ~10 min | Nothing; adds one sentence to the report |
 
-Do task 1 first. Edition: 2026-10-31.
+Do task 1 first. Edition: 2026-11-02.
 
 ## General rules for both
 

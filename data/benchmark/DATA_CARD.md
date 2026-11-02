@@ -33,9 +33,10 @@ drift.
   is included.
 - **Licence.** CC BY 4.0, like the rest of `data/` (see `REUSE.toml`).
 - **Authorship.** The author directed the work. The annotations were drafted with an AI coding
-  assistant (Claude) following the protocols below. **The author's review is pending.**
-  Until it is done, the report should describe the gold data as "drafted with AI assistance
-  and reviewed by the author on a sample", giving the sample size.
+  assistant (Claude) following the protocols below. **The author did not review them**
+  (ADR-052, 2026-11-02): the author is not a nutritionist. The report describes the gold data
+  as "drafted with AI assistance under the author's direction; not reviewed by the author or
+  by a dietitian".
 - **Not an expert panel.** No registered dietitian annotated the files. Each annotation is one
   annotator's judgement against stated rules and cited sources, so no inter-annotator
   agreement can be reported.
@@ -166,18 +167,18 @@ drift.
   the report states how many those are.
 - **No tag signal.** Archive recipes carry no tags, so the reranker's preference signal is
   silent on this library and the limitation noted under "Relevance" does not apply.
-- **Drafted with AI assistance; the author's review is pending** (see "Provenance and
-  licence").
-- **The author's review sample.** `uv run nox -s eval -- relevance-review` drew 40 fit
+- **Drafted with AI assistance; not reviewed by the author** (ADR-052; see "Provenance and
+  licence"). The test split is scored with the grades as drafted.
+- **The review sample, not used.** `uv run nox -s eval -- relevance-review` drew 40 fit
   grades into `relevance_review.csv` with the project seed: per library, 7 of grade 3, 7 of
   grade 2 and 6 of grade 1, from both splits, so close and adjacent fits are not crowded out
   by the many poor ones. Grade 0 is computed and is not reviewed. The author marks `agree`
   and gives a grade after `no`; `eval -- relevance-review-score` reports the agreement and
-  the corrections, which are applied to the judgment files before the test split is scored.
+  the corrections. The author did not review it (ADR-052); it stays for a later reviewer.
 
 ### Groundedness labels
 
-- **Status: labelled by two judge models; the author's check is in progress** (ADR-050).
+- **Status: labelled by two judge models; not checked by the author** (ADR-050, ADR-052).
   The metric is claim-level groundedness of plan explanations on 30 plans (implementation
   plan §5.8, ADR-041). `uv run nox -s eval -- groundedness --split dev` replays the recorded
   explanations of the first 30 dev notes that plan `ok` and writes `sheet.csv`, one row per
@@ -188,9 +189,10 @@ drift.
   (medium effort) each labelled the whole sheet under the prompt in
   `eval/prompts/groundedness_judge.md`, which carries this protocol and six worked examples:
   `groundedness_gemini.csv` and `groundedness_claude.csv`.
-- **Checked by the author on a sample.** `groundedness_check.csv` holds 30 sentences drawn
-  with the project seed from Gemini's labels, leaving out the prompt's six examples. The
-  author marks `agree` yes or no, ignoring how finely claims are split.
+- **A check sample, not used.** `groundedness_check.csv` holds 30 sentences drawn with the
+  project seed from Gemini's labels, leaving out the prompt's six examples, for a person to
+  mark `agree`. The author answered six rows and then decided not to check (ADR-052); those
+  six are not reported.
 - **Scored by** `uv run nox -s eval -- groundedness-score`, which refuses a judge's file that
   differs from the sheet outside the label columns.
 - **Protocol.** For each row, read the sentence against the cited facts shown beside it, and
@@ -204,7 +206,7 @@ drift.
   - `comment`: optional, for any claim not supported.
   - A sentence that states nothing checkable has `claims` 0.
 - **What is reported.** Each judge's supported claims over all claims, with each note's own
-  rate, the judges' agreement and the author's, beside the post-check's drop counts by
+  rate, and the judges' agreement, beside the post-check's drop counts by
   reason (`groundedness.json`). The stricter judge's rate leads. The explainer's and the
   judges' model names are reported with it (ADR-041, ADR-050).
 
