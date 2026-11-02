@@ -226,6 +226,10 @@ All notable changes to this project are documented here. The format follows
 - A fresh-clone CI job that runs the demo scenarios offline with no keys, and `CITATION.cff`.
 - `eval -- relevance-review` and `relevance-review-score`, the author's seeded sample of the
   drafted relevance grades, and `data/benchmark/ANNOTATION_GUIDE.md`.
+- The failure taxonomy is labelled by rules, then by two judge models (ADR-053): the sheet
+  carries the note, the misread profile fields, the system's reasons and the rules'
+  category; `eval -- taxonomy-score` counts categories per judge with their agreement; the
+  judge prompt is `eval/prompts/taxonomy_judge.md`. Run results keep the system's `details`.
 
 ### Changed
 

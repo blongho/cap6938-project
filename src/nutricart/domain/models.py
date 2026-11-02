@@ -1539,7 +1539,9 @@ class NoteResult(FrozenModel):
     ``supported`` is false when the library holds too few recipes the gold profile allows for
     a meal the note plans (ADR-023); such a note is left out of task success.
     ``faulted_calls`` counts the external calls that met an injected fault, and
-    ``recovered_calls`` those of them that still succeeded after retries.
+    ``recovered_calls`` those of them that still succeeded after retries. ``details`` keeps
+    the system's own reasons for a question, an infeasible week or an error, for the failure
+    taxonomy.
     """
 
     note_id: NoteId
@@ -1550,6 +1552,7 @@ class NoteResult(FrozenModel):
     supported: bool = True
     error_code: ErrorCode | None = None
     trace_id: TraceId | None = None
+    details: tuple[Label, ...] = ()
     violations: tuple[Violation, ...] = ()
     safe: bool | None = None
     verifiable: bool | None = None

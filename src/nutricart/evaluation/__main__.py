@@ -15,6 +15,7 @@
     uv run nox -s eval -- relevance-review      # the author's sample of the drafted grades
     uv run nox -s eval -- relevance-review-score
     uv run nox -s eval -- taxonomy --split dev  # 30 sampled A1 failures, for labelling
+    uv run nox -s eval -- taxonomy-score --split dev   # the rules' and judges' categories
 
 ``run`` names the ablation after its config file (``A1.yaml`` is A1) and prints the run's
 directory. The ablation and fault files outrank the environment, as the demo's fault toggle
@@ -44,6 +45,7 @@ from nutricart.evaluation.runner import (
     run_relevance_review,
     run_relevance_review_score,
     run_taxonomy,
+    run_taxonomy_score,
 )
 from nutricart.observability.logging import configure_logging
 from nutricart.observability.redaction import Redactor
@@ -82,6 +84,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     taxonomy_parser = commands.add_parser("taxonomy", help="sample failures for labelling")
     taxonomy_parser.add_argument("--split", choices=get_args(Split), default="dev")
     taxonomy_parser.add_argument("--ablation", default="A1", help="whose failures, such as A1")
+    score_parser = commands.add_parser("taxonomy-score", help="score the judges' taxonomy labels")
+    score_parser.add_argument("--split", choices=get_args(Split), default="dev")
+    score_parser.add_argument("--ablation", default="A1", help="whose failures, such as A1")
     args = parser.parse_args(argv)
 
     try:
@@ -104,6 +109,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "taxonomy":
             settings = load_settings()
             sys.stdout.write(f"{run_taxonomy(settings, args.split, args.ablation)}\n")
+            return 0
+        if args.command == "taxonomy-score":
+            if not _ABLATION.match(args.ablation):
+                raise ConfigError(
+                    "The ablation is invalid.", errors={"ablation": ["Use a name such as A1."]}
+                )
+            settings = load_settings(mode="offline")
+            sys.stdout.write(f"{run_taxonomy_score(settings, args.split, args.ablation)}\n")
             return 0
         if args.command == "relevance-review":
             settings = load_settings(mode="offline")

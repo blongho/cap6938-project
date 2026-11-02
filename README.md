@@ -93,7 +93,8 @@ deviation. The OpenAPI document is at `/v1/openapi.json`, and interactive docs a
 | `uv run nox -s eval -- groundedness-score` | Scores each judge's labels of the sheet (`data/benchmark/groundedness_<judge>.csv`), their agreement and the author's check. |
 | `uv run nox -s eval -- run --config config/ablations/A1.yaml --split dev --k 5` | Runs each note five times for pass^k. Attempts after the first need their own recorded replies (`record -- --attempts 5`). |
 | `uv run nox -s eval -- run --config config/ablations/A1.yaml --faults config/faults/eval.yaml` | A fault run: seeded timeouts, 429s, 5xx and malformed replies, with the recovery rate. |
-| `uv run nox -s eval -- taxonomy --split dev` | Samples 30 failures from the newest A1 runs into a sheet for labelling by hand. |
+| `uv run nox -s eval -- taxonomy --split dev` | Samples 30 failures from the newest A1 runs into a sheet, labelling those the record settles by rule (ADR-053). |
+| `uv run nox -s eval -- taxonomy-score --split dev` | Scores the judges' labels of the newest sheet (`taxonomy_<judge>.csv` beside it, prompt in `eval/prompts/taxonomy_judge.md`): categories per judge and their agreement. |
 | `uv run nox -s record -- explanations` | Records the explanations of the demo scenarios' first plans, so the Explanation tab works offline. Needs the keys. |
 | `uv run pre-commit install` | Installs the hooks: ruff, mypy, gitleaks, REUSE and codegen. |
 

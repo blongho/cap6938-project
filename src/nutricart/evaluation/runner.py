@@ -14,7 +14,9 @@ split may be run once per configuration (CLAUDE.md, evaluation integrity): a sec
 of the same ablation, library and model is refused while the first one's manifest exists.
 """
 
+import csv
 import hashlib
+import io
 import json
 import platform
 import subprocess
@@ -90,6 +92,12 @@ from nutricart.evaluation.relevance_review import sample as review_sample
 from nutricart.evaluation.reviewer import ConversationPlayer
 from nutricart.evaluation.scoring import PlanScore, Scorer, profile_counts, supports
 from nutricart.evaluation.taxonomy import CATEGORIES, Failure, failures, sample
+from nutricart.evaluation.taxonomy import SHEET_FILE as TAXONOMY_SHEET
+from nutricart.evaluation.taxonomy import agreement as taxonomy_agreement
+from nutricart.evaluation.taxonomy import counts as taxonomy_counts
+from nutricart.evaluation.taxonomy import examples as taxonomy_examples
+from nutricart.evaluation.taxonomy import judge_files as taxonomy_judges
+from nutricart.evaluation.taxonomy import read_labels as read_taxonomy
 from nutricart.evaluation.taxonomy import render_sheet as render_taxonomy
 from nutricart.kg.keyword import KeywordChecker
 from nutricart.kg.loader import load_knowledge_graph, normalize_name
@@ -250,8 +258,9 @@ def run_taxonomy(settings: Settings, split: Split, ablation: AblationId) -> Path
     """Sample failures from the newest runs of ``ablation`` on the split, for labelling.
 
     Every library's newest run without faults is pooled. Writes ``sheet.csv`` (one row per
-    sampled failure, ``category`` and ``comment`` empty) and ``taxonomy.json`` with the runs,
-    the pool size and the seed; returns the directory.
+    sampled failure, with the note, the system's reasons and the rules' category where one
+    applies; ``category`` and ``comment`` empty) and ``taxonomy.json`` with the runs, the
+    pool size, the seed and how many rows the rules labelled; returns the directory.
 
     Raises:
         ConfigError: No run of the ablation on the split was found.
@@ -283,7 +292,9 @@ def run_taxonomy(settings: Settings, split: Split, ablation: AblationId) -> Path
         / f"taxonomy-{ablation}-{split}-{started:%Y%m%dT%H%M%SZ}"
     )
     target.mkdir(parents=True, exist_ok=False)
-    (target / "sheet.csv").write_text(render_taxonomy(sampled), encoding="utf-8")
+    texts = {note.id: note.note for note in load_notes(settings.resolve(settings.paths.data_dir))}
+    sheet = render_taxonomy(sampled, texts)
+    (target / TAXONOMY_SHEET).write_text(sheet, encoding="utf-8")
     payload: dict[str, JsonValue] = {
         "ablation": ablation,
         "split": split,
@@ -294,10 +305,79 @@ def run_taxonomy(settings: Settings, split: Split, ablation: AblationId) -> Path
         "runs": [manifest.run_id for manifest, _ in chosen],
         "failures": len(pool),
         "sampled": len(sampled),
+        "labelled_by_rules": sum(1 for row in csv.DictReader(io.StringIO(sheet)) if row["rule"]),
         "categories": list(CATEGORIES),
     }
     (target / "taxonomy.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return target
+
+
+def run_taxonomy_score(settings: Settings, split: Split, ablation: AblationId) -> Path:
+    """Score the judges' labels of the newest taxonomy sheet for ``ablation`` on the split.
+
+    Each ``taxonomy_<judge>.csv`` beside the sheet must hold its rows unchanged, with a
+    category on every row the rules left open (ADR-053). Writes ``taxonomy_score.json`` with
+    each judge's count and first example per category, rules included, every pair's
+    agreement on the judged rows, and the commit and file hashes; returns its path.
+
+    Raises:
+        ConfigError: No sheet or no judge's file exists, or a file is invalid.
+    """
+    runs = settings.resolve(settings.paths.runs_dir)
+    sheets = sorted(runs.glob(f"taxonomy-{ablation}-{split}-*/{TAXONOMY_SHEET}"))
+    if not sheets:
+        raise ConfigError(
+            f"No {ablation} taxonomy sheet on the {split} split was found.",
+            errors={"taxonomy": [f"Run `eval -- taxonomy --split {split}` first."]},
+        )
+    sheet = sheets[-1]
+    paths = taxonomy_judges(sheet.parent)
+    if not paths:
+        raise ConfigError(
+            "No judge has labelled the taxonomy sheet.",
+            errors={sheet.parent.name: ["Add a labelled copy as taxonomy_<judge>.csv."]},
+        )
+    started = _now()
+    judges = {name: read_taxonomy(path, sheet) for name, path in paths.items()}
+    names = list(judges)
+    pairs: list[JsonValue] = []
+    for index, first in enumerate(names):
+        for second in names[index + 1 :]:
+            found = taxonomy_agreement(judges[first], judges[second])
+            pairs.append(
+                {
+                    "judges": [first, second],
+                    "rows": found.rows,
+                    "same": found.same,
+                    "kappa": None if found.kappa is None else round(found.kappa, 4),
+                }
+            )
+    directory = runs / f"taxonomy-score-{ablation}-{split}-{started:%Y%m%dT%H%M%SZ}"
+    directory.mkdir(parents=True, exist_ok=False)
+    payload: dict[str, JsonValue] = {
+        "ablation": ablation,
+        "split": split,
+        "sheet": sheet.parent.name,
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "file_sha256": dict(_hashes(settings.root, [sheet, *paths.values()])),
+        "judges": [
+            {
+                "judge": name,
+                "rows": len(labels.categories),
+                "by_rules": sum(1 for item in labels.judged if item is None),
+                "by_judge": sum(1 for item in labels.judged if item is not None),
+                "counts": dict(taxonomy_counts(labels)),
+                "examples": dict(taxonomy_examples(labels)),
+            }
+            for name, labels in judges.items()
+        ],
+        "agreement": pairs,
+    }
+    path = directory / "taxonomy_score.json"
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path
 
 
 def report(settings: Settings) -> Path:
@@ -849,6 +929,7 @@ def _score_note(
     profile: dict[str, FieldCounts] = {}
     repair_needed: bool | None = None
     repaired: bool | None = None
+    details: tuple[str, ...] = ()
     if service.settings.eval.system == "single_prompt":
         baseline = service.baseline(note.note)
         latency_ms = (time.perf_counter() - started) * 1000
@@ -864,7 +945,7 @@ def _score_note(
     else:
         result = service.plan(note.note)
         latency_ms = (time.perf_counter() - started) * 1000
-        trace_id, error_code = result.trace_id, result.error_code
+        trace_id, error_code, details = result.trace_id, result.error_code, result.details
         outcome = _OUTCOMES[result.status]
         profile = profile_counts(result.profile, gold)
         if outcome == "planned" and gold.profile is not None:
@@ -885,6 +966,7 @@ def _score_note(
         success=success,
         error_code=error_code,
         trace_id=trace_id,
+        details=details,
         violations=score.violations if score else (),
         safe=score.safe if score else None,
         verifiable=score.verifiable if score else None,

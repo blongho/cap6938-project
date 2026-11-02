@@ -509,8 +509,23 @@ def test_the_taxonomy_samples_the_newest_runs_failures(
     [row] = list(csv.DictReader(io.StringIO((directory / "sheet.csv").read_text())))
     assert (row["kind"], row["case_id"], row["attempt"]) == ("note", "dev-002", "2")
     assert row["category"] == row["comment"] == ""
+    assert (row["error_code"], row["rule"]) == ("CACHE_MISS", "provider")
+    assert row["note"]
     payload = json.loads((directory / "taxonomy.json").read_text())
-    assert (payload["failures"], payload["sampled"]) == (1, 1)
+    assert (payload["failures"], payload["sampled"], payload["labelled_by_rules"]) == (1, 1, 1)
+
+
+def test_an_infeasible_note_keeps_the_systems_reasons(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = offline(tmp_path, monkeypatch, A1)
+    directory = run(
+        settings,
+        RunRequest(ablation="A1", config_files=(A1,), split="dev", only=frozenset({"dev-003"})),
+    )
+    [result] = rows(directory)
+    assert result.outcome == "infeasible"
+    assert any("nutrition targets" in detail for detail in result.details)
 
 
 def test_a_forced_ablation_outranks_a_value_left_in_the_environment(

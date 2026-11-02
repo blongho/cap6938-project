@@ -219,10 +219,16 @@ drift.
   supported note attempt that did not succeed, or a played conversation that did not reach
   its gold final state. It writes `sheet.csv` and `taxonomy.json` (the runs, the pool size,
   the seed) in its run directory.
-- **Labelled by a person**, for the same reason as the groundedness labels.
-- **Protocol.** Each row gives the run, the case, the outcome and the symptoms the scorer
-  recorded, plus the trace id, whose spans show each step. Name the earliest step that went
-  wrong in `category`, one of:
+- **Labelled by rules, then by two judge models** (ADR-053). The `rule` column holds the
+  category wherever the scorer's record settles it (a provider error, a misread profile, a
+  wrong ask-or-act choice, a planned week's first failed check, a conversation that ended
+  without an error). Gemini 3.1 Pro and Claude Opus 5.5 label the other rows under
+  `eval/prompts/taxonomy_judge.md`, one file each, `taxonomy_<judge>.csv` beside the sheet.
+  `uv run nox -s eval -- taxonomy-score --split <split>` refuses a file that changes the
+  sheet or overrules a rule.
+- **Protocol.** Each row gives the run, the case, the outcome, the symptoms the scorer
+  recorded, the note, the profile fields read differently from gold, and the system's own
+  reasons (`details`). Name the earliest step that went wrong in `category`, one of:
   - `parse`: the profile misread the note (a field the gold profile has differently);
   - `clarification`: a question asked where the note could be planned, or none where it
     could not;
@@ -234,8 +240,9 @@ drift.
   - `provider`: an external call failed after its retries, or offline had no recording;
   - `library`: the note is fine but the library holds nothing that fits it;
   - `other`: none of these; say why in `comment`.
-- **What is reported.** The count per category, and one example of each, from the test
-  split.
+- **What is reported.** The count per category and one example of each, from the test
+  split, per judge, with how many rows the rules labelled and the judges' agreement and
+  Cohen's kappa on the rest.
 
 ### Scripted conversations
 
