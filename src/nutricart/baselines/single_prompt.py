@@ -110,8 +110,17 @@ class SinglePromptBaseline:
             ParseError: The reply did not validate.
             ExternalServiceError: The provider failed after the middleware's retries.
         """
+        request = self.request(note)
+        response = self._llm.complete(request)
+        try:
+            return BaselinePlan.model_validate_json(response.text)
+        except ValidationError as exc:
+            raise ParseError(_INVALID, errors=validation_messages(exc, whole="reply")) from None
+
+    def request(self, note: str) -> LLMRequest:
+        """Build the same request used for planning, without making a model call."""
         text = clean_note(note, max_bytes=self._intake.max_note_bytes)
-        request = LLMRequest(
+        return LLMRequest(
             model=self._llm_settings.model,
             messages=(
                 LLMMessage(role="system", content=self._system_text),
@@ -123,8 +132,3 @@ class SinglePromptBaseline:
             json_schema=self._schema,
             prompt_hash=self._prompt_hash,
         )
-        response = self._llm.complete(request)
-        try:
-            return BaselinePlan.model_validate_json(response.text)
-        except ValidationError as exc:
-            raise ParseError(_INVALID, errors=validation_messages(exc, whole="reply")) from None

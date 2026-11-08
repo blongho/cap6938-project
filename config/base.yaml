@@ -210,6 +210,12 @@ intake:
   default_servings: 1
   default_diet: omnivore
   default_meal_slots: {breakfast: 7, lunch: 7, dinner: 7}
+  # Daily kcal below which a diet usually needs medical supervision, quoted in the question
+  # asked when a note gives no target (ADR-054).
+  energy_floor_kcal: {male: 1500, female: 1200}
+  # Answers to questions about one note before NutriCart stops asking and asks for the note
+  # itself to be edited.
+  max_clarification_rounds: 3
 
 tracing:
   enabled: true

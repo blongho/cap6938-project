@@ -370,6 +370,8 @@ def test_export_waits_for_approval_of_a_passing_plan(make: Any) -> None:
     view = start(service)
     with pytest.raises(InvalidInput):
         service.session_csv(view.id)
+    for flag in view.flags:
+        service.mark_reviewed(view.id, flag.day, flag.slot)
     approved = service.approve(view.id)
     assert approved.approved
     assert service.session_csv(view.id).startswith("item")

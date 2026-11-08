@@ -230,6 +230,15 @@ All notable changes to this project are documented here. The format follows
   carries the note, the misread profile fields, the system's reasons and the rules'
   category; `eval -- taxonomy-score` counts categories per judge with their agreement; the
   judge prompt is `eval/prompts/taxonomy_judge.md`. Run results keep the system's `details`.
+- A `Makefile` with one-word targets for setup, the quality gate, the demo, the API, Docker,
+  back-to-back plans and the offline evaluation (`make reproduce`). `make package` zips the
+  committed tree, `docs/` and the env file. `make verify-package` checks the zip in a clean
+  folder.
+- A note without a daily calorie target gets a question instead of a refusal (ADR-054): the
+  reference intakes for the client's age and sex (Dietary Guidelines for Americans
+  2020-2025, `data/nutrition/reference_intakes.yaml`) and the floor below which a diet needs
+  supervision (`intake.energy_floor_kcal`). Answers to one note are capped by
+  `intake.max_clarification_rounds`.
 
 ### Changed
 

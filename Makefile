@@ -22,8 +22,9 @@ ABLATIONS ?= A1 A2 A3 A4 A6 A7
 NOTE ?= dev-001
 # Notes planned back to back by `make plans`. Default: five dev notes.
 NOTES ?= dev-001 dev-002 dev-003 dev-004 dev-005
-# Grading env file copied into the zip as .env. Default: .env.grading (gitignored).
-GRADING_ENV ?= .env.grading
+# Env file copied into the zip as .env, so graders run live. Default: .env (gitignored).
+# Rotate every key it holds once grading is complete.
+GRADING_ENV ?= .env
 # Output of `make package`. Default: ../nutricart.zip.
 ZIP ?= ../nutricart.zip
 # Copy the untracked docs/ folder into the zip. Default: 1. Set 0 to leave it out.
@@ -32,7 +33,7 @@ INCLUDE_DOCS ?= 1
 EVAL := NUTRICART_MODE=$(EVAL_MODE) uv run nox -s eval --
 
 .PHONY: help install check lint types test security codegen demo api plan plans \
-        up down logs eval ablations faults components ranking links report reproduce \
+        up reload down logs eval ablations faults components ranking links report reproduce \
         package verify-package clean
 
 help: ## List the targets
@@ -86,8 +87,10 @@ plans: ## Plan several notes back to back: make plans NOTES="dev-001 dev-002"
 	  echo "--- $$n done in $$(( $$(date +%s) - start ))s"; \
 	done
 
-up: ## Demo and API in Docker (http://127.0.0.1:8501 and :8000)
-	docker compose up --build -d
+up: reload ## Alias of reload: demo and API in Docker
+
+reload: ## Rebuild and restart the Docker services after a change (runs ./reload)
+	./reload
 	@echo "Demo: http://127.0.0.1:8501   API: http://127.0.0.1:8000"
 
 down: ## Stop the Docker services

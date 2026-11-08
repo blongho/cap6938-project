@@ -15,6 +15,7 @@ from collections import OrderedDict
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from typing import Final
 
 from nutricart.domain.errors import NotFound
@@ -64,6 +65,9 @@ class RevisionSession:
     asked: set[str] = field(default_factory=set)
     pattern: PatternQuestion | None = None
     approved: bool = False
+    owned: dict[str, Decimal] = field(default_factory=dict)
+    verified_products: set[str] = field(default_factory=set)
+    store_id: str | None = None
     counter: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
 
@@ -89,11 +93,23 @@ class RevisionSession:
         Every meal of the new week becomes fixed, so the next action changes only what it
         asks for. A lock survives only while its meal keeps the recipe it locked.
         """
+        previous = self.current.result
+        # Conservative content binding: nutrition, recipes and profile form one review context.
+        if previous.plan != result.plan or previous.profile != result.profile:
+            self.reviewed.clear()
+            self.verified_products.clear()
+        if previous.commerce != result.commerce:
+            self.verified_products.clear()
+        self.pending.clear()
         version = PlanVersion(
             number=len(self.versions) + 1,
             cause=cause,
             result=result,
             diff=plan_diff(self.current.result, result),
+            edits=edits,
+            owned=dict(self.owned),
+            verified_products=frozenset(self.verified_products),
+            store_id=self.store_id,
         )
         self.versions.append(version)
         if result.profile is not None:
@@ -123,24 +139,82 @@ class RevisionSession:
             conversation=tuple(self.conversation),
             pattern=self.pattern,
             approved=self.approved,
+            approval_blockers=(
+                *(
+                    ("The automated checks have not passed.",)
+                    if self.current.result.status != "ok"
+                    else ()
+                ),
+                *(("Resolve pending restriction decisions.",) if self.pending else ()),
+                *(
+                    ("Review every flagged meal before approval.",)
+                    if any(not f.reviewed for f in flags)
+                    else ()
+                ),
+            ),
+            owned=dict(self.owned),
+            verified_products=frozenset(self.verified_products),
+            store_id=self.store_id,
         )
 
 
 def plan_diff(before: PlanResult, after: PlanResult) -> PlanDiff:
     """Meals, shopping-list items and the average day that differ between two results."""
-    old = {(m.day, m.slot): m.recipe_id for m in before.plan.slots} if before.plan else {}
-    new = {(m.day, m.slot): m.recipe_id for m in after.plan.slots} if after.plan else {}
+    old = {(m.day, m.slot): m for m in before.plan.slots} if before.plan else {}
+    new = {(m.day, m.slot): m for m in after.plan.slots} if after.plan else {}
     changes = tuple(
-        MealChange(day=day, slot=slot, before=old.get((day, slot)), after=new.get((day, slot)))
+        MealChange(
+            day=day,
+            slot=slot,
+            before=old[(day, slot)].recipe_id if (day, slot) in old else None,
+            after=new[(day, slot)].recipe_id if (day, slot) in new else None,
+            before_scale=old[(day, slot)].scale if (day, slot) in old else None,
+            after_scale=new[(day, slot)].scale if (day, slot) in new else None,
+        )
         for day, slot in sorted(old.keys() | new.keys())
         if old.get((day, slot)) != new.get((day, slot))
     )
+    details: list[str] = []
+    old_quantities = (
+        {i.name: (i.quantity, i.unit) for i in before.shopping_list.items}
+        if before.shopping_list
+        else {}
+    )
+    for item in after.shopping_list.items if after.shopping_list else ():
+        if item.name in old_quantities and old_quantities[item.name] != (item.quantity, item.unit):
+            quantity, unit = old_quantities[item.name]
+            details.append(f"{item.name}: {quantity} {unit} → {item.quantity} {item.unit}.")
+    old_matches = {m.item.name: m for m in before.commerce.matches} if before.commerce else {}
+    for match in after.commerce.matches if after.commerce else ():
+        earlier = old_matches.get(match.item.name)
+        if earlier and (earlier.product_id, earlier.packages, earlier.price) != (
+            match.product_id,
+            match.packages,
+            match.price,
+        ):
+            details.append(
+                f"{match.item.name}: product {earlier.product_id or 'unmatched'} "
+                f"→ {match.product_id or 'unmatched'}; packages {earlier.packages} "
+                f"→ {match.packages}."
+            )
+    if (
+        before.commerce
+        and after.commerce
+        and before.commerce.estimated_cost != after.commerce.estimated_cost
+    ):
+        old_cost = before.commerce.estimated_cost
+        new_cost = after.commerce.estimated_cost
+        details.append(
+            f"Known subtotal: {old_cost if old_cost is not None else 'unknown'} "
+            f"→ {new_cost if new_cost is not None else 'unknown'} {after.commerce.currency}."
+        )
     old_items = (
         {item.name for item in before.shopping_list.items} if before.shopping_list else set()
     )
     new_items = {item.name for item in after.shopping_list.items} if after.shopping_list else set()
     return PlanDiff(
         meals=changes,
+        details=tuple(details),
         items_added=tuple(sorted(new_items - old_items)),
         items_removed=tuple(sorted(old_items - new_items)),
         before=before.plan.totals if before.plan else None,
@@ -176,7 +250,12 @@ class SessionStore:
         """Start a session from a plan result that has a profile."""
         if result.profile is None:
             raise ValueError("a session starts from a result with a profile")
-        first = PlanVersion(number=1, cause="Proposed from the intake note.", result=result)
+        first = PlanVersion(
+            number=1,
+            cause="Proposed from the intake note.",
+            result=result,
+            edits=PlanEdits(fixed=tuple(result.plan.slots)) if result.plan else PlanEdits(),
+        )
         session = RevisionSession(
             id=self._new_id(), note=note, profile=result.profile, versions=[first]
         )

@@ -9,17 +9,22 @@ import pytest
 
 from nutricart.config import Settings
 from nutricart.domain.errors import ErrorCode, ExternalTimeout, InvalidInput, ParseError
+from nutricart.domain.models import ClarifyingAnswer
 from nutricart.kg.loader import load_knowledge_graph
+from nutricart.nutrition.reference_intake import REFERENCE_INTAKES, load_reference_intakes
 from nutricart.parser.intake import IntakeParser, clean_note, note_digest
 from tests.conftest import PROJECT_ROOT
 from tests.support import ScriptedLLM, extraction_json
 
 KG = load_knowledge_graph(PROJECT_ROOT / "data" / "kg")
+REFERENCE = load_reference_intakes(PROJECT_ROOT / "data" / REFERENCE_INTAKES)
 NOTE = "Vegetarian couple, 2,000 kcal each. Dairy allergy. No mushrooms. Dinners Mon-Fri."
 
 
 def parser_for(settings: Settings, llm: ScriptedLLM) -> IntakeParser:
-    return IntakeParser(llm, KG, intake=settings.intake, llm_settings=settings.llm)
+    return IntakeParser(
+        llm, KG, intake=settings.intake, llm_settings=settings.llm, reference=REFERENCE
+    )
 
 
 def test_a_valid_reply_becomes_a_profile(settings: Settings) -> None:
@@ -148,3 +153,34 @@ def test_a_meal_the_note_names_but_does_not_plan_is_eaten_elsewhere(
     llm = ScriptedLLM(extraction_json(meals=TWO_MEALS, meals_per_day=2))
     profile = parser_for(settings, llm).parse(note)
     assert profile.meals_cover_day is covers
+
+
+def test_a_note_without_a_target_asks_for_one_with_reference_intakes(settings: Settings) -> None:
+    note = "40 year old man. Eats once a day. No known allergy. Minimum calorie per day."
+    llm = ScriptedLLM(extraction_json(kcal_per_day=None))
+    with pytest.raises(ParseError) as caught:
+        parser_for(settings, llm).parse(note)
+    assert caught.value.message == "What daily calorie target should I plan for?"
+    gap, reference, floor = caught.value.errors["kcal_per_day"]
+    assert gap == "The note gives no daily calorie target."
+    assert "a man aged 40" in reference
+    assert "2,400 (sedentary), 2,600 (moderately active), 2,800 (active)" in reference
+    assert "Dietary Guidelines for Americans 2020-2025" in reference
+    assert floor.startswith("Targets below 1,500 kcal a day for men")
+
+
+def test_without_age_or_sex_the_question_gives_both_floors(settings: Settings) -> None:
+    llm = ScriptedLLM(extraction_json(kcal_per_day=None))
+    with pytest.raises(ParseError) as caught:
+        parser_for(settings, llm).parse("Cooks for one. Vegetarian.")
+    _, men, women = caught.value.errors["kcal_per_day"]
+    assert "1,500" in men
+    assert "1,200" in women
+
+
+def test_an_answer_with_the_age_completes_the_reference(settings: Settings) -> None:
+    llm = ScriptedLLM(extraction_json(kcal_per_day=None))
+    answer = ClarifyingAnswer(question="How old is she?", answer="She is a 52 year old woman.")
+    with pytest.raises(ParseError) as caught:
+        parser_for(settings, llm).parse("Vegetarian.", [answer])
+    assert "a woman aged 52" in caught.value.errors["kcal_per_day"][1]

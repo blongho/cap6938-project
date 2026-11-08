@@ -11,7 +11,7 @@ SPDX-PackageDownloadLocation = "NOASSERTION"
 
 # Prose and project data: CC BY 4.0.
 [[annotations]]
-path = ["docs/**", "proposal/**", "data/**", "*.md"]
+path = ["docs/**", "proposal/**", "data/**", "eval/reports/**", "*.md"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Longho Bernard"
 SPDX-License-Identifier = "CC-BY-4.0"

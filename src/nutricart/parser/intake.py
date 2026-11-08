@@ -30,6 +30,7 @@ from nutricart.domain.models import (
 )
 from nutricart.domain.vocabulary import Diet
 from nutricart.kg.loader import KnowledgeGraph, NodeKind
+from nutricart.nutrition.reference_intake import QUESTION, ReferenceIntakes, energy_guidance
 from nutricart.parser.profile import ProfileBuilder
 from nutricart.ports.llm import LLMProvider
 from nutricart.prompts import combined_hash, load_prompt
@@ -110,6 +111,7 @@ class IntakeParser:
         *,
         intake: IntakeSettings,
         llm_settings: LlmSettings,
+        reference: ReferenceIntakes,
     ) -> None:
         """Prepare the prompts and schema once; they are the same for every note.
 
@@ -118,7 +120,9 @@ class IntakeParser:
             kg: The knowledge graph the profile's vocabulary comes from.
             intake: Note limits, re-prompt budget and defaults.
             llm_settings: Model, sampling and token budget.
+            reference: Reference calorie intakes, suggested when a note gives no target.
         """
+        self._reference = reference
         self._llm = llm
         self._intake = intake
         self._llm_settings = llm_settings
@@ -182,8 +186,16 @@ class IntakeParser:
                     extra={"fields": {"attempt": attempt, "note_sha256": note_digest(text)}},
                 )
                 continue
-            profile = self._builder.build(extraction)
             said = " ".join([text, *(item.answer for item in answers)])
+            try:
+                profile = self._builder.build(extraction)
+            except ParseError as exc:
+                if extraction.kcal_per_day is not None:
+                    raise
+                # No target: ask for one, with the reference intakes the note's words point
+                # to, instead of only refusing (ADR-054). Nothing is planned until answered.
+                guidance = energy_guidance(said, self._reference, self._intake.energy_floor_kcal)
+                raise ParseError(QUESTION, errors={"kcal_per_day": list(guidance)}) from exc
             if profile.meals_cover_day and _meals_named(said) - set(profile.meal_slots):
                 # The note names a meal it does not plan, so the client eats it elsewhere and
                 # the planned meals cannot carry the whole day, whatever the model read.

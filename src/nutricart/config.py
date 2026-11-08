@@ -287,6 +287,8 @@ class IntakeSettings(Section):
     default_servings: Annotated[int, Field(ge=1, le=8)]
     default_diet: Diet
     default_meal_slots: dict[MealType, Annotated[int, Field(ge=0, le=7)]]
+    energy_floor_kcal: dict[Literal["male", "female"], Annotated[int, Field(ge=800, le=3000)]]
+    max_clarification_rounds: Annotated[int, Field(ge=1, le=10)]
 
 
 class FdcSettings(Section):

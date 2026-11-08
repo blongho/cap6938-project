@@ -5,7 +5,8 @@
 The steps run in order: parse, plan, shopping list, store matching. Each expected failure
 becomes the status the system design names for it:
 
-* a note that cannot be read, or that leaves questions open: ``needs_clarification``;
+* a note that cannot be read, or that leaves questions open: ``needs_clarification``, until
+  ``intake.max_clarification_rounds`` answers have not settled it, then ``error``;
 * too few safe recipes, or a week outside the nutrition tolerance: ``infeasible``;
 * a final safety re-check that finds a forbidden ingredient: ``error``, with no plan to use;
 * an external service that fails after its retries: ``error`` with that service's code;
@@ -69,6 +70,10 @@ _LOW_ENERGY: Final = (
 _LARGE_PORTION: Final = (
     "{count} meal(s) are portions above {usual} servings, because the planned meals carry the "
     "client's whole day. Check that the portions are realistic; they are flagged for review."
+)
+_TOO_MANY_ROUNDS: Final = (
+    "The note still lacks what the plan needs after {rounds} answers. Edit the note itself "
+    "and plan again."
 )
 _STORE_OFF: Final = "Store matching is turned off, so the list has no store products."
 _NOT_CONFIGURED: Final = "Store matching needs these settings, so the list has no store products:"
@@ -150,6 +155,16 @@ class Pipeline:
         try:
             profile = self._parse(note, answers)
         except ParseError as exc:
+            rounds = self._settings.intake.max_clarification_rounds
+            if len(answers) >= rounds:
+                # Questions stop after a bounded number of answers, so a conversation that is
+                # not converging ends with an instruction to edit the note (ADR-054).
+                return PlanResult(
+                    status="error",
+                    trace_id=trace_id,
+                    details=(_TOO_MANY_ROUNDS.format(rounds=rounds), *_messages(exc)),
+                    error_code=exc.code,
+                )
             return PlanResult(
                 status="needs_clarification",
                 trace_id=trace_id,
@@ -167,6 +182,7 @@ class Pipeline:
         trace_id: str,
         edits: PlanEdits | None = None,
         reuse: CommerceResult | None = None,
+        matcher: Matcher | None = None,
     ) -> PlanResult:
         """Plan for a profile that is already parsed, or re-plan a revised week.
 
@@ -221,7 +237,7 @@ class Pipeline:
                 name_of=self._name_of,
                 settings=self._settings.shopping,
             )
-        commerce, warnings = self._match(shopping_list, reuse)
+        commerce, warnings = self._match(shopping_list, reuse, matcher=matcher)
         low = self._settings.nutrition.low_energy_kcal
         if profile.kcal_per_day < low:
             warnings = (_LOW_ENERGY.format(kcal=profile.kcal_per_day, low=low), *warnings)
@@ -240,13 +256,18 @@ class Pipeline:
         )
 
     def _match(
-        self, shopping_list: ShoppingList, reuse: CommerceResult | None
+        self,
+        shopping_list: ShoppingList,
+        reuse: CommerceResult | None,
+        *,
+        matcher: Matcher | None = None,
     ) -> tuple[CommerceResult | None, tuple[str, ...]]:
-        if self._matcher is None:
+        selected = matcher or self._matcher
+        if selected is None:
             return None, (_STORE_OFF,)
         try:
             with self._step("commerce"):
-                return self._matcher.match(shopping_list, reuse=reuse), ()
+                return selected.match(shopping_list, reuse=reuse), ()
         except ExternalServiceError as exc:
             return None, (_NO_FIXTURE if exc.code is ErrorCode.CACHE_MISS else _STORE_DOWN,)
         except ConfigError as exc:

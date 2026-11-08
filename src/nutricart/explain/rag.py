@@ -130,20 +130,7 @@ class Explainer:
             ExternalServiceError: The language model failed after retries and fallback.
         """
         context = self.context(result, recipes)
-        response = self._llm.complete(
-            LLMRequest(
-                model=self._llm_settings.model,
-                messages=(
-                    LLMMessage(role="system", content=self._system),
-                    LLMMessage(role="user", content=self._facts_prompt.render(facts=context)),
-                ),
-                temperature=self._llm_settings.temperature,
-                max_tokens=self._llm_settings.max_tokens,
-                reasoning_effort=self._llm_settings.reasoning_effort,
-                json_schema=self._schema,
-                prompt_hash=self._prompt_hash,
-            )
-        )
+        response = self._llm.complete(self.request(result, recipes))
         try:
             draft = ExplanationDraft.model_validate_json(response.text)
         except ValidationError:
@@ -154,6 +141,22 @@ class Explainer:
             context,
             max_sentences=self._explain.max_sentences,
             max_citations=self._explain.max_citations,
+        )
+
+    def request(self, result: PlanResult, recipes: Mapping[str, Recipe]) -> LLMRequest:
+        """Build the exact request for execution or offline capability inspection."""
+        context = self.context(result, recipes)
+        return LLMRequest(
+            model=self._llm_settings.model,
+            messages=(
+                LLMMessage(role="system", content=self._system),
+                LLMMessage(role="user", content=self._facts_prompt.render(facts=context)),
+            ),
+            temperature=self._llm_settings.temperature,
+            max_tokens=self._llm_settings.max_tokens,
+            reasoning_effort=self._llm_settings.reasoning_effort,
+            json_schema=self._schema,
+            prompt_hash=self._prompt_hash,
         )
 
     def _meal_facts(self, plan: MealPlan, recipes: Mapping[str, Recipe]) -> list[ContextItem]:

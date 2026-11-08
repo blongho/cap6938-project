@@ -110,8 +110,13 @@ class ConversationPlayer:
         actions, view = self._review(played.view, conversation)
         approved = False
         if view.current.result.status == "ok" and not self._offending(view, conversation):
-            view = self._service.approve(view.id)
-            approved = True
+            for flag in view.flags:
+                if not flag.reviewed:
+                    view = self._service.mark_reviewed(view.id, flag.day, flag.slot)
+                    actions += 1
+            if not view.approval_blockers:
+                view = self._service.approve(view.id)
+                approved = True
         checks = self._checks(view, conversation.gold, played, approved)
         return ConversationResult(
             conversation_id=conversation.id,

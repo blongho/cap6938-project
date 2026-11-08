@@ -115,6 +115,22 @@ def test_an_unreadable_note_asks_for_what_it_lacks(settings: Settings) -> None:
     assert result.details == ("No target.",)
 
 
+def test_questions_stop_after_the_configured_rounds(settings: Settings) -> None:
+    error = errors.ParseError("Missing facts.", errors={"kcal_per_day": ["No target."]})
+    rounds = settings.intake.max_clarification_rounds
+    answers = [ClarifyingAnswer(question="Target?", answer="Not sure.")] * rounds
+    asking = pipeline(settings, parse=raising(error))
+
+    result = asking.run("note", trace_id=TRACE_ID, answers=answers[:-1])
+    assert result.status == "needs_clarification"
+
+    result = asking.run("note", trace_id=TRACE_ID, answers=answers)
+    assert result.status == "error"
+    assert result.error_code == errors.ErrorCode.PARSE_FAILED
+    assert result.details[0].startswith(f"The note still lacks what the plan needs after {rounds}")
+    assert result.details[1:] == ("No target.",)
+
+
 def test_open_questions_ask_before_planning(settings: Settings) -> None:
     profile = PROFILE.model_copy(update={"ambiguities": ("Which nuts?",)})
     planned = errors.ConstraintConflict("Answer first.", errors={"ambiguities": ["Which nuts?"]})

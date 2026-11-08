@@ -774,6 +774,7 @@ class Toolbox:
                     summary=summary[0].upper() + summary[1:],
                 )
                 session.pending.append(existing)
+                session.approved = False
             created.append(existing)
         return _outcome(
             action,

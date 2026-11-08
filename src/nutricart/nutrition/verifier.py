@@ -156,13 +156,7 @@ def check_plan(
     if profile.macro_targets is not None:
         energy = sum(targets, Decimal(0)) / count
         macro_tolerance = Decimal(str(settings.macro_tolerance_pct)) / _HUNDRED
-        percents = {
-            "protein_g": profile.macro_targets.protein_pct,
-            "fat_g": profile.macro_targets.fat_pct,
-            "carb_g": profile.macro_targets.carb_pct,
-        }
-        for name, percent in percents.items():
-            target = energy * Decimal(percent) / _HUNDRED / _KCAL_PER_G[name]
+        for name, target in macro_targets_for(profile, energy).items():
             if abs(average[name] - target) > target * macro_tolerance:
                 deviations.append(_deviation("average day", name, target, average[name]))
     return PlanCheck(
@@ -181,3 +175,18 @@ def _deviation(scope: str, nutrient: str, target: Decimal, actual: Decimal) -> D
 
 def _round(value: Decimal) -> Decimal:
     return value.quantize(_STEP, rounding=ROUND_HALF_EVEN)
+
+
+def macro_targets_for(profile: ClientProfile, energy: Decimal) -> dict[str, Decimal]:
+    """Macronutrient targets in grams for the planned share of the average day."""
+    if profile.macro_targets is None:
+        return {}
+    percents = {
+        "protein_g": profile.macro_targets.protein_pct,
+        "fat_g": profile.macro_targets.fat_pct,
+        "carb_g": profile.macro_targets.carb_pct,
+    }
+    return {
+        name: energy * Decimal(percent) / _HUNDRED / _KCAL_PER_G[name]
+        for name, percent in percents.items()
+    }

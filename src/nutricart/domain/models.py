@@ -1317,12 +1317,15 @@ class MealChange(FrozenModel):
     slot: MealType
     before: RecipeId | None = None
     after: RecipeId | None = None
+    before_scale: Decimal | None = None
+    after_scale: Decimal | None = None
 
 
 class PlanDiff(FrozenModel):
     """How one version differs from the one before: meals, list items and nutrition."""
 
     meals: tuple[MealChange, ...] = ()
+    details: tuple[str, ...] = ()
     items_added: tuple[IngredientName, ...] = ()
     items_removed: tuple[IngredientName, ...] = ()
     before: NutrientTotals | None = None
@@ -1336,6 +1339,10 @@ class PlanVersion(FrozenModel):
     cause: Label
     result: PlanResult
     diff: PlanDiff | None = None
+    edits: PlanEdits = Field(default_factory=PlanEdits)
+    owned: dict[str, Decimal] = Field(default_factory=dict)
+    verified_products: frozenset[str] = frozenset()
+    store_id: str | None = None
 
 
 class PendingConfirmation(FrozenModel):
@@ -1394,6 +1401,10 @@ class SessionView(FrozenModel):
     conversation: tuple[ConversationTurn, ...] = ()
     pattern: PatternQuestion | None = None
     approved: bool = False
+    approval_blockers: tuple[str, ...] = ()
+    owned: dict[str, Decimal] = Field(default_factory=dict)
+    verified_products: frozenset[str] = frozenset()
+    store_id: str | None = None
 
     @property
     def current(self) -> PlanVersion:
@@ -1768,3 +1779,15 @@ class Readiness(FrozenModel):
     def ready(self) -> bool:
         """Whether every check passed."""
         return all(check.ok for check in self.checks)
+
+
+class PurchaseLine(FrozenModel):
+    """Session purchase quantities, separate from the meal's nutrition requirements."""
+
+    item: ShoppingItem
+    owned: Decimal
+    remaining: Decimal
+    packages: int | None = None
+    cost: Decimal | None = None
+    product_id: str | None = None
+    label_verified: bool = False

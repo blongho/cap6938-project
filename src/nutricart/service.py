@@ -14,6 +14,7 @@ import uuid
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 from opentelemetry.sdk.trace import TracerProvider
@@ -52,8 +53,11 @@ from nutricart.domain.models import (
     MealProposal,
     MealRef,
     MealType,
+    NutrientTotals,
     PlanAction,
+    PlanEdits,
     PlanResult,
+    PurchaseLine,
     RankedRecipe,
     Readiness,
     ReadinessCheck,
@@ -68,10 +72,11 @@ from nutricart.kg.keyword import KeywordChecker
 from nutricart.kg.loader import KnowledgeGraph, load_knowledge_graph, normalize_name
 from nutricart.kg.reasoner import KnowledgeGraphChecker
 from nutricart.middleware.commerce import ManagedCommerce
-from nutricart.middleware.llm import ManagedLLM
+from nutricart.middleware.llm import ManagedLLM, request_key
 from nutricart.middleware.stack import build_cache_store, build_fixture_store, build_invoker
+from nutricart.nutrition.reference_intake import REFERENCE_INTAKES, load_reference_intakes
 from nutricart.nutrition.table import NUTRITION_FILE, load_nutrition_table
-from nutricart.nutrition.verifier import recipe_per_serving
+from nutricart.nutrition.verifier import macro_targets_for, recipe_per_serving
 from nutricart.observability import semconv
 from nutricart.observability.context import current_run_id, run_scope, step_started
 from nutricart.observability.redaction import Redactor
@@ -90,6 +95,8 @@ from nutricart.retrieval.rerank import ProfileReranker
 from nutricart.scenarios import load_scenarios
 from nutricart.shopping.export import shopping_csv
 from nutricart.shopping.match import ProductMatcher, choose
+from nutricart.shopping.printable import printable_plan, purchase_csv
+from nutricart.shopping.review import purchases
 
 _log = logging.getLogger(__name__)
 
@@ -103,6 +110,7 @@ class _Components:
     planner: Planner
     pipeline: Pipeline
     recipes: Mapping[str, Recipe]
+    table: Mapping[str, IngredientNutrition]
     toolbox: Toolbox
     agent: RevisionAgent
     explainer: Explainer
@@ -310,10 +318,20 @@ class NutriCartService:
         record = note_with_answers(note, answers) if answers else note
         return result, self._view(self._sessions.create(record, result))
 
-    def start_session_for(self, profile: ClientProfile) -> tuple[PlanResult, SessionView]:
+    def start_session_for(
+        self, profile: ClientProfile, *, note: str | None = None
+    ) -> tuple[PlanResult, SessionView]:
         """Plan for a parsed profile and open a revision session on the result."""
+        builder = ProfileBuilder(self._parts().kg, self._settings.intake)
+        exclusions = frozenset(
+            name for value in profile.exclusions for name in builder.exclusions_for(value)
+        )
+        profile = profile.model_copy(update={"exclusions": exclusions})
         result = self.plan_for(profile)
-        return result, self._view(self._sessions.create(None, result))
+        session = self._sessions.create(note, result)
+        if note is not None:
+            session.changes.append("Confirmed profile: " + profile.model_dump_json())
+        return result, self._view(session)
 
     def session(self, session_id: str) -> SessionView:
         """A revision session as it stands.
@@ -325,7 +343,9 @@ class NutriCartService:
         with session.lock:
             return self._view(session)
 
-    def revise(self, session_id: str, message: str) -> TurnResult:
+    def revise(
+        self, session_id: str, message: str, *, expected_version: int | None = None
+    ) -> TurnResult:
         """Answer one revision request in words; the agent chooses the actions.
 
         Raises:
@@ -335,6 +355,7 @@ class NutriCartService:
         parts = self._parts()
         session = self._sessions.get(session_id)
         with session.lock:
+            self._check_version(session, expected_version)
             request = parts.agent.clean(message)
             turn = self._in_turn(
                 parts, session, lambda plan: parts.agent.turn(session, request, plan)
@@ -354,7 +375,9 @@ class NutriCartService:
                 error_code=turn.error_code,
             )
 
-    def apply(self, session_id: str, action: PlanAction) -> TurnResult:
+    def apply(
+        self, session_id: str, action: PlanAction, *, expected_version: int | None = None
+    ) -> TurnResult:
         """Run one action the dietitian chose with a button; no language model is involved.
 
         Raises:
@@ -363,6 +386,7 @@ class NutriCartService:
         parts = self._parts()
         session = self._sessions.get(session_id)
         with session.lock:
+            self._check_version(session, expected_version)
             outcome = self._in_turn(
                 parts, session, lambda plan: parts.toolbox.apply(session, action, plan)
             )
@@ -377,7 +401,14 @@ class NutriCartService:
                 session=self._view(session), reply=outcome.message, outcomes=(outcome,)
             )
 
-    def resolve(self, session_id: str, pending_id: str, *, confirm: bool) -> TurnResult:
+    def resolve(
+        self,
+        session_id: str,
+        pending_id: str,
+        *,
+        confirm: bool,
+        expected_version: int | None = None,
+    ) -> TurnResult:
         """Confirm or decline a pending loosening. Only this call can loosen a profile.
 
         Raises:
@@ -386,6 +417,7 @@ class NutriCartService:
         parts = self._parts()
         session = self._sessions.get(session_id)
         with session.lock:
+            self._check_version(session, expected_version)
             outcome = self._in_turn(
                 parts,
                 session,
@@ -424,7 +456,14 @@ class NutriCartService:
             offered = (r for r in ranked if r.recipe_id not in week)
             return tuple(offered)[: self._settings.review.alternatives]
 
-    def choose_product(self, session_id: str, item_name: str, product_id: str) -> SessionView:
+    def choose_product(
+        self,
+        session_id: str,
+        item_name: str,
+        product_id: str,
+        *,
+        expected_version: int | None = None,
+    ) -> SessionView:
         """Buy one of an item's alternative products instead; this makes a new version.
 
         Raises:
@@ -432,6 +471,7 @@ class NutriCartService:
         """
         session = self._sessions.get(session_id)
         with session.lock:
+            self._check_version(session, expected_version)
             result = session.current.result
             commerce = (
                 choose(result.commerce, item_name, product_id)
@@ -447,6 +487,33 @@ class NutriCartService:
                 session.edits,
             )
             return self._view(session)
+
+    def explanation_available(self, session_id: str) -> bool:
+        """Whether this exact plan can be explained in the current execution mode."""
+        if self._settings.mode != "offline":
+            return True
+        view = self.session(session_id)
+        if view.current.result.status != "ok":
+            return False
+        parts = self._parts()
+        recipes = {**parts.recipes, **{v.id: v for v in view.variants}}
+        request = parts.explainer.request(view.current.result, recipes)
+        provider = self._llm.name if self._llm else self._settings.llm.provider
+        return (
+            build_fixture_store(self._settings).get("llm.complete", request_key(provider, request))
+            is not None
+        )
+
+    def baseline_available(self, note: str) -> bool:
+        """Whether an offline recording exists before offering an otherwise unavailable action."""
+        if self._settings.mode != "offline":
+            return True
+        request = self._parts().baseline.request(note)
+        provider = self._llm.name if self._llm else self._settings.llm.provider
+        return (
+            build_fixture_store(self._settings).get("llm.complete", request_key(provider, request))
+            is not None
+        )
 
     def explain(self, session_id: str) -> Explanation:
         """Explain the current version of a passing plan, once; later calls return it again.
@@ -493,7 +560,7 @@ class NutriCartService:
             session.versions[-1] = version.model_copy(update={"result": explained})
             return explanation
 
-    def approve(self, session_id: str) -> SessionView:
+    def approve(self, session_id: str, *, expected_version: int | None = None) -> SessionView:
         """Approve the current version, which unlocks export.
 
         Raises:
@@ -502,15 +569,16 @@ class NutriCartService:
         """
         session = self._sessions.get(session_id)
         with session.lock:
-            if session.current.result.status != "ok":
-                raise InvalidInput(
-                    "Only a plan that passed every check can be approved.",
-                    errors={"plan": [f"The current version is {session.current.result.status}."]},
-                )
+            self._check_version(session, expected_version)
+            blockers = self._view(session).approval_blockers
+            if blockers:
+                raise InvalidInput("Review is not complete.", errors={"plan": list(blockers)})
             session.approved = True
             return self._view(session)
 
-    def mark_reviewed(self, session_id: str, day: int, slot: MealType) -> SessionView:
+    def mark_reviewed(
+        self, session_id: str, day: int, slot: MealType, *, expected_version: int | None = None
+    ) -> SessionView:
         """Record that the dietitian opened a flagged meal.
 
         Raises:
@@ -518,6 +586,9 @@ class NutriCartService:
         """
         session = self._sessions.get(session_id)
         with session.lock:
+            self._check_version(session, expected_version)
+            if (day, slot) not in session.meals:
+                raise InvalidInput("This meal is no longer in the plan.")
             session.reviewed.add(MealRef(day=day, slot=slot))
             return self._view(session)
 
@@ -531,7 +602,7 @@ class NutriCartService:
         with session.lock:
             return note_with_changes(session)
 
-    def session_csv(self, session_id: str) -> str:
+    def session_csv(self, session_id: str, *, expected_version: int | None = None) -> str:
         """The approved plan's shopping list as CSV.
 
         Raises:
@@ -540,16 +611,236 @@ class NutriCartService:
         """
         session = self._sessions.get(session_id)
         with session.lock:
-            if not session.approved:
+            self._check_version(session, expected_version)
+            if not session.approved or self._view(session).approval_blockers:
                 raise InvalidInput(
                     "Approve the plan before exporting its shopping list.",
                     errors={"plan": ["The plan is not approved."]},
                 )
-            result = session.current.result
-            if result.shopping_list is None:
-                return ""
-            recipes = {**self._parts().recipes, **{v.id: v for v in session.edits.variants}}
-            return shopping_csv(result.shopping_list, recipes=recipes, commerce=result.commerce)
+            return purchase_csv(self._view(session))
+
+    @staticmethod
+    def _check_version(session: RevisionSession, expected: int | None) -> None:
+        """Reject controls rendered for an older version rather than applying them elsewhere."""
+        if expected is not None and expected != session.current.number:
+            raise InvalidInput("The plan changed. Refresh and review the current version.")
+
+    def unlock(
+        self, session_id: str, day: int, slot: MealType, *, expected_version: int
+    ) -> SessionView:
+        """Remove a recipe lock without changing the meal or bypassing later safety checks."""
+        session = self._sessions.get(session_id)
+        with session.lock:
+            self._check_version(session, expected_version)
+            edits = session.edits.model_copy(
+                update={"locked": session.edits.locked - {MealRef(day=day, slot=slot)}}
+            )
+            session.add_version(session.current.result, f"Unlocked {meal_name(day, slot)}.", edits)
+            return self._view(session)
+
+    def restore(self, session_id: str, version: int, *, expected_version: int) -> SessionView:
+        """Restore checked meals under the current profile, never its old restrictions."""
+        session = self._sessions.get(session_id)
+        with session.lock:
+            self._check_version(session, expected_version)
+            target = next((v for v in session.versions if v.number == version), None)
+            if target is None or target.result.plan is None:
+                raise InvalidInput("This version has no meals to restore.")
+            edits = target.edits.model_copy(
+                update={
+                    "fixed": tuple(target.result.plan.slots),
+                    "variants": session.edits.variants,
+                }
+            )
+            result = self._in_turn(
+                self._parts(), session, lambda plan: plan(session.profile, edits)
+            )
+            if result.status != "ok":
+                raise InvalidInput(
+                    "Those meals cannot be restored under the current "
+                    "restrictions. The current plan is unchanged."
+                )
+            if (
+                target.result.plan == session.current.result.plan
+                and target.result.profile == session.profile
+            ):
+                result = result.model_copy(update={"commerce": target.result.commerce})
+                session.store_id = target.store_id
+            session.owned = dict(target.owned)
+            session.verified_products.clear()
+            session.add_version(
+                result,
+                f"Restored meals from version {version}, checked under current restrictions.",
+                edits,
+            )
+            session.changes.append(
+                f"Restored meals from version {version}; current restrictions retained."
+            )
+            return self._view(session)
+
+    def set_owned(
+        self, session_id: str, item_name: str, amount: Decimal, *, expected_version: int
+    ) -> SessionView:
+        """Record pantry ownership in the list item's units without changing meal requirements."""
+        session = self._sessions.get(session_id)
+        with session.lock:
+            self._check_version(session, expected_version)
+            shopping = session.current.result.shopping_list
+            item = (
+                next((i for i in shopping.items if i.name == item_name), None) if shopping else None
+            )
+            if item is None or not amount.is_finite() or amount < 0 or amount > item.quantity:
+                raise InvalidInput(
+                    "Enter an owned quantity between zero and the amount "
+                    "needed, in the displayed unit."
+                )
+            previous = session.owned.get(item_name, Decimal(0))
+            if previous == amount:
+                return self._view(session)
+            session.owned[item_name] = amount
+            session.add_version(
+                session.current.result,
+                f"{item_name}: owned {previous} → {amount} {item.unit}.",
+                session.edits,
+            )
+            return self._view(session)
+
+    def verify_product(
+        self, session_id: str, product_id: str, *, verified: bool, expected_version: int
+    ) -> SessionView:
+        """Record a human label review; never claim the ingredient checker verified a product."""
+        session = self._sessions.get(session_id)
+        with session.lock:
+            self._check_version(session, expected_version)
+            commerce = session.current.result.commerce
+            if commerce is None or not any(m.product_id == product_id for m in commerce.matches):
+                raise InvalidInput("This product is no longer selected.")
+            if verified:
+                session.verified_products.add(product_id)
+            else:
+                session.verified_products.discard(product_id)
+            session.add_version(
+                session.current.result, "Updated human product-label review.", session.edits
+            )
+            return self._view(session)
+
+    def purchase_lines(self, session_id: str) -> tuple[PurchaseLine, ...]:
+        """The current purchase requirements, with known costs and verification state."""
+        return purchases(self.session(session_id))
+
+    def printable(self, session_id: str, *, expected_version: int) -> str:
+        """Export an approved readable plan with no intake note or store marketing content."""
+        session = self._sessions.get(session_id)
+        with session.lock:
+            self._check_version(session, expected_version)
+            if not session.approved or self._view(session).approval_blockers:
+                raise InvalidInput("Approve this version before exporting it.")
+            recipes = {**self.recipes, **{v.id: v for v in session.edits.variants}}
+            return printable_plan(self._view(session), recipes)
+
+    def nutrition_comparison(self, result: PlanResult) -> list[dict[str, str]]:
+        """Present the verifier's targets and tolerances in consistent per-person units."""
+        plan, profile = result.plan, result.profile
+        if plan is None or profile is None:
+            return []
+        rows: list[dict[str, str]] = []
+
+        def row(
+            scope: str, nutrient: str, actual: Decimal, target: Decimal, tolerance: float
+        ) -> dict[str, str]:
+            fraction = Decimal(str(tolerance)) / 100
+            return {
+                "Scope": scope,
+                "Nutrient": nutrient,
+                "Actual": f"{actual:.1f}",
+                "Target": f"{target:.1f}",
+                "Acceptable range": f"{target * (1 - fraction):.1f} "
+                "to {target * (1 + fraction):.1f}",
+                "Difference": f"{actual - target:+.1f}",
+            }
+
+        for day in plan.days:
+            rows.append(
+                row(
+                    f"Day {day.day} per person",
+                    "Energy (kcal)",
+                    day.totals.kcal,
+                    day.target_kcal,
+                    self._settings.nutrition.energy_tolerance_pct,
+                )
+            )
+        energy = (
+            sum((d.target_kcal for d in plan.days), Decimal(0)) / len(plan.days)
+            if plan.days
+            else Decimal(0)
+        )
+        targets = macro_targets_for(profile, energy)
+        for name, label in (
+            ("protein_g", "Protein (g)"),
+            ("fat_g", "Fat (g)"),
+            ("carb_g", "Carbohydrate (g)"),
+        ):
+            actual = getattr(plan.totals, name)
+            rows.append(
+                row(
+                    "Average planned day per person",
+                    label,
+                    actual,
+                    targets[name],
+                    self._settings.nutrition.macro_tolerance_pct,
+                )
+                if name in targets
+                else {
+                    "Scope": "Average planned day per person",
+                    "Nutrient": label,
+                    "Actual": str(actual),
+                    "Target": "Not set",
+                    "Acceptable range": "Not set",
+                    "Difference": "Not applicable",
+                }
+            )
+        return rows
+
+    def meal_nutrients(self, recipe: Recipe, scale: Decimal) -> NutrientTotals:
+        """Use the same committed nutrient table and arithmetic as the planner."""
+        table = self._parts().table
+        values = recipe_per_serving(recipe, table)
+        return NutrientTotals(
+            **{name: value * scale for name, value in values.model_dump().items()}
+        )
+
+    def select_store(
+        self, session_id: str, location_id: str, *, expected_version: int
+    ) -> SessionView:
+        """Rematch only this session at an explicit location; preserve the plan on failure."""
+        session = self._sessions.get(session_id)
+        with session.lock:
+            self._check_version(session, expected_version)
+            shopping = session.current.result.shopping_list
+            if shopping is None:
+                raise InvalidInput("Generate a checked shopping list first.")
+            if (
+                self._settings.mode == "offline"
+                and location_id != self._settings.commerce.location_id
+            ):
+                raise InvalidInput(
+                    "Offline mode supports only the configured Demo Market recording."
+                )
+            if location_id and (not location_id.isdigit() or len(location_id) > 32):
+                raise InvalidInput("Enter the numeric store location ID.")
+            matcher = self._matcher(self._parts().tracer, location_id=location_id)
+            if matcher is None:
+                raise InvalidInput("Store matching is not configured.")
+            commerce = matcher.match(shopping)
+            session.store_id = location_id
+            session.verified_products.clear()
+            result = session.current.result.model_copy(update={"commerce": commerce})
+            session.add_version(
+                result,
+                f"Selected store {location_id or 'default'}; prices refreshed.",
+                session.edits,
+            )
+            return self._view(session)
 
     def suggestions(self, note: str) -> tuple[str, ...]:
         """The scripted requests of the demo scenario for this note, offered as chips.
@@ -591,14 +882,22 @@ class NutriCartService:
         started = time.perf_counter()
         with run_scope(run_id), _root(parts.tracer, "turn") as span:
             trace_id = run_id if span is None else format_trace_id(span.get_span_context().trace_id)
-            done = work(
-                lambda profile, edits: parts.pipeline.run_for(
+
+            def revised(profile: ClientProfile, edits: PlanEdits) -> PlanResult:
+                matcher = (
+                    self._matcher(parts.tracer, location_id=session.store_id)
+                    if session.store_id is not None
+                    else None
+                )
+                return parts.pipeline.run_for(
                     profile,
                     trace_id=trace_id,
                     edits=edits,
                     reuse=session.current.result.commerce,
+                    matcher=matcher,
                 )
-            )
+
+            done = work(revised)
             self._completed("turn.completed", started, trace_id)
             return done
 
@@ -706,8 +1005,14 @@ class NutriCartService:
             fallback_store=build_fixture_store(settings),
         )
         llm = ManagedLLM(self._llm or create_llm_provider(settings), invoker)
-        parser = IntakeParser(llm, kg, intake=settings.intake, llm_settings=settings.llm)
         data_dir = settings.resolve(settings.paths.data_dir)
+        parser = IntakeParser(
+            llm,
+            kg,
+            intake=settings.intake,
+            llm_settings=settings.llm,
+            reference=load_reference_intakes(data_dir / REFERENCE_INTAKES),
+        )
         # The library to plan from is an evaluation setting: the demo and the API always plan
         # from the project library, and only an evaluation run may name the archive.
         library = settings.eval.library
@@ -768,13 +1073,16 @@ class NutriCartService:
             planner=planner,
             pipeline=pipeline,
             recipes=recipes,
+            table=table,
             toolbox=toolbox,
             agent=agent,
             explainer=explainer,
             baseline=baseline,
         )
 
-    def _matcher(self, tracer: Tracer | None) -> ProductMatcher | None:
+    def _matcher(
+        self, tracer: Tracer | None, *, location_id: str | None = None
+    ) -> ProductMatcher | None:
         """The store matcher, or ``None`` when store matching is off.
 
         Commerce replies are never cached or recorded, because the store's terms forbid
@@ -791,8 +1099,13 @@ class NutriCartService:
             cache_store=build_fixture_store(settings) if settings.mode == "offline" else None,
         )
         store = ManagedCommerce(self._commerce or create_commerce(settings), invoker)
+        commerce_settings = (
+            settings.commerce
+            if location_id is None
+            else settings.commerce.model_copy(update={"location_id": location_id})
+        )
         return ProductMatcher(
-            store, settings.commerce, rate_per_s=settings.rate_limits.commerce.rate_per_s
+            store, commerce_settings, rate_per_s=settings.rate_limits.commerce.rate_per_s
         )
 
 

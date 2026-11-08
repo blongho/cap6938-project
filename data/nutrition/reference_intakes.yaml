@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Longho Bernard
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Estimated daily calorie needs of adults by sex, age and physical activity, used only to
+# suggest a target when a note gives none (ADR-054). NutriCart never plans from these: the
+# dietitian confirms a target first. The figures are a US Government work in the public
+# domain, transcribed from the source below; this file's arrangement is CC BY 4.0.
+source: >-
+  U.S. Department of Agriculture and U.S. Department of Health and Human Services. Dietary
+  Guidelines for Americans, 2020-2025, 9th edition, Appendix 2, Table A2-2: Estimated
+  Calorie Needs per Day, by Age, Sex, and Physical Activity Level.
+source_short: Dietary Guidelines for Americans 2020-2025
+url: https://www.dietaryguidelines.gov/
+# kcal per day: sedentary, moderately active, active. Ages are inclusive; 76 means 76 and up.
+rows:
+  - {sex: male, ages: [19, 20], kcal: [2600, 2800, 3000]}
+  - {sex: male, ages: [21, 25], kcal: [2400, 2800, 3000]}
+  - {sex: male, ages: [26, 35], kcal: [2400, 2600, 3000]}
+  - {sex: male, ages: [36, 40], kcal: [2400, 2600, 2800]}
+  - {sex: male, ages: [41, 45], kcal: [2200, 2600, 2800]}
+  - {sex: male, ages: [46, 55], kcal: [2200, 2400, 2800]}
+  - {sex: male, ages: [56, 60], kcal: [2200, 2400, 2600]}
+  - {sex: male, ages: [61, 65], kcal: [2000, 2400, 2600]}
+  - {sex: male, ages: [66, 75], kcal: [2000, 2200, 2600]}
+  - {sex: male, ages: [76, 120], kcal: [2000, 2200, 2400]}
+  - {sex: female, ages: [19, 25], kcal: [2000, 2200, 2400]}
+  - {sex: female, ages: [26, 30], kcal: [1800, 2000, 2400]}
+  - {sex: female, ages: [31, 50], kcal: [1800, 2000, 2200]}
+  - {sex: female, ages: [51, 60], kcal: [1600, 1800, 2200]}
+  - {sex: female, ages: [61, 120], kcal: [1600, 1800, 2000]}

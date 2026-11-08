@@ -38,7 +38,7 @@ def review_flags(
     settings: Settings,
     reviewed: Collection[MealRef],
 ) -> tuple[ReviewFlag, ...]:
-    """At most the configured number of flags, most important first."""
+    """Every advisory finding, most important first; presentation alone may limit the list."""
     plan, profile = result.plan, result.profile
     if plan is None or profile is None:
         return ()
@@ -76,4 +76,4 @@ def review_flags(
         rank = min(_ORDER.index(reason) for reason in reasons)
         flags.append((rank, -near.get(meal.day, Decimal(0)), meal.day, meal.slot, flag))
     flags.sort(key=lambda item: item[:4])
-    return tuple(item[4] for item in flags[: settings.review.max_flagged])
+    return tuple(item[4] for item in flags)
