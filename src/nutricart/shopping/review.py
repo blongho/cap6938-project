@@ -4,7 +4,7 @@
 
 from decimal import Decimal
 
-from nutricart.domain.models import PurchaseLine, SessionView
+from nutricart.domain.models import PurchaseLine, PurchaseSummary, SessionView
 from nutricart.shopping.match import packages_for
 
 
@@ -47,3 +47,16 @@ def purchases(view: SessionView) -> tuple[PurchaseLine, ...]:
             )
         )
     return tuple(rows)
+
+
+def summarize_purchases(view: SessionView) -> PurchaseSummary:
+    """Keep subtotal and price-coverage arithmetic consistent between screen and export."""
+    lines = purchases(view)
+    known = [line.cost for line in lines if line.cost is not None]
+    commerce = view.current.result.commerce
+    return PurchaseSummary(
+        lines=lines,
+        currency=commerce.currency if commerce else "USD",
+        subtotal=sum(known, Decimal(0)) if known else None,
+        unpriced=sum(line.remaining > 0 and line.cost is None for line in lines),
+    )

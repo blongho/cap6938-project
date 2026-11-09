@@ -50,7 +50,7 @@ COPY data/fixtures ./data/fixtures
 # name the scripted conversation whose requests the chat offers.
 COPY data/recipes/recipes.jsonl ./data/recipes/recipes.jsonl
 COPY data/index ./data/index
-COPY data/nutrition/ingredients.jsonl ./data/nutrition/ingredients.jsonl
+COPY data/nutrition/ingredients.jsonl data/nutrition/reference_intakes.yaml ./data/nutrition/
 COPY data/benchmark/notes.jsonl data/benchmark/conversations.jsonl ./data/benchmark/
 COPY data/demo/scenarios.yaml ./data/demo/scenarios.yaml
 USER nonroot

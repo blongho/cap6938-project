@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-08T20:41:54+00:00",
+  "request_sha256": "0d8e752bc6012b6ec2cd9d8f0a4e064ae61fbaf66a5d7987021472f733febcce",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"question\":\"What is the client’s typical breakfast and lunch intake or how many calories should be allocated to dinners to meet the 1,800 kcal daily target?\",\"meals\":[],\"shopping_list\":[]}",
+    "usage": {
+      "cost_usd": "0.0000909",
+      "tokens_in": 772,
+      "tokens_out": 110
+    }
+  }
+}

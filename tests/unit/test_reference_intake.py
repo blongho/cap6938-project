@@ -62,3 +62,10 @@ def test_every_line_fits_a_plan_result_detail() -> None:
             clarification="What daily calorie target should I plan for?",
             details=guidance,
         )
+
+
+def test_the_docker_image_carries_the_table() -> None:
+    # The runtime image copies only the data files it names, and the parser loads this table
+    # at startup, so an image without it cannot plan.
+    dockerfile = (PROJECT_ROOT / "Dockerfile").read_text(encoding="utf-8")
+    assert str(REFERENCE_INTAKES) in dockerfile

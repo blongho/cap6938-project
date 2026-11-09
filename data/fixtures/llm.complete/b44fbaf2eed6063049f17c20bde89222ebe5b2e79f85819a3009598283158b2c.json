@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-08T22:51:38+00:00",
+  "request_sha256": "b44fbaf2eed6063049f17c20bde89222ebe5b2e79f85819a3009598283158b2c",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":4,\"kcal_per_day\":1800,\"diets\":[],\"allergies\":[\"egg\",\"milk\"],\"avoid\":[],\"likes\":[\"kids want comfort food\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.00015",
+      "tokens_in": 1352,
+      "tokens_out": 162
+    }
+  }
+}

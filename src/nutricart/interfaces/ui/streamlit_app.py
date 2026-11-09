@@ -12,7 +12,6 @@ which need no model, or in the chat; confirms or declines any loosening on its c
 approves the plan, which unlocks the export.
 """
 
-import re
 import time
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
@@ -48,8 +47,9 @@ from nutricart.domain.models import (
 )
 from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS, RECIPE_TAG_LABELS
 from nutricart.interfaces.ui.appearance import apply_appearance
-from nutricart.interfaces.ui.intake import confirm_profile
+from nutricart.interfaces.ui.intake import confirm_profile, parse_for_review
 from nutricart.interfaces.ui.shopping import shopping
+from nutricart.interfaces.ui.text import plain
 from nutricart.observability import semconv
 from nutricart.observability.context import step_listener
 from nutricart.parser.intake import note_with_answers
@@ -68,7 +68,6 @@ _STATUS: Final[Mapping[str, tuple[str, str]]] = {
     "infeasible": ("⛔", "Available recipes cannot meet these targets"),
     "error": ("⚠️", "Planning failed"),
 }
-_MARKDOWN: Final = re.compile(r"([\\`*_{}\[\]()#+\-.!|<>~$])")
 _SLOTS: Final[tuple[MealType, ...]] = get_args(MealType)
 _HUNDREDTH: Final = Decimal("0.01")
 _SCENARIO: Final = "scenario:"
@@ -96,10 +95,6 @@ _STAGE_NAMES: Final[Mapping[str, str]] = {
     "explain": "Writing the explanation from the plan's facts",
 }
 _AGENT_STAGE: Final = "Running: {}"
-_QUESTION_MAX: Final = 1000
-_ANSWER_OFFLINE: Final = (
-    "Offline mode replays only recorded notes, so an answer needs live mode to be read."
-)
 _EXPLAIN_HELP: Final = (
     "The language model explains why this week fits the client, using only facts NutriCart "
     "takes from the checked plan. Each sentence cites its facts, and any sentence that cites "
@@ -134,11 +129,6 @@ _DROP_TEXT: Final[Mapping[str, str]] = {
 }
 
 
-def plain(text: str) -> str:
-    """``text`` with every markdown character escaped, so it renders as written."""
-    return _MARKDOWN.sub(r"\\\1", text)
-
-
 @st.cache_resource(show_spinner=False)
 def service(mode: Mode | None, faults: bool = False) -> NutriCartService:
     """One service per mode and fault setting for the life of the server.
@@ -159,11 +149,6 @@ def main() -> None:
     apply_appearance()
     st.title(_TITLE)
     st.caption(_DISCLAIMER)
-    st.caption(
-        "Sessions are temporary. Download your approved "
-        "plan and agreed note before leaving. A note download "
-        "is not a resumable session."
-    )
     try:
         default = service(None)
         _workspace(default)
@@ -220,11 +205,17 @@ def _workspace(default: NutriCartService) -> None:
             st.warning(
                 "Choose a recorded example or switch to configured live mode to read this note."
             )
-        if st.button("Review intake", type="primary", disabled=not note.strip() or not supported):
+        prepared = st.session_state.get("prepared_profile")
+        if st.button(
+            "Review intake",
+            type="secondary" if prepared and prepared[0] == note else "primary",
+            disabled=not note.strip() or not supported,
+        ):
             chosen = service(mode if mode != default.settings.mode else None, faults)
-            profile = _timed("Reading intake", "read", partial(chosen.parse_intake, note))
-            st.session_state["prepared_profile"] = (note, profile)
             st.session_state["profile_answers"] = []
+            st.session_state.pop("prepared_profile", None)
+            with st.spinner("Reading intake…"):
+                parse_for_review(chosen, note)
         chosen = service(mode if mode != default.settings.mode else None, faults)
         if (confirmed := confirm_profile(chosen, note)) is not None:
             _plan(
@@ -238,7 +229,7 @@ def _workspace(default: NutriCartService) -> None:
             st.rerun()
     candidate = st.session_state.get("candidate")
     if st.session_state.get("generation_error"):
-        st.error(st.session_state["generation_error"])
+        st.error(plain(st.session_state["generation_error"]))
     if candidate is not None:
         st.warning("The replacement needs attention. Your previous plan has been retained.")
         with st.expander("Replacement result", expanded=True):
@@ -251,7 +242,6 @@ def _workspace(default: NutriCartService) -> None:
             )
     stored = st.session_state.get("result")
     if stored is None:
-        st.info("Start with a synthetic intake, review the parsed profile, then generate a draft.")
         return
     _result, used_mode = stored
     stale = (
@@ -298,16 +288,12 @@ def _plan(
 ) -> None:
     """Activate only a successful candidate; failed replacement attempts preserve active work."""
     work = (
-        partial(
-            svc.start_session_for,
-            confirmed,
-            note=note_with_answers(note, answers) if answers else note,
-        )
+        partial(svc.plan_confirmed, confirmed)
         if confirmed is not None
-        else partial(svc.start_session, note, answers)
+        else partial(svc.plan, note, answers)
     )
     try:
-        result, view = _timed("Planning", "planned", work)
+        result = _timed("Planning", "planned", work)
     except NutriCartError as exc:
         st.session_state["generation_error"] = exc.message
         return
@@ -317,14 +303,17 @@ def _plan(
             "The intake changed during generation. Review it and generate again."
         )
         return
-    if result.status != "ok" or view is None:
+    if result.status != "ok":
         st.session_state["candidate"] = result
         return
+    view = svc.activate_plan(result, note=note_with_answers(note, answers) if answers else note)
     st.session_state["result"] = (result, mode)
     st.session_state["answers"] = list(answers)
     st.session_state["asked_note"] = note
     st.session_state["planned_faults"] = faults
     st.session_state["session"] = view.id
+    st.session_state["next_tab"] = "2 · Review week"
+    _show_all_meals()
     st.session_state.pop("candidate", None)
     st.session_state.pop("turn", None)
 
@@ -343,6 +332,8 @@ def _session(svc: NutriCartService) -> SessionView | None:
 
 def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionView | None) -> None:
     icon, label = _STATUS[result.status]
+    if view is not None and view.approved:
+        label = "Approved plan"
     version = f" · version {view.current.number}" if view is not None else ""
     took = st.session_state.get("elapsed")
     timing = f" · {took[0]} in {took[1]:.1f} s" if took is not None else ""
@@ -353,18 +344,21 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
         st.warning(headline)
     else:
         st.error(headline)
-    _conversation(svc, result, mode)
-    if result.status != "needs_clarification":
-        for detail in result.details:
-            st.write(f"- {plain(detail)}")
+    if result.clarification:
+        st.warning(plain(result.clarification))
+    for detail in result.details:
+        st.write(f"- {plain(detail)}")
     for warning in result.warnings:
         st.warning(plain(warning))
     if result.error_code is not None and result.status == "error":
         st.caption(f"Error code `{result.error_code.value}`. Quote the trace id if you report it.")
 
-    review, nutrition, shopping_tab, research = st.tabs(
-        ["2 · Review week", "Nutrition & profile", "3 · Shopping & export", "Research tools"],
-        default=st.session_state.pop("next_tab", "2 · Review week"),
+    if destination := st.session_state.pop("next_tab", None):
+        st.session_state["workspace-tab"] = destination
+    review, nutrition, shopping_tab = st.tabs(
+        ["2 · Review week", "Nutrition & profile", "3 · Shopping & export"],
+        key="workspace-tab",
+        on_change="rerun",
     )
     if view is not None:
         with review:
@@ -378,7 +372,7 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
                 _explanation(svc, result, view)
         with shopping_tab:
             shopping(svc, view, mode)
-    with research:
+    with st.sidebar.expander("Research tools"):
         st.caption("Research diagnostics do not change the reviewed plan.")
         with st.expander("Recipes, quantities and safety rejections"):
             _recipes(svc, result, view)
@@ -386,48 +380,6 @@ def _show(svc: NutriCartService, result: PlanResult, mode: Mode, view: SessionVi
             _baseline(svc, result)
         with st.expander("Trace and recovery"):
             _trace(svc.trace(result.trace_id))
-
-
-# --- Questions about the note ---------------------------------------------------------
-
-
-def _question(result: PlanResult) -> str:
-    """What NutriCart asks: the clarification and each open point, as one message."""
-    lines = [result.clarification or "", *(f"- {detail}" for detail in result.details)]
-    return "\n".join(line for line in lines if line)[:_QUESTION_MAX]
-
-
-def _conversation(svc: NutriCartService, result: PlanResult, mode: Mode) -> None:
-    """The questions NutriCart asked about the note and the answers, as a chat.
-
-    An answer is added after the note, which stays as the dietitian wrote it, and the note is
-    read again with every answer so far.
-    """
-    answers: list[ClarifyingAnswer] = st.session_state.get("answers", [])
-    asking = result.status == "needs_clarification"
-    if not answers and not asking:
-        return
-    for item in answers:
-        with st.chat_message("assistant"):
-            st.markdown(plain(item.question))
-        with st.chat_message("user"):
-            st.markdown(plain(item.answer))
-    if not asking:
-        return
-    question = _question(result)
-    with st.chat_message("assistant"):
-        st.markdown(plain(question))
-    if mode == "offline":
-        st.caption(_ANSWER_OFFLINE)
-    with st.form("answer", clear_on_submit=True, border=False):
-        reply = st.text_area(
-            "Your answer", placeholder="Answer here; the note stays as written.", height=80
-        )
-        if st.form_submit_button("Answer") and reply.strip():
-            note = st.session_state.get("asked_note", "")
-            asked = ClarifyingAnswer(question=question, answer=reply.strip()[:_QUESTION_MAX])
-            _plan(svc, note, [*answers, asked], mode)
-            st.rerun()
 
 
 # --- Explanation ----------------------------------------------------------------------
@@ -622,11 +574,23 @@ def _review(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
         _chat(svc, view, mode)
 
 
+def _show_all_meals() -> None:
+    """Return from a filtered review to the complete week."""
+    st.session_state["meal-view"] = "By day"
+    st.session_state["review-day"] = 0
+
+
+def _review_flagged() -> None:
+    """Clear day filters so the next required review cannot be hidden."""
+    st.session_state["meal-view"] = "Needs review"
+    st.session_state["review-day"] = 0
+
+
 def _approval(svc: NutriCartService, view: SessionView) -> None:
     unopened = sum(not flag.reviewed for flag in view.flags)
     if view.approved:
         st.success(
-            f"Approved version {view.current.number}. Continue to the Shopping & export tab.",
+            f"Approved version {view.current.number}. Your shopping list is ready.",
             icon="✅",
         )
         if st.button("Continue to shopping", key="continue-shopping"):
@@ -642,11 +606,20 @@ def _approval(svc: NutriCartService, view: SessionView) -> None:
     ready = not view.approval_blockers and not st.session_state.get("stale_intake", False)
     for blocker in view.approval_blockers:
         st.caption(blocker)
+    if unopened:
+        left.button(
+            "Review flagged meals", key="review-flagged", type="primary", on_click=_review_flagged
+        )
     if right.button(
-        "Approve plan", key="approve", type="primary", disabled=not ready, width="stretch"
+        "Approve and continue",
+        key="approve",
+        type="primary" if ready else "secondary",
+        disabled=not ready,
+        width="stretch",
     ):
         try:
             svc.approve(view.id, expected_version=view.current.number)
+            st.session_state["next_tab"] = "3 · Shopping & export"
             st.rerun()
         except NutriCartError as exc:
             st.error(plain(exc.message))
@@ -702,9 +675,24 @@ def _cards(svc: NutriCartService, view: SessionView) -> None:
     if plan is None:
         return
     st.subheader("Your week")
-    order = st.radio("Meal view", ("By day", "Needs review"), horizontal=True)
+    overview: list[dict[str, str]] = []
+    for day in sorted({meal.day for meal in plan.slots}):
+        row = {"Day": str(day)}
+        row.update(
+            {
+                meal.slot.capitalize(): _title(svc, view, meal.recipe_id)
+                for meal in plan.slots
+                if meal.day == day
+            }
+        )
+        overview.append(row)
+    st.dataframe(overview, hide_index=True, width="stretch")
+    order = st.radio("Meal view", ("By day", "Needs review"), horizontal=True, key="meal-view")
     day_filter = st.selectbox(
-        "Show day", list(range(8)), format_func=lambda day: "All days" if day == 0 else f"Day {day}"
+        "Show day",
+        list(range(8)),
+        format_func=lambda day: "All days" if day == 0 else f"Day {day}",
+        key="review-day",
     )
     st.caption(f"{len(view.flags)} meals flagged in total; every finding is available below.")
     flags = {(flag.day, flag.slot): flag for flag in view.flags}
@@ -717,10 +705,17 @@ def _cards(svc: NutriCartService, view: SessionView) -> None:
             _SLOTS.index(m.slot),
         ),
     )
+    if order == "Needs review" and not any(
+        not flag.reviewed and (not day_filter or flag.day == day_filter) for flag in view.flags
+    ):
+        st.success("No meals need review in this view.")
+        st.button("Show all meals", on_click=_show_all_meals)
     for meal in meals:
         if day_filter and meal.day != day_filter:
             continue
-        if order == "Needs review" and (meal.day, meal.slot) not in flags:
+        if order == "Needs review" and (
+            (meal.day, meal.slot) not in flags or flags[(meal.day, meal.slot)].reviewed
+        ):
             continue
         key = f"{meal.day}-{meal.slot}"
         flag = flags.get((meal.day, meal.slot))
@@ -730,7 +725,10 @@ def _cards(svc: NutriCartService, view: SessionView) -> None:
             lock = " 🔒" if (meal.day, meal.slot) in locked else ""
             st.markdown(f"{mark}**{plain(meal_name(meal.day, meal.slot))}**{lock}: {plain(title)}")
             if flag is not None:
-                st.caption("Flagged: " + "; ".join(_FLAG_TEXT[reason] for reason in flag.reasons))
+                st.caption(
+                    ("Reviewed: " if flag.reviewed else "Needs review: ")
+                    + "; ".join(_FLAG_TEXT[reason] for reason in flag.reasons)
+                )
             recipe = _recipe(svc, view, meal.recipe_id)
             if recipe is not None:
                 nutrients = svc.meal_nutrients(recipe, meal.scale)
@@ -746,56 +744,60 @@ def _cards(svc: NutriCartService, view: SessionView) -> None:
                             f"{plain(line.name)}: {format_quantity(amount.quantize(_HUNDREDTH))} "
                             f"{plain(line.unit)} for the household"
                         )
-            swap, others = st.columns(2)
-            keep, reviewed = st.columns(2)
-            if swap.button(
-                f"Replace {meal_name(meal.day, meal.slot)} automatically", key=f"swap-{key}"
-            ):
-                _act(svc, view, SwapRecipe(day=meal.day, slot=meal.slot))
-            showing = st.session_state.get("alternatives") == key
-            if others.button(
-                f"Hide {meal_name(meal.day, meal.slot)} alternatives"
-                if showing
-                else f"Choose replacement for {meal_name(meal.day, meal.slot)}",
-                key=f"alt-{key}",
-            ):
-                st.session_state["alternatives"] = None if showing else key
-                st.rerun()
-            is_locked = (meal.day, meal.slot) in locked
-            if keep.button(
-                f"{'Unlock' if is_locked else 'Lock'} {meal_name(meal.day, meal.slot)}",
-                key=f"lock-{key}",
-            ):
-                if is_locked:
-                    svc.unlock(view.id, meal.day, meal.slot, expected_version=view.current.number)
-                    st.rerun()
-                _act(svc, view, LockRecipe(day=meal.day, slot=meal.slot))
             if (
                 flag is not None
                 and not flag.reviewed
-                and reviewed.button(
-                    f"Mark {meal_name(meal.day, meal.slot)} reviewed", key=f"seen-{key}"
-                )
+                and st.button(f"Mark {meal_name(meal.day, meal.slot)} reviewed", key=f"seen-{key}")
             ):
                 svc.mark_reviewed(
                     view.id, meal.day, meal.slot, expected_version=view.current.number
                 )
                 st.rerun()
-            if showing:
-                _alternatives(svc, view, meal)
-            recipe = _recipe(svc, view, meal.recipe_id)
-            if recipe is not None:
-                names = sorted({line.name for line in recipe.ingredients})
-                pick, remove = st.columns([3, 1])
-                chosen = pick.selectbox(
-                    f"Ingredient in {meal_name(meal.day, meal.slot)}", names, key=f"pick-{key}"
-                )
-                if remove.button(f"Remove or substitute {chosen}", key=f"remove-{key}") and chosen:
-                    _act(
-                        svc,
-                        view,
-                        RemoveIngredient(day=meal.day, slot=meal.slot, ingredient=chosen),
+            with st.expander(f"Change {meal_name(meal.day, meal.slot)}"):
+                swap, others = st.columns(2)
+                keep = st.container()
+                if swap.button(
+                    f"Replace {meal_name(meal.day, meal.slot)} automatically", key=f"swap-{key}"
+                ):
+                    _act(svc, view, SwapRecipe(day=meal.day, slot=meal.slot))
+                showing = st.session_state.get("alternatives") == key
+                if others.button(
+                    f"Hide {meal_name(meal.day, meal.slot)} alternatives"
+                    if showing
+                    else f"Choose replacement for {meal_name(meal.day, meal.slot)}",
+                    key=f"alt-{key}",
+                ):
+                    st.session_state["alternatives"] = None if showing else key
+                    st.rerun()
+                is_locked = (meal.day, meal.slot) in locked
+                if keep.button(
+                    f"{'Unlock' if is_locked else 'Lock'} {meal_name(meal.day, meal.slot)}",
+                    key=f"lock-{key}",
+                ):
+                    if is_locked:
+                        svc.unlock(
+                            view.id, meal.day, meal.slot, expected_version=view.current.number
+                        )
+                        st.rerun()
+                    _act(svc, view, LockRecipe(day=meal.day, slot=meal.slot))
+                if showing:
+                    _alternatives(svc, view, meal)
+                recipe = _recipe(svc, view, meal.recipe_id)
+                if recipe is not None:
+                    names = sorted({line.name for line in recipe.ingredients})
+                    pick, remove = st.columns([3, 1])
+                    chosen = pick.selectbox(
+                        f"Ingredient in {meal_name(meal.day, meal.slot)}", names, key=f"pick-{key}"
                     )
+                    if (
+                        remove.button(f"Remove or substitute {chosen}", key=f"remove-{key}")
+                        and chosen
+                    ):
+                        _act(
+                            svc,
+                            view,
+                            RemoveIngredient(day=meal.day, slot=meal.slot, ingredient=chosen),
+                        )
 
 
 def _alternatives(svc: NutriCartService, view: SessionView, meal: PlannedMeal) -> None:
@@ -844,7 +846,9 @@ def _versions(svc: NutriCartService, view: SessionView) -> None:
                 version.number != view.current.number
                 and version.result.plan is not None
                 and st.button(
-                    f"Restore meals from version {version.number}", key=f"restore-{version.number}"
+                    f"Restore meals from version {version.number}",
+                    key=f"restore-{version.number}",
+                    disabled=st.session_state.get("stale_intake", False),
                 )
             ):
                 svc.restore(view.id, version.number, expected_version=view.current.number)
@@ -1083,6 +1087,12 @@ def _ingredients(result: PlanResult, recipes: Mapping[str, Recipe]) -> None:
     )
 
 
+def _select_day(day: int) -> None:
+    st.session_state["meal-view"] = "By day"
+    st.session_state["review-day"] = day
+    st.session_state["next_tab"] = "2 · Review week"
+
+
 def _nutrition(svc: NutriCartService, result: PlanResult) -> None:
     plan = result.plan
     if plan is None:
@@ -1108,6 +1118,14 @@ def _nutrition(svc: NutriCartService, result: PlanResult) -> None:
             y=["Planned kcal", "Target kcal"],
             stack=False,
         )
+    with st.expander("Review the meals behind a daily total"):
+        for day in plan.days:
+            st.button(
+                f"Review Day {day.day} meals",
+                key=f"nutrition-day-{day.day}",
+                on_click=_select_day,
+                args=(day.day,),
+            )
     if plan.deviations:
         st.subheader("Outside tolerance")
         st.dataframe(

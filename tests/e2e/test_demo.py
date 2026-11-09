@@ -74,10 +74,9 @@ def test_confirm_generate_review_and_export(demo: AppTest) -> None:
         "2 · Review week",
         "Nutrition & profile",
         "3 · Shopping & export",
-        "Research tools",
     ]
     assert any("automated checks passed" in success.value for success in demo.success)
-    research = demo.tabs[3]
+    research = next(e for e in demo.sidebar.expander if e.label == "Research tools")
     week = next(df.value for df in research.dataframe if "Recipe" in df.value.columns)
     assert len(week) == 21
     ingredients = next(df.value for df in research.dataframe if "As written" in df.value.columns)
@@ -88,6 +87,7 @@ def test_confirm_generate_review_and_export(demo: AppTest) -> None:
     assert "Label review" in shopping.dataframe[0].value.columns
     assert "Download the list (CSV)" not in downloads(shopping.get("download_button"))
     approve(demo)
+    assert any("**Approved plan**" in success.value for success in demo.success)
     labels = downloads(demo.tabs[2].get("download_button"))
     assert "Download the list (CSV)" in labels
     assert "Download printable meal plan & checklist (HTML)" in labels
@@ -124,7 +124,7 @@ def test_conflicting_candidate_preserves_previous_plan(demo: AppTest) -> None:
 def test_fault_recovery_remains_visible_in_research(demo: AppTest) -> None:
     assert generate(demo, "scenario:faults") < BUDGET_S
     assert demo.toggle(key="faults").value
-    research = demo.tabs[3]
+    research = next(e for e in demo.sidebar.expander if e.label == "Research tools")
     assert "Faults and retries" in [h.value for h in research.subheader]
     recoveries = research.dataframe[-1].value
     assert set(recoveries["Event"]) == {"injected fault", "retry"}
@@ -134,7 +134,10 @@ def test_fault_recovery_remains_visible_in_research(demo: AppTest) -> None:
 
 def test_without_faults_trace_has_no_recovery(demo: AppTest) -> None:
     generate(demo, "dev-001")
-    assert "Faults and retries" not in [h.value for h in demo.tabs[3].subheader]
+    assert "Faults and retries" not in [
+        h.value
+        for h in next(e for e in demo.sidebar.expander if e.label == "Research tools").subheader
+    ]
 
 
 def test_recorded_revision_and_specific_confirmation(demo: AppTest) -> None:
@@ -166,6 +169,7 @@ def test_choose_replacement_and_undo(demo: AppTest) -> None:
     choices[0].click().run()
     assert not demo.exception
     assert any("version 2" in s.value for s in demo.success)
+    assert demo.session_state["workspace-tab"] == "2 · Review week"
     click(demo, "Undo last change")
     assert any("version 3" in s.value for s in demo.success)
     assert original is not None
@@ -211,8 +215,75 @@ def test_pantry_edit_requires_new_approval(demo: AppTest) -> None:
     click(demo, "Update owned quantity")
     assert "Download the list (CSV)" not in downloads(demo.get("download_button"))
     assert any("version 2" in s.value for s in demo.success)
+    assert demo.session_state["workspace-tab"] == "3 · Shopping & export"
 
 
 def test_unknown_offline_note_is_not_submitted(demo: AppTest) -> None:
     demo.text_area(key="note").set_value("An unrecorded synthetic note").run()
     assert next(b for b in demo.button if b.label == "Review intake").disabled
+
+
+def test_failed_replacement_keeps_active_plan(
+    demo: AppTest, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from nutricart.domain.errors import InvalidInput
+    from nutricart.domain.models import ClientProfile, PlanResult
+    from nutricart.service import NutriCartService
+
+    generate(demo, "dev-001")
+    previous = demo.session_state["session"]
+
+    def fail(self: NutriCartService, profile: ClientProfile) -> PlanResult:
+        raise InvalidInput("Synthetic replacement failure.")
+
+    monkeypatch.setattr(NutriCartService, "plan_confirmed", fail)
+    click(demo, "Confirm profile and generate plan")
+    assert demo.session_state["session"] == previous
+    assert any("Synthetic replacement failure" in e.value for e in demo.error)
+    assert len(demo.tabs) == 3
+
+
+def test_expired_session_never_falls_back_to_ungated_download(demo: AppTest) -> None:
+    generate(demo, "dev-001")
+    approve(demo)
+    st.cache_resource.clear()
+    demo.run()
+    assert not demo.exception
+    assert any("session has ended" in w.value for w in demo.warning)
+    assert "Download the list (CSV)" not in downloads(demo.get("download_button"))
+
+
+def test_guided_review_clears_filters_and_moves_to_shopping(demo: AppTest) -> None:
+    generate(demo, "dev-001")
+    demo.selectbox(key="review-day").set_value(7).run()
+    demo.button(key="review-flagged").click().run()
+    assert not demo.exception
+    assert demo.selectbox(key="review-day").value == 0
+    assert demo.radio(key="meal-view").value == "Needs review"
+    pending = [b.key for b in demo.button if (b.key or "").startswith("seen-")]
+    assert pending
+    first = pending[0]
+    assert first is not None
+    demo.button(key=first).click().run()
+    assert first not in [b.key for b in demo.button]
+    approve(demo)
+    assert demo.session_state["workspace-tab"] == "3 · Shopping & export"
+    demo.run()
+    assert demo.session_state["workspace-tab"] == "3 · Shopping & export"
+    demo.button(key="back-to-review").click().run()
+    assert not demo.exception
+    assert demo.session_state["workspace-tab"] == "2 · Review week"
+    click(demo, "Show all meals")
+    assert demo.radio(key="meal-view").value == "By day"
+    assert demo.selectbox(key="review-day").value == 0
+
+
+def test_empty_shopping_filter_keeps_downloads_and_navigation(demo: AppTest) -> None:
+    generate(demo, "dev-001")
+    approve(demo)
+    next(r for r in demo.radio if r.label == "Shopping view").set_value("Already have").run()
+    assert not demo.exception
+    assert any("No items in this view" in i.value for i in demo.info)
+    assert "purchase-item" not in [s.key for s in demo.selectbox]
+    assert "Download the list (CSV)" in downloads(demo.get("download_button"))
+    assert demo.button(key="back-to-review")

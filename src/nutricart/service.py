@@ -58,6 +58,7 @@ from nutricart.domain.models import (
     PlanEdits,
     PlanResult,
     PurchaseLine,
+    PurchaseSummary,
     RankedRecipe,
     Readiness,
     ReadinessCheck,
@@ -96,7 +97,7 @@ from nutricart.scenarios import load_scenarios
 from nutricart.shopping.export import shopping_csv
 from nutricart.shopping.match import ProductMatcher, choose
 from nutricart.shopping.printable import printable_plan, purchase_csv
-from nutricart.shopping.review import purchases
+from nutricart.shopping.review import purchases, summarize_purchases
 
 _log = logging.getLogger(__name__)
 
@@ -322,16 +323,27 @@ class NutriCartService:
         self, profile: ClientProfile, *, note: str | None = None
     ) -> tuple[PlanResult, SessionView]:
         """Plan for a parsed profile and open a revision session on the result."""
-        builder = ProfileBuilder(self._parts().kg, self._settings.intake)
-        exclusions = frozenset(
-            name for value in profile.exclusions for name in builder.exclusions_for(value)
-        )
-        profile = profile.model_copy(update={"exclusions": exclusions})
-        result = self.plan_for(profile)
+        result = self.plan_confirmed(profile)
         session = self._sessions.create(note, result)
         if note is not None:
             session.changes.append("Confirmed profile: " + profile.model_dump_json())
         return result, self._view(session)
+
+    def plan_confirmed(self, profile: ClientProfile) -> PlanResult:
+        """Build a candidate without consuming a session or evicting the user's active work."""
+        builder = ProfileBuilder(self._parts().kg, self._settings.intake)
+        exclusions = frozenset(
+            name for value in profile.exclusions for name in builder.exclusions_for(value)
+        )
+        return self.plan_for(profile.model_copy(update={"exclusions": exclusions}))
+
+    def activate_plan(self, result: PlanResult, *, note: str) -> SessionView:
+        """Open a review session only once the UI accepts a checked, current candidate."""
+        if result.status != "ok" or result.profile is None:
+            raise InvalidInput("Only a checked candidate can replace the active plan.")
+        session = self._sessions.create(note, result)
+        session.changes.append("Confirmed profile: " + result.profile.model_dump_json())
+        return self._view(session)
 
     def session(self, session_id: str) -> SessionView:
         """A revision session as it stands.
@@ -727,6 +739,10 @@ class NutriCartService:
     def purchase_lines(self, session_id: str) -> tuple[PurchaseLine, ...]:
         """The current purchase requirements, with known costs and verification state."""
         return purchases(self.session(session_id))
+
+    def purchase_summary(self, session_id: str) -> PurchaseSummary:
+        """Return purchase totals and missing-price coverage computed by the shopping layer."""
+        return summarize_purchases(self.session(session_id))
 
     def printable(self, session_id: str, *, expected_version: int) -> str:
         """Export an approved readable plan with no intake note or store marketing content."""

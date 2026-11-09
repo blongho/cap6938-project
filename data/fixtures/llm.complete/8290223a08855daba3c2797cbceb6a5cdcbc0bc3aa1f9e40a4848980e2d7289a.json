@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-08T23:27:43+00:00",
+  "request_sha256": "8290223a08855daba3c2797cbceb6a5cdcbc0bc3aa1f9e40a4848980e2d7289a",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":1,\"kcal_per_day\":1900,\"diets\":[\"Vegetarian\"],\"allergies\":[\"soy allergy\"],\"avoid\":[],\"likes\":[\"Quick weekday lunches and dinners\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":null,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000159525",
+      "tokens_in": 1347,
+      "tokens_out": 195
+    }
+  }
+}

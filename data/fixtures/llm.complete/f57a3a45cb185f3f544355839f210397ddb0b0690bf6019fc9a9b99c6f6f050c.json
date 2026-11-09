@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-08T20:41:01+00:00",
+  "request_sha256": "f57a3a45cb185f3f544355839f210397ddb0b0690bf6019fc9a9b99c6f6f050c",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"question\":null,\"meals\":[{\"day\":1,\"slot\":\"breakfast\",\"title\":\"Oatmeal with Almond Milk and Fruit\",\"ingredients\":[{\"name\":\"rolled oats\",\"grams\":50},{\"name\":\"almond milk\",\"grams\":200},{\"name\":\"banana\",\"grams\":100},{\"name\":\"mixed berries\",\"grams\":50},{\"name\":\"almonds\",\"grams\":15},{\"name\":\"peanut butter\",\"grams\":15},{\"name\":\"chia seeds\",\"grams\":10},{\"name\":\"honey\",\"grams\":10},{\"name\":\"whole wheat bread\",\"grams\":30}]},{\"day\":1,\"slot\":\"dinner\",\"title\":\"Grilled Chicken with Rice, Veggies, and Salmon\",\"ingredients\":[{\"name\":\"chicken breast\",\"grams\":200},{\"name\":\"brown rice\",\"grams\":100},{\"name\":\"broccoli\",\"grams\":100},{\"name\":\"olive oil\",\"grams\":10},{\"name\":\"avocado\",\"grams\":50},{\"name\":\"sweet potato\",\"grams\":150},{\"name\":\"nuts\",\"grams\":20},{\"name\":\"pasta\",\"grams\":80},{\"name\":\"tomato sauce\",\"grams\":100},{\"name\":\"salmon\",\"grams\":150},{\"name\":\"tofu\",\"grams\":150},{\"name\":\"extra rice\",\"grams\":50},{\"name\":\"extra pasta\",\"grams\":40},{\"name\":\"extra olive oil\",\"grams\":10},{\"name\":\"banana\",\"grams\":50},{\"name\":\"honey\",\"grams\":10},{\"name\":\"extra nuts\",\"grams\":20},{\"name\":\"extra olive oil\",\"grams\":5},{\"name\":\"banana\",\"grams\":20},{\"name\":\"honey\",\"grams\":5},{\"name\":\"extra olive oil\",\"grams\":5}]}],\"shopping_list\":[{\"name\":\"rolled oats\",\"grams\":1400},{\"name\":\"almond milk\",\"grams\":5600},{\"name\":\"banana\",\"grams\":1960},{\"name\":\"mixed berries\",\"grams\":1400},{\"name\":\"almonds\",\"grams\":420},{\"name\":\"peanut butter\",\"grams\":420},{\"name\":\"chia seeds\",\"grams\":280},{\"name\":\"honey\",\"grams\":700},{\"name\":\"whole wheat bread\",\"grams\":840},{\"name\":\"chicken breast\",\"grams\":5600},{\"name\":\"brown rice\",\"grams\":2800},{\"name\":\"broccoli\",\"grams\":2800},{\"name\":\"olive oil\",\"grams\":840},{\"name\":\"avocado\",\"grams\":1400},{\"name\":\"sweet potato\",\"grams\":4200},{\"name\":\"nuts\",\"grams\":1120},{\"name\":\"pasta\",\"grams\":2240},{\"name\":\"tomato sauce\",\"grams\":2800},{\"name\":\"salmon\",\"grams\":4200},{\"name\":\"tofu\",\"grams\":4200},{\"name\":\"extra rice\",\"grams\":1400},{\"name\":\"extra pasta\",\"grams\":1120}]}",
+    "usage": {
+      "cost_usd": "0.00087885",
+      "tokens_in": 770,
+      "tokens_out": 2737
+    }
+  }
+}

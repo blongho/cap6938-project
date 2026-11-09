@@ -9,7 +9,7 @@ from html import escape
 
 from nutricart.agent.session import meal_name
 from nutricart.domain.models import Recipe, SessionView
-from nutricart.shopping.review import purchases
+from nutricart.shopping.review import purchases, summarize_purchases
 from nutricart.shopping.units import format_quantity
 
 
@@ -95,8 +95,8 @@ def printable_plan(view: SessionView, recipes: Mapping[str, Recipe]) -> str:
             f"kcal; protein {plan.totals.protein_g} g; fat {plan.totals.fat_g} "
             f"g; carbohydrate {plan.totals.carb_g} g.</p>"
         )
-    rows = purchases(view)
-    unpriced = sum(r.remaining > 0 and r.cost is None for r in rows)
+    summary = summarize_purchases(view)
+    rows, unpriced = summary.lines, summary.unpriced
     parts.append(
         f"<h2>Shopping checklist</h2><p>{unpriced} purchase "
         f"item(s) have no price. Prices are estimates shown "

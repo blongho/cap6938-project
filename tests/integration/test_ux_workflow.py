@@ -108,6 +108,9 @@ def test_owned_quantity_changes_purchases_not_meals(ux_service: NutriCartService
     assert changed.current.result.plan == view.current.result.plan
     assert changed.current.result.shopping_list == view.current.result.shopping_list
     assert not changed.approved
+    summary = ux_service.purchase_summary(view.id)
+    assert summary.lines == ux_service.purchase_lines(view.id)
+    assert summary.unpriced >= 0
     with pytest.raises(InvalidInput):
         ux_service.set_owned(
             view.id, line.item.name, Decimal("NaN"), expected_version=changed.current.number
@@ -193,3 +196,122 @@ def test_nutrition_comparison_labels_unset_macros(ux_service: NutriCartService) 
     assert len(rows) == 10
     assert all("per person" in row["Scope"] for row in rows)
     assert all(row["Target"] == "Not set" for row in rows[-3:])
+
+
+def test_partial_ownership_is_subtracted_before_package_rounding(
+    ux_service: NutriCartService,
+) -> None:
+    from nutricart.domain.models import ProductMatch, ShoppingItem, ShoppingList
+    from nutricart.shopping.review import purchases
+
+    view = start(ux_service)
+    result = view.current.result
+    assert result.commerce is not None
+    item = ShoppingItem(name="rice", quantity=Decimal(12), unit="oz")
+    match = ProductMatch(
+        item=item, matched=True, product_id="test-rice", size="8 oz", packages=2, price=Decimal(3)
+    )
+    result = result.model_copy(
+        update={
+            "shopping_list": ShoppingList(items=(item,)),
+            "commerce": result.commerce.model_copy(update={"matches": (match,)}),
+        }
+    )
+    view = view.model_copy(
+        update={
+            "versions": (view.current.model_copy(update={"result": result}),),
+            "owned": {"rice": Decimal(4)},
+        }
+    )
+    [line] = purchases(view)
+    assert line.remaining == 8
+    assert line.packages == 1
+    assert line.cost == 3
+
+
+def test_csv_binds_version_and_label_review_even_without_pantry_edits(
+    ux_service: NutriCartService,
+) -> None:
+    import csv
+    import io
+
+    view = approve(ux_service, start(ux_service))
+    records = list(csv.DictReader(io.StringIO(ux_service.session_csv(view.id))))
+    assert records
+    assert all(row["version"] == str(view.current.number) for row in records)
+    assert all(row["label_review"] == "Not verified" for row in records)
+
+
+def test_failed_candidate_does_not_evict_active_session_at_capacity_one(
+    ux_service: NutriCartService,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from nutricart.agent.session import SessionStore
+
+    monkeypatch.setattr(ux_service, "_sessions", SessionStore(capacity=1))
+    view = start(ux_service)
+    conflict = next(s for s in ux_service.scenarios() if s.id == "conflict")
+    assert conflict.note is not None
+    profile = ux_service.parse_intake(conflict.note)
+    candidate = ux_service.plan_confirmed(profile)
+    assert candidate.status != "ok"
+    assert ux_service.session(view.id).current == view.current
+
+
+def test_store_selection_stays_with_its_session_and_revision(
+    ux_service: NutriCartService,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from opentelemetry.trace import Tracer
+
+    from nutricart.domain.models import ProductSearchResult, StoreLocationId, StoreProduct
+    from nutricart.shopping.match import ProductMatcher
+
+    first, second = start(ux_service), start(ux_service)
+    settings = ux_service.settings.model_copy(update={"mode": "live"})
+    monkeypatch.setattr(ux_service, "_settings", settings)
+    searched: list[str | None] = []
+
+    class Store:
+        @property
+        def name(self) -> str:
+            return "synthetic-store"
+
+        def search(
+            self,
+            term: str,
+            *,
+            location_id: StoreLocationId | None,
+            limit: int,
+        ) -> ProductSearchResult:
+            searched.append(location_id)
+            return ProductSearchResult(
+                term=term,
+                products=(
+                    StoreProduct(
+                        product_id=f"item-{location_id}",
+                        description=term,
+                        size="16 oz",
+                        price=Decimal(location_id or "1"),
+                    ),
+                ),
+            )
+
+    def matcher(tracer: Tracer | None, *, location_id: str | None = None) -> ProductMatcher:
+        return ProductMatcher(
+            Store(), settings.commerce.model_copy(update={"location_id": location_id})
+        )
+
+    monkeypatch.setattr(ux_service, "_matcher", matcher)
+    selected = ux_service.select_store(first.id, "2", expected_version=first.current.number)
+    assert selected.store_id == "2"
+    assert set(searched) == {"2"}
+    assert ux_service.session(second.id).store_id is None
+    assert ux_service.session(second.id).current == second.current
+    searched.clear()
+    revised = ux_service.apply(first.id, SwapRecipe(day=1, slot="dinner")).session
+    assert revised.store_id == "2"
+    assert searched
+    assert set(searched) == {"2"}
+    assert revised.current.result.commerce is not None
+    assert all(m.price == 2 for m in revised.current.result.commerce.matches if m.matched)

@@ -1791,3 +1791,12 @@ class PurchaseLine(FrozenModel):
     cost: Decimal | None = None
     product_id: str | None = None
     label_verified: bool = False
+
+
+class PurchaseSummary(FrozenModel):
+    """Known purchase subtotal and price coverage for one session version."""
+
+    lines: tuple[PurchaseLine, ...]
+    currency: CurrencyCode
+    subtotal: Decimal | None
+    unpriced: Annotated[int, Field(ge=0)]

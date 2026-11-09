@@ -5,9 +5,10 @@
 import streamlit as st
 from pydantic import ValidationError
 
-from nutricart.domain.errors import NutriCartError
+from nutricart.domain.errors import ParseError
 from nutricart.domain.models import ClarifyingAnswer, ClientProfile
 from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS, RECIPE_TAG_LABELS
+from nutricart.interfaces.ui.text import plain
 from nutricart.service import NutriCartService
 
 
@@ -15,41 +16,17 @@ def confirm_profile(svc: NutriCartService, note: str) -> ClientProfile | None:
     """Return a validated user-confirmed profile only after explicit form submission."""
     prepared = st.session_state.get("prepared_profile")
     if prepared is None or prepared[0] != note:
+        if st.session_state.get("intake_question_note") == note:
+            _clarification(svc, note, st.session_state["intake_question"])
         return None
     profile: ClientProfile = prepared[1]
     st.subheader("Confirm profile")
     st.caption(
-        "Compare these fields with the original note. Field "
-        "provenance is unavailable; verify defaults and "
-        "interpretations before planning."
+        "Compare these fields with the original note. Field provenance is unavailable; "
+        "verify defaults and interpretations before planning."
     )
     if profile.ambiguities:
-        for question in profile.ambiguities:
-            st.warning(question)
-        with st.form("clarify-profile"):
-            answer = st.text_area("Clarify the intake", help="The original note stays unchanged.")
-            submitted = st.form_submit_button(
-                "Apply clarification", disabled=svc.settings.mode == "offline"
-            )
-        if svc.settings.mode == "offline":
-            st.info(
-                "This recorded example needs clarification. Choose "
-                "a complete recorded example or use configured live "
-                "mode to interpret an answer."
-            )
-        if submitted and answer.strip():
-            answers = [
-                *st.session_state.get("profile_answers", []),
-                ClarifyingAnswer(question="; ".join(profile.ambiguities), answer=answer),
-            ]
-            try:
-                resolved = svc.parse_intake(note, answers)
-            except NutriCartError as exc:
-                st.error(exc.message)
-            else:
-                st.session_state["prepared_profile"] = (note, resolved)
-                st.session_state["profile_answers"] = answers
-                st.rerun()
+        _clarification(svc, note, "; ".join(profile.ambiguities))
         return None
     with st.form("confirmed-profile"):
         people = st.number_input(
@@ -132,3 +109,48 @@ def confirm_profile(svc: NutriCartService, note: str) -> ClientProfile | None:
         for error in exc.errors():
             st.error(f"{' → '.join(str(v) for v in error['loc'])}: {error['msg']}")
         return None
+
+
+def parse_for_review(svc: NutriCartService, note: str) -> None:
+    """Keep clarification questions actionable even before a profile can be constructed."""
+    answers = st.session_state.get("profile_answers", [])
+    try:
+        profile = svc.parse_intake(note, answers)
+    except ParseError as exc:
+        st.session_state["intake_question_note"] = note
+        st.session_state["intake_question"] = " ".join(
+            [exc.message, *(message for messages in exc.errors.values() for message in messages)]
+        )
+    else:
+        st.session_state["prepared_profile"] = (note, profile)
+        st.session_state.pop("intake_question_note", None)
+        st.session_state.pop("intake_question", None)
+
+
+def _clarification(svc: NutriCartService, note: str, question: str) -> None:
+    answers: list[ClarifyingAnswer] = st.session_state.get("profile_answers", [])
+    st.warning(plain(question))
+    exhausted = len(answers) >= svc.settings.intake.max_clarification_rounds
+    if exhausted:
+        st.info(
+            "These answers have not settled the intake. Edit the original note and review it again."
+        )
+    with st.form("clarify-profile"):
+        answer = st.text_area(
+            "Clarify the intake", max_chars=1000, help="The original note stays unchanged."
+        )
+        submitted = st.form_submit_button(
+            "Apply clarification", disabled=svc.settings.mode == "offline" or exhausted
+        )
+    if svc.settings.mode == "offline":
+        st.info(
+            "This recorded example needs clarification. Choose a complete recorded example "
+            "or use configured live mode to interpret an answer."
+        )
+    if submitted and answer.strip():
+        st.session_state["profile_answers"] = [
+            *answers,
+            ClarifyingAnswer(question=question[:1000], answer=answer.strip()),
+        ]
+        parse_for_review(svc, note)
+        st.rerun()

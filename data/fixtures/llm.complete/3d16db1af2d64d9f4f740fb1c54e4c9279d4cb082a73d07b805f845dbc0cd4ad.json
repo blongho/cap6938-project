@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-08T23:26:30+00:00",
+  "request_sha256": "3d16db1af2d64d9f4f740fb1c54e4c9279d4cb082a73d07b805f845dbc0cd4ad",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":4,\"kcal_per_day\":2200,\"diets\":[\"Ovo-lacto vegetarian\"],\"allergies\":[],\"avoid\":[],\"likes\":[\"kids love pasta night\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":6,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000146775",
+      "tokens_in": 1353,
+      "tokens_out": 151
+    }
+  }
+}

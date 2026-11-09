@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-08T20:45:28+00:00",
+  "request_sha256": "3fbb1e88dcb8967ff6c0b77a08969b4e2feb3638385df135b279284a0c750e6b",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"question\":null,\"meals\":[{\"day\":1,\"slot\":\"breakfast\",\"title\":\"Oatmeal with Banana and Almonds\",\"ingredients\":[{\"name\":\"rolled oats\",\"grams\":50},{\"name\":\"skim milk\",\"grams\":200},{\"name\":\"banana\",\"grams\":120},{\"name\":\"almonds\",\"grams\":15},{\"name\":\"peanut butter\",\"grams\":30}]},{\"day\":1,\"slot\":\"dinner\",\"title\":\"Grilled Chicken with Quinoa and Roasted Veggies\",\"ingredients\":[{\"name\":\"chicken breast\",\"grams\":200},{\"name\":\"quinoa\",\"grams\":80},{\"name\":\"mixed vegetables\",\"grams\":200},{\"name\":\"olive oil\",\"grams\":10},{\"name\":\"potatoes\",\"grams\":200},{\"name\":\"carrots\",\"grams\":100},{\"name\":\"olive oil\",\"grams\":5},{\"name\":\"avocado\",\"grams\":100},{\"name\":\"salmon\",\"grams\":150},{\"name\":\"mixed vegetables\",\"grams\":200},{\"name\":\"cheese\",\"grams\":30},{\"name\":\"nuts\",\"grams\":50}]}],\"shopping_list\":[{\"name\":\"rolled oats\",\"grams\":150},{\"name\":\"skim milk\",\"grams\":600},{\"name\":\"banana\",\"grams\":360},{\"name\":\"almonds\",\"grams\":45},{\"name\":\"peanut butter\",\"grams\":90},{\"name\":\"chicken breast\",\"grams\":600},{\"name\":\"quinoa\",\"grams\":240},{\"name\":\"mixed vegetables\",\"grams\":600},{\"name\":\"olive oil\",\"grams\":30},{\"name\":\"potatoes\",\"grams\":600},{\"name\":\"carrots\",\"grams\":300},{\"name\":\"olive oil\",\"grams\":15},{\"name\":\"avocado\",\"grams\":300},{\"name\":\"salmon\",\"grams\":450},{\"name\":\"mixed vegetables\",\"grams\":600},{\"name\":\"cheese\",\"grams\":90},{\"name\":\"nuts\",\"grams\":150}]}",
+    "usage": {
+      "cost_usd": "0.0004152",
+      "tokens_in": 768,
+      "tokens_out": 1192
+    }
+  }
+}

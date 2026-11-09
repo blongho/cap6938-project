@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-08T22:39:27+00:00",
+  "request_sha256": "0e5048121c9efd98a08472e95a37e80e691fcf6000316f489dfb1f7f37fc329c",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":3,\"kcal_per_day\":2100,\"diets\":[],\"allergies\":[\"fish\"],\"avoid\":[],\"likes\":[\"Asian flavours\",\"Chinese\",\"Thai dishes\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":6,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000147675",
+      "tokens_in": 1357,
+      "tokens_out": 153
+    }
+  }
+}

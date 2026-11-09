@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 import streamlit as st
 
 from nutricart.domain.models import Mode, SessionView
+from nutricart.interfaces.ui.text import plain
 from nutricart.service import NutriCartService
 from nutricart.shopping.units import format_quantity
 
@@ -19,6 +20,9 @@ def shopping(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
         return
     stale = st.session_state.get("stale_intake", False)
     st.subheader("Shopping checklist")
+    if st.button("Back to review", key="back-to-review"):
+        st.session_state["next_tab"] = "2 · Review week"
+        st.rerun()
     st.info(
         "Recipe checks do not verify product labels. Match "
         "confidence describes names and package sizes only. "
@@ -55,11 +59,9 @@ def shopping(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
         if submitted:
             svc.select_store(view.id, location, expected_version=view.current.number)
             st.rerun()
-    rows = svc.purchase_lines(view.id)
-    currency = result.commerce.currency if result.commerce else "USD"
-    known = [r.cost for r in rows if r.cost is not None]
-    subtotal = sum(known, Decimal(0)) if known else None
-    unpriced = sum(r.remaining > 0 and r.cost is None for r in rows)
+    summary = svc.purchase_summary(view.id)
+    rows = summary.lines
+    currency, subtotal, unpriced = summary.currency, summary.subtotal, summary.unpriced
     st.write(
         f"**Known purchase subtotal:** {subtotal if subtotal is not None else 'Unavailable'} "
         f"{currency} · **{unpriced} item(s) unpriced**"
@@ -68,6 +70,8 @@ def shopping(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
         "Includes pantry items still needed. Owned quantities "
         "are subtracted before whole packages are counted."
     )
+    with st.container(border=True):
+        _downloads(svc, view, stale=stale)
     group = st.radio(
         "Shopping view", ("To buy", "Check pantry", "Already have", "All items"), horizontal=True
     )
@@ -96,11 +100,17 @@ def shopping(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
         hide_index=True,
         width="stretch",
     )
-    names = [r.item.name for r in rows]
+    names = [r.item.name for r in shown]
+    if not names:
+        st.info("No items in this view. Choose another shopping view to see your list.")
+        return
     selected = st.selectbox("Item to review", names, key="purchase-item")
     row = next(r for r in rows if r.item.name == selected)
     with st.container(border=True):
-        st.write(f"**{selected}** · {format_quantity(row.item.quantity)} {row.item.unit} needed")
+        st.write(
+            f"**{plain(selected)}** · {format_quantity(row.item.quantity)} "
+            f"{plain(row.item.unit)} needed"
+        )
         with st.form(f"pantry-{selected}-{view.current.number}"):
             owned = st.text_input(f"Already own ({row.item.unit})", value=str(row.owned))
             submitted = st.form_submit_button("Update owned quantity", disabled=stale)
@@ -152,10 +162,12 @@ def shopping(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
             st.warning(
                 "No store match. Keep this item on the checklist and choose a product at the store."
             )
+
+
+def _downloads(svc: NutriCartService, view: SessionView, *, stale: bool) -> None:
+    """Keep the handoff visible before the detailed shopping controls."""
     if not view.approved or stale:
-        st.info(
-            "Approve the current version in Review week to export. Resolve any stale intake first."
-        )
+        st.info("Review and approve your latest changes to unlock downloads.")
     else:
         st.success(f"Approved version {view.current.number}. Downloads reflect this version.")
         st.download_button(
@@ -169,7 +181,9 @@ def shopping(svc: NutriCartService, view: SessionView, mode: Mode) -> None:
             svc.printable(view.id, expected_version=view.current.number),
             file_name=f"nutricart-plan-v{view.current.number}.html",
             mime="text/html",
+            type="primary",
         )
+    st.caption("Sessions are temporary. Download your plan and note before leaving.")
     st.download_button(
         "Save intake note and agreed changes (not a resumable session)",
         svc.note_with_changes(view.id),

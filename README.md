@@ -31,28 +31,34 @@ uv run nox -s api                   # serve the API on http://127.0.0.1:8000
 uv run nutricart plan --note-id dev-001   # plan scenario 1 on the command line (--json for all of it)
 ```
 
-In the demo, pick a scenario or an example note and choose **Generate plan**:
+In the demo, pick a scenario or an example note, choose **Review intake**, verify the
+structured profile, then choose **Confirm profile and generate plan**:
 
 - **1 · Typical note:** a family week, matched to store products.
 - **2 · Hidden allergen:** the safety check rejects whey pancakes for a milk allergy.
 - **3 · Conflicting constraints:** a clarifying question instead of a bad plan.
 - **4 · Fault toggle:** injected rate limits and malformed replies, retried and recovered,
-  shown in the Trace tab. The **Inject faults** toggle does the same for any note.
-- **5 · Revision conversation:** use the suggestion chips in the Review tab.
+  shown in Research tools. The **Inject faults** toggle does the same for any note.
+- **5 · Revision conversation:** use the suggestion chips in Review week’s conversation panel.
 
-The **Review** tab holds the recipe cards (swap, lock, remove an ingredient), the chat,
-confirmation cards for any loosening, and **Approve plan**. The other tabs show:
+The **Review week** view starts with the week, meal details and every attention flag.
+Acknowledge flagged meals, resolve pending restriction decisions, and approve the current
+version. Recipe replacements, ingredient edits, undo, restore and unlock are available;
+restoring meals always retains the current profile's restrictions.
 
-- the parsed profile;
-- the week, and the recipes the safety check rejected;
-- the nutrition against its targets;
-- the shopping list, with its store matches and, after approval, its CSV;
-- what one prompt to the same model plans for the note, each meal judged by the safety
-  check (**LLM only**; offline it needs a recorded reply);
-- NutriCart's questions about the note, answered in a chat while the note stays as written;
-- an explanation of the plan on request, each sentence citing the plan's facts;
-- every plan version and what changed;
-- the trace of every step.
+**Nutrition & profile** shows targets, acceptable ranges, differences and supporting facts.
+**Shopping & export** supports owned quantities, product choices, human label review and
+session-specific store IDs. After approval, download a versioned CSV or printable HTML
+meal plan/checklist. Store descriptions and prices remain inside the app. **Research tools**
+is a collapsed sidebar section holding the LLM-only comparison, ingredient details, safety
+rejections and traces. **Review flagged meals** shows outstanding findings; **Approve and
+continue** opens shopping. Downloads appear above shopping details, with **Back to review**
+for further changes. Meal editing controls are grouped under **Change**.
+
+The active plan is preserved if a replacement fails. Editing the intake marks that plan
+stale until you generate a replacement or explicitly return to its intake. Sessions are
+temporary: download your approved plan and agreed note before leaving. These downloads do
+not create a resumable session.
 
 Offline, the chat answers the scenario's suggested requests from recordings. Other free
 text needs live mode.
