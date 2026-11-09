@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T05:26:48+00:00",
+  "request_sha256": "0955fe2a1e0edc3134b40d9e33cf55bbe0cb66bebaf700c98597babe75f33d7e",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":1,\"kcal_per_day\":2000,\"diets\":[],\"allergies\":[\"Peanut\"],\"avoid\":[\"Peanut\"],\"likes\":[\"peanut butter at breakfast\"],\"meals\":{\"breakfast\":7,\"lunch\":null,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000179925",
+      "tokens_in": 1363,
+      "tokens_out": 259
+    }
+  }
+}

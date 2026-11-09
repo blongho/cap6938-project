@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T04:53:07+00:00",
+  "request_sha256": "623d5475bf8f166fe6f0ee39abb7034d77e7e65b8c88718af45acd2fa5fe731a",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":1900,\"diets\":[],\"allergies\":[\"peanut\"],\"avoid\":[\"peanut\"],\"likes\":[\"peanut satay\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000197175",
+      "tokens_in": 1361,
+      "tokens_out": 317
+    }
+  }
+}

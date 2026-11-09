@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T05:55:20+00:00",
+  "request_sha256": "b4b47ff66a6080e87a5723763cf2c24cd4f86606c9e8e158e123d5684812e1d2",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"relax\",\"day\":null,\"slot\":null,\"food\":\"sesame\",\"diet\":null,\"direction\":null,\"restriction\":\"allergen\",\"text\":null}",
+    "usage": {
+      "cost_usd": "0.000154575",
+      "tokens_in": 1817,
+      "tokens_out": 61
+    }
+  }
+}

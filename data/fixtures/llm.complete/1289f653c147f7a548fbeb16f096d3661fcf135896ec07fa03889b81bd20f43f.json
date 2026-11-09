@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T05:40:16+00:00",
+  "request_sha256": "1289f653c147f7a548fbeb16f096d3661fcf135896ec07fa03889b81bd20f43f",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"explain\",\"day\":null,\"slot\":null,\"food\":\"shellfish\",\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":null}",
+    "usage": {
+      "cost_usd": "0.00014175",
+      "tokens_in": 1674,
+      "tokens_out": 54
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T09:20:26+00:00",
+  "request_sha256": "98e6ac9c839b76fa9b739e9d0611e3807b878d72ba92f4e1ebfe4406277ef485",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":1600,\"diets\":[],\"allergies\":[\"cow's milk allergy\"],\"avoid\":[],\"likes\":[\"warm soup at lunch\"],\"meals\":{\"breakfast\":7,\"lunch\":7,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000148275",
+      "tokens_in": 1353,
+      "tokens_out": 156
+    }
+  }
+}

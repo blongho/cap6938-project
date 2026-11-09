@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T05:39:09+00:00",
+  "request_sha256": "29a28a6301cdcbc72f1547fdc1e63d96ec76124c539639b7143d35a9a49a838e",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":2,\"kcal_per_day\":1900,\"diets\":[],\"allergies\":[\"shellfish allergy (shrimp, crab)\"],\"avoid\":[\"mushrooms\"],\"likes\":[],\"meals\":{\"breakfast\":7,\"lunch\":null,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.00014655",
+      "tokens_in": 1354,
+      "tokens_out": 150
+    }
+  }
+}

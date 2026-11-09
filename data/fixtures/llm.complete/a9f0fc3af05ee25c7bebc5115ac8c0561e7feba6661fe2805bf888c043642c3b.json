@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T03:18:51+00:00",
+  "request_sha256": "a9f0fc3af05ee25c7bebc5115ac8c0561e7feba6661fe2805bf888c043642c3b",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":1,\"kcal_per_day\":2300,\"diets\":[\"Pescetarian\"],\"allergies\":[\"milk allergy\"],\"avoid\":[],\"likes\":[\"Japanese food\"],\"meals\":{\"breakfast\":null,\"lunch\":null,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.000147225",
+      "tokens_in": 1351,
+      "tokens_out": 153
+    }
+  }
+}

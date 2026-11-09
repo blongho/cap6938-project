@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T09:54:27+00:00",
+  "request_sha256": "481b7ff1280e1c4e5d1084bd13c7f5ab7b8a00b893ace5ab5f4809e7498addad",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Cilantro has been excluded and Sunday breakfast was re-planned. No further changes needed.\"}",
+    "usage": {
+      "cost_usd": "0.0001791",
+      "tokens_in": 1852,
+      "tokens_out": 134
+    }
+  }
+}
