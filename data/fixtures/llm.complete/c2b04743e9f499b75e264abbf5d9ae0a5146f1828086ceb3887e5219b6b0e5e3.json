@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:07:34+00:00",
+  "request_sha256": "c2b04743e9f499b75e264abbf5d9ae0a5146f1828086ceb3887e5219b6b0e5e3",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Which meals should be locked? Monday to Wednesday dinners are not currently planned in the schedule.\"}",
+    "usage": {
+      "cost_usd": "0.000143775",
+      "tokens_in": 1397,
+      "tokens_out": 130
+    }
+  }
+}

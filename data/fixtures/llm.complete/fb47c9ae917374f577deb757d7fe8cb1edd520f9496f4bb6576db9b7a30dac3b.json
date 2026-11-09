@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:04:55+00:00",
+  "request_sha256": "fb47c9ae917374f577deb757d7fe8cb1edd520f9496f4bb6576db9b7a30dac3b",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"All planned meals are free of crustacean shellfish. No changes needed.\"}",
+    "usage": {
+      "cost_usd": "0.000161175",
+      "tokens_in": 1853,
+      "tokens_out": 74
+    }
+  }
+}

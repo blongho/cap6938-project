@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:08:20+00:00",
+  "request_sha256": "8ced32eb66f1b51625b1eba774ad969be6ceaff83078c2e8d57eeee11d7da53a",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":6,\"slot\":\"dinner\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Grilled salmon with quinoa\"}",
+    "usage": {
+      "cost_usd": "0.000165375",
+      "tokens_in": 1705,
+      "tokens_out": 125
+    }
+  }
+}

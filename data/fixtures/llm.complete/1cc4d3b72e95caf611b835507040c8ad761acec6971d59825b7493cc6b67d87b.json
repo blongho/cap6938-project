@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:03:34+00:00",
+  "request_sha256": "1cc4d3b72e95caf611b835507040c8ad761acec6971d59825b7493cc6b67d87b",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Wednesday lunch has been skipped as requested.\"}",
+    "usage": {
+      "cost_usd": "0.000145725",
+      "tokens_in": 1619,
+      "tokens_out": 81
+    }
+  }
+}

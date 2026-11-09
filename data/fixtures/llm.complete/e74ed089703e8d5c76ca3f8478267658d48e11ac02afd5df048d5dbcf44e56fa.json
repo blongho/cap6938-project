@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:06:34+00:00",
+  "request_sha256": "e74ed089703e8d5c76ca3f8478267658d48e11ac02afd5df048d5dbcf44e56fa",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Could you clarify what specific changes or preferences you would like for the weekly meal plan? For example, are there any particular foods you want included or excluded beyond milk, or any dietary goals such as calorie distribution or macronutrient targets?\"}",
+    "usage": {
+      "cost_usd": "0.000137625",
+      "tokens_in": 1419,
+      "tokens_out": 104
+    }
+  }
+}

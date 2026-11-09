@@ -1,0 +1,26 @@
+{
+  "ablation": "A1",
+  "split": "test",
+  "started_at": "2026-11-09T11:43:13Z",
+  "git_commit": "c6d9d7221a307e41416b84de3d4353bf17528ad5",
+  "git_dirty": true,
+  "seed": 20261017,
+  "runs": [
+    "A1-test-project-20261109T113508Z"
+  ],
+  "failures": 39,
+  "sampled": 30,
+  "labelled_by_rules": 30,
+  "categories": [
+    "parse",
+    "clarification",
+    "retrieval",
+    "safety",
+    "nutrition",
+    "shopping",
+    "agent",
+    "provider",
+    "library",
+    "other"
+  ]
+}

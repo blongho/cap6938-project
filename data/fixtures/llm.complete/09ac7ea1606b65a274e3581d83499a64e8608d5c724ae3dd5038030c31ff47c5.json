@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:52:47+00:00",
+  "request_sha256": "09ac7ea1606b65a274e3581d83499a64e8608d5c724ae3dd5038030c31ff47c5",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":2,\"slot\":\"dinner\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"vegetable stir‑fry with tofu\"}",
+    "usage": {
+      "cost_usd": "0.00014205",
+      "tokens_in": 1566,
+      "tokens_out": 82
+    }
+  }
+}

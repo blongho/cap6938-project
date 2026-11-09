@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:09:28+00:00",
+  "request_sha256": "9f2749ec37d2aa0153ebe634c6579ac59a0b3860c4275172d1ee418d938ddef7",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":6,\"slot\":\"lunch\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Tuna salad\"}",
+    "usage": {
+      "cost_usd": "0.0001827",
+      "tokens_in": 1720,
+      "tokens_out": 179
+    }
+  }
+}

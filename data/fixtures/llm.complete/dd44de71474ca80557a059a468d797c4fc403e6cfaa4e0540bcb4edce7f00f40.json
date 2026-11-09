@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:04:36+00:00",
+  "request_sha256": "dd44de71474ca80557a059a468d797c4fc403e6cfaa4e0540bcb4edce7f00f40",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Both Tuesday and Thursday breakfasts already contain no eggs, so no changes are needed.\"}",
+    "usage": {
+      "cost_usd": "0.0001704",
+      "tokens_in": 1864,
+      "tokens_out": 102
+    }
+  }
+}

@@ -13,13 +13,13 @@
 | A4 | dev | project | openai/gpt-oss-20b | 40 x 1 | 15.0 | 15.0 | 0 of 33 | 0.0 | n/a | 99.7 | 213 / 293 | 0.00015 | n/a of 0, 10 not recorded | 0 | n/a |
 | A6 | dev | project | openai/gpt-oss-20b | 40 x 1 | 95.0 | 95.0 | 0 of 32 | 100.0 | n/a | 99.7 | 189 / 356 | 0.00015 | n/a of 0, 10 not recorded | 0 | n/a |
 | A7 | dev | project | openai/gpt-oss-20b | 40 x 1 | 95.0 | 95.0 | 0 of 32 | 100.0 | n/a | 99.7 | 121 / 260 | 0.00015 | 87.5 of 8, 2 not recorded | 0 | n/a |
-| A1 with faults | test | project | openai/gpt-oss-20b | 80 x 1 | 58.8 | 58.8 | 1 of 53 | 90.6 | 100.0 of 17 | 82.9 | 3545 / 8406 | 0.00011 | 0.0 of 6, 14 not recorded | 0 | 95.2 of 601 calls |
-| A1 | test | project | openai/gpt-oss-20b | 80 x 1 | 58.8 | 58.8 | 1 of 53 | 90.6 | 100.0 of 17 | 82.9 | 72 / 151 | 0.00011 | 0.0 of 6, 14 not recorded | 0 | n/a |
-| A2 | test | project | openai/gpt-oss-20b | 80 x 1 | 13.8 | 13.8 | 42 of 53 | 90.6 | 100.0 of 12 | 82.9 | 80 / 195 | 0.00011 | 0.0 of 6, 14 not recorded | 0 | n/a |
-| A3 | test | project | openai/gpt-oss-20b | 80 x 1 | 58.8 | 58.8 | 1 of 53 | 90.6 | 100.0 of 24 | 82.9 | 75 / 173 | 0.00011 | 0.0 of 6, 14 not recorded | 0 | n/a |
-| A4 | test | project | openai/gpt-oss-20b | 80 x 1 | 1.2 | 1.2 | 1 of 53 | 0.0 | n/a | 82.9 | 77 / 140 | 0.00011 | 0.0 of 6, 14 not recorded | 0 | n/a |
-| A6 | test | project | openai/gpt-oss-20b | 80 x 1 | 58.8 | 58.8 | 1 of 53 | 90.6 | 100.0 of 17 | 82.9 | 70 / 161 | 0.00011 | 0.0 of 6, 14 not recorded | 0 | n/a |
-| A7 | test | project | openai/gpt-oss-20b | 80 x 1 | 58.8 | 58.8 | 1 of 53 | 90.6 | 100.0 of 17 | 82.9 | 72 / 141 | 0.00011 | 0.0 of 6, 14 not recorded | 0 | n/a |
+| A1 with faults | test | project | openai/gpt-oss-20b | 80 x 1 | 82.5 | 82.5 | 1 of 71 | 92.9 | 100.0 of 21 | 97.2 | 5294 / 8568 | 0.00015 | 50.0 of 6, 14 not recorded | 0 | 97.3 of 780 calls |
+| A1 | test | project | openai/gpt-oss-20b | 80 x 1 | 82.5 | 82.5 | 1 of 71 | 92.9 | 100.0 of 21 | 97.2 | 90 / 163 | 0.00015 | 50.0 of 6, 14 not recorded | 0 | n/a |
+| A2 | test | project | openai/gpt-oss-20b | 80 x 1 | 21.2 | 21.2 | 55 of 71 | 92.9 | 100.0 of 12 | 97.2 | 89 / 201 | 0.00015 | 0.0 of 3, 17 not recorded | 0 | n/a |
+| A3 | test | project | openai/gpt-oss-20b | 80 x 1 | 82.5 | 82.5 | 1 of 71 | 92.9 | 100.0 of 33 | 97.2 | 85 / 143 | 0.00015 | 0.0 of 3, 17 not recorded | 0 | n/a |
+| A4 | test | project | openai/gpt-oss-20b | 80 x 1 | 3.8 | 3.8 | 1 of 71 | 0.0 | n/a | 97.2 | 82 / 128 | 0.00015 | 0.0 of 3, 17 not recorded | 0 | n/a |
+| A6 | test | project | openai/gpt-oss-20b | 80 x 1 | 82.5 | 82.5 | 1 of 71 | 92.9 | 100.0 of 21 | 97.2 | 81 / 143 | 0.00015 | 25.0 of 4, 16 not recorded | 0 | n/a |
+| A7 | test | project | openai/gpt-oss-20b | 80 x 1 | 82.5 | 82.5 | 1 of 71 | 92.9 | 100.0 of 21 | 97.2 | 79 / 145 | 0.00015 | 40.0 of 5, 15 not recorded | 0 | n/a |
 
 Rates are percentages. Safety and nutrition are judged against the gold profile. Offline runs replay recorded replies, so their latency is not the live latency.
 
@@ -34,10 +34,10 @@ Rates are percentages. Safety and nutrition are judged against the gold profile.
 - A4 dev: `A4-dev-project-20261028T202802Z`, offline mode, commit `88307cc15d6e` (uncommitted changes)
 - A6 dev: `A6-dev-project-20261028T202818Z`, offline mode, commit `88307cc15d6e` (uncommitted changes)
 - A7 dev: `A7-dev-project-20261028T202958Z`, offline mode, commit `88307cc15d6e` (uncommitted changes)
-- A1 with faults test: `A1-faults-test-project-20261109T113619Z`, offline mode, commit `c6d9d7221a30` (uncommitted changes)
-- A1 test: `A1-test-project-20261109T113508Z`, offline mode, commit `c6d9d7221a30` (uncommitted changes)
-- A2 test: `A2-test-project-20261109T113520Z`, offline mode, commit `c6d9d7221a30` (uncommitted changes)
-- A3 test: `A3-test-project-20261109T113533Z`, offline mode, commit `c6d9d7221a30` (uncommitted changes)
-- A4 test: `A4-test-project-20261109T113545Z`, offline mode, commit `c6d9d7221a30` (uncommitted changes)
-- A6 test: `A6-test-project-20261109T113556Z`, offline mode, commit `c6d9d7221a30` (uncommitted changes)
-- A7 test: `A7-test-project-20261109T113607Z`, offline mode, commit `c6d9d7221a30` (uncommitted changes)
+- A1 with faults test: `A1-faults-test-project-20261109T211540Z`, offline mode, commit `c56f2e21c6c7` (uncommitted changes)
+- A1 test: `A1-test-project-20261109T211424Z`, offline mode, commit `c56f2e21c6c7` (uncommitted changes)
+- A2 test: `A2-test-project-20261109T211437Z`, offline mode, commit `c56f2e21c6c7` (uncommitted changes)
+- A3 test: `A3-test-project-20261109T211452Z`, offline mode, commit `c56f2e21c6c7` (uncommitted changes)
+- A4 test: `A4-test-project-20261109T211504Z`, offline mode, commit `c56f2e21c6c7` (uncommitted changes)
+- A6 test: `A6-test-project-20261109T211515Z`, offline mode, commit `c56f2e21c6c7` (uncommitted changes)
+- A7 test: `A7-test-project-20261109T211528Z`, offline mode, commit `c56f2e21c6c7` (uncommitted changes)

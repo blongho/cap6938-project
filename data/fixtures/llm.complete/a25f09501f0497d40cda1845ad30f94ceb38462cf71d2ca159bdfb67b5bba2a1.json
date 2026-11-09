@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:05:54+00:00",
+  "request_sha256": "a25f09501f0497d40cda1845ad30f94ceb38462cf71d2ca159bdfb67b5bba2a1",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Saturday and Sunday dinners have been swapped for fancier options: Saturday now has a steak salad with balsamic dressing, and Sunday has seared tuna with crushed potatoes and green beans.\"}",
+    "usage": {
+      "cost_usd": "0.00017895",
+      "tokens_in": 1814,
+      "tokens_out": 143
+    }
+  }
+}

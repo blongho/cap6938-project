@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:02:56+00:00",
+  "request_sha256": "223cd58d4a664e888fbc19d7b8e35b37514489a69c5ad4c6d9d732f3576f16ce",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Added dairy exclusion and re-planned affected meals. Let me know if you’d like any further adjustments.\"}",
+    "usage": {
+      "cost_usd": "0.0001521",
+      "tokens_in": 1620,
+      "tokens_out": 102
+    }
+  }
+}

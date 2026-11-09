@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:03:54+00:00",
+  "request_sha256": "84b01100e61281d2e072ef23e2a80ddf828b193fa8e54d69fc140e317504f8cc",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Could you specify which meals or ingredients you'd like to reduce in cost? For example, are you looking to replace certain proteins or use more budget-friendly staples?\"}",
+    "usage": {
+      "cost_usd": "0.000160575",
+      "tokens_in": 1793,
+      "tokens_out": 87
+    }
+  }
+}

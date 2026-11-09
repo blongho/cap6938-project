@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:01:34+00:00",
+  "request_sha256": "a7cdff8aac3f178ee3b6293ecb1d73d3aa3fb261a5c0ba1109b2d8cc0374b002",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Could you clarify what specific meal or recipe changes you would like for the week?\"}",
+    "usage": {
+      "cost_usd": "0.00012555",
+      "tokens_in": 1390,
+      "tokens_out": 71
+    }
+  }
+}

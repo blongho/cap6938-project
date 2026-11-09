@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:05:14+00:00",
+  "request_sha256": "474077f5e1fa5d0d7fd8ffa01022b01e0215d7ecc462eb9dfbb3505686cdddaf",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"swap_recipe\",\"day\":6,\"slot\":\"dinner\",\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Seared tuna with crushed potatoes and green beans\"}",
+    "usage": {
+      "cost_usd": "0.0001785",
+      "tokens_in": 1704,
+      "tokens_out": 169
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:02:14+00:00",
+  "request_sha256": "ff5b2f95c39c0aff211d2c89c684331eb978b885e990b8ddd0efa90ccb8b5b55",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Which meal would you like to increase in portion for Monday?\"}",
+    "usage": {
+      "cost_usd": "0.000164625",
+      "tokens_in": 1399,
+      "tokens_out": 199
+    }
+  }
+}

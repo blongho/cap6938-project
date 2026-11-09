@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:06:54+00:00",
+  "request_sha256": "7956fa13a6e04fe070d5b94c73b273f9aff06f25aacb607b3be7751c1b63dba8",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"What specific dietary preferences or restrictions should be considered for the weekly plan?\"}",
+    "usage": {
+      "cost_usd": "0.0001449",
+      "tokens_in": 1440,
+      "tokens_out": 123
+    }
+  }
+}

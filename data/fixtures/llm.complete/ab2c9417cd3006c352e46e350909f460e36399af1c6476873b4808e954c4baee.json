@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T19:58:11+00:00",
+  "request_sha256": "ab2c9417cd3006c352e46e350909f460e36399af1c6476873b4808e954c4baee",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"servings\":1,\"kcal_per_day\":1600,\"diets\":[\"Keto\"],\"allergies\":[],\"avoid\":[],\"likes\":[\"high-protein lunches and dinners every day\"],\"meals\":{\"breakfast\":null,\"lunch\":7,\"dinner\":7,\"snack\":null},\"meals_per_day\":null,\"macros\":null}",
+    "usage": {
+      "cost_usd": "0.00015765",
+      "tokens_in": 1350,
+      "tokens_out": 188
+    }
+  }
+}

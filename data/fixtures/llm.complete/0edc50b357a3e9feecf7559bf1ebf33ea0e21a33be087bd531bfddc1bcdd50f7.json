@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:06:14+00:00",
+  "request_sha256": "0edc50b357a3e9feecf7559bf1ebf33ea0e21a33be087bd531bfddc1bcdd50f7",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"ask\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Could you clarify what specific changes you’d like to see in the weekly meal plan now that milk is excluded? For example, are there particular meals or ingredients you want adjusted, or a new dietary focus you’d like to adopt?\"}",
+    "usage": {
+      "cost_usd": "0.00013515",
+      "tokens_in": 1398,
+      "tokens_out": 101
+    }
+  }
+}

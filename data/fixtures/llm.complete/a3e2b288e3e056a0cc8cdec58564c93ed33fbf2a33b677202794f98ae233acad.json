@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-09T20:04:15+00:00",
+  "request_sha256": "a3e2b288e3e056a0cc8cdec58564c93ed33fbf2a33b677202794f98ae233acad",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"remove_ingredient\",\"day\":2,\"slot\":\"breakfast\",\"food\":\"eggs\",\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":null}",
+    "usage": {
+      "cost_usd": "0.000158325",
+      "tokens_in": 1839,
+      "tokens_out": 68
+    }
+  }
+}
