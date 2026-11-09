@@ -47,6 +47,7 @@ from nutricart.domain.models import (
 )
 from nutricart.domain.vocabulary import ALLERGEN_LABELS, DIET_LABELS, RECIPE_TAG_LABELS
 from nutricart.interfaces.ui.appearance import apply_appearance
+from nutricart.interfaces.ui.cart import finish_sign_in
 from nutricart.interfaces.ui.intake import confirm_profile, parse_for_review
 from nutricart.interfaces.ui.shopping import shopping
 from nutricart.interfaces.ui.text import plain
@@ -151,6 +152,8 @@ def main() -> None:
     st.caption(_DISCLAIMER)
     try:
         default = service(None)
+        if finish_sign_in(default):
+            return
         _workspace(default)
     except NutriCartError as exc:
         st.error(plain(exc.message))

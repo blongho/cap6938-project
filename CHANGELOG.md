@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Kroger cart hand-off (ADR-057): after approval, the items to buy are added to the
+  client's own Kroger cart once the client signs in; each version is sent once and the
+  add is never retried. Offline mode simulates the cart. No order is placed.
 - Repository skeleton (build step 1): the uv project and lockfile, nox sessions, layered
   configuration with environment overrides, domain models, typed errors and ports.
 - Middleware for tracing, caching, rate limiting, retry and fault injection.

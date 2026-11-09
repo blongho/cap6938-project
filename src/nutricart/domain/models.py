@@ -582,6 +582,29 @@ class ProductMatch(FrozenModel):
         return self
 
 
+class CartLine(FrozenModel):
+    """One store product and how many packages of it go into the client's cart."""
+
+    product_id: ProductId
+    quantity: Annotated[int, Field(ge=1, le=99)]
+
+
+class CartReceipt(FrozenModel):
+    """What one hand-off of an approved list to a store cart did.
+
+    Only items to buy are sent: matched, not already owned. Nothing is purchased; the client
+    reviews the cart and checks out in the store's own app. ``simulated`` is true when no
+    store was contacted, as in offline mode.
+    """
+
+    provider: Label
+    version: Annotated[int, Field(ge=1)]
+    lines: tuple[CartLine, ...] = Field(min_length=1)
+    unmatched: Annotated[int, Field(ge=0)] = 0
+    simulated: bool
+    cart_url: HttpsUrl | None = None
+
+
 class CommerceResult(FrozenModel):
     """Store product matches for the whole list, plus the cart outcome when a cart was filled.
 

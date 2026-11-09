@@ -287,3 +287,16 @@ def test_empty_shopping_filter_keeps_downloads_and_navigation(demo: AppTest) -> 
     assert "purchase-item" not in [s.key for s in demo.selectbox]
     assert "Download the list (CSV)" in downloads(demo.get("download_button"))
     assert demo.button(key="back-to-review")
+
+
+def test_approved_list_goes_to_the_simulated_cart_once(demo: AppTest) -> None:
+    generate(demo, "dev-001")
+    assert not [b for b in demo.button if b.key == "cart-connect"]
+    approve(demo)
+    demo.button(key="cart-connect").click().run()
+    assert not demo.exception
+    demo.button(key="cart-send").click().run()
+    assert not demo.exception
+    assert any("to the simulated cart" in s.value for s in demo.success)
+    demo.button(key="cart-send").click().run()
+    assert any("already in the cart" in e.value for e in demo.error)

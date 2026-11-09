@@ -203,6 +203,11 @@ kroger:
   scope: product.compact
   timeout_s: 10.0
   token_refresh_margin_s: 60.0
+  # Filling a client's cart (ADR-057). The client signs in on Kroger's page once per session;
+  # the redirect URI must be registered with the Kroger application.
+  cart_scope: cart.basic:write
+  redirect_uri: http://localhost:8501/
+  cart_modality: PICKUP
 
 intake:
   max_note_bytes: 4096

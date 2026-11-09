@@ -654,19 +654,26 @@ class CommerceSettings(Section):
 
 
 class KrogerSettings(Section):
-    """The Kroger public API: product search with a client-credentials token.
+    """The Kroger public API: product search, and a client's cart after they sign in.
 
     Attributes:
         base_url: The API root.
         scope: The OAuth scope requested for product search.
         timeout_s: Connect, read, write and pool timeout per request.
         token_refresh_margin_s: A token is renewed this long before it expires.
+        cart_scope: The OAuth scope a client grants so their cart can be filled.
+        redirect_uri: Where Kroger returns the browser after the client signs in; it must be
+            registered with the Kroger application.
+        cart_modality: How the client collects the order, as Kroger's cart expects.
     """
 
     base_url: HttpsUrl
     scope: Annotated[str, Field(min_length=1)]
     timeout_s: PositiveFloat
     token_refresh_margin_s: NonNegativeFloat
+    cart_scope: Annotated[str, Field(min_length=1)]
+    redirect_uri: Annotated[str, Field(pattern=r"^https?://[^\s]+$", max_length=200)]
+    cart_modality: Literal["PICKUP", "DELIVERY"]
 
 
 @dataclass(frozen=True, slots=True)

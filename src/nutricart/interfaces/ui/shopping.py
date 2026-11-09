@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 import streamlit as st
 
 from nutricart.domain.models import Mode, SessionView
+from nutricart.interfaces.ui.cart import send_to_cart
 from nutricart.interfaces.ui.text import plain
 from nutricart.service import NutriCartService
 from nutricart.shopping.units import format_quantity
@@ -183,6 +184,7 @@ def _downloads(svc: NutriCartService, view: SessionView, *, stale: bool) -> None
             mime="text/html",
             type="primary",
         )
+        send_to_cart(svc, view)
     st.caption("Sessions are temporary. Download your plan and note before leaving.")
     st.download_button(
         "Save intake note and agreed changes (not a resumable session)",

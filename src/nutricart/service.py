@@ -21,6 +21,8 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.trace import Span, Status, StatusCode, Tracer, format_trace_id
 from pydantic import JsonValue
 
+from nutricart.adapters.cart.kroger import create as create_kroger_cart
+from nutricart.adapters.cart.offline import OfflineCart
 from nutricart.agent.attention import review_flags
 from nutricart.agent.loop import RevisionAgent
 from nutricart.agent.session import RevisionSession, SessionStore, meal_name, note_with_changes
@@ -43,6 +45,8 @@ from nutricart.domain.models import (
     BaselineMealCheck,
     BaselineRun,
     BenchmarkNote,
+    CartLine,
+    CartReceipt,
     ClarifyingAnswer,
     ClientProfile,
     ConversationTurn,
@@ -86,6 +90,7 @@ from nutricart.parser.intake import IntakeParser, note_digest, note_with_answers
 from nutricart.parser.profile import ProfileBuilder
 from nutricart.pipeline import Pipeline
 from nutricart.planner.propose import Planner, StepScope, base_recipe
+from nutricart.ports.cart import CartAccount, CartPort
 from nutricart.ports.commerce import CommercePort
 from nutricart.ports.llm import LLMProvider
 from nutricart.recipes.library import LIBRARY_INDEX, LIBRARY_RECIPES, load_recipes
@@ -131,6 +136,7 @@ class NutriCartService:
         *,
         llm: LLMProvider | None = None,
         commerce: CommercePort | None = None,
+        cart: CartPort | None = None,
         tracer_provider: TracerProvider | None = None,
         evaluation: bool = False,
     ) -> None:
@@ -142,6 +148,7 @@ class NutriCartService:
                 middleware chain.
             commerce: Replaces the configured store, for tests. It still runs inside the
                 middleware chain.
+            cart: Replaces the store cart, for tests.
             tracer_provider: Replaces the JSONL trace writer, for tests.
             evaluation: Whether an evaluation run is the caller. Only it may switch off a
                 safety or nutrition gate (ablations A2 and A4); anyone else is refused.
@@ -159,6 +166,7 @@ class NutriCartService:
         self._settings = settings
         self._llm = llm
         self._commerce = commerce
+        self._cart = cart
         self._tracer_provider = tracer_provider
         self._components: _Components | None = None
         self._lock = threading.Lock()
@@ -630,6 +638,91 @@ class NutriCartService:
                     errors={"plan": ["The plan is not approved."]},
                 )
             return purchase_csv(self._view(session))
+
+    def cart(self) -> CartPort:
+        """The store cart: Kroger in live and cached modes, a simulation offline."""
+        with self._lock:
+            if self._cart is None:
+                if self._settings.mode == "offline":
+                    self._cart = OfflineCart()
+                else:
+                    self._cart = create_kroger_cart(self._settings)
+            return self._cart
+
+    def cart_authorization_url(self, state: str) -> str | None:
+        """The store's sign-in page for the client's consent, or ``None`` when none is needed.
+
+        Raises:
+            ConfigError: The store's keys are not configured.
+        """
+        return self.cart().authorization_url(state)
+
+    def connect_cart(self, code: str) -> CartAccount:
+        """Exchange the code the store's sign-in returned for the client's consent.
+
+        Raises:
+            ExternalServiceError: The store did not accept the code.
+        """
+        account = self.cart().connect(code)
+        _log.info("cart.connected", extra={"fields": {"provider": self.cart().name}})
+        return account
+
+    def send_to_cart(
+        self, session_id: str, account: CartAccount, *, expected_version: int
+    ) -> tuple[CartReceipt, CartAccount]:
+        """Add the approved version's items to buy to the client's store cart.
+
+        Only an approved version with no open review can be sent, each version once, so a
+        repeated click never doubles the cart. Items already owned or without a store match
+        stay on the checklist and are not sent. Nothing is purchased.
+
+        Raises:
+            NotFound: No such session, or it has ended.
+            InvalidInput: The plan is not approved, has nothing to send, or was already sent.
+            ExternalServiceError: The store refused or did not answer; the version is not
+                marked as sent.
+        """
+        session = self._sessions.get(session_id)
+        with session.lock:
+            self._check_version(session, expected_version)
+            view = self._view(session)
+            if not session.approved or view.approval_blockers:
+                raise InvalidInput(
+                    "Approve the plan before sending its list to a store cart.",
+                    errors={"plan": ["The plan is not approved."]},
+                )
+            number = session.current.number
+            if number in session.carted:
+                raise InvalidInput(
+                    f"Version {number} is already in the cart. Open the cart to review it."
+                )
+            rows = purchases(view)
+            lines = tuple(
+                CartLine(product_id=row.product_id, quantity=row.packages)
+                for row in rows
+                if row.product_id and row.packages
+            )
+            if not lines:
+                raise InvalidInput("No item on this list has a store product to send.")
+            unmatched = sum(1 for row in rows if row.remaining > 0 and not row.product_id)
+            cart = self.cart()
+            renewed = cart.add(account, lines)
+            session.carted.add(number)
+            _log.info(
+                "cart.sent",
+                extra={"fields": {"provider": cart.name, "lines": len(lines), "version": number}},
+            )
+            receipt = CartReceipt.model_validate(
+                {
+                    "provider": cart.name,
+                    "version": number,
+                    "lines": lines,
+                    "unmatched": unmatched,
+                    "simulated": cart.simulated,
+                    "cart_url": cart.cart_url,
+                }
+            )
+            return receipt, renewed
 
     @staticmethod
     def _check_version(session: RevisionSession, expected: int | None) -> None:

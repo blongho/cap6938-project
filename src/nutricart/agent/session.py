@@ -68,6 +68,7 @@ class RevisionSession:
     owned: dict[str, Decimal] = field(default_factory=dict)
     verified_products: set[str] = field(default_factory=set)
     store_id: str | None = None
+    carted: set[int] = field(default_factory=set)
     counter: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
 

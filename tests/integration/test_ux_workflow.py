@@ -6,11 +6,20 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
+from pydantic import SecretStr
 
 from nutricart.agent.attention import review_flags
 from nutricart.config import load_settings
 from nutricart.domain.errors import InvalidInput
-from nutricart.domain.models import AddExclusion, LockRecipe, Relax, SessionView, SwapRecipe
+from nutricart.domain.models import (
+    AddExclusion,
+    CartLine,
+    LockRecipe,
+    Relax,
+    SessionView,
+    SwapRecipe,
+)
+from nutricart.ports.cart import CartAccount
 from nutricart.service import NutriCartService
 from tests.conftest import PROJECT_ROOT
 
@@ -315,3 +324,91 @@ def test_store_selection_stays_with_its_session_and_revision(
     assert set(searched) == {"2"}
     assert revised.current.result.commerce is not None
     assert all(m.price == 2 for m in revised.current.result.commerce.matches if m.matched)
+
+
+class _RecordingCart:
+    """A store cart that records every add, to check what the service sends."""
+
+    name = "recording"
+    simulated = False
+    cart_url = "https://store.example/cart"
+
+    def __init__(self) -> None:
+        self.adds: list[tuple[CartLine, ...]] = []
+
+    def authorization_url(self, state: str) -> str | None:
+        return f"https://store.example/sign-in?state={state}"
+
+    def connect(self, code: str) -> CartAccount:
+        return CartAccount(refresh_token=SecretStr(f"refresh-{code}"))
+
+    def add(self, account: CartAccount, lines: tuple[CartLine, ...]) -> CartAccount:
+        self.adds.append(lines)
+        return account
+
+
+@pytest.fixture
+def cart_service(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> tuple[NutriCartService, _RecordingCart]:
+    monkeypatch.setenv("NUTRICART_PATHS__TRACES_DIR", str(tmp_path / "traces"))
+    settings = load_settings(root=PROJECT_ROOT, mode="offline", use_env_file=False)
+    store = _RecordingCart()
+    return NutriCartService(settings, cart=store), store
+
+
+def test_cart_requires_approval_and_sends_each_version_once(
+    cart_service: tuple[NutriCartService, _RecordingCart],
+) -> None:
+    service, store = cart_service
+    view = start(service)
+    account = service.connect_cart("code-1")
+    with pytest.raises(InvalidInput, match="Approve the plan"):
+        service.send_to_cart(view.id, account, expected_version=view.current.number)
+    assert store.adds == []
+    view = approve(service, view)
+    receipt, _ = service.send_to_cart(view.id, account, expected_version=view.current.number)
+    expected = tuple(
+        (row.product_id, row.packages)
+        for row in service.purchase_lines(view.id)
+        if row.product_id and row.packages
+    )
+    assert tuple((line.product_id, line.quantity) for line in receipt.lines) == expected
+    assert store.adds == [receipt.lines]
+    assert receipt.version == view.current.number
+    assert not receipt.simulated
+    with pytest.raises(InvalidInput, match="already in the cart"):
+        service.send_to_cart(view.id, account, expected_version=view.current.number)
+    assert len(store.adds) == 1
+
+
+def test_cart_skips_owned_items_and_refuses_a_stale_version(
+    cart_service: tuple[NutriCartService, _RecordingCart],
+) -> None:
+    service, store = cart_service
+    view = start(service)
+    line = next(r for r in service.purchase_lines(view.id) if r.product_id)
+    view = service.set_owned(
+        view.id, line.item.name, line.item.quantity, expected_version=view.current.number
+    )
+    view = approve(service, view)
+    owned = next(r for r in service.purchase_lines(view.id) if r.item.name == line.item.name)
+    assert owned.packages == 0
+    account = service.connect_cart("code-1")
+    with pytest.raises(InvalidInput, match="plan changed"):
+        service.send_to_cart(view.id, account, expected_version=view.current.number - 1)
+    assert store.adds == []
+    receipt, _ = service.send_to_cart(view.id, account, expected_version=view.current.number)
+    sent = len(receipt.lines)
+    to_buy = sum(1 for r in service.purchase_lines(view.id) if r.product_id and r.packages)
+    assert sent == to_buy
+
+
+def test_offline_mode_simulates_the_cart(ux_service: NutriCartService) -> None:
+    view = approve(ux_service, start(ux_service))
+    assert ux_service.cart_authorization_url("state") is None
+    account = ux_service.connect_cart("offline")
+    receipt, _ = ux_service.send_to_cart(view.id, account, expected_version=view.current.number)
+    assert receipt.simulated
+    assert receipt.cart_url is None
+    assert len(receipt.lines) >= 1
