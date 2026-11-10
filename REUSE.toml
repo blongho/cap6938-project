@@ -28,7 +28,7 @@ path = [
     ".dockerignore",
     ".devcontainer/**",
     ".github/**",
-    "docs/api/**",
+    "contract/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Longho Bernard"

@@ -1,0 +1,1597 @@
+{
+  "components": {
+    "schemas": {
+      "ApiIndex": {
+        "additionalProperties": false,
+        "description": "What a person or client finds at ``/``: the version and where everything else lives.",
+        "properties": {
+          "links": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Links",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "links"
+        ],
+        "title": "ApiIndex",
+        "type": "object"
+      },
+      "ClarifyingAnswer": {
+        "additionalProperties": false,
+        "description": "A question NutriCart asked about a note, and the dietitian's answer to it.\n\nAnswers are added after the note, never edited into it, so the note stays as written.",
+        "properties": {
+          "answer": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ],
+        "title": "ClarifyingAnswer",
+        "type": "object"
+      },
+      "ClientProfile": {
+        "additionalProperties": false,
+        "description": "What the parser extracts from an intake note; the planner's only input.\n\n``preferences`` are recipe tags the client likes. They rank recipes and never filter\nthem, so a preference can make a plan more pleasing but never less safe.\n\n``meals_cover_day`` is true when the planned meals are all the client eats, as in \"eats\nonce a day: dinner\", so they share the whole day's energy. When it is false, a meal the\nnote does not plan is eaten elsewhere, such as a lunch provided at school, and keeps its\nshare of the day.",
+        "properties": {
+          "allergens": {
+            "default": [],
+            "items": {
+              "enum": [
+                "milk",
+                "egg",
+                "fish",
+                "shellfish",
+                "tree_nut",
+                "peanut",
+                "wheat",
+                "soy",
+                "sesame"
+              ],
+              "type": "string"
+            },
+            "title": "Allergens",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "ambiguities": {
+            "default": [],
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Ambiguities",
+            "type": "array"
+          },
+          "diet": {
+            "enum": [
+              "omnivore",
+              "vegetarian",
+              "vegan",
+              "pescatarian",
+              "gluten_free",
+              "low_carb"
+            ],
+            "title": "Diet",
+            "type": "string"
+          },
+          "exclusions": {
+            "default": [],
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Exclusions",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "kcal_per_day": {
+            "maximum": 4000.0,
+            "minimum": 1000.0,
+            "title": "Kcal Per Day",
+            "type": "integer"
+          },
+          "macro_targets": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MacroTargets"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meal_slots": {
+            "additionalProperties": {
+              "maximum": 7.0,
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "breakfast",
+                "lunch",
+                "dinner",
+                "snack"
+              ]
+            },
+            "title": "Meal Slots",
+            "type": "object"
+          },
+          "meals_cover_day": {
+            "default": false,
+            "title": "Meals Cover Day",
+            "type": "boolean"
+          },
+          "preferences": {
+            "default": [],
+            "items": {
+              "enum": [
+                "quick",
+                "high-protein",
+                "no-cook",
+                "make-ahead",
+                "allergen-friendly",
+                "mexican",
+                "low-carb",
+                "soup",
+                "italian",
+                "comfort",
+                "salad",
+                "baked",
+                "bowl",
+                "sheet-pan",
+                "chinese",
+                "middle-eastern",
+                "one-pan",
+                "indian",
+                "curry",
+                "one-pot",
+                "weekend",
+                "mediterranean",
+                "sandwich",
+                "thai",
+                "japanese",
+                "french",
+                "chili",
+                "stew",
+                "american",
+                "greek",
+                "wrap",
+                "spanish",
+                "scandinavian",
+                "vietnamese"
+              ],
+              "type": "string"
+            },
+            "title": "Preferences",
+            "type": "array",
+            "uniqueItems": true
+          },
+          "servings": {
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Servings",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "servings",
+          "kcal_per_day",
+          "diet",
+          "meal_slots"
+        ],
+        "title": "ClientProfile",
+        "type": "object"
+      },
+      "CommerceResult": {
+        "additionalProperties": false,
+        "description": "Store product matches for the whole list, plus the cart outcome when a cart was filled.\n\nNothing is ever purchased. ``cart_items_added`` stays 0 unless the optional cart step ran.\n\nThe cost is an estimate from the store's prices today: ``estimated_cost`` covers the items\nto buy, ``pantry_cost`` what the pantry staples would cost if none were at home, and\n``unpriced`` counts the items to buy that have no price, unmatched ones included. A total\nis ``None`` when none of its items has a price.",
+        "properties": {
+          "cart_items_added": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Cart Items Added",
+            "type": "integer"
+          },
+          "cart_url": {
+            "anyOf": [
+              {
+                "format": "uri",
+                "maxLength": 2083,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cart Url"
+          },
+          "currency": {
+            "default": "USD",
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "estimated_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Cost"
+          },
+          "idempotency_key": {
+            "maxLength": 128,
+            "minLength": 16,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/ProductMatch"
+            },
+            "minItems": 1,
+            "title": "Matches",
+            "type": "array"
+          },
+          "pantry_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pantry Cost"
+          },
+          "provider": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Provider",
+            "type": "string"
+          },
+          "unpriced": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Unpriced",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "provider",
+          "matches",
+          "idempotency_key"
+        ],
+        "title": "CommerceResult",
+        "type": "object"
+      },
+      "ContextItem": {
+        "additionalProperties": false,
+        "description": "One fact an explanation may cite. Code builds it from the checked plan, never a model.",
+        "properties": {
+          "id": {
+            "pattern": "^[A-Z][0-9]{1,3}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "profile",
+              "meal",
+              "nutrition",
+              "safety",
+              "rejection"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "text"
+        ],
+        "title": "ContextItem",
+        "type": "object"
+      },
+      "DayNutrition": {
+        "additionalProperties": false,
+        "description": "One planned day's totals for one person, and the energy the verifier held it to.",
+        "properties": {
+          "day": {
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Day",
+            "type": "integer"
+          },
+          "target_kcal": {
+            "title": "Target Kcal",
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/NutrientTotals"
+          }
+        },
+        "required": [
+          "day",
+          "target_kcal",
+          "totals"
+        ],
+        "title": "DayNutrition",
+        "type": "object"
+      },
+      "Deviation": {
+        "additionalProperties": false,
+        "description": "How far one nutrient total is from its target, for one scope (a slot or the week).",
+        "properties": {
+          "actual": {
+            "title": "Actual",
+            "type": "string"
+          },
+          "nutrient": {
+            "enum": [
+              "kcal",
+              "protein_g",
+              "fat_g",
+              "carb_g"
+            ],
+            "title": "Nutrient",
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scope",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "nutrient",
+          "target",
+          "actual"
+        ],
+        "title": "Deviation",
+        "type": "object"
+      },
+      "DroppedSentence": {
+        "additionalProperties": false,
+        "description": "A sentence the grounding check removed, and why, so groundedness can be measured.",
+        "properties": {
+          "reason": {
+            "enum": [
+              "no_citation",
+              "unknown_citation",
+              "too_many_citations",
+              "unsupported_number",
+              "over_limit"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 600,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "reason"
+        ],
+        "title": "DroppedSentence",
+        "type": "object"
+      },
+      "ErrorCode": {
+        "description": "Every error code the system can emit, in one place.",
+        "enum": [
+          "VALIDATION_FAILED",
+          "PARSE_FAILED",
+          "CONSTRAINT_CONFLICT",
+          "INFEASIBLE_PLAN",
+          "CONFIG_INVALID",
+          "EXTERNAL_SERVICE_ERROR",
+          "EXTERNAL_TIMEOUT",
+          "EXTERNAL_RATE_LIMITED",
+          "EXTERNAL_UNAVAILABLE",
+          "EXTERNAL_MALFORMED_RESPONSE",
+          "CACHE_MISS",
+          "RATE_LIMITED",
+          "NOT_FOUND",
+          "METHOD_NOT_ALLOWED",
+          "PAYLOAD_TOO_LARGE",
+          "LENGTH_REQUIRED",
+          "REQUEST_REJECTED",
+          "NOT_READY",
+          "INTERNAL_ERROR"
+        ],
+        "title": "ErrorCode",
+        "type": "string"
+      },
+      "ErrorEnvelope": {
+        "additionalProperties": false,
+        "description": "The response shape of every failed API call; clients branch on ``code``.",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "errors": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Errors",
+            "type": "object"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "success": {
+            "const": false,
+            "default": false,
+            "title": "Success",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "message",
+          "code",
+          "request_id"
+        ],
+        "title": "ErrorEnvelope",
+        "type": "object"
+      },
+      "Explanation": {
+        "additionalProperties": false,
+        "description": "Why the plan fits the client, in sentences that each cite the plan's own facts.\n\n``context`` holds every fact the model was given, so a reader can check each citation.",
+        "properties": {
+          "context": {
+            "items": {
+              "$ref": "#/components/schemas/ContextItem"
+            },
+            "minItems": 1,
+            "title": "Context",
+            "type": "array"
+          },
+          "dropped": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/DroppedSentence"
+            },
+            "title": "Dropped",
+            "type": "array"
+          },
+          "sentences": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationSentence"
+            },
+            "title": "Sentences",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sentences",
+          "context"
+        ],
+        "title": "Explanation",
+        "type": "object"
+      },
+      "ExplanationSentence": {
+        "additionalProperties": false,
+        "description": "A sentence that passed the grounding check, with the facts it cites.",
+        "properties": {
+          "cites": {
+            "items": {
+              "pattern": "^[A-Z][0-9]{1,3}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Cites",
+            "type": "array"
+          },
+          "text": {
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "cites"
+        ],
+        "title": "ExplanationSentence",
+        "type": "object"
+      },
+      "HealthData": {
+        "additionalProperties": false,
+        "description": "Liveness: the process is up and serving.",
+        "properties": {
+          "status": {
+            "const": "alive",
+            "default": "alive",
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "HealthData",
+        "type": "object"
+      },
+      "JsonValue": {},
+      "MacroTargets": {
+        "additionalProperties": false,
+        "description": "Share of daily energy per macronutrient, in whole percent.",
+        "properties": {
+          "carb_pct": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Carb Pct",
+            "type": "integer"
+          },
+          "fat_pct": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Fat Pct",
+            "type": "integer"
+          },
+          "protein_pct": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Protein Pct",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "protein_pct",
+          "fat_pct",
+          "carb_pct"
+        ],
+        "title": "MacroTargets",
+        "type": "object"
+      },
+      "MealPlan": {
+        "additionalProperties": false,
+        "description": "The selected week, its verified totals and how many repair rounds it took.\n\n``totals`` is the average planned day; ``days`` gives each planned day's totals.\n``repair_needed`` says the portioned week was outside its targets before repair, so a\nweek can be counted as repaired or not even when no swap was found.",
+        "properties": {
+          "days": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/DayNutrition"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "deviations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Deviation"
+            },
+            "title": "Deviations",
+            "type": "array"
+          },
+          "repair_needed": {
+            "default": false,
+            "title": "Repair Needed",
+            "type": "boolean"
+          },
+          "repair_rounds": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Repair Rounds",
+            "type": "integer"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/PlannedMeal"
+            },
+            "minItems": 1,
+            "title": "Slots",
+            "type": "array"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/NutrientTotals"
+          }
+        },
+        "required": [
+          "slots",
+          "totals"
+        ],
+        "title": "MealPlan",
+        "type": "object"
+      },
+      "NutrientTotals": {
+        "additionalProperties": false,
+        "description": "Energy and macronutrients, all ``Decimal``.",
+        "properties": {
+          "carb_g": {
+            "title": "Carb G",
+            "type": "string"
+          },
+          "fat_g": {
+            "title": "Fat G",
+            "type": "string"
+          },
+          "kcal": {
+            "title": "Kcal",
+            "type": "string"
+          },
+          "protein_g": {
+            "title": "Protein G",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kcal",
+          "protein_g",
+          "fat_g",
+          "carb_g"
+        ],
+        "title": "NutrientTotals",
+        "type": "object"
+      },
+      "PlanRequest": {
+        "additionalProperties": false,
+        "description": "``POST /v1/plans``: an intake note, and any answers to questions NutriCart asked about it.\n\nThe note's size is checked by the service against ``intake.max_note_bytes``, so the API\nand the demo refuse the same notes.",
+        "properties": {
+          "answers": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ClarifyingAnswer"
+            },
+            "maxItems": 20,
+            "title": "Answers",
+            "type": "array"
+          },
+          "note": {
+            "minLength": 1,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "title": "PlanRequest",
+        "type": "object"
+      },
+      "PlanResult": {
+        "additionalProperties": false,
+        "description": "The outcome of one planning run.\n\nThe validator is the last fail-closed gate: whatever the pipeline did, a\nresult cannot claim ``ok`` while the final safety re-check found violations, and an\nunverified result never carries store product matches.\n\n``details`` says what to do next: the open questions of a ``needs_clarification``\nresult, or why an ``infeasible`` or ``error`` result has no plan to use. ``warnings``\nare about an ``ok`` result that is complete but degraded, such as a store that could not\nbe reached. ``explanation`` is written only on request, and only for an ``ok`` result.",
+        "properties": {
+          "clarification": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarification"
+          },
+          "commerce": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommerceResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "details": {
+            "default": [],
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Explanation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MealPlan"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClientProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rejected": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Violation"
+            },
+            "title": "Rejected",
+            "type": "array"
+          },
+          "shopping_list": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShoppingList"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "needs_clarification",
+              "infeasible",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "trace_id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "violations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Violation"
+            },
+            "title": "Violations",
+            "type": "array"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "trace_id"
+        ],
+        "title": "PlanResult",
+        "type": "object"
+      },
+      "PlannedMeal": {
+        "additionalProperties": false,
+        "description": "One recipe placed in one slot of one day, scaled to that slot's energy target.",
+        "properties": {
+          "day": {
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Day",
+            "type": "integer"
+          },
+          "recipe_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+            "title": "Recipe Id",
+            "type": "string"
+          },
+          "scale": {
+            "title": "Scale",
+            "type": "string"
+          },
+          "slot": {
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner",
+              "snack"
+            ],
+            "title": "Slot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "slot",
+          "recipe_id",
+          "scale"
+        ],
+        "title": "PlannedMeal",
+        "type": "object"
+      },
+      "ProductMatch": {
+        "additionalProperties": false,
+        "description": "One shopping-list item and the store product chosen for it, if any.\n\nAn item the store cannot match stays on the list as unmatched rather than being dropped,\nso the dietitian always receives the complete list. ``packages`` is how many of the\nproduct cover the item's quantity; it is 1 when the product's size cannot be compared\nwith the item's unit. ``price`` is one package's price, when the store gave one.\n``alternatives`` are the next-best candidates of the same search, best first, for the\ndietitian to choose instead.",
+        "properties": {
+          "alternatives": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ProductOption"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "confidence": {
+            "default": 0.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "item": {
+            "$ref": "#/components/schemas/ShoppingItem"
+          },
+          "matched": {
+            "title": "Matched",
+            "type": "boolean"
+          },
+          "packages": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Packages"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9._-]{1,64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          }
+        },
+        "required": [
+          "item",
+          "matched"
+        ],
+        "title": "ProductMatch",
+        "type": "object"
+      },
+      "ProductOption": {
+        "additionalProperties": false,
+        "description": "A runner-up store product for a list item, offered instead of the chosen one.",
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "packages": {
+            "minimum": 1.0,
+            "title": "Packages",
+            "type": "integer"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "product_id": {
+            "pattern": "^[A-Za-z0-9._-]{1,64}$",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          }
+        },
+        "required": [
+          "product_id",
+          "description",
+          "packages",
+          "confidence"
+        ],
+        "title": "ProductOption",
+        "type": "object"
+      },
+      "Readiness": {
+        "additionalProperties": false,
+        "description": "Readiness: every dependency the service needs before it may take traffic.",
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/ReadinessCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "checks"
+        ],
+        "title": "Readiness",
+        "type": "object"
+      },
+      "ReadinessCheck": {
+        "additionalProperties": false,
+        "description": "One readiness check. Deliberately carries no detail that could leak paths or hosts.",
+        "properties": {
+          "name": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "ok"
+        ],
+        "title": "ReadinessCheck",
+        "type": "object"
+      },
+      "ShoppingItem": {
+        "additionalProperties": false,
+        "description": "One merged, purchasable line of the shopping list.\n\n``quantity`` is what the week's recipes need, rounded up to an amount a shopper can\nmeasure; what to buy is the store match's packages. ``grams`` is the week's need before\nrounding, so a store match can compare it with a package sized in another unit.\n``recipe_ids`` lists the planned recipes that use the item, so a reviewer can trace every\nline back to the meals that need it. ``pantry`` marks a staple most kitchens keep, to\ncheck before buying.",
+        "properties": {
+          "grams": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grams"
+          },
+          "kg_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kg Id"
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "pantry": {
+            "default": false,
+            "title": "Pantry",
+            "type": "boolean"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "string"
+          },
+          "recipe_ids": {
+            "default": [],
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "title": "Recipe Ids",
+            "type": "array"
+          },
+          "unit": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "quantity",
+          "unit"
+        ],
+        "title": "ShoppingItem",
+        "type": "object"
+      },
+      "ShoppingList": {
+        "additionalProperties": false,
+        "description": "The shopping list for the whole plan.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ShoppingItem"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ShoppingList",
+        "type": "object"
+      },
+      "SuccessEnvelope_ApiIndex_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ApiIndex"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "meta": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Meta",
+            "type": "object"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "success": {
+            "const": true,
+            "default": true,
+            "title": "Success",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "message",
+          "data",
+          "request_id"
+        ],
+        "title": "SuccessEnvelope[ApiIndex]",
+        "type": "object"
+      },
+      "SuccessEnvelope_HealthData_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/HealthData"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "meta": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Meta",
+            "type": "object"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "success": {
+            "const": true,
+            "default": true,
+            "title": "Success",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "message",
+          "data",
+          "request_id"
+        ],
+        "title": "SuccessEnvelope[HealthData]",
+        "type": "object"
+      },
+      "SuccessEnvelope_PlanResult_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PlanResult"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "meta": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Meta",
+            "type": "object"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "success": {
+            "const": true,
+            "default": true,
+            "title": "Success",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "message",
+          "data",
+          "request_id"
+        ],
+        "title": "SuccessEnvelope[PlanResult]",
+        "type": "object"
+      },
+      "SuccessEnvelope_Readiness_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Readiness"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "meta": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Meta",
+            "type": "object"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "success": {
+            "const": true,
+            "default": true,
+            "title": "Success",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "message",
+          "data",
+          "request_id"
+        ],
+        "title": "SuccessEnvelope[Readiness]",
+        "type": "object"
+      },
+      "Violation": {
+        "additionalProperties": false,
+        "description": "Why a recipe is unsafe for a profile, with the KG path the checker followed.",
+        "properties": {
+          "ingredient": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Ingredient",
+            "type": "string"
+          },
+          "kg_path": {
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Kg Path",
+            "type": "array"
+          },
+          "recipe_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+            "title": "Recipe Id",
+            "type": "string"
+          },
+          "rule": {
+            "enum": [
+              "allergen",
+              "diet",
+              "exclusion",
+              "unknown_ingredient"
+            ],
+            "title": "Rule",
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipe_id",
+          "ingredient",
+          "rule",
+          "kg_path"
+        ],
+        "title": "Violation",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Research prototype. NutriCart drafts meal plans for a registered dietitian to review; it is not a medical device and works on synthetic data only.",
+    "title": "NutriCart API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Point a visitor at the docs, the probes and the API contract.\n\nThe docs link is listed only when the interactive docs are enabled, so every link works.",
+        "operationId": "index__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_ApiIndex_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too many requests from this client."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected failure; quote the request ID."
+          }
+        },
+        "summary": "API index",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "description": "Answer while the process can serve requests at all.",
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_HealthData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too many requests from this client."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected failure; quote the request ID."
+          }
+        },
+        "summary": "Liveness probe",
+        "tags": [
+          "probes"
+        ]
+      }
+    },
+    "/v1/plans": {
+      "post": {
+        "description": "Plan a week and its shopping list, or ask the question the note leaves open.\n\nA plan and a question both succeed: ``data.status`` says which. A week outside its\ntargets and a failed external call are errors, so a client never mistakes them for a\nplan. Nothing is stored, so a retry plans the note again.",
+        "operationId": "create_plan_v1_plans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PlanResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "The note is invalid, could not be parsed, or no week meets its targets (`INFEASIBLE_PLAN`, with each deviation in `errors`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too many requests from this client."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected failure; quote the request ID."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "An external service failed."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "An external service is unavailable."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "An external service timed out."
+          }
+        },
+        "summary": "Plan a week from an intake note",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/v1/ready": {
+      "get": {
+        "description": "Answer only when every dependency the service needs is in place.",
+        "operationId": "ready_v1_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_Readiness_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too many requests from this client."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected failure; quote the request ID."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "A readiness check failed."
+          }
+        },
+        "summary": "Readiness probe",
+        "tags": [
+          "probes"
+        ]
+      }
+    }
+  }
+}

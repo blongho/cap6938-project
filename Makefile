@@ -27,8 +27,11 @@ NOTES ?= dev-001 dev-002 dev-003 dev-004 dev-005
 GRADING_ENV ?= .env
 # Output of `make package`. Default: ../nutricart.zip.
 ZIP ?= ../nutricart.zip
-# Copy the untracked docs/ folder into the zip. Default: 1. Set 0 to leave it out.
-INCLUDE_DOCS ?= 1
+# Paths left out of the zip because nothing needs them to run: the proposal, the agent
+# instructions, CI and dev-container setup, and the project-history files, so README.md is
+# the one guide a grader sees. The untracked docs/ folder is never copied.
+# Default: the list below.
+PACKAGE_EXCLUDE ?= proposal CLAUDE.md .github .devcontainer CHANGELOG.md SECURITY.md
 
 EVAL := NUTRICART_MODE=$(EVAL_MODE) uv run nox -s eval --
 
@@ -132,13 +135,14 @@ reproduce: check ablations faults components ranking links grid report ## Qualit
 
 # --- Submission ------------------------------------------------------------------------
 
-package: ## Zip the committed tree, docs/ and GRADING_ENV (as .env) into ZIP
+package: ## Zip the committed tree and GRADING_ENV (as .env) into ZIP
 	@test -f "$(GRADING_ENV)" || { echo "Missing $(GRADING_ENV): put the grading keys there first (see .env.example)."; exit 1; }
 	@test -z "$$(git status --porcelain --untracked-files=no)" || echo "Warning: uncommitted changes are NOT in the zip; commit them first."
 	@test -d "$$(dirname "$(ZIP)")" || { echo "Folder for $(ZIP) does not exist."; exit 1; }
 	@$(STRICT) tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
 	  git archive --prefix=nutricart/ HEAD | tar -x -C "$$tmp"; \
-	  if [ "$(INCLUDE_DOCS)" = "1" ] && [ -d docs ]; then cp -R docs "$$tmp/nutricart/"; fi; \
+	  for p in $(PACKAGE_EXCLUDE); do rm -rf "$$tmp/nutricart/$$p"; done; \
+	  find "$$tmp/nutricart" \( -name '*.bak*' -o -name '.DS_Store' \) -exec rm -rf {} +; \
 	  cp "$(GRADING_ENV)" "$$tmp/nutricart/.env"; \
 	  out="$$(cd "$$(dirname "$(ZIP)")" && pwd)/$$(basename "$(ZIP)")"; rm -f "$$out"; \
 	  (cd "$$tmp" && zip -qr "$$out" nutricart -x '*.DS_Store'); \

@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `make package` leaves out `docs/`, the proposal, the agent instructions and the CI
+  and dev-container setup; the generated API contract moved from `docs/api/` to
+  `contract/` so the zip still passes its codegen checks.
+
 ### Added
 
 - Profile-grid stress benchmark (`make grid`): 3,120 diet and allergen profiles planned

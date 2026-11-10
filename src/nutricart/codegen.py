@@ -7,8 +7,8 @@ Artifact                               Source
 =====================================  ===============================================
 ``src/nutricart/domain/vocabulary.py``  ``data/kg/allergens.yaml``, ``data/kg/diets.yaml``,
                                        ``data/recipes/tags.yaml``
-``docs/api/openapi.json``               the FastAPI app (``domain/models.py`` shapes)
-``docs/api/error-codes.md``             ``domain/errors.py`` and the API status map
+``contract/openapi.json``               the FastAPI app (``domain/models.py`` shapes)
+``contract/error-codes.md``             ``domain/errors.py`` and the API status map
 ``data/kg/kg.ttl``                      every ``data/kg/*.yaml`` file
 ``data/recipes/recipes.jsonl``          ``data/recipes/*/*.yaml``, resolved through the KG
 ``data/nutrition/ingredients.jsonl``    recorded FoodData Central fixtures, the recipes,
@@ -40,8 +40,8 @@ if TYPE_CHECKING:
 
 VOCABULARY_PATH: Final = Path("src/nutricart/domain/vocabulary.py")
 TAGS_PATH: Final = Path("data/recipes/tags.yaml")
-OPENAPI_PATH: Final = Path("docs/api/openapi.json")
-ERROR_CODES_PATH: Final = Path("docs/api/error-codes.md")
+OPENAPI_PATH: Final = Path("contract/openapi.json")
+ERROR_CODES_PATH: Final = Path("contract/error-codes.md")
 KG_TURTLE_PATH: Final = Path("data/kg/kg.ttl")
 RECIPES_PATH: Final = Path("data/recipes/recipes.jsonl")
 NUTRITION_PATH: Final = Path("data/nutrition/ingredients.jsonl")
