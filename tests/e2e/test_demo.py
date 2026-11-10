@@ -202,7 +202,8 @@ def test_stale_intake_blocks_export_and_can_return(demo: AppTest) -> None:
 
 
 def test_offline_llm_comparison_explains_missing_recording(demo: AppTest) -> None:
-    generate(demo, "dev-001")
+    # dev-002 has no recorded A0 reply; dev-001 gained one with the A0 run.
+    generate(demo, "dev-002")
     assert not any(b.label == "Ask the LLM alone" for b in demo.button)
     assert any("no recorded LLM-only answer" in i.value for i in demo.info)
 
