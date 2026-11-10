@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-10T00:27:25+00:00",
+  "request_sha256": "e3b190d7806ce204599fb6f4b01e72728113383fe5543c7f1ec8ef14e4168b51",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"The energy has been balanced across the week, bringing the total to 9208 kcal, which is within 1% of the target. No further changes needed.\"}",
+    "usage": {
+      "cost_usd": "0.0001902",
+      "tokens_in": 1932,
+      "tokens_out": 151
+    }
+  }
+}

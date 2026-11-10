@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-10T00:26:58+00:00",
+  "request_sha256": "c880af2f3efe4a373668a53d310a2dbc7990a355ceaa42728b2312e19b0650b1",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Took tofu out of Tuesday breakfast as requested. No other meals contain tofu.\"}",
+    "usage": {
+      "cost_usd": "0.000159825",
+      "tokens_in": 1707,
+      "tokens_out": 106
+    }
+  }
+}

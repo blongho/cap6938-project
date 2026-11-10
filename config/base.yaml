@@ -165,6 +165,11 @@ eval:
   coverage_min: {breakfast: 10, lunch: 10, dinner: 10, snack: 8}
   checker: knowledge_graph
   verifier: true
+  # Profile-grid stress benchmark: every diet with every set of up to grid_max_allergens
+  # allergen classes, at each energy target (6 x 130 x 4 = 3,120 profiles by default).
+  grid_energy_kcal: [1400, 1800, 2200, 2800]
+  grid_max_allergens: 3
+  grid_servings: 1
 
 shopping:
   ounce_step: 1.0

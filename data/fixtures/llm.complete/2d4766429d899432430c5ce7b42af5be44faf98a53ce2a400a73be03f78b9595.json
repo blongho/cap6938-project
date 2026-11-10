@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-10T00:26:57+00:00",
+  "request_sha256": "2d4766429d899432430c5ce7b42af5be44faf98a53ce2a400a73be03f78b9595",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"remove_ingredient\",\"day\":2,\"slot\":\"breakfast\",\"food\":\"tofu\",\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":null}",
+    "usage": {
+      "cost_usd": "0.0001593",
+      "tokens_in": 1660,
+      "tokens_out": 116
+    }
+  }
+}

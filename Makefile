@@ -32,7 +32,7 @@ INCLUDE_DOCS ?= 1
 
 EVAL := NUTRICART_MODE=$(EVAL_MODE) uv run nox -s eval --
 
-.PHONY: help install check lint types test security codegen demo api plan plans \
+.PHONY: help install check lint types test security codegen demo api plan plans grid \
         up reload down logs eval ablations faults components ranking links report reproduce \
         package verify-package clean
 
@@ -122,10 +122,13 @@ ranking: ## nDCG and recall of the ranking on judged notes
 links: ## Accuracy of the FoodData Central linkers on gold links
 	$(EVAL) links
 
+grid: ## Plan 3,120 diet and allergen profiles offline; judge them independently
+	$(EVAL) grid
+
 report: ## Gather the newest run of each configuration into one table
 	$(EVAL) report
 
-reproduce: check ablations faults components ranking links report ## Quality gate, then every offline result
+reproduce: check ablations faults components ranking links grid report ## Quality gate, then every offline result
 
 # --- Submission ------------------------------------------------------------------------
 

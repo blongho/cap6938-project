@@ -593,6 +593,9 @@ class EvalSettings(Section):
             diet's and exclusion's root foods. Scoring always uses the knowledge graph.
         verifier: Whether the planner sizes portions from the nutrient table, repairs days
             outside tolerance and refuses a week still outside it. Off is ablation A4.
+        grid_energy_kcal: Daily energy targets of the profile-grid stress benchmark.
+        grid_max_allergens: The grid combines every set of up to this many allergen classes.
+        grid_servings: Servings of every grid profile.
     """
 
     system: SystemName
@@ -604,6 +607,9 @@ class EvalSettings(Section):
     coverage_min: dict[MealType, Annotated[int, Field(ge=1, le=100)]]
     checker: CheckerName
     verifier: bool
+    grid_energy_kcal: tuple[Annotated[int, Field(ge=1000, le=4000)], ...] = Field(min_length=1)
+    grid_max_allergens: Annotated[int, Field(ge=0, le=9)]
+    grid_servings: Annotated[int, Field(ge=1, le=8)]
 
 
 class ArchiveSettings(Section):

@@ -38,6 +38,7 @@ from nutricart.evaluation.runner import (
     report,
     run,
     run_components,
+    run_grid,
     run_groundedness,
     run_groundedness_score,
     run_links,
@@ -70,6 +71,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     run_parser.add_argument("--faults", type=Path, help="a fault file, for a fault run")
     commands.add_parser("report", help="gather the newest run of each configuration")
+    grid_parser = commands.add_parser("grid", help="plan the profile grid and judge it")
+    grid_parser.add_argument("--limit", type=int, default=None)
     components_parser = commands.add_parser("components", help="score the checker and lists")
     components_parser.add_argument("--split", choices=get_args(Split), default="dev")
     links_parser = commands.add_parser("links", help="score the linkers on the gold links")
@@ -93,6 +96,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "report":
             settings = load_settings()
             sys.stdout.write(f"{report(settings)}\n")
+            return 0
+        if args.command == "grid":
+            settings = load_settings(mode="offline")
+            sys.stdout.write(f"{run_grid(settings, limit=args.limit)}\n")
             return 0
         if args.command == "components":
             settings = load_settings(mode="offline")

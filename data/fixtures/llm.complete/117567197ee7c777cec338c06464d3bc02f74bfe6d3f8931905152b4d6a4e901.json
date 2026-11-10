@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-10T00:27:00+00:00",
+  "request_sha256": "117567197ee7c777cec338c06464d3bc02f74bfe6d3f8931905152b4d6a4e901",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Saturday has been made lighter, bringing its energy to 978 kcal (target 990 kcal). The weekly total is now 8728 kcal, which is 6% below the 9240 kcal target. Would you like to spread the remaining energy difference across the other days to balance the week?\"}",
+    "usage": {
+      "cost_usd": "0.000216",
+      "tokens_in": 1840,
+      "tokens_out": 260
+    }
+  }
+}

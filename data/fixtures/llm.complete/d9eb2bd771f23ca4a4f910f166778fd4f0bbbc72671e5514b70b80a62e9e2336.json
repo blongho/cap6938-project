@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-10T00:45:20+00:00",
+  "request_sha256": "d9eb2bd771f23ca4a4f910f166778fd4f0bbbc72671e5514b70b80a62e9e2336",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"reply\",\"day\":null,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":null,\"restriction\":null,\"text\":\"Monday breakfast was selected because it is a high‑protein, safe recipe that fits the client’s omnivore profile and milk‑allergy restriction. It provides 584 kcal and 57 g protein per person, meeting the high‑protein preference and aligning with the daily energy target. The recipe is ranked 1 of 23 safe breakfast options and has a relevance score of 0.99, making it an optimal choice for that slot.\"}",
+    "usage": {
+      "cost_usd": "0.000200775",
+      "tokens_in": 2061,
+      "tokens_out": 154
+    }
+  }
+}

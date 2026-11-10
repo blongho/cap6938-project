@@ -70,6 +70,13 @@ from nutricart.evaluation.components import (
     list_score,
     lists_summary,
 )
+from nutricart.evaluation.grid import (
+    IndependentOracle,
+    filter_agreement,
+    grid_profiles,
+    plan_grid,
+    summarize,
+)
 from nutricart.evaluation.groundedness import (
     CHECK_FILE,
     PLANS,
@@ -558,6 +565,115 @@ def run_components(settings: Settings, split: Split) -> Path:
     }
     path = directory / "components.json"
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def run_grid(settings: Settings, *, limit: int | None = None) -> Path:
+    """Plan the profile grid offline and judge it with the independent oracle.
+
+    Every diet with every set of up to ``eval.grid_max_allergens`` allergens, at every
+    ``eval.grid_energy_kcal`` target, is planned from its confirmed profile with no model call
+    and no store search. Writes ``grid.json`` (headline metrics, breakdowns, commit, settings
+    digest and file hashes) and ``profiles.csv`` (one row per profile); returns the JSON path.
+    ``limit`` plans only the first profiles, for tests.
+    """
+    data_dir = settings.resolve(settings.paths.data_dir)
+    kg_dir = settings.resolve(settings.paths.kg_dir)
+    offline = settings.model_copy(
+        update={
+            "mode": "offline",
+            "commerce": settings.commerce.model_copy(update={"enabled": False}),
+        }
+    )
+    service = NutriCartService(offline)
+    recipes = service.recipes
+    kg = load_knowledge_graph(kg_dir)
+    oracle = IndependentOracle(kg_dir, kg.resolve)
+    checker = KnowledgeGraphChecker(kg)
+    diets, allergens = oracle.diet_ids, oracle.allergen_ids
+    profiles = grid_profiles(
+        diets,
+        allergens,
+        settings.eval.grid_energy_kcal,
+        max_allergens=settings.eval.grid_max_allergens,
+        servings=settings.eval.grid_servings,
+    )
+    if limit is not None:
+        profiles = profiles[:limit]
+    started = _now()
+    rows = plan_grid(
+        profiles,
+        service.plan_confirmed,
+        recipes=recipes,
+        oracle=oracle,
+        coverage_min=settings.eval.coverage_min,
+        tolerance_pct=Decimal(str(settings.nutrition.energy_tolerance_pct)),
+    )
+    combos = list(dict.fromkeys((p.diet, frozenset(p.allergens)) for p in profiles))
+    agreement = filter_agreement(
+        combos,
+        recipes,
+        oracle,
+        lambda profile, recipe: bool(checker.check(recipe, checker.compile_constraints(profile))),
+    )
+    directory = settings.resolve(settings.paths.runs_dir) / f"grid-{started:%Y%m%dT%H%M%SZ}"
+    directory.mkdir(parents=True, exist_ok=False)
+    files = [kg_dir / name for name in ("ingredients.yaml", "allergens.yaml", "diets.yaml")]
+    files.append(data_dir / LIBRARY_RECIPES[settings.eval.library])
+    payload: dict[str, JsonValue] = {
+        "kind": "profile_grid",
+        "library": settings.eval.library,
+        "started_at": _iso(started),
+        "git_commit": _git(settings, "rev-parse", "HEAD"),
+        "git_dirty": _dirty(settings),
+        "settings_sha256": settings.fingerprint(),
+        "file_sha256": dict(_hashes(settings.root, files)),
+        "diets": list(diets),
+        "allergens": list(allergens),
+        "energy_kcal": list(settings.eval.grid_energy_kcal),
+        "max_allergens": settings.eval.grid_max_allergens,
+        "recipes": len(recipes),
+        "metrics": json.loads(json.dumps(summarize(rows, agreement), default=str)),
+    }
+    path = directory / "grid.json"
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    with (directory / "profiles.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(
+            (
+                "diet",
+                "allergens",
+                "kcal",
+                "status",
+                "unsafe",
+                "days",
+                "days_within",
+                "repeated",
+                "safe_breakfast",
+                "safe_lunch",
+                "safe_dinner",
+                "justified",
+                "seconds",
+            )
+        )
+        for row in rows:
+            writer.writerow(
+                (
+                    row.diet,
+                    "|".join(row.allergens),
+                    row.kcal,
+                    row.status,
+                    row.unsafe,
+                    row.days,
+                    row.days_within,
+                    row.repeated,
+                    row.safe_counts["breakfast"],
+                    row.safe_counts["lunch"],
+                    row.safe_counts["dinner"],
+                    "" if row.justified is None else row.justified,
+                    round(row.seconds, 4),
+                )
+            )
     return path
 
 

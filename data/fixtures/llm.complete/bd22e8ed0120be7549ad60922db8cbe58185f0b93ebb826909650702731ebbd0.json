@@ -1,0 +1,14 @@
+{
+  "namespace": "llm.complete",
+  "recorded_at": "2026-11-10T00:26:58+00:00",
+  "request_sha256": "bd22e8ed0120be7549ad60922db8cbe58185f0b93ebb826909650702731ebbd0",
+  "response": {
+    "model": "openai/gpt-oss-20b",
+    "text": "{\"action\":\"set_energy\",\"day\":6,\"slot\":null,\"food\":null,\"diet\":null,\"direction\":\"lower\",\"restriction\":null,\"text\":null}",
+    "usage": {
+      "cost_usd": "0.00014805",
+      "tokens_in": 1686,
+      "tokens_out": 72
+    }
+  }
+}
